@@ -123,3 +123,4 @@ Kuniwak が意図的に扱わなかった題と理由も記事にある。テス
 - [[concepts/parallel-e2e-testing]] — Berry の並列 E2E 実践。Kuniwak が省いた「環境の独立性」の具体化と、忠実度を速度に替えるバイパスの採用例
 - [[concepts/ai-coding-loop-formal]] — mizchi の形式手法の棚卸し。結合バグを設計段階で潰す置き場が共通
 - [[concepts/agent-era-verification]] — Claude Code チーム（Addy Osmani）が「1 種だけ選ぶなら E2E」とし、エージェントに作らせれば作成コストは下がると書く記事。本稿の数理的制約（実行・保守コスト）との両立が問い
+- [[concepts/vibe-formal-methods]] — 同著者。本稿が結合バグの置き場とした設計段階の形式手法を、知識なしに AI 対話だけで使うときの保証範囲のずれ（オラクル・モデル・環境仮定）と、感度分析と忠実さの検査で把握する手順。活性と安全性の定義の土台は記事ごとに異なる
