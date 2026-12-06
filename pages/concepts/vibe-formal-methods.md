@@ -184,3 +184,4 @@ S1 は段階 1 の終わり（A または A2 と同じ状態）、S3 は最後�
 - [[concepts/ai-coding-loop-formal]] — mizchi の形式手法の棚卸し。本稿の条件 B はその著者の手順書を渡して試した
 - [[concepts/e2e-testing-theory]] — 同著者。結合バグの置き場を設計段階の形式手法に割り当てた記事で、活性と安全性・忠実さの語が共通
 - [[concepts/critical-thinking-with-agents]] — Addy Osmani の「検証の降伏」。本稿はその現象を形式手法で観察した実験記録
+- [[concepts/superintelligence-is-arriving]] — 1,700万行の Lean で書かれたリーマン予想の証明主張を前提にした Alexandr Wang の論考。Lean の検査が通ることと人間が証明を理解することの差が報道で論点になっている

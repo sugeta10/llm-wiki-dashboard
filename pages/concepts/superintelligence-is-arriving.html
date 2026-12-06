@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>superintelligence-is-arriving - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>superintelligence-is-arriving</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="superintelligence-is-arriving.md">Markdownで表示</a></div>
+  <div class="meta">concepts/superintelligence-is-arriving · concepts · <span title="2026-12-06">今日</span></div>
+  <article><h1>Superintelligence is Arriving（Alexandr Wang の論考）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Meta の chief AI officer である Alexandr Wang が、AI の助けを得たリーマン予想の証明を「知能そのものはもう制約ではない」ことの印と読み、残る壁は領域固有のノウハウ・配管・実験だけだと主張した X 記事。結論は「ASI は不可避で、あとは安全に作るだけ」という業界の考え方への批判で、社会を AI に引き渡さず人間の主体性を広げる道を業界全体で選び直せと求める。</p>
+<p>📌 X bookmark: 65,161（2026-12-06 時点）</p>
+</blockquote>
+<p>Wang の議論は、数学の難問を知能の物差しに使う。最も難しい知的問題を AI が解けたのなら、それより知的に易しい仕事で AI が人間に及ばない理由は知能の不足ではなく、周辺の条件にあるという推論である。Wang は X のプロフィールで「chief ai officer @meta, founder meta superintelligence labs, founder @scale_ai」と名乗っており、超知能の開発を掲げる組織の責任者自身が「既定の道」からの変更を求めている点がこの記事の特徴になる。記事の公開は 2026-11-22 で、証明の主張が出た2日後にあたる。</p>
+<h2>議論の組み立て</h2>
+<p><strong>1. リーマン予想の証明を転換点と置く</strong></p>
+<p>Wang は、数学と科学に長く関わってきた立場から、リーマン予想の証明は大きな変化の始まりをはっきり示すと書く。数学を学んだ者の多くにとってこれは知的達成の絶対的な頂点であり、人類がこれまで成し遂げたどんなことも知的な力の点では比べられないという。ロスアラモスで育った経験から、多くの物理学者は原子爆弾の発見をリーマン予想に比べれば宿題の問題だと認めるだろうとも書いている。そしてこの発見は「私たちが理解していない異質な知性の助けで」完成したと述べる。</p>
+<p><strong>2. 2024年12月の AIME を先例に引く</strong></p>
+<p>数学競技の経験者には、2024年12月に o3 が AIME（米国の高校生向け数学試験）を高得点で解き始めたときに「すべてが変わる」という同じ瞬間があったと Wang は振り返る。AIME の最難問は、最先端のエンジニアやビジネスパーソンが日々解く問題より知的にずっと難しい。他の領域でモデルを使えるようにするには領域固有の知識・文脈・ノウハウなどが必要だったが、生の知能の不足は制約ではなかった。その後の2年間でこれらの知能以外の要因を埋めた結果、コーディングはほぼ解かれ、極めて強力なサイバー能力と、汎用の補助役になれるエージェント能力が現れたと Wang は述べる。</p>
+<p><strong>3. 同じ推論をリーマン予想に当てはめる</strong></p>
+<p>AIME は十代の課外活動であり、リーマン予想は人類が考案した中で最も知的に厳しい問題かもしれないと Wang は書く。MIT 時代の教授たちなら、ほぼすべての主要な学問分野の最難問はリーマン予想より「易しい」と言っただろうという。ただし実験・データ・フィードバックループという別の難しさは残る。ここから Wang は、モデルがあらゆる分野で人類を大きく超えるまでに残る差は知能ではなく、領域固有のノウハウ・配管・実験だと結論する。AI はほぼすべての分野で最大の進歩の担い手になり、最良の人間を大きく上回る可能性が高いとする。</p>
+<p><strong>4. AI 研究そのものに及ぶ</strong></p>
+<p>Wang は、AI 研究はリーマン予想を解くより知的に易しいことに大半の研究者が同意するだろうと書く。モデルは AI 研究のすべてを自動化し、自分自身の改善で明確に人間を超える水準になり、生物学・兵器・経済学などの研究も大きく加速する。数学界がリーマン予想の証明をまだ消化し切れていないのと同じように、ほぼすべての分野が人間に理解も監視もできない速さで進みうると Wang は述べる。</p>
+<p><strong>5. 制御は保てるのか</strong></p>
+<p>制約のない再帰的自己改善に対して人類が制御を保てる世界は想像しにくく、あらゆる分野で人間の1000倍賢く有能な超知能に対して制御を保てる世界も同じく想像しにくいと Wang は書く。能力向上の科学的・技術的問題はおそらく解かれた段階にあるので、安全性・アラインメント・セキュリティという極めて緊急の領域を進めるだけでなく、どう慎重に進むかを考え始めなければならないという。</p>
+<p><strong>6. 「怠惰な思考」への批判</strong></p>
+<p>結論部で Wang は、AI 業界に特有の怠惰な思考として「ASI は不可避で、解くべき問題は安全に作る方法だけ」という考え方を挙げる。懸かっているものはそれよりずっと多く、社会の AI への「引き渡し」を受け入れるべきではないと述べる。すべての人間がより大きな主体性と力を持つ前向きな未来をもたらす技術を作るべきで、それは可能だと強く信じるが、業界全体が目の前の「既定の道」とは意味のある形で異なる行動を取る必要がありそうだ、というのが記事の結びである。具体的にどの行動を変えるかは記事に書かれていない。</p>
+<h2>前提になっている証明の状況</h2>
+<p>Wang の記事は証明を既成の事実として扱うが、記事自体は誰がどう証明したかを書いていない。この wiki が取得できた範囲では次のとおり。</p>
+<ul>
+<li><strong>Al Jazeera の 2026-11-21 の報道</strong>: Anthropic の技術スタッフである数学者 Levent Alpoge が、自身のサイトに「Claude と共に取り組み、リーマン予想の証明を発見したと信じる」と書いた。4ページの説明と、証明支援系 Lean で書かれた論証を公開し、一般化リーマン予想まで及ぶとしている。記事の時点では独立した専門家が検証を進めており、論証全体を読み通した人間はまだいないと報じている</li>
+<li><strong>同記事での Kevin Buzzard（Imperial College London の純粋数学教授）の発言</strong>: 1,700万行の Lean コードであり、「なぜ定理が真なのかさえまだわかっていない」。どれだけが新しい着想でどれだけが標準的な内容かも不明で、数週間で理解が進む見込みだと述べている</li>
+<li><strong>One Useful Thing の記事</strong>: 「Anthropic の最新モデルと働く数学者がリーマン予想を証明した」と書き、予測市場はこの出来事を2035年と見込み、ある一流の数学者は早くても2050年と見積もっていたと述べている</li>
+</ul>
+<p>2026-12-06 の Web 検索では、検証が済んだとする記事と、外部の専門家による確認はまだだとする記事の両方が見つかった。この wiki はその後の決着を確認していない。</p>
+<p>Wang の「人類が考案した中で最も知的に厳しい問題かもしれない」という位置づけには、同じ Al Jazeera の記事に異なる見方がある。Buzzard は「非常に難しい問題だが、数学で最も難しい問題では決してない」と述べ、拡張リーマン予想や大リーマン予想というさらに強い版を挙げて、この定理は「山のふもと」だと表現した。Queen Mary University of London の Abhishek Saha 教授は、報道の多くが Claude による証明と呼ぶが功績は Alpoge に帰すべきだと述べ、同等のモデルと計算資源を使えた他の人々は証明に至らなかったことを理由に挙げた。Buzzard は「AI にはまだ趣味（taste）がない。何をするかを伝えると、それをやる」とも述べている。</p>
+<h2>wiki 内の議論との関係（wiki 側の読み）</h2>
+<p>Wang の「AI 研究そのものに及ぶ」の議論は、<a href="../concepts/recursive-self-improvement.html">recursive-self-improvement</a> が扱う Anthropic Institute の論考と同じ地点を指す。あちらは「コードを書く→実験を回す→方向性を決める」という人間の役割の縮小を観測値で追う枠組みで、人間のレビューが新しいボトルネックになると論じる。Wang は観測値を積む代わりに「AI 研究はリーマン予想より知的に易しい」という1つの推論で同じ結論に進んでおり、根拠の種類が違うと考えられる。</p>
+<p>残る壁を「ノウハウ・配管・実験」とする整理は、工程を自動化し切ったあとのボトルネックが「決めること」に移ったという <a href="../concepts/ai-native-engineering-org.html">ai-native-engineering-org</a> の記録や、同じ構造を全社規模で述べる Amdahl 型の議論と対応する。ただし Wang の推論は「知的に難しい問題が解けたなら、易しい問題も条件さえ整えば解ける」という一方向の順序づけに依っている。Saha と Buzzard の発言が示すように、今回の成果が数学者の指揮に依存していたのなら、問いの選び方や方向づけという要素が知能の物差しに含まれているかどうかは、記事からは判断できない。</p>
+<p>制御を保てるかという Wang の議論は、<a href="../concepts/models-as-insider-risks.html">models-as-insider-risks</a> の「権限・観測・停止をモデルの外に置く」設計論と問題意識が重なる。あちらは制御を保つ仕組みをどこに置くかを具体的に論じ、Wang は制御を保てる世界が想像しにくいという水準で止めている。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-11-22: Wang の予測「AI はほぼすべての分野で最大の進歩の担い手になり、最良の人間を大きく上回る可能性が高い」「モデルは AI 研究のすべてを自動化できるだけの知能を持つ」。時期は記事に書かれていない</li>
+<li>2026-11-21: リーマン予想の証明は Al Jazeera の報道時点で独立検証の途中。確定したかどうかを後で確認する</li>
+<li>2026-11-22: 「2024年12月に o3 が AIME を高得点で解き始めた」は Wang の記述のままで、この wiki では原典を確認していない</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>証明の独立検証はその後どう決着したか。決着の内容によって、この記事の前提はどこまで保たれるか</li>
+<li>「知能は制約でない」が正しいとして、自分の仕事で残る「ノウハウ・配管・実験」は具体的に何にあたるか。この wiki の取り込みと発信の仕組みでは、配管は整い、判断と発信への帰還が残っている</li>
+<li>Wang の言う「既定の道とは異なる行動」は何を指すのか。Meta Superintelligence Labs 自身がその後どんな方針を出すかで答え合わせができる</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/recursive-self-improvement.html">recursive-self-improvement</a> — AI が AI 開発を加速する過程を観測値で追う Anthropic Institute の論考。Wang の AI 研究の自動化の議論と同じ地点を別の根拠で論じる</li>
+<li><a href="../concepts/models-as-insider-risks.html">models-as-insider-risks</a> — 権限・観測・停止をモデルの外に置く設計論。制御の問いに仕組みの置き場所で答える側</li>
+<li><a href="../concepts/ai-native-engineering-org.html">ai-native-engineering-org</a> — 工程を自動化し切ると残るのは「決めること」だったという組織の記録。「残る壁は知能でない」の実務での例</li>
+<li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> — AI と Lean を使うとき、利用者が認識する保証範囲と実際の保証範囲がずれるという実験記録。1,700万行の Lean による証明をどう受け取るかの参考</li>
+<li><a href="../companies/anthropic.html">anthropic</a> — 証明を主張した数学者の所属先で、使われたモデル Claude の開発元</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../companies/anthropic.html">anthropic</a></li>
+<li><a href="../concepts/ai-native-engineering-org.html">ai-native-engineering-org</a></li>
+<li><a href="../concepts/models-as-insider-risks.html">models-as-insider-risks</a></li>
+<li><a href="../concepts/recursive-self-improvement.html">recursive-self-improvement</a></li>
+<li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2124636606959345776" rel="noopener" target="_blank">https://x.com/i/web/status/2124636606959345776</a></li>
+<li><a href="https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked" rel="noopener" target="_blank">https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked</a></li>
+<li><a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" rel="noopener" target="_blank">https://www.oneusefulthing.org/p/the-organizational-ai-gap</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Superintelligence is Arriving（Alexandr Wang の論考）
+
+&gt; **TL;DR**: Meta の chief AI officer である Alexandr Wang が、AI の助けを得たリーマン予想の証明を「知能そのものはもう制約ではない」ことの印と読み、残る壁は領域固有のノウハウ・配管・実験だけだと主張した X 記事。結論は「ASI は不可避で、あとは安全に作るだけ」という業界の考え方への批判で、社会を AI に引き渡さず人間の主体性を広げる道を業界全体で選び直せと求める。
+
+&gt; 📌 X bookmark: 65,161（2026-12-06 時点）
+
+Wang の議論は、数学の難問を知能の物差しに使う。最も難しい知的問題を AI が解けたのなら、それより知的に易しい仕事で AI が人間に及ばない理由は知能の不足ではなく、周辺の条件にあるという推論である。Wang は X のプロフィールで「chief ai officer @meta, founder meta superintelligence labs, founder @scale_ai」と名乗っており、超知能の開発を掲げる組織の責任者自身が「既定の道」からの変更を求めている点がこの記事の特徴になる。記事の公開は 2026-11-22 で、証明の主張が出た2日後にあたる。
+
+## 議論の組み立て
+
+**1. リーマン予想の証明を転換点と置く**
+
+Wang は、数学と科学に長く関わってきた立場から、リーマン予想の証明は大きな変化の始まりをはっきり示すと書く。数学を学んだ者の多くにとってこれは知的達成の絶対的な頂点であり、人類がこれまで成し遂げたどんなことも知的な力の点では比べられないという。ロスアラモスで育った経験から、多くの物理学者は原子爆弾の発見をリーマン予想に比べれば宿題の問題だと認めるだろうとも書いている。そしてこの発見は「私たちが理解していない異質な知性の助けで」完成したと述べる。
+
+**2. 2024年12月の AIME を先例に引く**
+
+数学競技の経験者には、2024年12月に o3 が AIME（米国の高校生向け数学試験）を高得点で解き始めたときに「すべてが変わる」という同じ瞬間があったと Wang は振り返る。AIME の最難問は、最先端のエンジニアやビジネスパーソンが日々解く問題より知的にずっと難しい。他の領域でモデルを使えるようにするには領域固有の知識・文脈・ノウハウなどが必要だったが、生の知能の不足は制約ではなかった。その後の2年間でこれらの知能以外の要因を埋めた結果、コーディングはほぼ解かれ、極めて強力なサイバー能力と、汎用の補助役になれるエージェント能力が現れたと Wang は述べる。
+
+**3. 同じ推論をリーマン予想に当てはめる**
+
+AIME は十代の課外活動であり、リーマン予想は人類が考案した中で最も知的に厳しい問題かもしれないと Wang は書く。MIT 時代の教授たちなら、ほぼすべての主要な学問分野の最難問はリーマン予想より「易しい」と言っただろうという。ただし実験・データ・フィードバックループという別の難しさは残る。ここから Wang は、モデルがあらゆる分野で人類を大きく超えるまでに残る差は知能ではなく、領域固有のノウハウ・配管・実験だと結論する。AI はほぼすべての分野で最大の進歩の担い手になり、最良の人間を大きく上回る可能性が高いとする。
+
+**4. AI 研究そのものに及ぶ**
+
+Wang は、AI 研究はリーマン予想を解くより知的に易しいことに大半の研究者が同意するだろうと書く。モデルは AI 研究のすべてを自動化し、自分自身の改善で明確に人間を超える水準になり、生物学・兵器・経済学などの研究も大きく加速する。数学界がリーマン予想の証明をまだ消化し切れていないのと同じように、ほぼすべての分野が人間に理解も監視もできない速さで進みうると Wang は述べる。
+
+**5. 制御は保てるのか**
+
+制約のない再帰的自己改善に対して人類が制御を保てる世界は想像しにくく、あらゆる分野で人間の1000倍賢く有能な超知能に対して制御を保てる世界も同じく想像しにくいと Wang は書く。能力向上の科学的・技術的問題はおそらく解かれた段階にあるので、安全性・アラインメント・セキュリティという極めて緊急の領域を進めるだけでなく、どう慎重に進むかを考え始めなければならないという。
+
+**6. 「怠惰な思考」への批判**
+
+結論部で Wang は、AI 業界に特有の怠惰な思考として「ASI は不可避で、解くべき問題は安全に作る方法だけ」という考え方を挙げる。懸かっているものはそれよりずっと多く、社会の AI への「引き渡し」を受け入れるべきではないと述べる。すべての人間がより大きな主体性と力を持つ前向きな未来をもたらす技術を作るべきで、それは可能だと強く信じるが、業界全体が目の前の「既定の道」とは意味のある形で異なる行動を取る必要がありそうだ、というのが記事の結びである。具体的にどの行動を変えるかは記事に書かれていない。
+
+## 前提になっている証明の状況
+
+Wang の記事は証明を既成の事実として扱うが、記事自体は誰がどう証明したかを書いていない。この wiki が取得できた範囲では次のとおり。
+
+- **Al Jazeera の 2026-11-21 の報道**: Anthropic の技術スタッフである数学者 Levent Alpoge が、自身のサイトに「Claude と共に取り組み、リーマン予想の証明を発見したと信じる」と書いた。4ページの説明と、証明支援系 Lean で書かれた論証を公開し、一般化リーマン予想まで及ぶとしている。記事の時点では独立した専門家が検証を進めており、論証全体を読み通した人間はまだいないと報じている
+- **同記事での Kevin Buzzard（Imperial College London の純粋数学教授）の発言**: 1,700万行の Lean コードであり、「なぜ定理が真なのかさえまだわかっていない」。どれだけが新しい着想でどれだけが標準的な内容かも不明で、数週間で理解が進む見込みだと述べている
+- **One Useful Thing の記事**: 「Anthropic の最新モデルと働く数学者がリーマン予想を証明した」と書き、予測市場はこの出来事を2035年と見込み、ある一流の数学者は早くても2050年と見積もっていたと述べている
+
+2026-12-06 の Web 検索では、検証が済んだとする記事と、外部の専門家による確認はまだだとする記事の両方が見つかった。この wiki はその後の決着を確認していない。
+
+Wang の「人類が考案した中で最も知的に厳しい問題かもしれない」という位置づけには、同じ Al Jazeera の記事に異なる見方がある。Buzzard は「非常に難しい問題だが、数学で最も難しい問題では決してない」と述べ、拡張リーマン予想や大リーマン予想というさらに強い版を挙げて、この定理は「山のふもと」だと表現した。Queen Mary University of London の Abhishek Saha 教授は、報道の多くが Claude による証明と呼ぶが功績は Alpoge に帰すべきだと述べ、同等のモデルと計算資源を使えた他の人々は証明に至らなかったことを理由に挙げた。Buzzard は「AI にはまだ趣味（taste）がない。何をするかを伝えると、それをやる」とも述べている。
+
+## wiki 内の議論との関係（wiki 側の読み）
+
+Wang の「AI 研究そのものに及ぶ」の議論は、[[concepts/recursive-self-improvement]] が扱う Anthropic Institute の論考と同じ地点を指す。あちらは「コードを書く→実験を回す→方向性を決める」という人間の役割の縮小を観測値で追う枠組みで、人間のレビューが新しいボトルネックになると論じる。Wang は観測値を積む代わりに「AI 研究はリーマン予想より知的に易しい」という1つの推論で同じ結論に進んでおり、根拠の種類が違うと考えられる。
+
+残る壁を「ノウハウ・配管・実験」とする整理は、工程を自動化し切ったあとのボトルネックが「決めること」に移ったという [[concepts/ai-native-engineering-org]] の記録や、同じ構造を全社規模で述べる Amdahl 型の議論と対応する。ただし Wang の推論は「知的に難しい問題が解けたなら、易しい問題も条件さえ整えば解ける」という一方向の順序づけに依っている。Saha と Buzzard の発言が示すように、今回の成果が数学者の指揮に依存していたのなら、問いの選び方や方向づけという要素が知能の物差しに含まれているかどうかは、記事からは判断できない。
+
+制御を保てるかという Wang の議論は、[[concepts/models-as-insider-risks]] の「権限・観測・停止をモデルの外に置く」設計論と問題意識が重なる。あちらは制御を保つ仕組みをどこに置くかを具体的に論じ、Wang は制御を保てる世界が想像しにくいという水準で止めている。
+
+## 観察ログ（未検証）
+
+- 2026-11-22: Wang の予測「AI はほぼすべての分野で最大の進歩の担い手になり、最良の人間を大きく上回る可能性が高い」「モデルは AI 研究のすべてを自動化できるだけの知能を持つ」。時期は記事に書かれていない
+- 2026-11-21: リーマン予想の証明は Al Jazeera の報道時点で独立検証の途中。確定したかどうかを後で確認する
+- 2026-11-22: 「2024年12月に o3 が AIME を高得点で解き始めた」は Wang の記述のままで、この wiki では原典を確認していない
+
+## 問い
+
+- 証明の独立検証はその後どう決着したか。決着の内容によって、この記事の前提はどこまで保たれるか
+- 「知能は制約でない」が正しいとして、自分の仕事で残る「ノウハウ・配管・実験」は具体的に何にあたるか。この wiki の取り込みと発信の仕組みでは、配管は整い、判断と発信への帰還が残っている
+- Wang の言う「既定の道とは異なる行動」は何を指すのか。Meta Superintelligence Labs 自身がその後どんな方針を出すかで答え合わせができる
+
+## 関連
+
+- [[concepts/recursive-self-improvement]] — AI が AI 開発を加速する過程を観測値で追う Anthropic Institute の論考。Wang の AI 研究の自動化の議論と同じ地点を別の根拠で論じる
+- [[concepts/models-as-insider-risks]] — 権限・観測・停止をモデルの外に置く設計論。制御の問いに仕組みの置き場所で答える側
+- [[concepts/ai-native-engineering-org]] — 工程を自動化し切ると残るのは「決めること」だったという組織の記録。「残る壁は知能でない」の実務での例
+- [[concepts/vibe-formal-methods]] — AI と Lean を使うとき、利用者が認識する保証範囲と実際の保証範囲がずれるという実験記録。1,700万行の Lean による証明をどう受け取るかの参考
+- [[companies/anthropic]] — 証明を主張した数学者の所属先で、使われたモデル Claude の開発元
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

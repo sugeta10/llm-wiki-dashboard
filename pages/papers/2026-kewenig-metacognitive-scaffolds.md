@@ -105,3 +105,4 @@ flowchart LR
 - [[concepts/feynman-technique-ai-era]] — 「わかった気」を説明して確かめる勉強法。主観的な理解感と客観的な成果のずれという同じ問題
 - [[tools/claude-academy]] — AI Fluency の 4D（Delegation/Description/Discernment/Diligence）。本研究が「持ち運べる技能」と呼ぶ AI を指揮する力の教材側
 - [[concepts/agent-reflection-layer]] — エージェント側にメタ認知を実装する設計。本研究は人間側のメタ認知を足場で支える側
+- [[tools/tsuzuri]] — 書く前の目標の明確化（要件定義書・設計書・一文ごとの執筆意図）を AI 側の工程に置いた日本語執筆スキル

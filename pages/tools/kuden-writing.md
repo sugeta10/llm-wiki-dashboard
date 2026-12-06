@@ -84,3 +84,4 @@ shokai が最初に置くのは、読み手によって意味が分かれない�
 - [[concepts/writing-norms-adoption]] — 「AIっぽさの6つの型」という語の列挙で判定する導入記録。本ページの「言葉尻より構造」という主張の対照にあたる
 - [[concepts/llm-japanese-style-hooks]] — 500本超の NG 語ルールを Hook で照合し、検出上位が「効く」。語を検査して文を書き直させる運用で、言葉尻の側から出発して文単位の修正に至った例
 - [[concepts/ai-japanese-writing-stack]] — 書く前の削りで括弧の補足を取り除く手順。心得3と同じ対象を執筆手順の側に置く
+- [[tools/tsuzuri]] — いる科の tsuzuri。語も文の構造も直す前に、一文ごとの執筆意図と文機能を AI に書かせて人がレビューできるようにする

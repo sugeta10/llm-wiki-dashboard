@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tsuzuri - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#58a6ff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>tsuzuri</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="tsuzuri.md">Markdownで表示</a></div>
+  <div class="meta">tools/tsuzuri · tools · <span title="2026-12-06">今日</span></div>
+  <article><h1>tsuzuri（つづり）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: AI コーディングエージェントに日本語の文章を書かせるとき、一文ごとに「執筆意図」を先に書かせ、書いたあとに「文機能（役割・接続・重要度）」を付けさせるスキルと閲覧アプリ。人は閲覧アプリで意図と文を見比べ、違和感のある文にコメントを残すだけで AI が直す。</p>
+</blockquote>
+<pre class="mermaid">flowchart TD
+  A[&quot;要件定義書：誰に何をなぜ書くか&quot;] --&gt; B[&quot;設計書：段落ごとの主張と順序&quot;]
+  B --&gt; C[&quot;一文ずつ：執筆意図 → 文 → 文機能&quot;]
+  C --&gt; D[&quot;執筆意図を果たしているかのレビュー&quot;]
+  D --&gt; E[&quot;校正辞書と yomiyasu で表記と言い回しを推敲&quot;]
+  E --&gt; F[&quot;文脈を持たない別の AI が通読&quot;]
+  F --&gt; G[&quot;閲覧アプリで人がコメント&quot;]
+  G --&gt; H[&quot;AI が新しいバージョンへ修正&quot;]
+  H --&gt; G</pre>
+<p>作者のいる科（@iru_cection・GitHub は MaryCache）は README で、まとめて文章を生成させると「AI の思考が自分の手から離れた感覚がして扱いづらい」と感じていたと書いている。AI が何を考えてその文を書いたかを見えるようにすればレビューが容易になる、という思いつきが出発点である。tsuzuri は一文を書く前に「その文で読み手に何をするか」を AI に書かせ、書いたあとに文の役割・前の文との接続・重要度を付けさせる。利用者は意図がずれた箇所や気に入らない言い回しを、文を指してコメントできる。</p>
+<p>いる科は 2026-11-23 に X で 1.0.0 のリリースを告知した。README は対応エージェントとして Claude Code・Codex・Antigravity を挙げ、対象は現時点で日本語の文章のみとしている（Markdown と LaTeX 原稿に対応）。ライセンスは MIT。README 自体も tsuzuri で執筆したと書かれている。</p>
+<h2>執筆の流れ</h2>
+<p>「tsuzuri で書いて」と依頼すると、AI は次の順で書くと README は説明する。</p>
+<ol>
+<li>要件定義書で、何を誰のためになぜ書くか、何を扱い何を扱わないか、読み終えた読み手が何をできるようになるかを決める</li>
+<li>設計書で、段落ごとの主張と順序を決める</li>
+<li>一文ずつ、執筆意図、文、文機能の順に書く</li>
+<li>書き終えた文章を、各文が執筆意図を果たしているかでレビューし、改善の案を AI 自身が反映する</li>
+<li>校正辞書（標準とユーザー追加）で表記を統一し、yomiyasu（日本語の言い回しを推敲する別のスキル）で言い回しを推敲する</li>
+<li>設計書や執筆意図を与えない別の AI に読ませ、何を指すか理解できずにつまずいた箇所を直す</li>
+</ol>
+<p>手順4で、材料に無い事実が必要な案と、意味・数値・確かさ・強さが変わる案は反映せず、AI がその理由を利用者に伝える。依頼時に「要件で止めて」「設計で止めて」と指定すると、その段階で止まり、要件定義書や設計書にコメントを付けられる。</p>
+<p>いる科は告知の投稿で、この工程は AI が裏で自動で進め、人がやるのは最初の依頼と閲覧アプリでのコメントだけだと書いている。</p>
+<h2>閲覧アプリ</h2>
+<p>閲覧アプリはスキルに含まれず、リポジトリを複製して <code>python3 tsuzuri/app/server.py</code> で起動する（既定ポートは 8770）。文を選ぶと執筆意図と文機能が右の詳細パネルに出る。違和感のある文にコメントを残して「tsuzuri のコメントを読んで直して」と依頼すると、AI がその文を直して新しいバージョンに更新する。新しいバージョンには何を直したかを1行で表すタイトルが付き、修正前の文との差分が表示される。</p>
+<p>人やほかの AI が書いた文章にも使える。「tsuzuri で読んで」と依頼すると AI が一文ずつ文機能を付ける。人の文には書き手の執筆意図が無いので、AI は前後から推測した意図を付け、アプリはそれが推測であると明示する。重要度のフィルターで「核」（消すと言いたいことが失われる文）だけを残すと、冗長な記事の本筋だけを追える。</p>
+<h2>好みを残す場所</h2>
+<p>README は、テンプレートと校正辞書を「ユーザーの決まりと好みを残しておく場所」と呼び、足すほど初回生成が好みに近づくと説明する。</p>
+<ul>
+<li><strong>テンプレート</strong>: 文章の種類ごとに用途・分量や文体の既定・見出しの構成を定める。標準は README・仕事の報告と提案・ブログとエッセイ・論文（LaTeX）の4つ。自分のものは <code>~/.config/tsuzuri/templates/</code> に置く</li>
+<li><strong>校正辞書</strong>: <code>~/.config/tsuzuri/words.tsv</code> に「探す形・直す先・補足」をタブ区切りで1行ずつ書く。コメントで語の言い換えを求めると、ほかの文章にも要りそうな直しは AI が辞書に1行足す</li>
+<li><strong>お手本</strong>: AI は次に書く前に、コメントで直した文の修正前と修正後を読む</li>
+</ul>
+<h2>導入と記録の扱い</h2>
+<p>必要なものは、スキル対応の AI コーディングエージェント、Python 3.10 以上、yomiyasu、導入時に使う Node.js（npx）と git。</p>
+<pre><code class="language-bash">npx skills add MaryCache/tsuzuri
+npx skills add nanaism/yomiyasu
+git clone https://github.com/MaryCache/tsuzuri.git
+</code></pre>
+<p>要件定義書・設計書・各文の執筆意図と文機能・コメントは、文章ファイルの隣の「ファイル名.tsuzuri」フォルダに保存される。tsuzuri はリポジトリの <code>.gitignore</code> に <code>*.tsuzuri/</code> を足し、記録フォルダを最初から git の対象外にする。README は、記録を git に含めて公開すると執筆意図とコメントも公開されること、対象外のまま削除すると git では復元できないことを注意している。人と共有するときは記録と文章を1つの <code>.tsz</code> ファイルにまとめられる。</p>
+<h2>設計の根拠（README の記述）</h2>
+<p>README は、最初の時点の tsuzuri を「文章をユーザーの好みどおりに自動で仕上げるツールではない」とし、人間がレビューしやすい環境を整えて読解を補佐するツールだと位置づける。渡すのは癖の少ない文章と一文ごとの思考の経緯の2つで、好みの文章に仕上げるのは利用者の仕事だとしている。</p>
+<p>各工程について README が挙げる根拠は次のとおり。出典の書誌はスキルの <code>skills/tsuzuri/references/</code> にあると書かれており、この wiki では原典を確認していない。</p>
+<table>
+<thead>
+<tr>
+<th>工程・語彙</th>
+<th>README が挙げる根拠</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>要件定義書と設計書を先に決める</td>
+<td>Google Technical Writing、金子（2003）の作文指導、構成を先に決めると頭の中だけでも質が上がったという実験（Kellogg 1988）。構想の指導は主題の質には効果が見られなかったという報告（高橋）もあるため、要件の各項目に「読み手は何を得るか」と問う</td>
+</tr>
+<tr>
+<td>執筆意図に「だから何？」を問う</td>
+<td>語りの研究の evaluation（Labov）、書き手の都合で並んだ文章を指す Writer-Based prose（Flower 1979）</td>
+</tr>
+<tr>
+<td>文機能の接続</td>
+<td>市川孝（1978）の文の連接8類型</td>
+</tr>
+<tr>
+<td>文機能の役割</td>
+<td>木戸光子（1992）の新聞投書の6分類</td>
+</tr>
+<tr>
+<td>文機能の重要度（核と衛星）</td>
+<td>修辞構造理論の注釈手引き（Carlson &amp; Marcu 2001）</td>
+</tr>
+<tr>
+<td>長い文や衛星の多い段落を見直し候補にする</td>
+<td>要約を読んだ人のほうが要点の記憶も推論も優れた実験（Reder &amp; Anderson 1980）、内容が一つの文は解答時間が短かった実験（吉田・中山 2002）</td>
+</tr>
+<tr>
+<td>文脈の無い AI に読ませる</td>
+<td>書き手は読み手のつまずきに気づきにくいという指摘（Caltech Hixon Writing Center）、読み手の反応の記録で書き手の視点取得が向上した報告（Schriver 1994）</td>
+</tr>
+</tbody>
+</table>
+<p>README は限界も書いている。文の接続や重要度は人どうしでも判定が一致しにくいと報告されている（Prasad ら 2017、Zeldes ら 2026）ため、文機能は正解でなく目安として付ける。文や細部をどこまで削るべきかを数値で定めた研究は見つからなかったため、長い文は見直す候補として示すにとどめる。</p>
+<h2>既存の文章規範との関係（wiki 側の読み）</h2>
+<p>この wiki にある日本語文章の仕組みは、直す対象で分けられる。語の一覧で検査するもの（<a href="../tools/japanese-tech-writing.html">japanese-tech-writing</a>・<a href="../concepts/llm-japanese-style-hooks.html">llm-japanese-style-hooks</a>）、語を禁じず文の構造を直すもの（<a href="../tools/kuden-writing.html">kuden-writing</a>）に対し、tsuzuri は文そのものより前の段階、つまり「この文で読み手に何をするか」を記録させる点が異なると考えられる。語の検査は手順5の校正辞書と yomiyasu に任せているので、既存の規範と競合せず、その手前に工程を足す関係になる。</p>
+<p>書く前に目標を明確にさせる足場が文章の質を上げるという <a href="../papers/2026-kewenig-metacognitive-scaffolds.html">2026-kewenig-metacognitive-scaffolds</a> の実験は人間が AI に下書きを頼む場面のものだが、tsuzuri の要件定義書と設計書は同じ種類の足場を AI 側の工程に置いたものと読める。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-06: GitHub API でスター 184（リポジトリ作成は 2026-11-23）。告知の投稿は 1,947 ブックマーク（2026-12-06 時点）</li>
+<li>2026-12-06: 告知の投稿は「使うほど初回生成から好みの文章に育つ」と書くが、効果を測った数値は README にも投稿にも無い</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この wiki の取り込みやweekly生成に入れた場合、一文ごとの記録でトークンと所要時間はどれだけ増えるか。README はコストを書いていない</li>
+<li>執筆意図が先に書かれていれば、ソースに無い内容を合成した文を見つけやすくなるか（意図に対応する材料があるかを問えるため）</li>
+<li>「核」だけを残すフィルターは、AI が書いた長い wiki ページの読み返しに使えるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../tools/kuden-writing.html">kuden-writing</a> — 語を禁じず文の構造を直す shokai のスキル。tsuzuri は文の前段の意図を記録する側</li>
+<li><a href="../tools/japanese-tech-writing.html">japanese-tech-writing</a> — 語彙と文体の規範を SKILL.md にしたもの。tsuzuri の手順5（校正辞書と yomiyasu）が担う層に近い</li>
+<li><a href="../concepts/llm-japanese-style-hooks.html">llm-japanese-style-hooks</a> — 書き込み直後に NG 語を機械検査する仕組み。生成後の検査に対し、tsuzuri は生成前の意図を残す</li>
+<li><a href="../concepts/ai-japanese-writing-stack.html">ai-japanese-writing-stack</a> — 削り・大域設計・検査分離などの執筆スタック。要件定義書と設計書は大域設計の工程にあたる</li>
+<li><a href="../papers/2026-kewenig-metacognitive-scaffolds.html">2026-kewenig-metacognitive-scaffolds</a> — 書く前の目標の明確化とタスク分解が文章の質を上げた実験</li>
+<li><a href="../concepts/writing-norms-adoption.html">writing-norms-adoption</a> — 文章規範をどの文章に入れるかの導入判定</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/ai-japanese-writing-stack.html">ai-japanese-writing-stack</a></li>
+<li><a href="../concepts/llm-japanese-style-hooks.html">llm-japanese-style-hooks</a></li>
+<li><a href="../concepts/writing-norms-adoption.html">writing-norms-adoption</a></li>
+<li><a href="../papers/2026-kewenig-metacognitive-scaffolds.html">2026-kewenig-metacognitive-scaffolds</a></li>
+<li><a href="../tools/japanese-tech-writing.html">japanese-tech-writing</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2124822471941750881" rel="noopener" target="_blank">https://x.com/i/web/status/2124822471941750881</a></li>
+<li><a href="https://github.com/MaryCache/tsuzuri" rel="noopener" target="_blank">https://github.com/MaryCache/tsuzuri</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># tsuzuri（つづり）
+
+&gt; **TL;DR**: AI コーディングエージェントに日本語の文章を書かせるとき、一文ごとに「執筆意図」を先に書かせ、書いたあとに「文機能（役割・接続・重要度）」を付けさせるスキルと閲覧アプリ。人は閲覧アプリで意図と文を見比べ、違和感のある文にコメントを残すだけで AI が直す。
+
+```mermaid
+flowchart TD
+  A[&quot;要件定義書：誰に何をなぜ書くか&quot;] --&gt; B[&quot;設計書：段落ごとの主張と順序&quot;]
+  B --&gt; C[&quot;一文ずつ：執筆意図 → 文 → 文機能&quot;]
+  C --&gt; D[&quot;執筆意図を果たしているかのレビュー&quot;]
+  D --&gt; E[&quot;校正辞書と yomiyasu で表記と言い回しを推敲&quot;]
+  E --&gt; F[&quot;文脈を持たない別の AI が通読&quot;]
+  F --&gt; G[&quot;閲覧アプリで人がコメント&quot;]
+  G --&gt; H[&quot;AI が新しいバージョンへ修正&quot;]
+  H --&gt; G
+```
+
+作者のいる科（@iru_cection・GitHub は MaryCache）は README で、まとめて文章を生成させると「AI の思考が自分の手から離れた感覚がして扱いづらい」と感じていたと書いている。AI が何を考えてその文を書いたかを見えるようにすればレビューが容易になる、という思いつきが出発点である。tsuzuri は一文を書く前に「その文で読み手に何をするか」を AI に書かせ、書いたあとに文の役割・前の文との接続・重要度を付けさせる。利用者は意図がずれた箇所や気に入らない言い回しを、文を指してコメントできる。
+
+いる科は 2026-11-23 に X で 1.0.0 のリリースを告知した。README は対応エージェントとして Claude Code・Codex・Antigravity を挙げ、対象は現時点で日本語の文章のみとしている（Markdown と LaTeX 原稿に対応）。ライセンスは MIT。README 自体も tsuzuri で執筆したと書かれている。
+
+## 執筆の流れ
+
+「tsuzuri で書いて」と依頼すると、AI は次の順で書くと README は説明する。
+
+1. 要件定義書で、何を誰のためになぜ書くか、何を扱い何を扱わないか、読み終えた読み手が何をできるようになるかを決める
+2. 設計書で、段落ごとの主張と順序を決める
+3. 一文ずつ、執筆意図、文、文機能の順に書く
+4. 書き終えた文章を、各文が執筆意図を果たしているかでレビューし、改善の案を AI 自身が反映する
+5. 校正辞書（標準とユーザー追加）で表記を統一し、yomiyasu（日本語の言い回しを推敲する別のスキル）で言い回しを推敲する
+6. 設計書や執筆意図を与えない別の AI に読ませ、何を指すか理解できずにつまずいた箇所を直す
+
+手順4で、材料に無い事実が必要な案と、意味・数値・確かさ・強さが変わる案は反映せず、AI がその理由を利用者に伝える。依頼時に「要件で止めて」「設計で止めて」と指定すると、その段階で止まり、要件定義書や設計書にコメントを付けられる。
+
+いる科は告知の投稿で、この工程は AI が裏で自動で進め、人がやるのは最初の依頼と閲覧アプリでのコメントだけだと書いている。
+
+## 閲覧アプリ
+
+閲覧アプリはスキルに含まれず、リポジトリを複製して `python3 tsuzuri/app/server.py` で起動する（既定ポートは 8770）。文を選ぶと執筆意図と文機能が右の詳細パネルに出る。違和感のある文にコメントを残して「tsuzuri のコメントを読んで直して」と依頼すると、AI がその文を直して新しいバージョンに更新する。新しいバージョンには何を直したかを1行で表すタイトルが付き、修正前の文との差分が表示される。
+
+人やほかの AI が書いた文章にも使える。「tsuzuri で読んで」と依頼すると AI が一文ずつ文機能を付ける。人の文には書き手の執筆意図が無いので、AI は前後から推測した意図を付け、アプリはそれが推測であると明示する。重要度のフィルターで「核」（消すと言いたいことが失われる文）だけを残すと、冗長な記事の本筋だけを追える。
+
+## 好みを残す場所
+
+README は、テンプレートと校正辞書を「ユーザーの決まりと好みを残しておく場所」と呼び、足すほど初回生成が好みに近づくと説明する。
+
+- **テンプレート**: 文章の種類ごとに用途・分量や文体の既定・見出しの構成を定める。標準は README・仕事の報告と提案・ブログとエッセイ・論文（LaTeX）の4つ。自分のものは `~/.config/tsuzuri/templates/` に置く
+- **校正辞書**: `~/.config/tsuzuri/words.tsv` に「探す形・直す先・補足」をタブ区切りで1行ずつ書く。コメントで語の言い換えを求めると、ほかの文章にも要りそうな直しは AI が辞書に1行足す
+- **お手本**: AI は次に書く前に、コメントで直した文の修正前と修正後を読む
+
+## 導入と記録の扱い
+
+必要なものは、スキル対応の AI コーディングエージェント、Python 3.10 以上、yomiyasu、導入時に使う Node.js（npx）と git。
+
+```bash
+npx skills add MaryCache/tsuzuri
+npx skills add nanaism/yomiyasu
+git clone https://github.com/MaryCache/tsuzuri.git
+```
+
+要件定義書・設計書・各文の執筆意図と文機能・コメントは、文章ファイルの隣の「ファイル名.tsuzuri」フォルダに保存される。tsuzuri はリポジトリの `.gitignore` に `*.tsuzuri/` を足し、記録フォルダを最初から git の対象外にする。README は、記録を git に含めて公開すると執筆意図とコメントも公開されること、対象外のまま削除すると git では復元できないことを注意している。人と共有するときは記録と文章を1つの `.tsz` ファイルにまとめられる。
+
+## 設計の根拠（README の記述）
+
+README は、最初の時点の tsuzuri を「文章をユーザーの好みどおりに自動で仕上げるツールではない」とし、人間がレビューしやすい環境を整えて読解を補佐するツールだと位置づける。渡すのは癖の少ない文章と一文ごとの思考の経緯の2つで、好みの文章に仕上げるのは利用者の仕事だとしている。
+
+各工程について README が挙げる根拠は次のとおり。出典の書誌はスキルの `skills/tsuzuri/references/` にあると書かれており、この wiki では原典を確認していない。
+
+| 工程・語彙 | README が挙げる根拠 |
+|---|---|
+| 要件定義書と設計書を先に決める | Google Technical Writing、金子（2003）の作文指導、構成を先に決めると頭の中だけでも質が上がったという実験（Kellogg 1988）。構想の指導は主題の質には効果が見られなかったという報告（高橋）もあるため、要件の各項目に「読み手は何を得るか」と問う |
+| 執筆意図に「だから何？」を問う | 語りの研究の evaluation（Labov）、書き手の都合で並んだ文章を指す Writer-Based prose（Flower 1979） |
+| 文機能の接続 | 市川孝（1978）の文の連接8類型 |
+| 文機能の役割 | 木戸光子（1992）の新聞投書の6分類 |
+| 文機能の重要度（核と衛星） | 修辞構造理論の注釈手引き（Carlson &amp; Marcu 2001） |
+| 長い文や衛星の多い段落を見直し候補にする | 要約を読んだ人のほうが要点の記憶も推論も優れた実験（Reder &amp; Anderson 1980）、内容が一つの文は解答時間が短かった実験（吉田・中山 2002） |
+| 文脈の無い AI に読ませる | 書き手は読み手のつまずきに気づきにくいという指摘（Caltech Hixon Writing Center）、読み手の反応の記録で書き手の視点取得が向上した報告（Schriver 1994） |
+
+README は限界も書いている。文の接続や重要度は人どうしでも判定が一致しにくいと報告されている（Prasad ら 2017、Zeldes ら 2026）ため、文機能は正解でなく目安として付ける。文や細部をどこまで削るべきかを数値で定めた研究は見つからなかったため、長い文は見直す候補として示すにとどめる。
+
+## 既存の文章規範との関係（wiki 側の読み）
+
+この wiki にある日本語文章の仕組みは、直す対象で分けられる。語の一覧で検査するもの（[[tools/japanese-tech-writing]]・[[concepts/llm-japanese-style-hooks]]）、語を禁じず文の構造を直すもの（[[tools/kuden-writing]]）に対し、tsuzuri は文そのものより前の段階、つまり「この文で読み手に何をするか」を記録させる点が異なると考えられる。語の検査は手順5の校正辞書と yomiyasu に任せているので、既存の規範と競合せず、その手前に工程を足す関係になる。
+
+書く前に目標を明確にさせる足場が文章の質を上げるという [[papers/2026-kewenig-metacognitive-scaffolds]] の実験は人間が AI に下書きを頼む場面のものだが、tsuzuri の要件定義書と設計書は同じ種類の足場を AI 側の工程に置いたものと読める。
+
+## 観察ログ（未検証）
+
+- 2026-12-06: GitHub API でスター 184（リポジトリ作成は 2026-11-23）。告知の投稿は 1,947 ブックマーク（2026-12-06 時点）
+- 2026-12-06: 告知の投稿は「使うほど初回生成から好みの文章に育つ」と書くが、効果を測った数値は README にも投稿にも無い
+
+## 問い
+
+- この wiki の取り込みやweekly生成に入れた場合、一文ごとの記録でトークンと所要時間はどれだけ増えるか。README はコストを書いていない
+- 執筆意図が先に書かれていれば、ソースに無い内容を合成した文を見つけやすくなるか（意図に対応する材料があるかを問えるため）
+- 「核」だけを残すフィルターは、AI が書いた長い wiki ページの読み返しに使えるか
+
+## 関連
+
+- [[tools/kuden-writing]] — 語を禁じず文の構造を直す shokai のスキル。tsuzuri は文の前段の意図を記録する側
+- [[tools/japanese-tech-writing]] — 語彙と文体の規範を SKILL.md にしたもの。tsuzuri の手順5（校正辞書と yomiyasu）が担う層に近い
+- [[concepts/llm-japanese-style-hooks]] — 書き込み直後に NG 語を機械検査する仕組み。生成後の検査に対し、tsuzuri は生成前の意図を残す
+- [[concepts/ai-japanese-writing-stack]] — 削り・大域設計・検査分離などの執筆スタック。要件定義書と設計書は大域設計の工程にあたる
+- [[papers/2026-kewenig-metacognitive-scaffolds]] — 書く前の目標の明確化とタスク分解が文章の質を上げた実験
+- [[concepts/writing-norms-adoption]] — 文章規範をどの文章に入れるかの導入判定
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

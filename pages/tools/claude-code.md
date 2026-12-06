@@ -436,3 +436,4 @@ Claude Codeにアプリのフロー構造をHTML + JSONで文書化させ、そ�
 - [[concepts/claude-code-learning-path]]（Anthropic 公式講座・ドキュメントとコミュニティガイド12本を「基礎→指示と文脈→自動化→コミュニティ」の4フェーズに並べた無料教材地図・@soniacuts 整理）
 - [[concepts/claude-code-parallel-oversight]]（ヘルパー・管理セッション・Side Chat／Split Screen・Docs・`/skill-doctor`・Mods など直近の変更 7 項目を試すプロンプトつきで並べた AI Edge のガイド。`/btw` の Side Chat は左上のタブメニューからも開ける）
 - [[tools/claude-code-output-styles]]（出力スタイル：`~/.claude/output-styles/` に Markdown 1枚を置いて `/output-style` で切り替える仕組み。pstack の `/bro` を常時適用にした uehaj の設定例つき）
+- [[tools/claude-code-code-mode]]（実験機能 Code Mode：Claude が JavaScript を書いて複数のツール呼び出しを並列・連鎖させ、必要な部分だけを文脈に戻す。`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` で有効化）

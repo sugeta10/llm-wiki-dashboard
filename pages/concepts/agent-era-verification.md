@@ -88,3 +88,4 @@ Claude Code リポジトリには見逃しをルールに変える方法が 2 �
 - [[tools/claude-code-goal]] — テストスイートが通ることを `/goal` にする実体
 - [[tools/claude-code]] — verify スキル・`/code-review`・hook の置き場となる製品
 - [[companies/anthropic]]
+- [[tools/claude-code-code-mode]] — 同じ Addy Osmani が紹介した Claude Code の実験機能 Code Mode

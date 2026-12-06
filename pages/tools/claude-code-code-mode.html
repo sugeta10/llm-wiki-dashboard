@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>claude-code-code-mode - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#58a6ff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>claude-code-code-mode</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="claude-code-code-mode.md">Markdownで表示</a></div>
+  <div class="meta">tools/claude-code-code-mode · tools · <span title="2026-12-06">今日</span></div>
+  <article><h1>Code Mode（Claude Code の実験機能）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Claude Code がツールを1回ずつ呼ぶ代わりに JavaScript を書き、その中で複数のツール呼び出しを並列・連鎖させ、必要な部分だけを文脈に戻す実験機能。環境変数 <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code> で有効にし、auto か bypassPermissions モードなら長い処理を最大2時間バックグラウンドで走らせたまま会話を続けられる。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  P[&quot;ユーザーのプロンプト&quot;] --&gt; C[&quot;Claude が JavaScript を書く&quot;]
+  C --&gt; R[&quot;REPL ツールが実行&quot;]
+  R --&gt; T1[&quot;Bash&quot;]
+  R --&gt; T2[&quot;Read / Edit&quot;]
+  R --&gt; T3[&quot;Grep / Glob / MCP&quot;]
+  T1 --&gt; F[&quot;スクリプト内で絞り込み&quot;]
+  T2 --&gt; F
+  T3 --&gt; F
+  F --&gt; X[&quot;必要な部分だけ文脈へ&quot;]</pre>
+<p>通常の Claude Code は Bash・Read・Edit などのツールを1つ呼び、結果を読んでから次の手を決める。数十ファイルに同じ変更を入れる作業や、大量の検索結果から数行だけ要る作業では、この往復の回数と、文脈に流れ込む生の出力が負担になる。Claude Code チームの Addy Osmani は X への投稿で、Code Mode は Claude に JavaScript を書かせて複数のコマンドを並列に走らせ、引数を次の呼び出しへ渡し、出力を絞り込んでから文脈に入れることで、速度と文脈の効率を両方改善しうると説明している。告知の起点は Anthropic の開発者向け公式アカウント @ClaudeDevs の 2026-11-17 の投稿で、「Claude がツールを連鎖させるスクリプトを書き、長いコマンドの実行中にも返答できる」と紹介した。</p>
+<p>公式ドキュメントは Code Mode を実験機能と位置づけ、初期状態は無効で、どのリリースでも変更または削除されうると明記している。</p>
+<h2>使い方</h2>
+<p>Osmani の投稿と公式ドキュメントが示す手順は次のとおり。</p>
+<ul>
+<li>シェルで <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude</code> と起動する。常時有効にするなら <code>~/.claude/settings.json</code> の <code>env</code> ブロックに同じ変数を置く</li>
+<li>初回は確認画面が出るので「Yes, turn on Code Mode」を選ぶ。セッション冒頭に <code>Code Mode (experimental) is on</code> の行が出れば有効</li>
+<li>会話にはツール呼び出し（編集の差分など）が表示され、コードは表示されない。Claude が書いた JavaScript は <code>Ctrl+O</code> でトランスクリプトビューアを開き、折りたたまれた <strong>Code</strong> 行を展開して読む</li>
+<li>サブエージェントに <code>tools</code> の一覧がある場合は、<code>REPL</code> を足すとそのサブエージェントも Code Mode を使う</li>
+</ul>
+<p>公式ドキュメントによると、この変数はプロジェクトの設定ファイルに書いても無視される。クローンしたリポジトリが利用者に代わって Code Mode を有効にすることを防ぐためである。</p>
+<p>向いている作業として公式ドキュメントは、多数のファイルに繰り返す変更、Claude が読む前に結果の絞り込みが要る検索、同時に走らせられる独立したコマンドの3つを挙げる。Osmani は試す題材として、複数ファイルの監査、一括編集、並列の検索と絞り込みを挙げている。</p>
+<h2>長い処理をバックグラウンドで走らせる</h2>
+<p>Osmani が実用上の改善として最も強調するのは、テストスイートや複雑なビルドのような長い処理である。公式ドキュメントによると挙動は2通りに分かれる。</p>
+<ul>
+<li><strong>待つ</strong>: Claude はコードの終了後に返答し、コードは10分で止まる</li>
+<li><strong>バックグラウンド</strong>: auto モードか <code>bypassPermissions</code> モードで始めたセッションでは、コードが最大2時間走り続け、その間も Claude と会話できる</li>
+</ul>
+<p>バックグラウンドのコードは <code>/tasks</code> で選んで <code>x</code> で止める。公式ドキュメントは、コードを止めたあとも、そのコードが起動したサブエージェント・シェルコマンド・MCP 呼び出しが残っていないか <code>/tasks</code> で確かめるよう書いている。</p>
+<h2>権限・サンドボックス・フックの扱い</h2>
+<p>スクリプト内の各ツール呼び出しには、現在の <code>deny</code>・<code>ask</code> の権限ルール、サンドボックスの制約、<code>PreToolUse</code> フックがそのまま適用されると Osmani は書いている。公式ドキュメントはこの原則に、Code Mode で変わる点を足している。</p>
+<ul>
+<li><strong>auto モードの分類器はコードを審査する</strong>: 分類器は実行前のコード全体を見て、個々のツール呼び出しは見ない。検索結果から取ったパスのように実行時に決まる値は分類器から見えないので、必ず制御したい呼び出しにはルールかフックを残すよう求めている</li>
+<li><strong>コマンドの形が変わる</strong>: <code>app</code> フォルダでの <code>git push</code> が <code>cd 'app' &amp;&amp; git push</code> としてフックに届くことがある。シェルコマンドを許可・拒否するフックは、コマンドの各部分を検査する必要がある</li>
+<li><strong>検索は Bash を通らないことがある</strong>: コードは設定を変えなくても <code>Grep</code>・<code>Glob</code> ツールで検索できるため、Bash のルールやフックで検索を検査している場合はこの2つも対象に入れる</li>
+<li><strong>サンドボックスが及ぶのはシェルコマンドまで</strong>: JavaScript 自体と、ファイル・Web・MCP のツール呼び出しはサンドボックスの外で動く。これらも隔離するにはコンテナか仮想マシンで Claude Code を動かす</li>
+<li><strong>コード自体を検査できる</strong>: コードを実行する <code>REPL</code> ツールに一致する <code>PreToolUse</code> フックを書けば、<code>tool_input.code</code> から JavaScript を読める。<code>REPL</code> に <code>ask</code> ルールを置くと、コードごとに開始前の承認を求められる</li>
+<li><strong>出力を伏せられる</strong>: <code>REPL</code> に一致する <code>PostToolUse</code> フックで <code>tool_response</code> のコピーを <code>updatedToolOutput</code> として返すと、文脈に入る前にトークンなどを伏せられる。フックが異常終了・タイムアウト・不正な JSON を出した場合は元の出力が Claude に渡る</li>
+</ul>
+<p><code>PreToolUse</code> フックが失敗したときの扱いも通常と異なる。公式ドキュメントの表では、<code>onFailure</code> を設定しない場合、タイムアウトなら呼び出しは拒否され、スクリプト欠落など他の失敗なら権限チェックへ進む。失敗時に必ず止めたいなら <code>command</code> か <code>http</code> のフックに <code>"onFailure": "block"</code> を置く。</p>
+<h2>要件と制約（公式ドキュメント）</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>バージョン</td>
+<td>Claude Code v2.1.323 以降。クラウドプロバイダー経由は v2.1.331 以降</td>
+</tr>
+<tr>
+<td>モデル</td>
+<td>Claude Opus 5.5・Sonnet 5.5・Haiku 5.5・Fable 5.2</td>
+</tr>
+<tr>
+<td>利用面</td>
+<td>ターミナルの対話セッション。VS Code パネル・Desktop アプリ・クラウドセッションでは動かない</td>
+</tr>
+<tr>
+<td>アカウント</td>
+<td>Claude サブスクリプション・Console アカウント・クラウドプロバイダー。ゲートウェイ経由と Claude for Government は対象外</td>
+</tr>
+<tr>
+<td>組織</td>
+<td>HIPAA 構成またはゼロデータ保持を使う組織は対象外</td>
+</tr>
+<tr>
+<td>再開</td>
+<td>Code Mode のセッションは Code Mode を有効にしたままでのみ再開できる</td>
+</tr>
+<tr>
+<td>併用できない機能</td>
+<td>Remote Control・Claude in Chrome・computer use</td>
+</tr>
+<tr>
+<td>組織での禁止</td>
+<td>managed settings の <code>env</code> に値 <code>0</code> を置くと全員が使えなくなる。managed settings から有効にすることはできない</td>
+</tr>
+</tbody>
+</table>
+<p>無効に戻すには、シェル・<code>~/.claude/settings.json</code>・<code>--settings</code> ファイルから変数を消して新しいセッションを始める。どこか1か所に <code>0</code> があれば、別の場所に <code>1</code> があっても無効のままになる。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>ツールを1つずつ呼ぶ代わりにモデルにコードを書かせるという発想は、この wiki では2つの先行例がある。Cloudflare の Code Mode は TypeScript を Dynamic Workers 上で実行し、2,500 エンドポイントを2ツールに圧縮した（<a href="../companies/cloudflare.html">cloudflare</a>）。Uber は code-mode で複数アクションを1スクリプトに束ね、同じ SQL クエリ5本でトークン50%超の削減を報告した（<a href="../concepts/software-factory-cost-equation.html">software-factory-cost-equation</a>）。Claude Code の Code Mode は同じ考え方を、外部 API でなくコーディングエージェント自身の組み込みツールに当てたものと考えられる。Osmani の投稿と公式ドキュメントは、どれだけ速くなりどれだけ文脈が減るかの数値を示していない。</p>
+<p>権限の面では、審査の単位が「ツール呼び出し1回」から「コード1本」へ移る点が運用上の変化になる。<a href="../concepts/claude-code-long-task-harness.html">claude-code-long-task-harness</a> のように権限とフックを長いタスクの安全装置として組んでいる場合、既存のフックが複合コマンドと <code>Grep</code>・<code>Glob</code> を拾えるかを先に確かめる必要があると考えられる。</p>
+<h2>問い</h2>
+<ul>
+<li>この wiki の headless 取り込みは <code>claude -p</code> で動く。公式ドキュメントが利用面を「ターミナルの対話セッション」と定めているので、取り込みジョブは Code Mode の対象外と読めるが、実際に変数を置いて起動するとどう表示されるか</li>
+<li>多数ページへの逆リンク追加のような一括編集で、通常モードと比べて文脈の消費とターン数はどれだけ変わるか</li>
+<li>auto モードの分類器が実行時の値を見ない点は、書き込み直後の検査フック（<a href="../concepts/llm-japanese-style-hooks.html">llm-japanese-style-hooks</a>）のような既存の仕組みに検査の漏れを生まないか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../tools/claude-code.html">claude-code</a> — 本体のハブページ</li>
+<li><a href="../companies/cloudflare.html">cloudflare</a> — 同名の Code Mode。ツール定義の代わりに TypeScript の型定義を読ませてコードを書かせる先行例</li>
+<li><a href="../concepts/software-factory-cost-equation.html">software-factory-cost-equation</a> — Uber が code-mode でリクエストあたりのトークンを削った実測。本機能が数値を示していない部分の参考値</li>
+<li><a href="../concepts/claude-code-long-task-harness.html">claude-code-long-task-harness</a> — 権限とフックを含む長いタスク用の7層。バックグラウンド実行と権限審査の変化が直接かかわる</li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a> — 同じ Addy Osmani による Claude Code チームの検証工程の記事</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../companies/cloudflare.html">cloudflare</a></li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
+<li><a href="../concepts/claude-code-long-task-harness.html">claude-code-long-task-harness</a></li>
+<li><a href="../concepts/software-factory-cost-equation.html">software-factory-cost-equation</a></li>
+<li><a href="../tools/claude-code.html">claude-code</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2124229492248019362" rel="noopener" target="_blank">https://x.com/i/web/status/2124229492248019362</a></li>
+<li><a href="https://code.claude.com/docs/en/code-mode" rel="noopener" target="_blank">https://code.claude.com/docs/en/code-mode</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Code Mode（Claude Code の実験機能）
+
+&gt; **TL;DR**: Claude Code がツールを1回ずつ呼ぶ代わりに JavaScript を書き、その中で複数のツール呼び出しを並列・連鎖させ、必要な部分だけを文脈に戻す実験機能。環境変数 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` で有効にし、auto か bypassPermissions モードなら長い処理を最大2時間バックグラウンドで走らせたまま会話を続けられる。
+
+```mermaid
+flowchart LR
+  P[&quot;ユーザーのプロンプト&quot;] --&gt; C[&quot;Claude が JavaScript を書く&quot;]
+  C --&gt; R[&quot;REPL ツールが実行&quot;]
+  R --&gt; T1[&quot;Bash&quot;]
+  R --&gt; T2[&quot;Read / Edit&quot;]
+  R --&gt; T3[&quot;Grep / Glob / MCP&quot;]
+  T1 --&gt; F[&quot;スクリプト内で絞り込み&quot;]
+  T2 --&gt; F
+  T3 --&gt; F
+  F --&gt; X[&quot;必要な部分だけ文脈へ&quot;]
+```
+
+通常の Claude Code は Bash・Read・Edit などのツールを1つ呼び、結果を読んでから次の手を決める。数十ファイルに同じ変更を入れる作業や、大量の検索結果から数行だけ要る作業では、この往復の回数と、文脈に流れ込む生の出力が負担になる。Claude Code チームの Addy Osmani は X への投稿で、Code Mode は Claude に JavaScript を書かせて複数のコマンドを並列に走らせ、引数を次の呼び出しへ渡し、出力を絞り込んでから文脈に入れることで、速度と文脈の効率を両方改善しうると説明している。告知の起点は Anthropic の開発者向け公式アカウント @ClaudeDevs の 2026-11-17 の投稿で、「Claude がツールを連鎖させるスクリプトを書き、長いコマンドの実行中にも返答できる」と紹介した。
+
+公式ドキュメントは Code Mode を実験機能と位置づけ、初期状態は無効で、どのリリースでも変更または削除されうると明記している。
+
+## 使い方
+
+Osmani の投稿と公式ドキュメントが示す手順は次のとおり。
+
+- シェルで `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude` と起動する。常時有効にするなら `~/.claude/settings.json` の `env` ブロックに同じ変数を置く
+- 初回は確認画面が出るので「Yes, turn on Code Mode」を選ぶ。セッション冒頭に `Code Mode (experimental) is on` の行が出れば有効
+- 会話にはツール呼び出し（編集の差分など）が表示され、コードは表示されない。Claude が書いた JavaScript は `Ctrl+O` でトランスクリプトビューアを開き、折りたたまれた **Code** 行を展開して読む
+- サブエージェントに `tools` の一覧がある場合は、`REPL` を足すとそのサブエージェントも Code Mode を使う
+
+公式ドキュメントによると、この変数はプロジェクトの設定ファイルに書いても無視される。クローンしたリポジトリが利用者に代わって Code Mode を有効にすることを防ぐためである。
+
+向いている作業として公式ドキュメントは、多数のファイルに繰り返す変更、Claude が読む前に結果の絞り込みが要る検索、同時に走らせられる独立したコマンドの3つを挙げる。Osmani は試す題材として、複数ファイルの監査、一括編集、並列の検索と絞り込みを挙げている。
+
+## 長い処理をバックグラウンドで走らせる
+
+Osmani が実用上の改善として最も強調するのは、テストスイートや複雑なビルドのような長い処理である。公式ドキュメントによると挙動は2通りに分かれる。
+
+- **待つ**: Claude はコードの終了後に返答し、コードは10分で止まる
+- **バックグラウンド**: auto モードか `bypassPermissions` モードで始めたセッションでは、コードが最大2時間走り続け、その間も Claude と会話できる
+
+バックグラウンドのコードは `/tasks` で選んで `x` で止める。公式ドキュメントは、コードを止めたあとも、そのコードが起動したサブエージェント・シェルコマンド・MCP 呼び出しが残っていないか `/tasks` で確かめるよう書いている。
+
+## 権限・サンドボックス・フックの扱い
+
+スクリプト内の各ツール呼び出しには、現在の `deny`・`ask` の権限ルール、サンドボックスの制約、`PreToolUse` フックがそのまま適用されると Osmani は書いている。公式ドキュメントはこの原則に、Code Mode で変わる点を足している。
+
+- **auto モードの分類器はコードを審査する**: 分類器は実行前のコード全体を見て、個々のツール呼び出しは見ない。検索結果から取ったパスのように実行時に決まる値は分類器から見えないので、必ず制御したい呼び出しにはルールかフックを残すよう求めている
+- **コマンドの形が変わる**: `app` フォルダでの `git push` が `cd &#x27;app&#x27; &amp;&amp; git push` としてフックに届くことがある。シェルコマンドを許可・拒否するフックは、コマンドの各部分を検査する必要がある
+- **検索は Bash を通らないことがある**: コードは設定を変えなくても `Grep`・`Glob` ツールで検索できるため、Bash のルールやフックで検索を検査している場合はこの2つも対象に入れる
+- **サンドボックスが及ぶのはシェルコマンドまで**: JavaScript 自体と、ファイル・Web・MCP のツール呼び出しはサンドボックスの外で動く。これらも隔離するにはコンテナか仮想マシンで Claude Code を動かす
+- **コード自体を検査できる**: コードを実行する `REPL` ツールに一致する `PreToolUse` フックを書けば、`tool_input.code` から JavaScript を読める。`REPL` に `ask` ルールを置くと、コードごとに開始前の承認を求められる
+- **出力を伏せられる**: `REPL` に一致する `PostToolUse` フックで `tool_response` のコピーを `updatedToolOutput` として返すと、文脈に入る前にトークンなどを伏せられる。フックが異常終了・タイムアウト・不正な JSON を出した場合は元の出力が Claude に渡る
+
+`PreToolUse` フックが失敗したときの扱いも通常と異なる。公式ドキュメントの表では、`onFailure` を設定しない場合、タイムアウトなら呼び出しは拒否され、スクリプト欠落など他の失敗なら権限チェックへ進む。失敗時に必ず止めたいなら `command` か `http` のフックに `&quot;onFailure&quot;: &quot;block&quot;` を置く。
+
+## 要件と制約（公式ドキュメント）
+
+| 項目 | 内容 |
+|---|---|
+| バージョン | Claude Code v2.1.323 以降。クラウドプロバイダー経由は v2.1.331 以降 |
+| モデル | Claude Opus 5.5・Sonnet 5.5・Haiku 5.5・Fable 5.2 |
+| 利用面 | ターミナルの対話セッション。VS Code パネル・Desktop アプリ・クラウドセッションでは動かない |
+| アカウント | Claude サブスクリプション・Console アカウント・クラウドプロバイダー。ゲートウェイ経由と Claude for Government は対象外 |
+| 組織 | HIPAA 構成またはゼロデータ保持を使う組織は対象外 |
+| 再開 | Code Mode のセッションは Code Mode を有効にしたままでのみ再開できる |
+| 併用できない機能 | Remote Control・Claude in Chrome・computer use |
+| 組織での禁止 | managed settings の `env` に値 `0` を置くと全員が使えなくなる。managed settings から有効にすることはできない |
+
+無効に戻すには、シェル・`~/.claude/settings.json`・`--settings` ファイルから変数を消して新しいセッションを始める。どこか1か所に `0` があれば、別の場所に `1` があっても無効のままになる。
+
+## 位置づけ（wiki 側の読み）
+
+ツールを1つずつ呼ぶ代わりにモデルにコードを書かせるという発想は、この wiki では2つの先行例がある。Cloudflare の Code Mode は TypeScript を Dynamic Workers 上で実行し、2,500 エンドポイントを2ツールに圧縮した（[[companies/cloudflare]]）。Uber は code-mode で複数アクションを1スクリプトに束ね、同じ SQL クエリ5本でトークン50%超の削減を報告した（[[concepts/software-factory-cost-equation]]）。Claude Code の Code Mode は同じ考え方を、外部 API でなくコーディングエージェント自身の組み込みツールに当てたものと考えられる。Osmani の投稿と公式ドキュメントは、どれだけ速くなりどれだけ文脈が減るかの数値を示していない。
+
+権限の面では、審査の単位が「ツール呼び出し1回」から「コード1本」へ移る点が運用上の変化になる。[[concepts/claude-code-long-task-harness]] のように権限とフックを長いタスクの安全装置として組んでいる場合、既存のフックが複合コマンドと `Grep`・`Glob` を拾えるかを先に確かめる必要があると考えられる。
+
+## 問い
+
+- この wiki の headless 取り込みは `claude -p` で動く。公式ドキュメントが利用面を「ターミナルの対話セッション」と定めているので、取り込みジョブは Code Mode の対象外と読めるが、実際に変数を置いて起動するとどう表示されるか
+- 多数ページへの逆リンク追加のような一括編集で、通常モードと比べて文脈の消費とターン数はどれだけ変わるか
+- auto モードの分類器が実行時の値を見ない点は、書き込み直後の検査フック（[[concepts/llm-japanese-style-hooks]]）のような既存の仕組みに検査の漏れを生まないか
+
+## 関連
+
+- [[tools/claude-code]] — 本体のハブページ
+- [[companies/cloudflare]] — 同名の Code Mode。ツール定義の代わりに TypeScript の型定義を読ませてコードを書かせる先行例
+- [[concepts/software-factory-cost-equation]] — Uber が code-mode でリクエストあたりのトークンを削った実測。本機能が数値を示していない部分の参考値
+- [[concepts/claude-code-long-task-harness]] — 権限とフックを含む長いタスク用の7層。バックグラウンド実行と権限審査の変化が直接かかわる
+- [[concepts/agent-era-verification]] — 同じ Addy Osmani による Claude Code チームの検証工程の記事
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

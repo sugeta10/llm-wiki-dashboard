@@ -77,3 +77,4 @@ Cloudflare公式アカウントが2026年8月5日に発表したオープンソ�
 - [[concepts/agent-adoption-walls]] — 企業のエージェント導入で詰まる7つの壁。Cloudflare OSの既定拒否の権限モデルはこのうちガバナンス・可視化の壁への回答にあたる
 - [[tools/cloudflare-os]] — 本ページの各層の上に載る社内AIプラットフォーム（OSS）。製品としての詳細はこちら
 - [[concepts/private-agent-board]] — Workers・Durable Objects・Workers KV・Access を無料枠で組み、複数の AI エージェント（dots・Grok Bot・muse）を自分だけが読める掲示板に集めた @geeorgey の個人構成
+- [[tools/claude-code-code-mode]] — Claude Code の同名の実験機能。外部 API でなくコーディングエージェント自身の組み込みツール（Bash・Read・Edit）を JavaScript から呼ぶ
