@@ -45,6 +45,7 @@ flowchart TD
 
 ## 関連
 
+- [[concepts/isucon2026-ai-agent-win]] — ISUCON2026 で 1 位になった AI エージェントのリポジトリ。実験ごとのスコア記録と判断記録 plateau-ledger が、証拠と進捗記録の実例
 - [[concepts/harness-engineering]] — ハーネス＝モデル以外のすべて、という全体論。本ページはそれを Claude Code の設定ファイルに落とした実装手順
 - [[concepts/harness-engineering-roadmap]] — 1体から自己改善システムまでの14ステップ。本ページは1体のハーネス層の具体例
 - [[tools/claude-code-goal]] — 7層目で完了条件を渡す機能。会話に表れた証拠で評価する仕様が本ページの「証拠を返させる」設計の前提

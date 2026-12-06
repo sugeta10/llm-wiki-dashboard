@@ -79,6 +79,7 @@ Sokolovsky 本人は公開ポスト（2026-10-30）で「自分のアンスロ�
 
 ## 関連
 
+- [[tools/emil-kowalski-build-something-new]] — 新しく作る UI 1 つを「試す→動かす→壊す→点検→覚える」の 5 手順で運ぶ固定工程（Emil Kowalski）。既存画面を直す本ページとの対照
 - [[tools/taste-skill]] — 同じ anti-slop 系。ダイヤル調整と変種分割で当たる対照
 - [[tools/emil-kowalski-skills]] — 「Agents don't have taste」問題意識の原則蒸留型
 - [[design/claude-premium-website-build]] — 「高額に見える」8 項目の人間側採点。Inter フォント等の兆候が重なる

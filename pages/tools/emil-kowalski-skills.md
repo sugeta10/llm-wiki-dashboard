@@ -25,6 +25,10 @@ Kowalski氏の問題意識は「Agents don't have great taste」。enterアニ�
 
 Kowalski氏は 2026-10-26 に、リポジトリが **50,000 stars・270万ダウンロード**に達したと投稿し、「More skills coming soon, you'll like them」と次のスキルを予告した（ダウンロード数の集計元は投稿に記載がない）。wiki 側で 2026-10-29 に GitHub API を確認したところ、stars は 51,258、最終 push は 2026-10-28 で、`skills/` 配下のディレクトリは上の表の4本から16本に増えていた（animate・animate-expo・animation-performance・animation-vocabulary・apple-design・ask-sonner・break-ui・emil-design-eng・find-animation-opportunities・improve-animations・mobile-native・pick-ui-library・prototype・remove-animations・review-animations・write-swift）。ディレクトリ名から読む限り、Expo・Swift などモバイル向け、UI ライブラリの選定（pick-ui-library・ask-sonner）、アニメーションの発見・改善・削除・性能、プロトタイプ作成へ範囲が広がっていると考えられる。各スキルの SKILL.md 本体は未取得。
 
+## ワークフローの公開（2026-11-30）
+
+Kowalski氏は 2026-11-30 に、スキルを「自分が実際に使っている順に並べた鎖」としてワークフロー 3 本（Build Something New・Fix an Existing App・Build for Mobile）を公開した。スキルを 1 本ずつ選ぶ使い方に対し、どれをどの順に呼ぶかを作者が示す形になる。1 本目の手順は [[tools/emil-kowalski-build-something-new]] に転記した（残り 2 本は未収集）。wiki 側で 2026-12-06 に GitHub API を確認したところ、stars は 63,158、最終 push は 2026-12-02 で、`skills/` 配下は 16 本から 21 本に増えていた（追加は ask-emil・choreograph・fix-layout-shift・gestures・learn-taste）。
+
 ## 問い
 
 - apple-designの17原則の中身は何か（SKILL.md本体は未取得）。[[tools/ui-skills]] 掲載の `emil-design-eng` と本リポは同一ソースか
@@ -33,6 +37,7 @@ Kowalski氏は 2026-10-26 に、リポジトリが **50,000 stars・270万ダウ
 
 ## 関連
 
+- [[tools/emil-kowalski-build-something-new]] — 本スキル集の 5 本を prototype→animate→break-ui→review-animations→learn-taste の順につなぐワークフローの手順
 - [[tools/ui-skills]] — デザインエンジニア向けスキルカタログサイト。`emil-design-eng` が掲載済み
 - [[concepts/claude-skills]] — スキル＝永続的職務定義という土台概念
 - [[design/design-md]] — 有名サービスのデザイン規範を.md化してエージェントに参照させる同系の「taste を参照仕様で渡す」発想

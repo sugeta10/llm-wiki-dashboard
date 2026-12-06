@@ -69,6 +69,7 @@ OpenAI・Anthropic・ThoughtWorksが調整なく同じ壁にぶつかり、異�
 
 ## 関連
 
+- [[concepts/isucon2026-ai-agent-win]] — 8 時間の競技で 1 位になったエージェントの記録。計測スクリプト・ポータル操作・停滞時の監査役というハーネス側の内訳が読める
 - [[concepts/ai-engineer-roadmap]] — ハーネス設計者に求められる6フェーズロードマップ・eval4種・推奨スタック
 - [[tools/claude-harness]] — ハーネスの実装例（Default-FAIL contract・Fresh-context evaluator・Agent-maintained handoff）
 - [[concepts/multi-agent-patterns]] — Anthropic公式5ワークフローパターン・サブエージェント設計

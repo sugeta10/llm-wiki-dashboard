@@ -78,6 +78,7 @@ flowchart LR
 
 ## 関連
 
+- [[tools/emil-kowalski-build-something-new]] — Emil Kowalski が自作スキルを使う順に並べたワークフロー。利用者が動詞を選ぶ本ページの方式に対し、作者が順番を固定して渡す対照
 - [[tools/unslop]] — 同じ anti-slop 系。一人のデザイナーの固定工程を 1 スキルにした対照（LLM が兆候を読む）
 - [[tools/taste-skill]] — ダイヤル調整と変種分割で出力を振る対照
 - [[tools/emil-kowalski-skills]] — 「Agents don't have taste」問題意識の原則蒸留型

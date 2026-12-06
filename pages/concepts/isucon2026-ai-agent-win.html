@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>isucon2026-ai-agent-win - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>isucon2026-ai-agent-win</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="isucon2026-ai-agent-win.md">Markdownで表示</a></div>
+  <div class="meta">concepts/isucon2026-ai-agent-win · concepts · <span title="2026-12-06">今日</span></div>
+  <article><h1>ISUCON2026 で 1 位になった AI エージェントのコードと判断記録（luvtechno/isucon2026）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Yoshinori Kawasaki（GitHub: luvtechno・X: @kawasy）が、ISUCON2026（2026-10-31）の競技時間中に AI エージェントが書いたコードと設定を当日の 19 commit のまま公開したリポジトリ。最終スコア 625857 で全チーム中 1 位、最終構成は 4 台のアプリが自分のメモリにデータを持ち、書き込みの順番を 1 台が決めて配るステートマシン・レプリケーションで、エージェント自身の判断記録（plateau-ledger）も読める。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  Bench[&quot;ベンチマーカー&quot;] --&gt; Router[&quot;運営のルーター&lt;br&gt;リージョン間の遅延&quot;]
+  Router --&gt; A1[&quot;asia1&lt;br&gt;アプリ&quot;]
+  Router --&gt; E1[&quot;europe1&lt;br&gt;アプリ&quot;]
+  Router --&gt; M1[&quot;america1&lt;br&gt;アプリ&quot;]
+  A1 -- &quot;書き込み&quot; --&gt; A2[&quot;asia2&lt;br&gt;順番を決めファイルに記録&quot;]
+  E1 -- &quot;書き込み&quot; --&gt; A2
+  M1 -- &quot;書き込み&quot; --&gt; A2
+  A2 -- &quot;同じ順番で配る&quot; --&gt; A1
+  A2 -- &quot;同じ順番で配る&quot; --&gt; E1
+  A2 -- &quot;同じ順番で配る&quot; --&gt; M1</pre>
+<p>ISUCON は、配られた Web サービスを 8 時間でどこまで速くできるかをベンチマーカーのスコアで競う大会で、従来は人間のチームが計測と改修を繰り返す競技だった。このリポジトリの README で Kawasaki は、中身を「競技時間中に、ISUCON を解く AI エージェントが書いたコードと設定」と説明している。読みどころは最終コードだけでなく、初回 commit（配布されたリファレンス実装）からの差分、当日の計測結果、エージェントが自分で書き残した判断の記録がそろっていて、8 時間の経過を追える点にある。問題そのもの（リファレンス実装・ベンチマーカー）は公式リポジトリ isucon/isucon2026 で公開されており、Kawasaki は X の告知で「問題も公開されたので」当日のコードを公開したと述べている。</p>
+<h2>結果</h2>
+<p>README によると最終スコアは <code>625857</code> で全チーム中 1 位。wiki 側で 2026-12-06 に ISUCON 公式の結果ページ（isucon.net/archives/60126600.html）を確認したところ、優勝はチーム Typing Bears の 625,857 点で、2 位は 475,546 点、3 位は 464,395 点だった。同ページの企業賞の欄は Typing Bears の記録を「625,857点 ÷ 1人」と書いており、登録メンバーは 1 人である。GitHub API で確認した Kawasaki のプロフィールは Typing Bears の Founder &amp; CEO で、チーム名と一致する。</p>
+<h2>最終構成：データベースを経路から外す</h2>
+<p>README は競技環境を「4 台のホストと、運営が用意したルーター」と説明する。ベンチマーカーはルーター越しに各ホストへリクエストを送り、リージョン間の遅延はルーターが作っていた。競技終了時点の役割は次のとおり（README から転記）。</p>
+<table>
+<thead>
+<tr>
+<th>ホスト</th>
+<th>リージョン</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>asia1</td>
+<td>asia</td>
+<td>アプリ（<code>:80</code>）</td>
+</tr>
+<tr>
+<td>asia2</td>
+<td>asia</td>
+<td>書き込みを受けて順番を決め、ファイルに記録してほかの 3 台へ送るアプリ（ほかの 3 台が <code>192.168.4.10:8091</code> へ繋ぐ）</td>
+</tr>
+<tr>
+<td>europe1</td>
+<td>europe</td>
+<td>アプリ（<code>:80</code>）</td>
+</tr>
+<tr>
+<td>america1</td>
+<td>america</td>
+<td>アプリ（<code>:80</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>各ホストのアプリは自分のメモリにデータのコピーを持ち、読み取りはそこから返す。書き込みはすべて asia2 へ送り、asia2 が順番を決めてファイルに記録し、同じ順番でほかのホストへ送る。README はこの構成が<strong>ステートマシン・レプリケーション</strong>という手法をもとにしていると述べ、設計の解説は Speaker Deck のスライドにあると案内している。</p>
+<p>配布時の構成から外されたものは 3 つある。</p>
+<ul>
+<li><strong>PostgreSQL</strong>: アプリは接続しない。読むのは、初期データから過去データのファイル一式を作る <code>packbuild</code> コマンドだけ</li>
+<li><strong>nginx</strong>: 途中で経路から外し、競技終了時点では止まっていた</li>
+<li><strong>isureal-guard</strong>（攻撃を繰り返す IP を BAN する別プロセス）: BAN の判定をアプリの中（<code>webapp/go/guard.go</code>）へ移し、競技終了時点では止まっていた</li>
+</ul>
+<p>アプリは Go で、<code>webapp/go/cmd/</code> にはアプリ本体の <code>isureal</code>、上記の <code>packbuild</code>、過去の画像の署名を決めた期限について前もって計算して表にする <code>sigbuild</code> の 3 つがある。</p>
+<h2>判断の記録：plateau-ledger と監査役</h2>
+<p>README が挙げる <code>.isucon/plateau-ledger.md</code> は、エージェント自身が当日の判断を書き残した記録である。README によると書かれているのは次の 4 種類。</p>
+<ul>
+<li>律速（スコアを抑えている要因）だと判断したもの</li>
+<li>試した手と前後のスコア</li>
+<li>検討して試さなかった手</li>
+<li>監査役の観点ごとの結果</li>
+</ul>
+<p><strong>監査役</strong>は、README の説明では「スコアが伸びなくなったときに、これまでの判断を見直すサブエージェント」。停滞を起動条件にして、作業中のエージェントとは別の目で判断を点検させる設計である。ledger が参照するファイルのうち、アクセスログの <code>tmp/logs/</code> と、競技ハーネスに属する <code>tools/plateau</code> はリポジトリに含まれていない。</p>
+<h2>エージェントを支えたスクリプトと記録</h2>
+<p>README から読める範囲で、エージェントの周りに用意されていたものは次のとおり。</p>
+<ul>
+<li><strong>計測の手段を先に用意</strong>: 初回 commit には、配布されたリファレンス実装に加えて、エージェントがそれまでに書いた計測用のスクリプトと設定（<code>scripts/bench.mjs</code>・<code>hosts/nginx/isucon-log.conf</code>）と <code>tools/browser.mjs</code> が入っている。README によると初回 commit は競技開始の直後にエージェントが作った</li>
+<li><strong>ポータルはブラウザ経由で操作</strong>: <code>tools/browser.mjs</code> は、ログイン済みのブラウザへ CDP（Chrome DevTools Protocol）で繋いでポータルを操作するスクリプトで、README は競技ハーネスの一部と位置づける。ログイン済みのブラウザは、エージェントを起動する側が用意していた</li>
+<li><strong>実験と計測を記録に残す</strong>: <code>scripts/</code> にデプロイ・ベンチの実行・計測・分析・実験のスクリプト、<code>tmp/</code> にポータルのジョブ結果（<code>result-*.txt</code>）、実験ごとの設定とスコア（<code>exp-*.txt</code>・<code>exp-summary.txt</code>）、pprof・top・mpstat、ネットワークの統計、ジョブの一覧（<code>jobs.tsv</code>）がある。<code>jobs.tsv</code> の <code>commit</code> 列はこのリポジトリの commit を指す</li>
+<li><strong>手元の設定とホストの実物を両方残す</strong>: <code>hosts/</code> はエージェントが手元で書いた設定、<code>servers/&lt;ホスト&gt;/</code> は競技終了後にホストから採取した設定のうち競技時間内に変わったもの</li>
+</ul>
+<p>どのモデルとどのエージェント製品を使ったか、人がどこまで介入したかは README に書かれていない。README はエージェントの作り方と当日の経過について、Zenn の記事 2 本（当日編・準備編）、Speaker Deck のスライド、ポッドキャスト 3 本（fukabori.fm 142 回ほか）を案内している（いずれも wiki 側で未収集）。</p>
+<h2>公開の範囲</h2>
+<p>README によると、当日の git 履歴 19 commit を「公開できる範囲に絞って作り直して」公開している。commit message は当日のままで、初回 commit の message が触れている運営のマニュアルは ISUCON 運営の文書なので含めていない。含めていないものは、アクセスログ <code>tmp/logs/</code>（5.3GB）、ジョブの進み具合を数秒おきに記録した <code>tmp/bench-*.txt</code>、ホストのそのほかのファイル・認証情報・クラウドのアカウントやインスタンスの情報。ポータルを操作するスクリプトはログイン済みブラウザを前提にし、ホストへ入るスクリプトは同梱されていない <code>.ssh/config</code> を読み、競技環境も削除済みなので、リポジトリ単体では再実行できない。ライセンスは MIT で、初回 commit のリファレンス実装部分は公式リポジトリの MIT ライセンスに従う。</p>
+<p>Kawasaki は X の告知で、公開にあわせて作問チームの問題解説（isucon.net）も読むよう勧め、イベント「ISUCON2026 優勝AIエージェント、8時間分の生ログを眺める会」で解説すると予告した。イベントの日付は README では 2026-11-26、2026-11-24 の告知では「明後日10/26」と書かれており、告知の投稿日の 2 日後は README の 11-26 と合うので、告知側の誤記と考えられる。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>以下は wiki 側の推論で、Kawasaki の主張ではない。</p>
+<ul>
+<li><strong>長時間タスクを「証拠と進捗記録」で進める設計の実例</strong>。<a href="../concepts/claude-code-long-task-harness.html">claude-code-long-task-harness</a> が挙げる「検証できる証拠・翌日続けられる進捗記録」に当たるものが、ここでは実験ごとのスコア記録と plateau-ledger である。ledger に「試さなかった手」まで残している点は、同じ検討を繰り返さないための記録と読める。</li>
+<li><strong>ハーネスの仕事が見える</strong>。計測用のスクリプト・ポータル操作・停滞時の監査役はどれもモデルの外にあり、<a href="../concepts/harness-engineering.html">harness-engineering</a> の「エージェント = モデル + ハーネス」のうちハーネス側の内訳を具体的に示している。README が <code>tools/browser.mjs</code> と <code>tools/plateau</code> を「競技ハーネス」と呼んで競技中の成果物と区別している点もこの読みと合う。</li>
+<li><strong>自律度の高い運用の一次記録</strong>。8 時間・19 commit をエージェントが書いたという記述は <a href="../concepts/agent-autonomy-levels.html">agent-autonomy-levels</a> の上位レベルの事例に当たると考えられるが、人の介入の有無は README からは分からないので、レベルの判定は Zenn の記事を読むまで保留する。</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-06: GitHub API で確認したリポジトリのスターは 58、最終 push は 2026-11-27。1 位の実装としては注目が小さく、参照が広がるかは後で見る</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>使ったモデルとエージェント製品、準備期間に作ったハーネスの中身、当日の人の介入は何だったか（Zenn の準備編・当日編を取り込んで確かめる）</li>
+<li>作問チームは問題解説で AI 利用をどう振り返っているか。「ソースコードを読むだけでは解けない」設計に対し、このエージェントは計測からどう律速を見つけたか（plateau-ledger の本文と照らして読む）</li>
+<li>監査役の「停滞したら別の目で判断を見直す」は、この vault の長時間ジョブ（Weekly Insights の生成や ingest）で、やり直しが続いたときの点検役として使えるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/claude-code-long-task-harness.html">claude-code-long-task-harness</a> — 長いタスクを成果物・証拠・進捗記録で終わらせる 7 層（@beamnxw）。plateau-ledger は進捗記録の実例</li>
+<li><a href="../concepts/harness-engineering.html">harness-engineering</a> — エージェント = モデル + ハーネスの全体論。本ページは競技で 1 位になったハーネスの外形</li>
+<li><a href="../concepts/agent-autonomy-levels.html">agent-autonomy-levels</a> — エージェント自律度の 4 レベル（@Mahaximus_）。8 時間の競技を任せた事例として照合する先</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-autonomy-levels.html">agent-autonomy-levels</a></li>
+<li><a href="../concepts/claude-code-long-task-harness.html">claude-code-long-task-harness</a></li>
+<li><a href="../concepts/harness-engineering.html">harness-engineering</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://github.com/luvtechno/isucon2026" rel="noopener" target="_blank">https://github.com/luvtechno/isucon2026</a></li>
+<li><a href="https://x.com/i/web/status/2125158532656083166" rel="noopener" target="_blank">https://x.com/i/web/status/2125158532656083166</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># ISUCON2026 で 1 位になった AI エージェントのコードと判断記録（luvtechno/isucon2026）
+
+&gt; **TL;DR**: Yoshinori Kawasaki（GitHub: luvtechno・X: @kawasy）が、ISUCON2026（2026-10-31）の競技時間中に AI エージェントが書いたコードと設定を当日の 19 commit のまま公開したリポジトリ。最終スコア 625857 で全チーム中 1 位、最終構成は 4 台のアプリが自分のメモリにデータを持ち、書き込みの順番を 1 台が決めて配るステートマシン・レプリケーションで、エージェント自身の判断記録（plateau-ledger）も読める。
+
+```mermaid
+flowchart LR
+  Bench[&quot;ベンチマーカー&quot;] --&gt; Router[&quot;運営のルーター&lt;br&gt;リージョン間の遅延&quot;]
+  Router --&gt; A1[&quot;asia1&lt;br&gt;アプリ&quot;]
+  Router --&gt; E1[&quot;europe1&lt;br&gt;アプリ&quot;]
+  Router --&gt; M1[&quot;america1&lt;br&gt;アプリ&quot;]
+  A1 -- &quot;書き込み&quot; --&gt; A2[&quot;asia2&lt;br&gt;順番を決めファイルに記録&quot;]
+  E1 -- &quot;書き込み&quot; --&gt; A2
+  M1 -- &quot;書き込み&quot; --&gt; A2
+  A2 -- &quot;同じ順番で配る&quot; --&gt; A1
+  A2 -- &quot;同じ順番で配る&quot; --&gt; E1
+  A2 -- &quot;同じ順番で配る&quot; --&gt; M1
+```
+
+ISUCON は、配られた Web サービスを 8 時間でどこまで速くできるかをベンチマーカーのスコアで競う大会で、従来は人間のチームが計測と改修を繰り返す競技だった。このリポジトリの README で Kawasaki は、中身を「競技時間中に、ISUCON を解く AI エージェントが書いたコードと設定」と説明している。読みどころは最終コードだけでなく、初回 commit（配布されたリファレンス実装）からの差分、当日の計測結果、エージェントが自分で書き残した判断の記録がそろっていて、8 時間の経過を追える点にある。問題そのもの（リファレンス実装・ベンチマーカー）は公式リポジトリ isucon/isucon2026 で公開されており、Kawasaki は X の告知で「問題も公開されたので」当日のコードを公開したと述べている。
+
+## 結果
+
+README によると最終スコアは `625857` で全チーム中 1 位。wiki 側で 2026-12-06 に ISUCON 公式の結果ページ（isucon.net/archives/60126600.html）を確認したところ、優勝はチーム Typing Bears の 625,857 点で、2 位は 475,546 点、3 位は 464,395 点だった。同ページの企業賞の欄は Typing Bears の記録を「625,857点 ÷ 1人」と書いており、登録メンバーは 1 人である。GitHub API で確認した Kawasaki のプロフィールは Typing Bears の Founder &amp; CEO で、チーム名と一致する。
+
+## 最終構成：データベースを経路から外す
+
+README は競技環境を「4 台のホストと、運営が用意したルーター」と説明する。ベンチマーカーはルーター越しに各ホストへリクエストを送り、リージョン間の遅延はルーターが作っていた。競技終了時点の役割は次のとおり（README から転記）。
+
+| ホスト | リージョン | 役割 |
+|---|---|---|
+| asia1 | asia | アプリ（`:80`） |
+| asia2 | asia | 書き込みを受けて順番を決め、ファイルに記録してほかの 3 台へ送るアプリ（ほかの 3 台が `192.168.4.10:8091` へ繋ぐ） |
+| europe1 | europe | アプリ（`:80`） |
+| america1 | america | アプリ（`:80`） |
+
+各ホストのアプリは自分のメモリにデータのコピーを持ち、読み取りはそこから返す。書き込みはすべて asia2 へ送り、asia2 が順番を決めてファイルに記録し、同じ順番でほかのホストへ送る。README はこの構成が**ステートマシン・レプリケーション**という手法をもとにしていると述べ、設計の解説は Speaker Deck のスライドにあると案内している。
+
+配布時の構成から外されたものは 3 つある。
+
+- **PostgreSQL**: アプリは接続しない。読むのは、初期データから過去データのファイル一式を作る `packbuild` コマンドだけ
+- **nginx**: 途中で経路から外し、競技終了時点では止まっていた
+- **isureal-guard**（攻撃を繰り返す IP を BAN する別プロセス）: BAN の判定をアプリの中（`webapp/go/guard.go`）へ移し、競技終了時点では止まっていた
+
+アプリは Go で、`webapp/go/cmd/` にはアプリ本体の `isureal`、上記の `packbuild`、過去の画像の署名を決めた期限について前もって計算して表にする `sigbuild` の 3 つがある。
+
+## 判断の記録：plateau-ledger と監査役
+
+README が挙げる `.isucon/plateau-ledger.md` は、エージェント自身が当日の判断を書き残した記録である。README によると書かれているのは次の 4 種類。
+
+- 律速（スコアを抑えている要因）だと判断したもの
+- 試した手と前後のスコア
+- 検討して試さなかった手
+- 監査役の観点ごとの結果
+
+**監査役**は、README の説明では「スコアが伸びなくなったときに、これまでの判断を見直すサブエージェント」。停滞を起動条件にして、作業中のエージェントとは別の目で判断を点検させる設計である。ledger が参照するファイルのうち、アクセスログの `tmp/logs/` と、競技ハーネスに属する `tools/plateau` はリポジトリに含まれていない。
+
+## エージェントを支えたスクリプトと記録
+
+README から読める範囲で、エージェントの周りに用意されていたものは次のとおり。
+
+- **計測の手段を先に用意**: 初回 commit には、配布されたリファレンス実装に加えて、エージェントがそれまでに書いた計測用のスクリプトと設定（`scripts/bench.mjs`・`hosts/nginx/isucon-log.conf`）と `tools/browser.mjs` が入っている。README によると初回 commit は競技開始の直後にエージェントが作った
+- **ポータルはブラウザ経由で操作**: `tools/browser.mjs` は、ログイン済みのブラウザへ CDP（Chrome DevTools Protocol）で繋いでポータルを操作するスクリプトで、README は競技ハーネスの一部と位置づける。ログイン済みのブラウザは、エージェントを起動する側が用意していた
+- **実験と計測を記録に残す**: `scripts/` にデプロイ・ベンチの実行・計測・分析・実験のスクリプト、`tmp/` にポータルのジョブ結果（`result-*.txt`）、実験ごとの設定とスコア（`exp-*.txt`・`exp-summary.txt`）、pprof・top・mpstat、ネットワークの統計、ジョブの一覧（`jobs.tsv`）がある。`jobs.tsv` の `commit` 列はこのリポジトリの commit を指す
+- **手元の設定とホストの実物を両方残す**: `hosts/` はエージェントが手元で書いた設定、`servers/&lt;ホスト&gt;/` は競技終了後にホストから採取した設定のうち競技時間内に変わったもの
+
+どのモデルとどのエージェント製品を使ったか、人がどこまで介入したかは README に書かれていない。README はエージェントの作り方と当日の経過について、Zenn の記事 2 本（当日編・準備編）、Speaker Deck のスライド、ポッドキャスト 3 本（fukabori.fm 142 回ほか）を案内している（いずれも wiki 側で未収集）。
+
+## 公開の範囲
+
+README によると、当日の git 履歴 19 commit を「公開できる範囲に絞って作り直して」公開している。commit message は当日のままで、初回 commit の message が触れている運営のマニュアルは ISUCON 運営の文書なので含めていない。含めていないものは、アクセスログ `tmp/logs/`（5.3GB）、ジョブの進み具合を数秒おきに記録した `tmp/bench-*.txt`、ホストのそのほかのファイル・認証情報・クラウドのアカウントやインスタンスの情報。ポータルを操作するスクリプトはログイン済みブラウザを前提にし、ホストへ入るスクリプトは同梱されていない `.ssh/config` を読み、競技環境も削除済みなので、リポジトリ単体では再実行できない。ライセンスは MIT で、初回 commit のリファレンス実装部分は公式リポジトリの MIT ライセンスに従う。
+
+Kawasaki は X の告知で、公開にあわせて作問チームの問題解説（isucon.net）も読むよう勧め、イベント「ISUCON2026 優勝AIエージェント、8時間分の生ログを眺める会」で解説すると予告した。イベントの日付は README では 2026-11-26、2026-11-24 の告知では「明後日10/26」と書かれており、告知の投稿日の 2 日後は README の 11-26 と合うので、告知側の誤記と考えられる。
+
+## 位置づけ（wiki 側の読み）
+
+以下は wiki 側の推論で、Kawasaki の主張ではない。
+
+- **長時間タスクを「証拠と進捗記録」で進める設計の実例**。[[concepts/claude-code-long-task-harness]] が挙げる「検証できる証拠・翌日続けられる進捗記録」に当たるものが、ここでは実験ごとのスコア記録と plateau-ledger である。ledger に「試さなかった手」まで残している点は、同じ検討を繰り返さないための記録と読める。
+- **ハーネスの仕事が見える**。計測用のスクリプト・ポータル操作・停滞時の監査役はどれもモデルの外にあり、[[concepts/harness-engineering]] の「エージェント = モデル + ハーネス」のうちハーネス側の内訳を具体的に示している。README が `tools/browser.mjs` と `tools/plateau` を「競技ハーネス」と呼んで競技中の成果物と区別している点もこの読みと合う。
+- **自律度の高い運用の一次記録**。8 時間・19 commit をエージェントが書いたという記述は [[concepts/agent-autonomy-levels]] の上位レベルの事例に当たると考えられるが、人の介入の有無は README からは分からないので、レベルの判定は Zenn の記事を読むまで保留する。
+
+## 観察ログ（未検証）
+
+- 2026-12-06: GitHub API で確認したリポジトリのスターは 58、最終 push は 2026-11-27。1 位の実装としては注目が小さく、参照が広がるかは後で見る
+
+## 問い
+
+- 使ったモデルとエージェント製品、準備期間に作ったハーネスの中身、当日の人の介入は何だったか（Zenn の準備編・当日編を取り込んで確かめる）
+- 作問チームは問題解説で AI 利用をどう振り返っているか。「ソースコードを読むだけでは解けない」設計に対し、このエージェントは計測からどう律速を見つけたか（plateau-ledger の本文と照らして読む）
+- 監査役の「停滞したら別の目で判断を見直す」は、この vault の長時間ジョブ（Weekly Insights の生成や ingest）で、やり直しが続いたときの点検役として使えるか
+
+## 関連
+
+- [[concepts/claude-code-long-task-harness]] — 長いタスクを成果物・証拠・進捗記録で終わらせる 7 層（@beamnxw）。plateau-ledger は進捗記録の実例
+- [[concepts/harness-engineering]] — エージェント = モデル + ハーネスの全体論。本ページは競技で 1 位になったハーネスの外形
+- [[concepts/agent-autonomy-levels]] — エージェント自律度の 4 レベル（@Mahaximus_）。8 時間の競技を任せた事例として照合する先
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

@@ -27,6 +27,7 @@ CLAUDE.md / AGENTS.md がエージェントの**行動ルール**を与えるの
 
 ## 関連
 
+- [[tools/emil-kowalski-build-something-new]] — セッション中に人が直した内容を `/learn-taste` が理由つきのルールにして `DESIGN.md` へ保存するワークフロー（Emil Kowalski）
 - [[design/claude-premium-website-build]] — 同じ「AIデザインの凡庸さ」問題への制作ワークフロー側の解
 - [[concepts/claude-skills]] — frontend-design 等スキルとの補完関係
 - [[concepts/llm-doc-management]] — アプリ文脈をドキュメント化してLLMに渡すパターンの一種
