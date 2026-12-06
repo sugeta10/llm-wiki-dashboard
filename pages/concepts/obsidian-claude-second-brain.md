@@ -38,3 +38,4 @@
 - [[concepts/frontier-model-extraction]] — deep researchを原子ノート化してvaultへマイニングする型3の実践先（「要約でなく原子化せよ」）
 - [[concepts/second-brain-operations]] — 同領域の「維持ループ×コスト設計」重心の姉妹ページ（raw/entities/concepts/INDEXの4ピース構造・@EXM7777）
 - [[concepts/personal-intelligence-os]] — 同領域の姉妹ページ。検索起点設計・Knowledge ROI・Decision Note第一級化が重心（@ai_ai_ailover）
+- [[concepts/second-brain-hard-drive]] — JA Westenberg の批判。プラグインと整理に時間を使う「よく整理された停滞」を警告し、300 件から記事2本が出る仕組みを 5,000 件の蓄積より上に置く

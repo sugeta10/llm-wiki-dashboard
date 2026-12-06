@@ -41,3 +41,4 @@ Googleの消費者向けAI戦略は、個別プロダクト課金ではなく**�
 - [[tools/elephant-goldfish-model]] — Google が 2026-10-21 にオープンソース化した設計審査プラグイン EGM（Dave Rensin 提唱・Antigravity／Claude Code／Codex 対応・「公式サポート製品ではない」と明記）
 - [[tools/gemini-api-cli]] — Google 公式の `gemini-api` CLI（オープンソース・ベータ）。コーディングエージェントがシェルから Gemini のメディア生成・ファイル分析・文字起こし・マネージドエージェント委任を呼ぶ。生成物はディスクへ、標準出力にはパスだけ
 - [[tools/google-colab]] — Colab のランタイム作成・コード実行・削除を REST API と Google ホストの MCP エンドポイントとして公開（2026-11-17）。Pro / Pro+ の契約ティアが API 経由の H100・TPU v6e の利用可否にそのまま効く
+- [[business/google-ai-pro]] — Google AI Pro の同梱特典を単体価格に置き直した @studio_yebisu の試算（月額 2,900 円に対し本人概算で月 24,410 円分）と、公式ページとの照合結果

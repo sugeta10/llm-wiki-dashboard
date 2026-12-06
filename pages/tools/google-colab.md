@@ -76,3 +76,4 @@ Google for Developers（@googledevs）は 2026-03-17 に、オープンソース
 - [[concepts/small-llm-fine-tuning]] — Colab を最初の実験場にする助言（@sairahul1）。本ページの API で、ノートブック UI を介さず同じ実験をエージェントから回せる
 - [[tools/openai-codex]] — @umiyuki_ai の例で Colab の GPU を使わせる側のエージェント
 - [[tools/gemini-api-cli]] — Google がエージェントに渡すもう一つの入口（シェルから Gemini を呼ぶ CLI）。本ページはモデルでなく計算資源を渡す側
+- [[business/google-ai-pro]] — Google AI Pro に毎月 200CU が同梱される。@studio_yebisu は G4 ランタイムで 20 時間強にあたると換算（換算は投稿のみが根拠）

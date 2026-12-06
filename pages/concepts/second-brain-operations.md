@@ -75,3 +75,4 @@ vaultは読むコストがリターンを下回るときだけ長期に機能す
 - [[concepts/personal-intelligence-os]] — 同領域の姉妹ページ。本ページの維持ループ・コスト設計に対し、Knowledge ROI・6 KPI・Decision Note第一級化という測定・意思決定側の重心
 - [[concepts/workflow-cloning]] — 同じ「vaultは手入れが要るから死ぬ」問題への逆向きの回答（@milesdeutscher）。維持ループを設計するのでなく、ノートでなく手順を保存してエージェントに実行させる
 - [[concepts/evergreen-notes-claude-md]] — 維持ループを別の場所に置いた実例（tokuhirom）。週次監査でなく、質問への回答直後と新規ノート作成直後にAIから提案させて成長させる
+- [[concepts/second-brain-hard-drive]] — 維持ループの前提を問う対照（JA Westenberg）。ノートを溜めても何も起きず、成果物にできる量を超えて保存するなと勧める

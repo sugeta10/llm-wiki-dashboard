@@ -58,3 +58,4 @@ iwashiは、両手は塞がるが口と耳が空いている時間に、イン�
 - [[tools/oreilly-learning-platform]] — iwashi が英語技術書を読む場として挙げる O'Reilly 学習プラットフォームの契約経路（直契約 $499 と ACM 経由 $174）・損益分岐・MCP 接続の実践記
 - [[concepts/shikou-tairyoku]] — もとやま（@ysk_motoyama）の思考体力論。「目的・選択肢・推しと理由を何も見ずに鏡の前で話せるか」で考え抜いたかを検査する③は、本手法の「何も見ずに話せるか」と同型
 - [[models/gpt-live-1-1]] — iwashi が説明相手に使う GPT-Live と同じ名前を持つ API 側の音声モデル。聞きながら話し、推論はバックエンドのテキストモデルへ委任する構成で、開発者が同種の対話を自分のアプリに組み込む入口
+- [[concepts/second-brain-hard-drive]] — JA Westenberg の学習観。予測を立てて誤りを評価しなければ学習は起きず、ノートへの保存はその過程を含まないとする

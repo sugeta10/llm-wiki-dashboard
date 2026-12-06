@@ -61,3 +61,4 @@ flowchart LR
 - [[concepts/loop-engineering]] — デプロイ先の1つ `/loop` の背景理論。4条件テストは Clone Score の判定と役割が重なる
 - [[tools/hermes-agent]] — 仕様フォルダを渡すデプロイ先として挙げられているエージェント基盤
 - [[concepts/agent-autonomy-levels]] — 監査で切り出した工程をどこまで自律化するかの梯子（レベル1〜4）
+- [[concepts/second-brain-hard-drive]] — 保存対象を絞る点で同じ方向の主張（JA Westenberg）。役に立たせられないノートは消し、自分の言葉で数百語を書けと勧める

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>statiq-ai-disruption - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#d29922"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>statiq-ai-disruption</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="statiq-ai-disruption.md">Markdownで表示</a></div>
+  <div class="meta">business/statiq-ai-disruption · business · <span title="2026-12-06">今日</span></div>
+  <article><h1>Statiq：AI に制作を奪われた静止画広告エージェンシーの作り直し</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: 静止画広告の制作会社 Statiq の CEO Simon Robert（@Simon__Rob）が、18か月で MRR 約35万ドルまで伸びた事業が画像生成モデルの向上で価値を失い、解約率が約1.5倍になって1月から成長が止まった経緯と、上位の伴走型サービスと静止画広告エージェントの二方向へ作り直している現状を書いた当事者の記録。教訓は「四半期ごとに自分の事業を殺す担当を置け」。</p>
+</blockquote>
+<p>Statiq はブランド向けの静止画広告（static ads）を作る会社で、Robert によればゼロから 18 か月で MRR 約35万ドルに達した。プロフィールには取引先として AG1・Jones Road・HexClad・Hollow Socks ほか100社超が挙がっている。重要なのは、同社が広告の戦略会社でなく<strong>制作会社</strong>として始まった点だと Robert は書く。クライアントがブリーフを持ち込み、Statiq が広告を作る。1ブランドに 100〜150 本を納品できること自体に価値があった。その量を作るのが面倒だったからである。</p>
+<h2>何が起きたか</h2>
+<p>モデルが良くなると、制作にかかる摩擦が消え始めた。Robert の整理では変化は二つ同時に起きた。</p>
+<ul>
+<li><strong>売り物が内製できるものになった</strong>: クライアントの要望が「大量に作れる相手」から「良いアイデアと、実際に成果の出る広告」へ移った。Robert はこれを「まっとうな要求だが、その上に会社を作るのは全く別のこと」と書く</li>
+<li><strong>競争が厳しくなった</strong>: 腕のあるマーケターが自分で数百本を作れるようになった。静止画を1枚作るのは簡単になったが、目立たせて成果を出すことは簡単になっていない</li>
+</ul>
+<p>Robert は自社が「ほぼコモディティ化した」と認め、チームに「制作会社でしかなく、発想で価値を出せないなら3か月で終わる」と告げたという。制作コストがゼロかモデルの API 料金に近づく世界で、「制作を拡大できます」に割増料金を払い続けるまともなブランドはない、というのが本人の見立てである。</p>
+<p>本人が挙げる損害は次のとおり（数値はすべて Robert の自己申告）。</p>
+<ul>
+<li>売上のかなりの部分を失った</li>
+<li>解約率がそれまでの約1.5倍に上がった</li>
+<li>事業モデル全体を作り直している間、1月から成長していない</li>
+<li>制作が効率化したため、辞めた人の一部を補充しなかった。同じ制作能力はもう要らず、その資源を別の仕事とより良い仕組みへ回す必要があった</li>
+</ul>
+<h2>立て直しの考え方</h2>
+<p>Robert が繰り返し立ち返ったのは、Bezos と Kindle の話だという。競合が自分の事業を殺しに来るのを待たなくてよく、殺すかもしれないものを自分で作ると決められる。結果として本と Kindle の両方を売ることになるかもしれない。ここから、Statiq をここまで育てた事業モデルを守るのでなく、積極的に殺しにいく発想へ切り替えたと書いている。</p>
+<p>「AI を使うクリエイティブ戦略エージェンシーになる」だけでは答えにならず、顧客が買うもの自体を変える必要があるというのが Robert の立場である。市場は格安ホテルか最高級ホテルか、ファストフードかミシュラン星付きかの二極になり、サービス業の<strong>中間は消える</strong>と本人は見ている。同社が2年間伸びた productized service（定額・定型で売るサービス）型のエージェンシーは「過去のビジネスモデル」だとも言い切る。</p>
+<h2>二方向の作り直し</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>対象</th>
+<th>内容</th>
+<th>状態（Robert の記述）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上位の伴走型サービス</td>
+<td>チームに任せたい事業者</td>
+<td>クライアントのマーケティングのより大きな部分を引き受ける。動画を追加済みで、ランディングページ・新商品のマーケティング戦略全体・媒体運用も候補</td>
+<td>動画は稼働中で有料のブランドがいる。より広い伴走型は構築を継続中</td>
+</tr>
+<tr>
+<td>静止画広告エージェント</td>
+<td>その水準のサービスが不要、または払えない事業者</td>
+<td>自社の独自データ・数年分のワークフロー・クライアントの広告アカウントの文脈・市場で成果の出ている広告を取る API を組み合わせた製品</td>
+<td>開発中。Robert は完成品として示していないと明記</td>
+</tr>
+</tbody>
+</table>
+<p>上位サービスについて Robert は、定額契約の範囲外だと断るのでなく、拡大しにくい仕事を引き受けて毎日関わる姿勢を「ほとんど靴を舐める」と表現している。エージェントはエンジニア主導のチームで作り、本人の個人ブランドのおかげで、どの企業でも使えるわけではない API にアクセスできていることも製品に生かすという。</p>
+<h3>浮いたコストを顧客に返す</h3>
+<p>稼働中の動画サービスを Robert は「価値を返す」例として説明する。編集工程に人が入らない AI 動画編集ワークフローを作り、そこで浮いたコストで、コンテンツクリエイターへの支払いを月額契約の中に吸収した。ブランドは Statiq の料金とは別にクリエイターへの請求を払わずに済む。今後数か月も同じやり方でワークフローを増やし、自社のコストを下げ、採算が許す範囲で価格を良くしていく方針だと書いている。</p>
+<p>これは底辺への競争ではないかという問いに、Robert は「そうでもあり、そうでもない」と答える。自社の損益に近く、コストを理解し、効率的な仕組みを作れる優れた運営者は生き残れる。価格だけ下げて祈るのでは成り立たず、<strong>サービスを届けるコストそのものを変える</strong>必要がある。そして、かつて自分の請求を支えていた摩擦がもう存在しないのに、その摩擦に課金し続けることはできないと述べる。</p>
+<p>これまでのサービスの仕事は無駄にならなかったとも Robert は書く。ブランドが何を求め、制作がどこで止まり、どの文脈が失われ、ブリーフから広告までの間に何が要るかを何年も見てきたことが、製品づくりの材料になっている。</p>
+<h2>見通しと教訓</h2>
+<p>Robert は、この変化は静止画広告で止まらずマーケティング業界全体に及ぶと見る。動画編集は既に影響を受けており、メールや他の制作サービスが免れる理由は見当たらないという。残る会社の条件として本人が賭けるのは、モデルに非常に具体的なマーケティングの文脈を渡せること、品質を壊さずに拡大する仕組みを作れること、本当に優れた人を雇えることの3つで、皆と同じモデルを使えるだけでは足りないとする。</p>
+<p>変革が終わったとも、すべての賭けが当たるとも本人は主張していない。それでも「起きてよかった。もう一度やってもいい。ただ数か月早く動けばよかった」と書き、早く打撃を受けたことを、多くの事業がまだ無視できるうちに向き合えた利点として捉え直している。</p>
+<p>最大の反省は、事業が傷むまで「今の形で存在すべきか」を問わなかったことだという。MRR がゼロから35万ドルへ伸びてすべてが順調に見えたときにこそ、事業の殺し方を考える人を置くべきだった。Robert が次にやると書く形は具体的である。</p>
+<ul>
+<li>四半期ごとの実プロジェクトにする</li>
+<li>担当者に責任を持たせ、CEO に直接報告させ、CEO 自身も加わる</li>
+<li>何を売っているか、なぜ顧客が払うのか、今日ゼロから自社に挑むならその提供物をどう無意味にするかを調べる</li>
+</ul>
+<h2>この wiki から見た位置づけ</h2>
+<p>以下は wiki 側の読みで、Robert の主張ではない。</p>
+<ul>
+<li><a href="../business/ai-vertical-integration.html">ai-vertical-integration</a> は AI 企業の垂直統合が受託業界を圧迫すると外から分析する。本ページはその圧力を受けた側の一次記録で、打撃の経路がモデル提供企業の参入でなく「顧客が自分で作れるようになった」ことだった点が補足になる</li>
+<li><a href="../business/ai-agency-180-day-plan.html">ai-agency-180-day-plan</a> は監査から構築、月額リテイナーへ進む AI エージェンシーの立ち上げ計画を示す。Robert の「定額・定型のサービスは終わった」「摩擦に課金し続けられない」は、その価格前提がどれだけ持つかへの反対側の証言と考えられる</li>
+<li><a href="../business/one-person-creative-team.html">one-person-creative-team</a> の Dan Koe は、AI で一人がクリエイティブチームの職務を受注できると説く。Robert が書く「腕のあるマーケターが数百本を自分で作る」は、その同じ変化を奪われる側から見たものにあたる</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-11-17: MRR 約35万ドル（18か月）・解約率約1.5倍・1月から成長停止はいずれも Robert の自己申告で、第三者の確認はない</li>
+<li>2026-11-17: Robert の予測「サービス業の中間は消える」「マーケティングの制作サービスはどれも免れない」。静止画広告エージェントが製品として出るか、動画サービスの価格設計が続くかで答え合わせできる</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>自分の仕事のうち、顧客（または雇用主）が「摩擦」に対して払っている部分はどこか。その摩擦はモデルの向上でいつ消えるか</li>
+<li>「四半期ごとに自分の事業を殺す」を個人の仕事に当てはめると、どんな点検項目になるか</li>
+<li>上位の伴走型と自動化された製品の二方向は両立するか。片方に資源が寄ったとき、どちらが残るか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../business/ai-vertical-integration.html">ai-vertical-integration</a> — AI 企業の垂直統合と受託業界への影響の分析。本ページは打撃を受けた当事者側の記録</li>
+<li><a href="../business/ai-agency-180-day-plan.html">ai-agency-180-day-plan</a> — AI エージェンシーを立ち上げる側の計画。本ページは定額・定型サービスの価格前提が崩れた側の証言</li>
+<li><a href="../business/one-person-creative-team.html">one-person-creative-team</a> — 一人でクリエイティブチームの職務を受注する構想。本ページの「マーケターが自分で数百本作る」と同じ変化の反対側</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../business/ai-agency-180-day-plan.html">ai-agency-180-day-plan</a></li>
+<li><a href="../business/ai-vertical-integration.html">ai-vertical-integration</a></li>
+<li><a href="../business/one-person-creative-team.html">one-person-creative-team</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2122694657020764570" rel="noopener" target="_blank">https://x.com/i/web/status/2122694657020764570</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Statiq：AI に制作を奪われた静止画広告エージェンシーの作り直し
+
+&gt; **TL;DR**: 静止画広告の制作会社 Statiq の CEO Simon Robert（@Simon__Rob）が、18か月で MRR 約35万ドルまで伸びた事業が画像生成モデルの向上で価値を失い、解約率が約1.5倍になって1月から成長が止まった経緯と、上位の伴走型サービスと静止画広告エージェントの二方向へ作り直している現状を書いた当事者の記録。教訓は「四半期ごとに自分の事業を殺す担当を置け」。
+
+Statiq はブランド向けの静止画広告（static ads）を作る会社で、Robert によればゼロから 18 か月で MRR 約35万ドルに達した。プロフィールには取引先として AG1・Jones Road・HexClad・Hollow Socks ほか100社超が挙がっている。重要なのは、同社が広告の戦略会社でなく**制作会社**として始まった点だと Robert は書く。クライアントがブリーフを持ち込み、Statiq が広告を作る。1ブランドに 100〜150 本を納品できること自体に価値があった。その量を作るのが面倒だったからである。
+
+## 何が起きたか
+
+モデルが良くなると、制作にかかる摩擦が消え始めた。Robert の整理では変化は二つ同時に起きた。
+
+- **売り物が内製できるものになった**: クライアントの要望が「大量に作れる相手」から「良いアイデアと、実際に成果の出る広告」へ移った。Robert はこれを「まっとうな要求だが、その上に会社を作るのは全く別のこと」と書く
+- **競争が厳しくなった**: 腕のあるマーケターが自分で数百本を作れるようになった。静止画を1枚作るのは簡単になったが、目立たせて成果を出すことは簡単になっていない
+
+Robert は自社が「ほぼコモディティ化した」と認め、チームに「制作会社でしかなく、発想で価値を出せないなら3か月で終わる」と告げたという。制作コストがゼロかモデルの API 料金に近づく世界で、「制作を拡大できます」に割増料金を払い続けるまともなブランドはない、というのが本人の見立てである。
+
+本人が挙げる損害は次のとおり（数値はすべて Robert の自己申告）。
+
+- 売上のかなりの部分を失った
+- 解約率がそれまでの約1.5倍に上がった
+- 事業モデル全体を作り直している間、1月から成長していない
+- 制作が効率化したため、辞めた人の一部を補充しなかった。同じ制作能力はもう要らず、その資源を別の仕事とより良い仕組みへ回す必要があった
+
+## 立て直しの考え方
+
+Robert が繰り返し立ち返ったのは、Bezos と Kindle の話だという。競合が自分の事業を殺しに来るのを待たなくてよく、殺すかもしれないものを自分で作ると決められる。結果として本と Kindle の両方を売ることになるかもしれない。ここから、Statiq をここまで育てた事業モデルを守るのでなく、積極的に殺しにいく発想へ切り替えたと書いている。
+
+「AI を使うクリエイティブ戦略エージェンシーになる」だけでは答えにならず、顧客が買うもの自体を変える必要があるというのが Robert の立場である。市場は格安ホテルか最高級ホテルか、ファストフードかミシュラン星付きかの二極になり、サービス業の**中間は消える**と本人は見ている。同社が2年間伸びた productized service（定額・定型で売るサービス）型のエージェンシーは「過去のビジネスモデル」だとも言い切る。
+
+## 二方向の作り直し
+
+| 方向 | 対象 | 内容 | 状態（Robert の記述） |
+| --- | --- | --- | --- |
+| 上位の伴走型サービス | チームに任せたい事業者 | クライアントのマーケティングのより大きな部分を引き受ける。動画を追加済みで、ランディングページ・新商品のマーケティング戦略全体・媒体運用も候補 | 動画は稼働中で有料のブランドがいる。より広い伴走型は構築を継続中 |
+| 静止画広告エージェント | その水準のサービスが不要、または払えない事業者 | 自社の独自データ・数年分のワークフロー・クライアントの広告アカウントの文脈・市場で成果の出ている広告を取る API を組み合わせた製品 | 開発中。Robert は完成品として示していないと明記 |
+
+上位サービスについて Robert は、定額契約の範囲外だと断るのでなく、拡大しにくい仕事を引き受けて毎日関わる姿勢を「ほとんど靴を舐める」と表現している。エージェントはエンジニア主導のチームで作り、本人の個人ブランドのおかげで、どの企業でも使えるわけではない API にアクセスできていることも製品に生かすという。
+
+### 浮いたコストを顧客に返す
+
+稼働中の動画サービスを Robert は「価値を返す」例として説明する。編集工程に人が入らない AI 動画編集ワークフローを作り、そこで浮いたコストで、コンテンツクリエイターへの支払いを月額契約の中に吸収した。ブランドは Statiq の料金とは別にクリエイターへの請求を払わずに済む。今後数か月も同じやり方でワークフローを増やし、自社のコストを下げ、採算が許す範囲で価格を良くしていく方針だと書いている。
+
+これは底辺への競争ではないかという問いに、Robert は「そうでもあり、そうでもない」と答える。自社の損益に近く、コストを理解し、効率的な仕組みを作れる優れた運営者は生き残れる。価格だけ下げて祈るのでは成り立たず、**サービスを届けるコストそのものを変える**必要がある。そして、かつて自分の請求を支えていた摩擦がもう存在しないのに、その摩擦に課金し続けることはできないと述べる。
+
+これまでのサービスの仕事は無駄にならなかったとも Robert は書く。ブランドが何を求め、制作がどこで止まり、どの文脈が失われ、ブリーフから広告までの間に何が要るかを何年も見てきたことが、製品づくりの材料になっている。
+
+## 見通しと教訓
+
+Robert は、この変化は静止画広告で止まらずマーケティング業界全体に及ぶと見る。動画編集は既に影響を受けており、メールや他の制作サービスが免れる理由は見当たらないという。残る会社の条件として本人が賭けるのは、モデルに非常に具体的なマーケティングの文脈を渡せること、品質を壊さずに拡大する仕組みを作れること、本当に優れた人を雇えることの3つで、皆と同じモデルを使えるだけでは足りないとする。
+
+変革が終わったとも、すべての賭けが当たるとも本人は主張していない。それでも「起きてよかった。もう一度やってもいい。ただ数か月早く動けばよかった」と書き、早く打撃を受けたことを、多くの事業がまだ無視できるうちに向き合えた利点として捉え直している。
+
+最大の反省は、事業が傷むまで「今の形で存在すべきか」を問わなかったことだという。MRR がゼロから35万ドルへ伸びてすべてが順調に見えたときにこそ、事業の殺し方を考える人を置くべきだった。Robert が次にやると書く形は具体的である。
+
+- 四半期ごとの実プロジェクトにする
+- 担当者に責任を持たせ、CEO に直接報告させ、CEO 自身も加わる
+- 何を売っているか、なぜ顧客が払うのか、今日ゼロから自社に挑むならその提供物をどう無意味にするかを調べる
+
+## この wiki から見た位置づけ
+
+以下は wiki 側の読みで、Robert の主張ではない。
+
+- [[business/ai-vertical-integration]] は AI 企業の垂直統合が受託業界を圧迫すると外から分析する。本ページはその圧力を受けた側の一次記録で、打撃の経路がモデル提供企業の参入でなく「顧客が自分で作れるようになった」ことだった点が補足になる
+- [[business/ai-agency-180-day-plan]] は監査から構築、月額リテイナーへ進む AI エージェンシーの立ち上げ計画を示す。Robert の「定額・定型のサービスは終わった」「摩擦に課金し続けられない」は、その価格前提がどれだけ持つかへの反対側の証言と考えられる
+- [[business/one-person-creative-team]] の Dan Koe は、AI で一人がクリエイティブチームの職務を受注できると説く。Robert が書く「腕のあるマーケターが数百本を自分で作る」は、その同じ変化を奪われる側から見たものにあたる
+
+## 観察ログ（未検証）
+
+- 2026-11-17: MRR 約35万ドル（18か月）・解約率約1.5倍・1月から成長停止はいずれも Robert の自己申告で、第三者の確認はない
+- 2026-11-17: Robert の予測「サービス業の中間は消える」「マーケティングの制作サービスはどれも免れない」。静止画広告エージェントが製品として出るか、動画サービスの価格設計が続くかで答え合わせできる
+
+## 問い
+
+- 自分の仕事のうち、顧客（または雇用主）が「摩擦」に対して払っている部分はどこか。その摩擦はモデルの向上でいつ消えるか
+- 「四半期ごとに自分の事業を殺す」を個人の仕事に当てはめると、どんな点検項目になるか
+- 上位の伴走型と自動化された製品の二方向は両立するか。片方に資源が寄ったとき、どちらが残るか
+
+## 関連
+
+- [[business/ai-vertical-integration]] — AI 企業の垂直統合と受託業界への影響の分析。本ページは打撃を受けた当事者側の記録
+- [[business/ai-agency-180-day-plan]] — AI エージェンシーを立ち上げる側の計画。本ページは定額・定型サービスの価格前提が崩れた側の証言
+- [[business/one-person-creative-team]] — 一人でクリエイティブチームの職務を受注する構想。本ページの「マーケターが自分で数百本作る」と同じ変化の反対側
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

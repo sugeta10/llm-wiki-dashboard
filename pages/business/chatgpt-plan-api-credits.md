@@ -91,3 +91,4 @@ Business のメンバーは ChatGPT の席を持っていても API 組織・プ
 - [[business/claude-plan-api-credits]] — 3週間先行した Anthropic 側の同型施策。付与額・上限・7日・繰越なしまで一致する
 - [[tools/openai-codex]] — クレジットは Codex に使えない（API キー経由も対象外）。サインイン済み Codex の利用上限も増えない
 - [[companies/openai]] — 提供元
+- [[business/google-ai-pro]] — Google のサブスク同梱の対照。API クレジットに加え、動画配信・ストレージ 5TB・Colab 200CU・Google Cloud クレジット $10 まで同じ月額に入れる
