@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>claude-code-session-status-emoji - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>claude-code-session-status-emoji</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="claude-code-session-status-emoji.md">Markdownで表示</a></div>
+  <div class="meta">concepts/claude-code-session-status-emoji · concepts · <span title="2026-12-06">今日</span></div>
+  <article><h1>セッション名の先頭に状態の絵文字を付け直す｜Claude Code を15〜20本並べる運用</h1>
+<p>デジライズ CEO のチャエン（@masahirochaen）が、Claude Code のセッションを15〜20個同時に回せている秘訣として紹介した運用。15分おきに Claude が全セッションの最後のやり取りを読み、セッション名の先頭に付けた絵文字を付け直す。一覧を見るだけで、どのセッションが自分を待っているかが分かるようになる。</p>
+<p>チャエンが挙げる絵文字と状態の対応は次のとおり。</p>
+<table>
+<thead>
+<tr>
+<th>絵文字</th>
+<th>状態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴</td>
+<td>自分の判断が要る</td>
+</tr>
+<tr>
+<td>📤</td>
+<td>下書きができて送るだけ</td>
+</tr>
+<tr>
+<td>👀</td>
+<td>確認中</td>
+</tr>
+<tr>
+<td>⏳</td>
+<td>作業中</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>完了</td>
+</tr>
+</tbody>
+</table>
+<p>投稿は短く、15分おきの実行を何で組んでいるか（スケジュール機能・ループ・別の管理セッションのどれか）、セッション名をどの手段で書き換えているかは書かれていない。添付の動画は本 vault に未収録である。</p>
+<h2>なぜ本数を増やせると考えられるか</h2>
+<p>以下は wiki 側の推論である。セッションを増やしたときに先に足りなくなるのは、各セッションの状態を覚えておく人の記憶だと考えられる。この運用は「最後のやり取りを読んで状態を判定する」作業を Claude に定期実行させ、結果をセッション名という常に目に入る場所へ書き戻すことで、人が各セッションを開いて確かめる回数を減らしている。</p>
+<p>5つの状態のうち人の手を要求するのは 🔴（判断）と 📤（送信）の2つで、残りは放置してよい。<a href="../concepts/littles-law-wip.html">littles-law-wip</a> が勧める「止まっている理由を情報待ち・判断待ち・作業待ちに分ける」を、セッション単位で自動化した形とも読める。</p>
+<h2>問い</h2>
+<ul>
+<li>15分おきの判定を何で組むのが安いか。<a href="../concepts/claude-code-loop-types.html">claude-code-loop-types</a> の Time-based ループで組む場合、全セッションの末尾を読むトークンは1回あたりどれだけか</li>
+<li>最後のやり取りだけから「判断が要る」と「確認中」を誤らずに分けられるか。誤って ✅ が付いたセッションは、人が開かないまま残る</li>
+<li>15〜20本を並べても、🔴 の数が人の処理できる本数を超えれば待ち行列は伸びる。🔴 が同時に何本を超えたら新しいセッションを立てない、という上限を決められるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/claude-code-parallel-oversight.html">claude-code-parallel-oversight</a> — 1つの管理セッションから他セッションの状況を調べる Claude Code デスクトップの機能（AI Edge のガイド）。本ページの定期判定を載せる場所の候補</li>
+<li><a href="../concepts/claude-code-orchestration.html">claude-code-orchestration</a> — 並列運用の全体フレーム。本ページは増やしたセッションの状態を把握する手段を扱う</li>
+<li><a href="../concepts/littles-law-wip.html">littles-law-wip</a> — 仕掛かりを情報待ち・判断待ち・作業待ちに分ける手順。絵文字の5状態はその分類のセッション版</li>
+<li><a href="../concepts/claude-code-loop-types.html">claude-code-loop-types</a> — 時間で起動するループの類型。15分おきの付け直しはこれに当たると考えられる</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/claude-code-loop-types.html">claude-code-loop-types</a></li>
+<li><a href="../concepts/claude-code-orchestration.html">claude-code-orchestration</a></li>
+<li><a href="../concepts/claude-code-parallel-oversight.html">claude-code-parallel-oversight</a></li>
+<li><a href="../concepts/littles-law-wip.html">littles-law-wip</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2111969604360880253" rel="noopener" target="_blank">https://x.com/i/web/status/2111969604360880253</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># セッション名の先頭に状態の絵文字を付け直す｜Claude Code を15〜20本並べる運用
+
+デジライズ CEO のチャエン（@masahirochaen）が、Claude Code のセッションを15〜20個同時に回せている秘訣として紹介した運用。15分おきに Claude が全セッションの最後のやり取りを読み、セッション名の先頭に付けた絵文字を付け直す。一覧を見るだけで、どのセッションが自分を待っているかが分かるようになる。
+
+チャエンが挙げる絵文字と状態の対応は次のとおり。
+
+| 絵文字 | 状態 |
+|---|---|
+| 🔴 | 自分の判断が要る |
+| 📤 | 下書きができて送るだけ |
+| 👀 | 確認中 |
+| ⏳ | 作業中 |
+| ✅ | 完了 |
+
+投稿は短く、15分おきの実行を何で組んでいるか（スケジュール機能・ループ・別の管理セッションのどれか）、セッション名をどの手段で書き換えているかは書かれていない。添付の動画は本 vault に未収録である。
+
+## なぜ本数を増やせると考えられるか
+
+以下は wiki 側の推論である。セッションを増やしたときに先に足りなくなるのは、各セッションの状態を覚えておく人の記憶だと考えられる。この運用は「最後のやり取りを読んで状態を判定する」作業を Claude に定期実行させ、結果をセッション名という常に目に入る場所へ書き戻すことで、人が各セッションを開いて確かめる回数を減らしている。
+
+5つの状態のうち人の手を要求するのは 🔴（判断）と 📤（送信）の2つで、残りは放置してよい。[[concepts/littles-law-wip]] が勧める「止まっている理由を情報待ち・判断待ち・作業待ちに分ける」を、セッション単位で自動化した形とも読める。
+
+## 問い
+
+- 15分おきの判定を何で組むのが安いか。[[concepts/claude-code-loop-types]] の Time-based ループで組む場合、全セッションの末尾を読むトークンは1回あたりどれだけか
+- 最後のやり取りだけから「判断が要る」と「確認中」を誤らずに分けられるか。誤って ✅ が付いたセッションは、人が開かないまま残る
+- 15〜20本を並べても、🔴 の数が人の処理できる本数を超えれば待ち行列は伸びる。🔴 が同時に何本を超えたら新しいセッションを立てない、という上限を決められるか
+
+## 関連
+
+- [[concepts/claude-code-parallel-oversight]] — 1つの管理セッションから他セッションの状況を調べる Claude Code デスクトップの機能（AI Edge のガイド）。本ページの定期判定を載せる場所の候補
+- [[concepts/claude-code-orchestration]] — 並列運用の全体フレーム。本ページは増やしたセッションの状態を把握する手段を扱う
+- [[concepts/littles-law-wip]] — 仕掛かりを情報待ち・判断待ち・作業待ちに分ける手順。絵文字の5状態はその分類のセッション版
+- [[concepts/claude-code-loop-types]] — 時間で起動するループの類型。15分おきの付け直しはこれに当たると考えられる
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

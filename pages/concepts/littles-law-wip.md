@@ -72,3 +72,4 @@ flowchart TD
 - [[concepts/ai-secretary-gateway]] — 依頼を予定・返事待ち・判断待ちに分ける AI 窓口（@dansyu_callenge）。手順2の分類を AI に機械化した例
 - [[concepts/slack-time-at-work]] — 稼働率を80%に抑える設計（Sean Goedecke）。手順4の「受けない側を先に決める」と同じく入る量を制御する
 - [[concepts/ai-native-engineering-org]] — 出荷工程を自動化し切った後のボトルネックは「何を作るか決める工程」（Sashank Gondala）。本ページの判断待ちが組織規模で現れた形
+- [[concepts/claude-code-session-status-emoji]] — 並列に走らせた Claude Code セッションを「自分の判断が要る・送るだけ・確認中・作業中・完了」に15分おきに分類し直す運用（@masahirochaen）。止まっている理由で分ける手順2のセッション版

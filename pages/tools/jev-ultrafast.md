@@ -66,3 +66,4 @@ READMEが公開する数字は次のとおり。動画は Zürich → London の
 - [[tools/laya-mlx]] — Jev 型の選択モデルのオープンウェイト版 Laya をローカル（MLX）とブラウザ（WebGPU）で回す例。planner が候補と説明文を作りモデルは選ぶだけという、本ページと同じ分業を Snake/Chess で示す
 - [[models/jev]] — @CompleteSkepticがRLCDで訓練したと発表した新型フロンティアモデル。本ページの「TypeSafe's Jev」と同一と考えられる（未確認）
 - [[concepts/decision-layer-model]] — 本ページの「観測ごとに選択肢を作り直す」設計を、司令塔エージェントのワーカー選択へ一般化した判断レイヤーの設計論
+- [[concepts/jev-community-builds]] — 本リポジトリを含む Jev の制作物15件を同じ形（集める→絞る→Jev が判断→コードが実行）で並べた @kimuai08 の記事。7.1秒の計測範囲の注意も同じ指摘

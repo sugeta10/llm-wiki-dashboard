@@ -60,3 +60,4 @@
 - [[tools/herdr]] — 「自分が指揮官になる」フレームの指揮官役をメインエージェントに渡し、Claude と Codex の各ペインへ仕事を割り当てて結果を読ませるマルチペイン運用（@Voxyz_ai）。クォータの速い Fable 5.1 を方向づけ・分解・サインオフに限定する配分も同ページ
 - [[concepts/x-ops-subagent-company]] — 役割を subagent 定義で固定し統括1体経由で動かす構成を X 運用に適用した非エンジニア向け実践例（@giver_itora26）
 - [[concepts/claude-code-parallel-oversight]] — 本ページの「指揮官になる」フレームを、ヘルパーの進捗パネル・他セッションを監督する管理セッション・Split Screen というデスクトップ UI の側から並べた AI Edge のガイド
+- [[concepts/claude-code-session-status-emoji]] — 15〜20セッションを並べたときの状態把握を、セッション名の先頭の絵文字（判断が要る・送るだけ・確認中・作業中・完了）に任せる運用（@masahirochaen）

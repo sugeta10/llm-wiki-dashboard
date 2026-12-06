@@ -69,3 +69,4 @@ Thariq の主な読み取りは「高 effort は隠れたエッジケースが�
 - [[concepts/opus-motion-design-studio]] — 動画制作での effort 運用例（小修正 medium・新作 xhigh・ローンチ max）
 - [[tools/claude-projects-threads]] — コーディネーターとスレッドで effort を分けて設定する Claude Projects。既定はスレッド high・コーディネーター low
 - [[concepts/claude-code-long-task-harness]] — 本体 medium・レビュアーだけ high とし、受け入れチェックの通過数で effort を仕事単位に決める運用（@beamnxw）
+- [[design/opus-5-5-slide-generation]] — スライド生成で effort を high と max で比べた1例。max は費用2.1倍・時間2.3倍で完成度の差は小さかったという自己計測（太田賢一）

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jev-community-builds - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>jev-community-builds</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="jev-community-builds.md">Markdownで表示</a></div>
+  <div class="meta">concepts/jev-community-builds · concepts · <span title="2026-12-06">今日</span></div>
+  <article><h1>Jev の制作物15件の解剖｜Jev が決めているのは真ん中の1工程だけ</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: @kimuai08（キム）が、<a href="../models/jev.html">jev</a> の公開から数日で海外の開発者が作った15件（ランチャー・表計算・音声ブラウザ・投稿採点・洗濯通知・ゲーム・ドローンなど）を、「Jev が何を判断し、残りを何がやっているか」と「報告された数字がどの条件のものか」に分けて並べた記事。15件とも「集める→絞る→Jev が判断→コードが確かめて実行」の同じ形をしている。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  Collect[&quot;情報を集める（コード）&quot;] --&gt; Narrow[&quot;選択肢を絞る（コード）&quot;]
+  Narrow --&gt; Jev[&quot;Jev が判断する（選択肢・確率・点数）&quot;]
+  Jev --&gt; Verify[&quot;コードで確かめて実行する&quot;]
+  Jev --&gt;|&quot;確率が低い・引っかかった&quot;| Explain[&quot;説明できるモデルへ回す&quot;]</pre>
+<p>「AI がゲームをプレイしている」「AI が全ファイルを読んでいる」といった紹介は、@kimuai08 によればだいたい不正確である。情報を集めるのも、候補を絞るのも、実行するのも通常のプログラムで、Jev が担うのはその間の判断1個だけだからだ。@kimuai08 は TypeSafe AI 自身の表現として「賢い if 文」を引き、手書きの分岐で書いていた判断をモデルに置き換えるものだと説明する。あわせて、型が守られることと判断が正しいことは別だと念を押している。Jev は必ず選択肢の中から選ぶので形式は崩れないが、選択肢の中で誤ったものを選ぶことも、確率を高く出しすぎることもある。</p>
+<p>記事内の数値は、特記がない限り開発者本人または提供元の報告で、@kimuai08 は自分で再実行して検証したものではないと断っている。</p>
+<h2>15件の分担と、数字の但し書き</h2>
+<p>下の表は @kimuai08 の記事からの転記である。「Jev が判断すること」以外の工程（検索・計算・操作の実行）は、どの事例でも通常のコードが担う。</p>
+<table>
+<thead>
+<tr>
+<th>制作物（作者）</th>
+<th>Jev が判断すること</th>
+<th>報告された数値</th>
+<th>記事が添える但し書き</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jev Launcher（Nader Dabit）</td>
+<td>Swift 側が用意した最大15個の候補について、どれが対象か・操作の種類は何か・Enter で実行してよいほど明確か</td>
+<td>58回のリクエストで往復の中央値115ミリ秒、合計0.0034ドル</td>
+<td>AI が全ファイルを読んでいるわけではない。API が落ちたら通常の曖昧検索に戻る</td>
+</tr>
+<tr>
+<td>Judge Sheets（Nader Dabit）</td>
+<td>列名とサンプル3行から分類の形式を選び、各行を評価する（12並列）</td>
+<td>300行の緊急度判定が3.5〜5.2秒</td>
+<td>Google Sheets 風の独自アプリで、Google Sheets の新機能ではない。「従来20分」は1セル4秒という仮定からの計算</td>
+</tr>
+<tr>
+<td>jev-voice-browser（Moritz Kremb）</td>
+<td>途中の文字起こしと画面の要素一覧から、対象・意図・指示が完了しているか・危険な操作か</td>
+<td>本人の環境で27テスト中27成功、Jev の平均は約330ミリ秒</td>
+<td>音声認識は Web Speech API、操作は Playwright が担い、Jev は音を聞いていない。あらゆるサイトでの成功率ではない</td>
+</tr>
+<tr>
+<td>jev-ultrafast（Browser Use の Gregor Zunic）</td>
+<td>DOM から整理した候補の中から操作と対象。自由な文章の入力だけ別の文章生成モデルが担当</td>
+<td>チューリッヒからロンドンのフライト検索で結果まで7.1秒</td>
+<td>計測は最初の画面観察が終わった後から始まる。航空券を買い終わるまでの時間ではない</td>
+</tr>
+<tr>
+<td>SuperX の採点機能（Rob Hallam）</td>
+<td>投稿文を複数の基準で採点する。弱いところを1つずつ書き直して再採点</td>
+<td>9,481投稿と207発信者のデータで調整、61問を約1秒で処理</td>
+<td>予測スコアと実際に伸びるかは別</td>
+</tr>
+<tr>
+<td>fast-jev-compaction（tamara）</td>
+<td>ツールの呼び出しと結果を組にして、残す・結果だけ短くする・両方を外すの3つに振り分ける</td>
+<td>記載なし（既定は最初と直近6メッセージを保護、残す確率の閾値0.5）</td>
+<td>公開リポジトリのデモ動画は API を呼ばない説明用のアニメーションだと作者が明記。必要な情報を誤って外す可能性は残る</td>
+</tr>
+<tr>
+<td>HA-Jev（AboveColin）</td>
+<td>洗濯機の消費電力とドアの状態から「洗濯が終わっているのに中に残っているか」</td>
+<td>記載なし（設定例は確率0.7を閾値に10分続いたら通知）</td>
+<td>実際の家庭での誤通知率や運用期間は確認できていない</td>
+</tr>
+<tr>
+<td>typesafe-mario（Faadil Shaik）</td>
+<td>位置・速度・敵・地形から、許可された7種類の操作のどれを入力するか、ジャンプが有効か、危険度</td>
+<td>記載なし</td>
+<td>RAM から取り出した状態を JSON にして渡しており、画面は見ていない。クリア率の統計は非公開</td>
+</tr>
+<tr>
+<td>JevPlaysPokemon（anxkhn）</td>
+<td>HP・タイプ・技・状態から、使える技と交代先</td>
+<td>シミュレーターの固定条件で5勝</td>
+<td>AI を使わない基準方式も同じ条件で5勝しており、毎試合全回復の条件。エミュレーター側のレベル40の実験は勝ち負け両方があり、殿堂入りは主張されていない</td>
+</tr>
+<tr>
+<td>tsai-sc（phyous）</td>
+<td>構造化されたゲーム状態から、資源採集・部隊生産・攻撃・探索</td>
+<td>421回の判断、17分37.88秒での成功実行</td>
+<td>推論と状態取得の間はゲームを一時停止している。1回の成功から勝率は出せない</td>
+</tr>
+<tr>
+<td>HEIST//ONE（Abdel Stark）</td>
+<td>警備員6人それぞれの脅威度・疑わしさ・次の行動・注目対象</td>
+<td>1回の脱出成功、12リクエスト、288判断、中央値259.9ミリ秒</td>
+<td>記載なし</td>
+</tr>
+<tr>
+<td>jev-drone（RomanSlack）</td>
+<td>左右に避ける・上を越える・止まる・目標を探し直すという方針（毎秒約2.5回）</td>
+<td>記載なし（飛行制御は毎秒500回、危険時の制御は毎秒50回）</td>
+<td>シミュレーション上の話で実機の実績ではない。以前の環境で3条件を比べたときは Jev の優位性がなかったと作者が書いている</td>
+</tr>
+<tr>
+<td>ルービックキューブの実験（Paolo Rosson）</td>
+<td>コードで定義した工程のうち、今どのケースか</td>
+<td>94手で完成、モデル処理の合計約4秒、各判断約250ミリ秒</td>
+<td>公開コードや独立した追試は確認できていない</td>
+</tr>
+<tr>
+<td>jev-trader（Jarrod Watts）</td>
+<td>市場の状態からの売買判断と指値注文の更新</td>
+<td>記載なし</td>
+<td>公開されている既定の設定は模擬のモデルで、秘密鍵がなければ約定も模擬。公開画面の利益や100ミリ秒のループを Jev の運用成績として引用してはいけない</td>
+</tr>
+<tr>
+<td>Doom の公式デモ（TypeSafe AI）</td>
+<td>構造化したゲーム状態から移動や攻撃</td>
+<td>毎秒約10回の呼び出し、1時間あたり約7ドル</td>
+<td>利用者の制作物でなく提供元のデモ。公式も従来の専用ボットより強いとは主張していない</td>
+</tr>
+</tbody>
+</table>
+<p>@kimuai08 が個別に評価している点は3つある。SuperX については、案は最大6つ・2回続けてスコアが上がらなければ止める・警告が出ても止める・自動投稿はしないという停止条件のほうが本体で、文章を書くモデルの外側に採点と停止を置く構造が学べると述べる。HEIST//ONE については、プレイヤーの代行でなくゲーム世界の登場人物を動かす側へ用途が広がっており、判断の確率と根拠として渡した情報を画面で確認できる点を挙げる。HA-Jev については、「家についての問い」を通常の自動化が扱えるセンサー値に変換し、日次のトークン予算を超えたら評価を止められる作りを評価している。</p>
+<h2>外れたら、プロンプトより先に渡している情報を見る</h2>
+<p>@kimuai08 が15件の中で最も価値があるとするのは jev-drone の失敗である。作者は当初、障害物の高さを入力していなかったため、Jev は「上を越える」を選べなかった。モデルの問題でなく、渡す情報の設計の問題だった。</p>
+<p>@kimuai08 自身も別の機会に同じ失敗をしたと書いている。分類がうまくいかず、表現を変え、例を足し、指示を強くしてプロンプトを何度も書き直したが、原因は判断に必要な情報をそもそも渡していなかったことだった。@kimuai08 の結論は「プロンプトを直す前に、渡している情報を見る」である。</p>
+<h2>提供元の数字と、理由を返さないという制約</h2>
+<p>TypeSafe AI は「最大193.6倍速く、444.6倍安い」「1件あたり0.0004ドル」という比較を出している。@kimuai08 によれば、TypeSafe AI 自身が次の但し書きを付けている。評価を作ったのは自社のモデル担当チームから出た人であること、正解の基準を他社の大型モデルの平均から作っていること、比較対象の言語モデルを自社の仕組みで構造化出力に縛ったうえで測っており、その縛り方は確率なしで答えさせるより遅くて高いこと、価格に補助が入っていないことを証明できないこと、の4点である。</p>
+<p>実務で問題になる制約として @kimuai08 が挙げるのは、Jev が理由を返さず確率だけを返す点だ。なぜその判断になったかの説明が要る審査や監査の業務には、確率の数字だけでは通らない。現実的な使い方として @kimuai08 は、量の多い振り分けを Jev に任せ、確率が低いものと引っかかったものだけを説明できるモデルに回す、という2回に分けた使い方を勧める。</p>
+<h2>どこに使えるか</h2>
+<p>@kimuai08 が本命とするのは「条件分岐で書きたいが書けない判断」で、問い合わせの緊急度、資料を人間が見るべきか、指示が実行してよいほど明確か、どの担当の案件か、を例に挙げる。これまではキーワードで判定するか大きいモデルに文章で聞くかの二択で、前者は精度が出ず後者は遅くて高かった。その間が埋まったというのが @kimuai08 の理解である。持ち帰る行動は1つで、いま AI にやらせている仕事から「答えが選択肢で済むもの」（分類・振り分け・点数付け・実行可否の判定）を1つ探すこと。説明・企画・文章作成はこれまで通りでよく、全部を置き換える話ではないとも書いている。</p>
+<h2>既存の事例まとめとの関係</h2>
+<p><a href="../concepts/decision-layer-model.html">decision-layer-model</a> には @29meat_ai が集めた30事例が用途の系統別に載っており、フライト検索・音声ブラウザ・表計算の「Urgency」列・61問の投稿採点・マリオ・Doom・取引ボットは本ページの15件と同じ制作物を指していると考えられる。あちらが「どんな用途があるか」の広がりを見せるのに対し、本ページは1件ごとに Jev の担当範囲と数字の条件を書き分けている点が違う。</p>
+<p><a href="../concepts/jev-claude-code-integration.html">jev-claude-code-integration</a> で中身と作者が未収集だった fast-jev-compaction は、@kimuai08 の記事で作者が tamara、方式が「要約文を作らず、ツール呼び出しと結果の組を残す・短くする・外すに振り分ける」と分かった。ただし、判断レイヤーのページで「instant compaction」と紹介されたものと同一かは、この記事からは確かめられない。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-09-19: 「1件あたり0.0004ドル」「最大193.6倍速く444.6倍安い」は提供元の比較で、@kimuai08 経由の転記。比較対象を構造化出力に縛った条件での値</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この wiki の ingest で「答えが選択肢で済む判断」はカテゴリ判定と粒度判定の2つ。外れた事例を LESSONS.md から拾うと、原因は判定基準の書き方と、渡していた情報（既存ページの有無など）のどちらが多いか</li>
+<li>理由を返さない判断を採用するなら、確率の低いものだけ説明できるモデルへ回す閾値をどう決めるか。<a href="../concepts/loop-decision-cost.html">loop-decision-cost</a> のシャドー評価の手順がそのまま使えるか</li>
+<li>JevPlaysPokemon の「基準方式も同じ5勝」のように、AI 抜きの基準と並べると差が消える事例は他にどれだけあるか。15件のうち基準との比較があるのはこの1件と jev-drone だけ</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../models/jev.html">jev</a> — 15件が使う判断モデル本体。仕様・評価値・公式が認める苦手の一覧</li>
+<li><a href="../concepts/decision-layer-model.html">decision-layer-model</a> — 「LLM が作り、Jev が決め、コードが実行する」の設計論と @29meat_ai の30事例。本ページはその事例を1件ずつ分担と但し書きに分解した版</li>
+<li><a href="../tools/jev-ultrafast.html">jev-ultrafast</a> — 表の4件目。README の計測条件（最初の観測後から計時・1タスク3回）を一次資料から転記したページ</li>
+<li><a href="../concepts/jev-claude-code-integration.html">jev-claude-code-integration</a> — fast-jev-compaction を含む Claude Code 周辺の実装一覧。本ページで作者と方式が補えた</li>
+<li><a href="../concepts/loop-decision-cost.html">loop-decision-cost</a> — コードの厳密比較→Jev の意味判断→境界つきの生成モデル実行の順に載せる手順。本ページの「Jev で振り分け、残りを説明できるモデルへ回す」と同じ並べ方</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/decision-layer-model.html">decision-layer-model</a></li>
+<li><a href="../concepts/jev-claude-code-integration.html">jev-claude-code-integration</a></li>
+<li><a href="../concepts/loop-decision-cost.html">loop-decision-cost</a></li>
+<li><a href="../models/jev.html">jev</a></li>
+<li><a href="../tools/jev-ultrafast.html">jev-ultrafast</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2101132099826733560" rel="noopener" target="_blank">https://x.com/i/web/status/2101132099826733560</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Jev の制作物15件の解剖｜Jev が決めているのは真ん中の1工程だけ
+
+&gt; **TL;DR**: @kimuai08（キム）が、[[models/jev]] の公開から数日で海外の開発者が作った15件（ランチャー・表計算・音声ブラウザ・投稿採点・洗濯通知・ゲーム・ドローンなど）を、「Jev が何を判断し、残りを何がやっているか」と「報告された数字がどの条件のものか」に分けて並べた記事。15件とも「集める→絞る→Jev が判断→コードが確かめて実行」の同じ形をしている。
+
+```mermaid
+flowchart LR
+  Collect[&quot;情報を集める（コード）&quot;] --&gt; Narrow[&quot;選択肢を絞る（コード）&quot;]
+  Narrow --&gt; Jev[&quot;Jev が判断する（選択肢・確率・点数）&quot;]
+  Jev --&gt; Verify[&quot;コードで確かめて実行する&quot;]
+  Jev --&gt;|&quot;確率が低い・引っかかった&quot;| Explain[&quot;説明できるモデルへ回す&quot;]
+```
+
+「AI がゲームをプレイしている」「AI が全ファイルを読んでいる」といった紹介は、@kimuai08 によればだいたい不正確である。情報を集めるのも、候補を絞るのも、実行するのも通常のプログラムで、Jev が担うのはその間の判断1個だけだからだ。@kimuai08 は TypeSafe AI 自身の表現として「賢い if 文」を引き、手書きの分岐で書いていた判断をモデルに置き換えるものだと説明する。あわせて、型が守られることと判断が正しいことは別だと念を押している。Jev は必ず選択肢の中から選ぶので形式は崩れないが、選択肢の中で誤ったものを選ぶことも、確率を高く出しすぎることもある。
+
+記事内の数値は、特記がない限り開発者本人または提供元の報告で、@kimuai08 は自分で再実行して検証したものではないと断っている。
+
+## 15件の分担と、数字の但し書き
+
+下の表は @kimuai08 の記事からの転記である。「Jev が判断すること」以外の工程（検索・計算・操作の実行）は、どの事例でも通常のコードが担う。
+
+| 制作物（作者） | Jev が判断すること | 報告された数値 | 記事が添える但し書き |
+|---|---|---|---|
+| Jev Launcher（Nader Dabit） | Swift 側が用意した最大15個の候補について、どれが対象か・操作の種類は何か・Enter で実行してよいほど明確か | 58回のリクエストで往復の中央値115ミリ秒、合計0.0034ドル | AI が全ファイルを読んでいるわけではない。API が落ちたら通常の曖昧検索に戻る |
+| Judge Sheets（Nader Dabit） | 列名とサンプル3行から分類の形式を選び、各行を評価する（12並列） | 300行の緊急度判定が3.5〜5.2秒 | Google Sheets 風の独自アプリで、Google Sheets の新機能ではない。「従来20分」は1セル4秒という仮定からの計算 |
+| jev-voice-browser（Moritz Kremb） | 途中の文字起こしと画面の要素一覧から、対象・意図・指示が完了しているか・危険な操作か | 本人の環境で27テスト中27成功、Jev の平均は約330ミリ秒 | 音声認識は Web Speech API、操作は Playwright が担い、Jev は音を聞いていない。あらゆるサイトでの成功率ではない |
+| jev-ultrafast（Browser Use の Gregor Zunic） | DOM から整理した候補の中から操作と対象。自由な文章の入力だけ別の文章生成モデルが担当 | チューリッヒからロンドンのフライト検索で結果まで7.1秒 | 計測は最初の画面観察が終わった後から始まる。航空券を買い終わるまでの時間ではない |
+| SuperX の採点機能（Rob Hallam） | 投稿文を複数の基準で採点する。弱いところを1つずつ書き直して再採点 | 9,481投稿と207発信者のデータで調整、61問を約1秒で処理 | 予測スコアと実際に伸びるかは別 |
+| fast-jev-compaction（tamara） | ツールの呼び出しと結果を組にして、残す・結果だけ短くする・両方を外すの3つに振り分ける | 記載なし（既定は最初と直近6メッセージを保護、残す確率の閾値0.5） | 公開リポジトリのデモ動画は API を呼ばない説明用のアニメーションだと作者が明記。必要な情報を誤って外す可能性は残る |
+| HA-Jev（AboveColin） | 洗濯機の消費電力とドアの状態から「洗濯が終わっているのに中に残っているか」 | 記載なし（設定例は確率0.7を閾値に10分続いたら通知） | 実際の家庭での誤通知率や運用期間は確認できていない |
+| typesafe-mario（Faadil Shaik） | 位置・速度・敵・地形から、許可された7種類の操作のどれを入力するか、ジャンプが有効か、危険度 | 記載なし | RAM から取り出した状態を JSON にして渡しており、画面は見ていない。クリア率の統計は非公開 |
+| JevPlaysPokemon（anxkhn） | HP・タイプ・技・状態から、使える技と交代先 | シミュレーターの固定条件で5勝 | AI を使わない基準方式も同じ条件で5勝しており、毎試合全回復の条件。エミュレーター側のレベル40の実験は勝ち負け両方があり、殿堂入りは主張されていない |
+| tsai-sc（phyous） | 構造化されたゲーム状態から、資源採集・部隊生産・攻撃・探索 | 421回の判断、17分37.88秒での成功実行 | 推論と状態取得の間はゲームを一時停止している。1回の成功から勝率は出せない |
+| HEIST//ONE（Abdel Stark） | 警備員6人それぞれの脅威度・疑わしさ・次の行動・注目対象 | 1回の脱出成功、12リクエスト、288判断、中央値259.9ミリ秒 | 記載なし |
+| jev-drone（RomanSlack） | 左右に避ける・上を越える・止まる・目標を探し直すという方針（毎秒約2.5回） | 記載なし（飛行制御は毎秒500回、危険時の制御は毎秒50回） | シミュレーション上の話で実機の実績ではない。以前の環境で3条件を比べたときは Jev の優位性がなかったと作者が書いている |
+| ルービックキューブの実験（Paolo Rosson） | コードで定義した工程のうち、今どのケースか | 94手で完成、モデル処理の合計約4秒、各判断約250ミリ秒 | 公開コードや独立した追試は確認できていない |
+| jev-trader（Jarrod Watts） | 市場の状態からの売買判断と指値注文の更新 | 記載なし | 公開されている既定の設定は模擬のモデルで、秘密鍵がなければ約定も模擬。公開画面の利益や100ミリ秒のループを Jev の運用成績として引用してはいけない |
+| Doom の公式デモ（TypeSafe AI） | 構造化したゲーム状態から移動や攻撃 | 毎秒約10回の呼び出し、1時間あたり約7ドル | 利用者の制作物でなく提供元のデモ。公式も従来の専用ボットより強いとは主張していない |
+
+@kimuai08 が個別に評価している点は3つある。SuperX については、案は最大6つ・2回続けてスコアが上がらなければ止める・警告が出ても止める・自動投稿はしないという停止条件のほうが本体で、文章を書くモデルの外側に採点と停止を置く構造が学べると述べる。HEIST//ONE については、プレイヤーの代行でなくゲーム世界の登場人物を動かす側へ用途が広がっており、判断の確率と根拠として渡した情報を画面で確認できる点を挙げる。HA-Jev については、「家についての問い」を通常の自動化が扱えるセンサー値に変換し、日次のトークン予算を超えたら評価を止められる作りを評価している。
+
+## 外れたら、プロンプトより先に渡している情報を見る
+
+@kimuai08 が15件の中で最も価値があるとするのは jev-drone の失敗である。作者は当初、障害物の高さを入力していなかったため、Jev は「上を越える」を選べなかった。モデルの問題でなく、渡す情報の設計の問題だった。
+
+@kimuai08 自身も別の機会に同じ失敗をしたと書いている。分類がうまくいかず、表現を変え、例を足し、指示を強くしてプロンプトを何度も書き直したが、原因は判断に必要な情報をそもそも渡していなかったことだった。@kimuai08 の結論は「プロンプトを直す前に、渡している情報を見る」である。
+
+## 提供元の数字と、理由を返さないという制約
+
+TypeSafe AI は「最大193.6倍速く、444.6倍安い」「1件あたり0.0004ドル」という比較を出している。@kimuai08 によれば、TypeSafe AI 自身が次の但し書きを付けている。評価を作ったのは自社のモデル担当チームから出た人であること、正解の基準を他社の大型モデルの平均から作っていること、比較対象の言語モデルを自社の仕組みで構造化出力に縛ったうえで測っており、その縛り方は確率なしで答えさせるより遅くて高いこと、価格に補助が入っていないことを証明できないこと、の4点である。
+
+実務で問題になる制約として @kimuai08 が挙げるのは、Jev が理由を返さず確率だけを返す点だ。なぜその判断になったかの説明が要る審査や監査の業務には、確率の数字だけでは通らない。現実的な使い方として @kimuai08 は、量の多い振り分けを Jev に任せ、確率が低いものと引っかかったものだけを説明できるモデルに回す、という2回に分けた使い方を勧める。
+
+## どこに使えるか
+
+@kimuai08 が本命とするのは「条件分岐で書きたいが書けない判断」で、問い合わせの緊急度、資料を人間が見るべきか、指示が実行してよいほど明確か、どの担当の案件か、を例に挙げる。これまではキーワードで判定するか大きいモデルに文章で聞くかの二択で、前者は精度が出ず後者は遅くて高かった。その間が埋まったというのが @kimuai08 の理解である。持ち帰る行動は1つで、いま AI にやらせている仕事から「答えが選択肢で済むもの」（分類・振り分け・点数付け・実行可否の判定）を1つ探すこと。説明・企画・文章作成はこれまで通りでよく、全部を置き換える話ではないとも書いている。
+
+## 既存の事例まとめとの関係
+
+[[concepts/decision-layer-model]] には @29meat_ai が集めた30事例が用途の系統別に載っており、フライト検索・音声ブラウザ・表計算の「Urgency」列・61問の投稿採点・マリオ・Doom・取引ボットは本ページの15件と同じ制作物を指していると考えられる。あちらが「どんな用途があるか」の広がりを見せるのに対し、本ページは1件ごとに Jev の担当範囲と数字の条件を書き分けている点が違う。
+
+[[concepts/jev-claude-code-integration]] で中身と作者が未収集だった fast-jev-compaction は、@kimuai08 の記事で作者が tamara、方式が「要約文を作らず、ツール呼び出しと結果の組を残す・短くする・外すに振り分ける」と分かった。ただし、判断レイヤーのページで「instant compaction」と紹介されたものと同一かは、この記事からは確かめられない。
+
+## 観察ログ（未検証）
+
+- 2026-09-19: 「1件あたり0.0004ドル」「最大193.6倍速く444.6倍安い」は提供元の比較で、@kimuai08 経由の転記。比較対象を構造化出力に縛った条件での値
+
+## 問い
+
+- この wiki の ingest で「答えが選択肢で済む判断」はカテゴリ判定と粒度判定の2つ。外れた事例を LESSONS.md から拾うと、原因は判定基準の書き方と、渡していた情報（既存ページの有無など）のどちらが多いか
+- 理由を返さない判断を採用するなら、確率の低いものだけ説明できるモデルへ回す閾値をどう決めるか。[[concepts/loop-decision-cost]] のシャドー評価の手順がそのまま使えるか
+- JevPlaysPokemon の「基準方式も同じ5勝」のように、AI 抜きの基準と並べると差が消える事例は他にどれだけあるか。15件のうち基準との比較があるのはこの1件と jev-drone だけ
+
+## 関連
+
+- [[models/jev]] — 15件が使う判断モデル本体。仕様・評価値・公式が認める苦手の一覧
+- [[concepts/decision-layer-model]] — 「LLM が作り、Jev が決め、コードが実行する」の設計論と @29meat_ai の30事例。本ページはその事例を1件ずつ分担と但し書きに分解した版
+- [[tools/jev-ultrafast]] — 表の4件目。README の計測条件（最初の観測後から計時・1タスク3回）を一次資料から転記したページ
+- [[concepts/jev-claude-code-integration]] — fast-jev-compaction を含む Claude Code 周辺の実装一覧。本ページで作者と方式が補えた
+- [[concepts/loop-decision-cost]] — コードの厳密比較→Jev の意味判断→境界つきの生成モデル実行の順に載せる手順。本ページの「Jev で振り分け、残りを説明できるモデルへ回す」と同じ並べ方
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

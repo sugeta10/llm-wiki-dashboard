@@ -100,3 +100,4 @@ flowchart LR
 - [[concepts/jev-codex-integration]] — 判断レイヤーを Codex に入れる実務層。自動処理率と正解率をセットで測る評価設計と、日本語での検証の仕方（@MakeAI_CEO）
 - [[models/diffusiongemma-jev]] — Google Gemma 公式が紹介した Jev API 互換モデル。Cloud Run に自前で立てられる、判断レイヤーの呼び先の差し替え候補
 - [[concepts/loop-decision-cost]] — 「LLM が作り、Jev が決め、コードが実行する」を自動化ループの起動・継続・停止の 3 点に当てた実装手順。シャドーモード評価・1 判断 1 レコード・決定予算の試算まで（@beamnxw）
+- [[concepts/jev-community-builds]] — 30事例と重なる制作物15件を、1件ごとに「Jev が判断すること・報告された数値・その数値の条件」に分けた表。外れたらプロンプトより先に渡している情報を見る、という jev-drone の教訓も載せる（@kimuai08）

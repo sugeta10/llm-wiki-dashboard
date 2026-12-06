@@ -123,3 +123,4 @@ mizchi は開発フロー向けの2つのツールを公開している。**jev-
 - [[concepts/jev-codex-integration]] — 同じ公式スキルを Codex に入れる手順・応用案7つ・精度を上げる6つの設計（@MakeAI_CEO）
 - [[models/diffusiongemma-jev]] — Google Gemma 公式が紹介した Jev API 互換のモデル。Cloud Run に1コマンドでエンドポイントを立てられ、1ステップ約35〜60ms
 - [[tools/grill-me]] — 要件を一問一答で問い詰めるスキル。watany はこれを拡張し、回答の一次評価を Jev に任せる grill-jev を作った（unsoluble_sugar の紹介）
+- [[concepts/jev-community-builds]] — 公開後数日の制作物15件の分担と数字の但し書き、提供元の比較値に TypeSafe AI 自身が付けた4つの但し書き、理由を返さない制約への対処（@kimuai08）

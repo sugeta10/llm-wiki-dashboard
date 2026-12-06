@@ -58,3 +58,4 @@ Claude Code は Mods に対応し、公式の設定を待たずにアプリの�
 - [[tools/claude-code-remote-control]] — VII の Dispatch と同じ「スマホから自分の Claude Code を動かす」運用の既存ページ
 - [[tools/claude-code-plugins]] — VII で「先にライブラリを見よ」と言われる公式プラグイン群
 - [[concepts/workflow-cloning]] — AI Edge の運営者 Miles Deutscher 本人のアカウントから取り込んだ別ページ
+- [[concepts/claude-code-session-status-emoji]] — 15分おきに全セッションの最後のやり取りを読ませ、セッション名の先頭に状態の絵文字を付け直す運用（@masahirochaen）。管理セッションに載せる定期作業の具体例

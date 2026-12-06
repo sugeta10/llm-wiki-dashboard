@@ -80,3 +80,4 @@ Claude Code のスキルフォルダに clone し、`pipeline/` で `npm run set
 - [[design/minorun-marp-skill]] — 規約＋機械チェックという同じ構図を Marp の登壇スライドに適用した例（minorun365製）。検査対象が規約違反でなく、書き出したPDF・SVGの余白や文字サイズという実測値になっている
 - [[concepts/ai-review-bottleneck]] — 人間の「読んで直す工程」をボトルネックと見て流入を絞る発想。carnot-tech 版が加えた別エージェントのフレッシュアイ・レビューはその手前で指摘を拾う工程
 - [[concepts/writing-norms-adoption]] — AIっぽさの型と日本語ライティング規範（@tetumemo）。同梱の AI臭ワードリストと比較できる
+- [[design/opus-5-5-slide-generation]] — 型を捨て、原稿・色・出力先で反映できる指定の一覧だけを渡して全レイアウトを Opus 5.5 に任せる方式（太田賢一）。レイアウトを AI に描かせない本スキルと対になる
