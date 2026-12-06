@@ -50,3 +50,4 @@ Anthropic Academy の講座数「13本」と修了証の無料提供は SONIA �
 - [[concepts/skill-building-best-practices]] — フェーズ3の Skills の作り方（Anthropic 社内知見）
 - [[tools/claude-code-mcp-stack]] — 公式 MCP サーバー8本の構成論。「増やすほど賢くならない」の注意
 - [[companies/anthropic]] — 公式講座・ドキュメントの提供元
+- [[tools/claude-fde-path]] — 同じ公式講座（Claude Code 101・Claude Code in Action）を、顧客のリポジトリで使う FDE 向けに並べたパートナー向け学習パス

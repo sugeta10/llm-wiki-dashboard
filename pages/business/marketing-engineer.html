@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>marketing-engineer - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#d29922"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>marketing-engineer</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="marketing-engineer.md">Markdownで表示</a></div>
+  <div class="meta">business/marketing-engineer · business · <span title="2026-12-07">今日</span></div>
+  <article><h1>マーケティングエンジニア</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: マーケティングの判断力と、ビルダーとしての技術力を併せ持ち、マーケティング業務を AI エージェント・自動化・データで動くシステムに変える人。NoimosAI 創業者の Kosuke（@kosuke_agos）が 2026 年に登場した新しい役割として解説し、同じ仕組みはやがてプロダクトに組み込まれると主張する。</p>
+</blockquote>
+<p>AI エージェントは調査・分析・制作・実行の多くを担えるようになったが、導入しただけでマーケティングが自動で回るわけではない、というのが Kosuke の出発点である。どの業務をエージェントに任せ、どのデータを使い、どこに人間の承認を残し、何を成果として評価するかを決める人が要る。Kosuke はその判断に責任を持ち、AI ツールを実際に動くマーケティングシステムへ変える人をマーケティングエンジニアと呼ぶ。</p>
+<p>Kosuke によれば役割は 2 つある。1 つは、既存のマーケティング業務をエージェントで速くし、人間が判断・創造性・センスの要る仕事に集中できるようにすること。もう 1 つは、人間だけでは実現できなかった新しいマーケティングの仕組みを作ることである。</p>
+<p>この職種は <a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a> の派生として紹介されている。Kosuke は、起業家の Greg Isenberg がマーケティングエンジニアを「新しいタイプの FDE」と表現したと書き、FDE が企業の現場で AI を使って業務の仕組みを作るのに対し、マーケティングエンジニアは同じ進め方を企業のグロース領域で行うと整理する。</p>
+<h2>なぜこの役割が要るのか</h2>
+<p>Kosuke は、価値のあるマーケター像がテクノロジーの変化とともに移ってきたと述べる。以下は記事の整理の転記である。</p>
+<table>
+<thead>
+<tr>
+<th>時代</th>
+<th>価値のあるマーケター</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>マスメディア</td>
+<td>人を動かすストーリーを作れるマーケター</td>
+</tr>
+<tr>
+<td>インターネット</td>
+<td>SEO や広告などのデジタルチャネルを使いこなすマーケター</td>
+</tr>
+<tr>
+<td>プロダクト</td>
+<td>データやファネルから成長ループを作るグロースマーケター</td>
+</tr>
+<tr>
+<td>AI エージェント</td>
+<td>マーケティングエンジニア</td>
+</tr>
+</tbody>
+</table>
+<p>現在の企業は SEO・SNS・動画・広告・メール・CRM・AI 検索と、増え続けるチャネルを運用しなければならず、人間だけで毎日調査・制作・分析・改善するのは現実的でない、と Kosuke は書く。</p>
+<h2>作るもの：4 種のエージェント</h2>
+<p>Kosuke が代表例として挙げるエージェントは次の 4 つである。</p>
+<table>
+<thead>
+<tr>
+<th>エージェント</th>
+<th>見るもの</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>競合分析</td>
+<td>競合の Web サイト・料金ページ・新機能・広告・SNS 投稿・顧客レビュー</td>
+<td>ポジショニングの変更や新機能の公開を分析し、コンテンツ企画・比較ページ・営業資料・ポジショニングに反映する</td>
+</tr>
+<tr>
+<td>SEO・AI 検索の改善</td>
+<td>Google Search Console と GA4（順位・クリック数・CV が落ちたページ）、Semrush や Ahrefs のデータ、競合記事、AI 検索結果</td>
+<td>新しい記事と既存コンテンツの改善案を作る</td>
+</tr>
+<tr>
+<td>コンテンツとクリエイティブ</td>
+<td>顧客の声・競合の投稿・検索需要・過去に伸びたコンテンツ</td>
+<td>SNS 投稿・記事・動画・広告を作り、公開後にクリック率や CV を確認して、成果が出たテーマと訴求を次に反映する</td>
+</tr>
+<tr>
+<td>CRM・アウトリーチ</td>
+<td>CRM の情報と、Web サイト訪問・採用情報・資金調達・事業拡大などのシグナル</td>
+<td>購買タイミングにある企業を見つけ、Apollo などから担当者情報を取り、状況に合った営業メッセージを作る。送信は人間の確認後</td>
+</tr>
+</tbody>
+</table>
+<p>Kosuke は、これらが単独の作業の自動化にとどまらず、市場のシグナルを施策につなげ、成果を計測し、その結果を次の判断に反映するシステムだと強調する。</p>
+<h2>求められる 4 つのスキル</h2>
+<p>Kosuke が特に重要とするのは次の 4 つである。</p>
+<ol>
+<li><strong>顧客とマーケティングを理解する力</strong>: AI はコンテンツを作れるが、誰に何を伝えるべきかを自動で正しく決めはしない。制作量が増えるほど、顧客理解とマーケティングの基礎が重要になると Kosuke は述べる</li>
+<li><strong>業務をシステムとして設計する力</strong>: 業務をデータ・実行条件・出力・承認・評価に分解する。「SEO 記事を作る」だけでは足りず、どのデータを確認し、何を基準に改善対象を選び、どこまで AI に任せ、どの時点で人間が確認するかまで決める</li>
+<li><strong>データから成果を判断する力</strong>: 投稿数や記事数でなく、検索順位・適切な顧客からの返信・登録や商談・売上への貢献を見て、エージェントのルールと仕事の進め方を改める</li>
+<li><strong>AI とツールを扱う技術力</strong>: AI モデル・API・自動化ツール・CRM・CMS・解析ツールをつないで 1 つの業務として動かす知識。Kosuke は、すべてをゼロから開発できる必要はなく、各ツールが何を行い、どのデータを使い、どこにリスクがあるかを理解することが重要だとする</li>
+</ol>
+<p>最終的な公開や重要な判断には人間の承認を残す、と Kosuke は添える。AI が実行できる仕事が増えても、ブランド・事実確認・公開判断を担う人間の価値はなくならないという立場である。</p>
+<h2>プロダクト化の主張と著者の利害</h2>
+<p>記事の後半で Kosuke は、こうした専門知識の多くがプロダクトに組み込まれ、システム全体を自分で組めない人にも同じ能力が広がると予測する。現状は複数の AI モデル・自動化ツール・データソース・解析ツール・投稿ツールを自分たちで組み合わせる必要があるが、データ接続、ユーザーや事業の文脈の理解、ワークフロー設計、定期実行、承認、成果分析は次第にプロダクトが担うようになる、という見立てである。</p>
+<p>この見立ては著者の事業と直結している。Kosuke は X の自己紹介で NoimosAI のファウンダーを名乗っており、記事でも「僕たちが NoimosAI を作っているのも、その世界が来ると考えているから」と書く。記事によれば NoimosAI は、ユーザーの Web サイト・既存コンテンツ・接続した SNS アカウント・過去の成果データ・Semrush・Google Search Console・GA4・CRM や顧客データベース・外部の SNS や競合や市場のデータを横断して使い、提供内容・届けたい相手・ポジショニング・文体を理解して各エージェントを調整する。</p>
+<p>Kosuke が自社で使っているとして示すプロンプトは次のとおりである。</p>
+<blockquote>
+<p>Google Search Consoleのデータをもとに先月から検索順位が低下した記事を検知し、Semrushで対象キーワードと上位記事を分析したうえで、記事をリライトするSEO改善エージェントを作成してください。公開前に承認を求めてください。</p>
+</blockquote>
+<p>これに対し NoimosAI は、対象記事を特定し、リライト案を作り、承認を求め、結果を次回の改善に反映する定期実行エージェントを作ると Kosuke は説明する。記事内の画像と、過去の投稿への埋め込みはこのwikiのソースに収録されていない。</p>
+<p>職種の解説と自社製品の紹介が同じ記事に入っているため、「専門家が要る」という前半と「専門家でなくても使えるようになる」という後半は、製品の販促として読む必要がある。</p>
+<h2>位置づけ</h2>
+<p>以下は wiki 側の読みである。Kosuke の「業務をデータ・実行条件・出力・承認・評価に分解する」という 2 つ目のスキルは、<a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a> で @gura105 が FDE の中核能力に挙げた業務モデリングを、マーケティングに限定して言い直したものと考えられる。同じページで @qumaiu は「1 人で何でも作れる FDE ほど真っ先に代替される」と警告しており、Kosuke 自身の「専門知識はプロダクトに組み込まれる」という予測は、マーケティングエンジニアにもその警告が当たることを認める内容になっている。高収入の職種として紹介しながら、同じ記事でその職能の製品化を予告している点は、読むときに押さえておきたい。</p>
+<p>SEO 改善エージェントの実例としては、ChatSEO 共同創業者の Nicholas Dulait が Claude Code で自社 SEO を回す構成を <a href="../concepts/claude-code-seo-second-brain.html">claude-code-seo-second-brain</a> が記録している。Kosuke の記事が製品に任せる形を示すのに対し、Dulait は自分で組む形を示しており、同じ業務の 2 つの作り方として比べられる。Anthropic がパートナー向けに公開した FDE の学習パス（<a href="../tools/claude-fde-path.html">claude-fde-path</a>）は、実装 5 コースのあとに効果測定と定着の 2 コースを置いており、Kosuke の 3 つ目のスキル「データから成果を判断する力」と同じ重みづけになっている。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-09-05: Greg Isenberg がマーケティングエンジニアのトップ層は年収 100 万ドル（1.5 億円以上）を稼ぐようになると予測した、と Kosuke が紹介（Isenberg の原典は未確認。記事タイトルの「年収1.5億円」はこの予測に基づく）</li>
+<li>2026-09-05: NoimosAI のユーザーの成果として Kosuke が挙げる数字は、月間マーケティングコスト 1 万ドル以上削減・2 か月でオーガニックトラフィック 3 倍・SNS で 1 か月に 3,000 万回以上の閲覧（提供元の自己申告で、ユーザー名と条件は記事に無い）</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>Greg Isenberg の「新しいタイプの FDE」「年収 100 万ドル」の発言はどの投稿・番組か。前後の文脈で条件がついていないか</li>
+<li>4 種のエージェントのうち、このwikiの取り込みと Weekly の仕組みを使って自分で試せるのはどれか。競合分析エージェントは sources への定期取り込みで代用できるか</li>
+<li>承認を人間に残す位置は、Kosuke の例では「公開前」の 1 か所である。対象記事の選定や訴求の決定にも承認が要る場面はどこか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a> — マーケティングエンジニアが「新しいタイプ」とされる元の職種。業務モデリング・ひとり FDE への警告</li>
+<li><a href="../tools/claude-fde-path.html">claude-fde-path</a> — Anthropic のパートナー向け FDE 学習パス。実装のあとに効果測定と定着を教える構成</li>
+<li><a href="../business/startups-for-agents.html">startups-for-agents</a> — Kosuke が引用する Greg Isenberg の別の主張（エージェント向けに作るスタートアップが最大の機会）</li>
+<li><a href="../concepts/claude-code-seo-second-brain.html">claude-code-seo-second-brain</a> — SEO 改善を Claude Code で自分で組んだ実例（Nicholas Dulait）。製品に任せる形との対比</li>
+<li><a href="../business/one-person-creative-team.html">one-person-creative-team</a> — AI で 1 人がクリエイティブチーム分を担うという Dan Koe の事業論。同じく著者の自社製品が手順に組み込まれた記事</li>
+<li><a href="../business/ai-agency-180-day-plan.html">ai-agency-180-day-plan</a> — AI 導入を受託で売るエージェンシーの立ち上げ計画。マーケティングエンジニアが社外で働く場合の売り方</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../business/ai-agency-180-day-plan.html">ai-agency-180-day-plan</a></li>
+<li><a href="../business/one-person-creative-team.html">one-person-creative-team</a></li>
+<li><a href="../business/startups-for-agents.html">startups-for-agents</a></li>
+<li><a href="../concepts/claude-code-seo-second-brain.html">claude-code-seo-second-brain</a></li>
+<li><a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2096200168727327228" rel="noopener" target="_blank">https://x.com/i/web/status/2096200168727327228</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># マーケティングエンジニア
+
+&gt; **TL;DR**: マーケティングの判断力と、ビルダーとしての技術力を併せ持ち、マーケティング業務を AI エージェント・自動化・データで動くシステムに変える人。NoimosAI 創業者の Kosuke（@kosuke_agos）が 2026 年に登場した新しい役割として解説し、同じ仕組みはやがてプロダクトに組み込まれると主張する。
+
+AI エージェントは調査・分析・制作・実行の多くを担えるようになったが、導入しただけでマーケティングが自動で回るわけではない、というのが Kosuke の出発点である。どの業務をエージェントに任せ、どのデータを使い、どこに人間の承認を残し、何を成果として評価するかを決める人が要る。Kosuke はその判断に責任を持ち、AI ツールを実際に動くマーケティングシステムへ変える人をマーケティングエンジニアと呼ぶ。
+
+Kosuke によれば役割は 2 つある。1 つは、既存のマーケティング業務をエージェントで速くし、人間が判断・創造性・センスの要る仕事に集中できるようにすること。もう 1 つは、人間だけでは実現できなかった新しいマーケティングの仕組みを作ることである。
+
+この職種は [[concepts/forward-deployed-engineer]] の派生として紹介されている。Kosuke は、起業家の Greg Isenberg がマーケティングエンジニアを「新しいタイプの FDE」と表現したと書き、FDE が企業の現場で AI を使って業務の仕組みを作るのに対し、マーケティングエンジニアは同じ進め方を企業のグロース領域で行うと整理する。
+
+## なぜこの役割が要るのか
+
+Kosuke は、価値のあるマーケター像がテクノロジーの変化とともに移ってきたと述べる。以下は記事の整理の転記である。
+
+| 時代 | 価値のあるマーケター |
+|---|---|
+| マスメディア | 人を動かすストーリーを作れるマーケター |
+| インターネット | SEO や広告などのデジタルチャネルを使いこなすマーケター |
+| プロダクト | データやファネルから成長ループを作るグロースマーケター |
+| AI エージェント | マーケティングエンジニア |
+
+現在の企業は SEO・SNS・動画・広告・メール・CRM・AI 検索と、増え続けるチャネルを運用しなければならず、人間だけで毎日調査・制作・分析・改善するのは現実的でない、と Kosuke は書く。
+
+## 作るもの：4 種のエージェント
+
+Kosuke が代表例として挙げるエージェントは次の 4 つである。
+
+| エージェント | 見るもの | すること |
+|---|---|---|
+| 競合分析 | 競合の Web サイト・料金ページ・新機能・広告・SNS 投稿・顧客レビュー | ポジショニングの変更や新機能の公開を分析し、コンテンツ企画・比較ページ・営業資料・ポジショニングに反映する |
+| SEO・AI 検索の改善 | Google Search Console と GA4（順位・クリック数・CV が落ちたページ）、Semrush や Ahrefs のデータ、競合記事、AI 検索結果 | 新しい記事と既存コンテンツの改善案を作る |
+| コンテンツとクリエイティブ | 顧客の声・競合の投稿・検索需要・過去に伸びたコンテンツ | SNS 投稿・記事・動画・広告を作り、公開後にクリック率や CV を確認して、成果が出たテーマと訴求を次に反映する |
+| CRM・アウトリーチ | CRM の情報と、Web サイト訪問・採用情報・資金調達・事業拡大などのシグナル | 購買タイミングにある企業を見つけ、Apollo などから担当者情報を取り、状況に合った営業メッセージを作る。送信は人間の確認後 |
+
+Kosuke は、これらが単独の作業の自動化にとどまらず、市場のシグナルを施策につなげ、成果を計測し、その結果を次の判断に反映するシステムだと強調する。
+
+## 求められる 4 つのスキル
+
+Kosuke が特に重要とするのは次の 4 つである。
+
+1. **顧客とマーケティングを理解する力**: AI はコンテンツを作れるが、誰に何を伝えるべきかを自動で正しく決めはしない。制作量が増えるほど、顧客理解とマーケティングの基礎が重要になると Kosuke は述べる
+2. **業務をシステムとして設計する力**: 業務をデータ・実行条件・出力・承認・評価に分解する。「SEO 記事を作る」だけでは足りず、どのデータを確認し、何を基準に改善対象を選び、どこまで AI に任せ、どの時点で人間が確認するかまで決める
+3. **データから成果を判断する力**: 投稿数や記事数でなく、検索順位・適切な顧客からの返信・登録や商談・売上への貢献を見て、エージェントのルールと仕事の進め方を改める
+4. **AI とツールを扱う技術力**: AI モデル・API・自動化ツール・CRM・CMS・解析ツールをつないで 1 つの業務として動かす知識。Kosuke は、すべてをゼロから開発できる必要はなく、各ツールが何を行い、どのデータを使い、どこにリスクがあるかを理解することが重要だとする
+
+最終的な公開や重要な判断には人間の承認を残す、と Kosuke は添える。AI が実行できる仕事が増えても、ブランド・事実確認・公開判断を担う人間の価値はなくならないという立場である。
+
+## プロダクト化の主張と著者の利害
+
+記事の後半で Kosuke は、こうした専門知識の多くがプロダクトに組み込まれ、システム全体を自分で組めない人にも同じ能力が広がると予測する。現状は複数の AI モデル・自動化ツール・データソース・解析ツール・投稿ツールを自分たちで組み合わせる必要があるが、データ接続、ユーザーや事業の文脈の理解、ワークフロー設計、定期実行、承認、成果分析は次第にプロダクトが担うようになる、という見立てである。
+
+この見立ては著者の事業と直結している。Kosuke は X の自己紹介で NoimosAI のファウンダーを名乗っており、記事でも「僕たちが NoimosAI を作っているのも、その世界が来ると考えているから」と書く。記事によれば NoimosAI は、ユーザーの Web サイト・既存コンテンツ・接続した SNS アカウント・過去の成果データ・Semrush・Google Search Console・GA4・CRM や顧客データベース・外部の SNS や競合や市場のデータを横断して使い、提供内容・届けたい相手・ポジショニング・文体を理解して各エージェントを調整する。
+
+Kosuke が自社で使っているとして示すプロンプトは次のとおりである。
+
+&gt; Google Search Consoleのデータをもとに先月から検索順位が低下した記事を検知し、Semrushで対象キーワードと上位記事を分析したうえで、記事をリライトするSEO改善エージェントを作成してください。公開前に承認を求めてください。
+
+これに対し NoimosAI は、対象記事を特定し、リライト案を作り、承認を求め、結果を次回の改善に反映する定期実行エージェントを作ると Kosuke は説明する。記事内の画像と、過去の投稿への埋め込みはこのwikiのソースに収録されていない。
+
+職種の解説と自社製品の紹介が同じ記事に入っているため、「専門家が要る」という前半と「専門家でなくても使えるようになる」という後半は、製品の販促として読む必要がある。
+
+## 位置づけ
+
+以下は wiki 側の読みである。Kosuke の「業務をデータ・実行条件・出力・承認・評価に分解する」という 2 つ目のスキルは、[[concepts/forward-deployed-engineer]] で @gura105 が FDE の中核能力に挙げた業務モデリングを、マーケティングに限定して言い直したものと考えられる。同じページで @qumaiu は「1 人で何でも作れる FDE ほど真っ先に代替される」と警告しており、Kosuke 自身の「専門知識はプロダクトに組み込まれる」という予測は、マーケティングエンジニアにもその警告が当たることを認める内容になっている。高収入の職種として紹介しながら、同じ記事でその職能の製品化を予告している点は、読むときに押さえておきたい。
+
+SEO 改善エージェントの実例としては、ChatSEO 共同創業者の Nicholas Dulait が Claude Code で自社 SEO を回す構成を [[concepts/claude-code-seo-second-brain]] が記録している。Kosuke の記事が製品に任せる形を示すのに対し、Dulait は自分で組む形を示しており、同じ業務の 2 つの作り方として比べられる。Anthropic がパートナー向けに公開した FDE の学習パス（[[tools/claude-fde-path]]）は、実装 5 コースのあとに効果測定と定着の 2 コースを置いており、Kosuke の 3 つ目のスキル「データから成果を判断する力」と同じ重みづけになっている。
+
+## 観察ログ（未検証）
+
+- 2026-09-05: Greg Isenberg がマーケティングエンジニアのトップ層は年収 100 万ドル（1.5 億円以上）を稼ぐようになると予測した、と Kosuke が紹介（Isenberg の原典は未確認。記事タイトルの「年収1.5億円」はこの予測に基づく）
+- 2026-09-05: NoimosAI のユーザーの成果として Kosuke が挙げる数字は、月間マーケティングコスト 1 万ドル以上削減・2 か月でオーガニックトラフィック 3 倍・SNS で 1 か月に 3,000 万回以上の閲覧（提供元の自己申告で、ユーザー名と条件は記事に無い）
+
+## 問い
+
+- Greg Isenberg の「新しいタイプの FDE」「年収 100 万ドル」の発言はどの投稿・番組か。前後の文脈で条件がついていないか
+- 4 種のエージェントのうち、このwikiの取り込みと Weekly の仕組みを使って自分で試せるのはどれか。競合分析エージェントは sources への定期取り込みで代用できるか
+- 承認を人間に残す位置は、Kosuke の例では「公開前」の 1 か所である。対象記事の選定や訴求の決定にも承認が要る場面はどこか
+
+## 関連
+
+- [[concepts/forward-deployed-engineer]] — マーケティングエンジニアが「新しいタイプ」とされる元の職種。業務モデリング・ひとり FDE への警告
+- [[tools/claude-fde-path]] — Anthropic のパートナー向け FDE 学習パス。実装のあとに効果測定と定着を教える構成
+- [[business/startups-for-agents]] — Kosuke が引用する Greg Isenberg の別の主張（エージェント向けに作るスタートアップが最大の機会）
+- [[concepts/claude-code-seo-second-brain]] — SEO 改善を Claude Code で自分で組んだ実例（Nicholas Dulait）。製品に任せる形との対比
+- [[business/one-person-creative-team]] — AI で 1 人がクリエイティブチーム分を担うという Dan Koe の事業論。同じく著者の自社製品が手順に組み込まれた記事
+- [[business/ai-agency-180-day-plan]] — AI 導入を受託で売るエージェンシーの立ち上げ計画。マーケティングエンジニアが社外で働く場合の売り方
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

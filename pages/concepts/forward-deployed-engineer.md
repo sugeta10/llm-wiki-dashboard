@@ -82,3 +82,6 @@ Palantirについては、オントロジー（顧客の業務世界モデル）
 - [[concepts/concept-design]] — FDEの中核能力とされる業務モデリングを、1アプリの型設計というスケールで具体化した設計論（@gura105 が必要性の解説として推す）
 - [[business/org-design-intelligence]] — 階層からインテリジェンスへの組織再設計。@quxiaoyin が「本当のAIの効果に要る」とする組織図の作り直しの具体像
 - [[business/self-improving-company]] — 会社をAIループの集合として再設計する構想。既存フローに張り付くFDEとの対比
+- [[tools/claude-fde-path]] — Anthropic がパートナー向けに公開した FDE の学習パス（11 コース・約 9.5 時間）。職種の中身を「見極め→パイロット→定着」の学習項目として示す
+- [[business/marketing-engineer]] — FDE と同じ進め方をグロース領域で行う職種という Kosuke（@kosuke_agos）の整理。Greg Isenberg の「新しいタイプの FDE」を引用
+- [[business/openai-openworks]] — OpenAI が地域の AI 専門家に資金を出して小規模事業者へ送るプログラム。現場に入る人の費用を提供元が持つ形

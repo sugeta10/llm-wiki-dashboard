@@ -66,3 +66,4 @@ Dulait は 1 社のサイト群での設定で標本は 1 つだと断り、共�
 - [[concepts/claude-code-launch-directory]] — `/context` の Memory files で読まれているかを確かめる診断と、上位から連結される読み込み順。本ページの 60 秒監査の第 1 問と同じ手順
 - [[concepts/instruction-patch-lifecycle]] — 失敗のたびに足して育てた規則をモデル世代交代時に外す運用論。本ページの `/doctor prompt-audit` はその棚卸しを機械化する公式コマンド
 - [[tools/claude-code]] — 本ページの 4 層と hook を持つ製品
+- [[business/marketing-engineer]] — SEO 改善を含むマーケティング業務をエージェントのシステムに変える職種の解説（Kosuke）。製品に任せる形の例として NoimosAI を挙げる

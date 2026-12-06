@@ -62,3 +62,5 @@
 - [[business/shoukou-kaigisho-ai-koushi]] — 商談を自前の営業量で作る本計画に対し、集客と与信を商工会議所に借り補助金を決済手段にする導線
 - [[business/one-person-creative-team]] — Dan Koe の一人クリエイティブチーム。本計画が「ブランド依存」と退けたパーソナルブランドを事業そのものに置く対照。初回受注の「無許可の見習い」（無料で 10 本書いて DM）は本計画のフックオファーに相当
 - [[business/statiq-ai-disruption]] — 定額・定型のエージェンシーが価値を失った当事者の証言（Statiq CEO Simon Robert）。解約率約1.5倍・成長停止を経て伴走型サービスと製品の二方向へ作り直し中
+- [[business/marketing-engineer]] — マーケティング業務をエージェントのシステムに変える職種の解説（Kosuke）。受託で売る中身の候補
+- [[business/openai-openworks]] — OpenAI が費用を持って小規模事業者を無償で手伝わせるプログラム。有償のエージェンシーと対象が重なる

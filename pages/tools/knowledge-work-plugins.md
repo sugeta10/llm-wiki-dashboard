@@ -53,3 +53,4 @@ claude plugin install engineering@knowledge-work-plugins
 - [[tools/claude-code-plugins]] — 同じAnthropic配布だが別マーケットプレイス（開発者向け123プラグイン、CLI専用）。本ページの`knowledge-work-plugins`は業務別10プラグインでDesktop/Cowork主体
 - [[tools/claude-code]] — Claude Code本体
 - [[tools/claude-mcp]] — 各プラグインが外部サービス接続に使うMCPコネクタの仕組み
+- [[business/openai-openworks]] — OpenAI が地域の AI 専門家を小規模事業者へ送るプログラム。製品同梱でなく人が出向く形

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>claude-fde-path - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#58a6ff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>claude-fde-path</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="claude-fde-path.md">Markdownで表示</a></div>
+  <div class="meta">tools/claude-fde-path · tools · <span title="2026-12-07">今日</span></div>
+  <article><h1>Claude Forward Deployed Engineer path</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Anthropic がパートナー向け学習サイトに置いた FDE（顧客の現場に入って AI を業務に組み込むエンジニア）向けの学習パス。11 コース・約 9.5 時間・自己ペースで、修了時の到達点は「顧客のユースケース 1 件についてパイロット計画を書ける」こと。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  A[&quot;Core&lt;br/&gt;4コース&quot;] --&gt; B[&quot;Role courses for building&lt;br/&gt;5コース&quot;]
+  B --&gt; C[&quot;Role courses for delivering the pilot&lt;br/&gt;2コース&quot;]
+  C --&gt; D[&quot;Claude Certified Developer&lt;br/&gt;Foundations 試験&quot;]
+  D --&gt; E[&quot;Developer Professional&quot;]
+  D --&gt; F[&quot;Architect Professional&quot;]
+  D --&gt; G[&quot;Claude Code partner badge&quot;]</pre>
+<p><a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a> はこれまで、収益モデルや組織構造の観点で論じられてきた。このパスは同じ職種を「何を学べば顧客をパイロットまで連れていけるか」という学習項目の並びとして示す。11 コースのうち実装に関わるのは 5 本で、最後の 2 本は効果の測り方と社内への広げ方に充てられている。Anthropic はパスの冒頭で対象者を「ソフトウェアを作り、クライアントのチームと直接働いた経験がある人」と書く。</p>
+<p>このパスを紹介した Suraj Sharma（@suraj_sharma14、自己紹介は「ビルダーが AI・スタートアップ・海外の機会に入るのを助ける」）は、FDE を OpenAI・Anthropic・Perplexity がそろって採用している職種だと述べ、「パス全体は Claude Partner Network の会員向けだが、AI FDE が実際に何をするかを最もはっきり示した地図だ」と評する。投稿の結びは「モデルを作らずに AI の仕事をしたいなら保存しておくとよい」である。</p>
+<h2>到達点と前提</h2>
+<p>Anthropic のパスページによると、修了時にできることは、顧客のユースケースについてパイロット計画を書くことである。計画に含めるものとして、比較の基準にするベースライン、作り始める前に合意する成功指標、ユースケースのうち最初に出荷する部分、最初の利用者群の迎え入れ方の 4 点が挙がる。</p>
+<p>パスは Claude Developer path と 9 コースを共有しており、そちらを修了済みなら残りは 2 コース・合計約 100 分だとページは書く。Core のコースは一度修了すると、それを含むすべてのパスで修了扱いになる。</p>
+<h2>11 コース</h2>
+<p>以下はパスページの記載の転記で、所要時間と説明文は Anthropic によるものである。</p>
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>区分</th>
+<th>コース</th>
+<th>所要時間</th>
+<th>パスページの説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>AI Capabilities and Limitations</td>
+<td>約 60 分</td>
+<td>パイロット初日から利用者に説明することになる限界（Claude Academy 上のコース）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>AI Fluency for Builders</td>
+<td>約 45 分</td>
+<td>委任・記述・見極め・入念さの 4D フレームワークを、作る仕事に当てはめる</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>Claude Platform and Model Foundations</td>
+<td>約 60 分</td>
+<td>プロンプトを書く前に下す 4 つの決定（entry point・capability features・モデル・コンテキスト）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>Choosing the right Claude model</td>
+<td>約 10 分</td>
+<td>どのモデルがどの種類のタスクに合うか、各モデルがレート制限をどう使うか（Claude Academy 上のチュートリアル）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Building</td>
+<td>Claude Platform 101</td>
+<td>約 90 分</td>
+<td>最初の API 呼び出しから、エージェントループ・ツール・拡張思考・スキル・MCP・コンテキスト管理・managed agents まで</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Building</td>
+<td>Claude Code 101</td>
+<td>約 60 分</td>
+<td>顧客のリポジトリで試作に使うツール</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Building</td>
+<td>Claude Code in action</td>
+<td>約 60 分</td>
+<td>顧客のリポジトリで長時間の手放しセッションを走らせ、権限モード・フック・検証で制御する</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Building</td>
+<td>Introduction to Model Context Protocol</td>
+<td>約 60 分</td>
+<td>Claude を顧客のシステムにつなぐ</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Building</td>
+<td>Introduction to agent skills</td>
+<td>約 30 分</td>
+<td>うまくいったやり方を、顧客のチームが再利用できる形にまとめる</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Delivering</td>
+<td>Delivery Methodology</td>
+<td>約 40 分</td>
+<td>ユースケースを見極め、パイロットを設計し、ベースラインを取り、定着とリスクを管理する</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Delivering</td>
+<td>Driving enterprise adoption of Claude</td>
+<td>約 60 分</td>
+<td>顧客が利用開始から全社規模へ進む過程（サクセスチーム・イネーブルメント・ローンチ・次のワークロード探し）</td>
+</tr>
+</tbody>
+</table>
+<p>10 番の Delivery Methodology について、同じページ下部のコース概要は「技術的な導入は簡単なほうの部分だ」と書き出し、構造的な ROI があるユースケースの見極め、チャンピオン（社内の推進役）の育成、案件を頓挫させる失敗の型への先回りを扱う範囲に挙げる。11 番の概要は、成功している企業顧客が使う 3 段階の枠組みを教えると述べる。</p>
+<p>Sharma の投稿は同じ 11 本を Foundations・Building・Delivering の 3 区分で紹介しており、区分名はパスページの Core・Role courses for building・Role courses for delivering the pilot に対応する。</p>
+<h2>修了後の進路</h2>
+<p>パスページは、このパスが向かう資格を <strong>Claude Certified Developer - Foundations</strong> の試験だとし、この資格が Claude Partner Network のパートナー階級に算入されると書く。試験の準備コースは別にあり、プロンプト・エージェントとツール利用・評価・セキュリティを掘り下げる約 13 時間の内容だという。</p>
+<p>その先としてページが示す分岐は 3 つある。</p>
+<ul>
+<li>案件が本番運用へ進むなら、Claude Certified Developer - Professional の準備に進む。試験範囲はエージェントの設計・信頼性・可観測性・評価・コストと遅延・セキュリティ</li>
+<li>ソリューション設計を率いるなら、Claude Certified Architect - Professional の準備を始める</li>
+<li>顧客に Claude Code を導入するなら、Claude Code partner badge を取る。バッジは無料で 8 コース・約 12 時間、その後にキャップストーンと評価がある。このパスにはバッジの 8 コースのうち 1 本が含まれる</li>
+</ul>
+<p>パスに算入されない任意の教材として、サブエージェント入門（4 レッスン）、人とエージェントのチーム作り（6 レッスン・ベータ）、Deployment Architecture、The AI-native SDLC playbook（14 レッスン）、Building with the Claude API（75 レッスン）、同じ内容の Amazon Bedrock 版（73 レッスン）と Google Cloud の Agent Platform 版（75 レッスン）が並ぶ。</p>
+<h2>位置づけ</h2>
+<p>以下は wiki 側の読みである。<a href="../tools/claude-academy.html">claude-academy</a> が製品の使い方と AI の基礎を誰にでも無料で開いているのに対し、このパスは同じ教材の一部（1 番と 4 番は Academy 上の教材）に、顧客への届け方の 2 コースを足して職種別に束ね直したものと考えられる。<a href="../concepts/claude-code-learning-path.html">claude-code-learning-path</a> で @soniacuts が並べた Claude Code 101 と Claude Code in Action は、ここでは「顧客のリポジトリで使う」という文脈つきで 6 番と 7 番に入っている。</p>
+<p><a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a> で @quxiaoyin は、組織図を作り直さない FDE の成果は小さいと批判し、@qumaiu は FDE の価値を現場と本体の循環に置いた。このパスが FDE の仕事として教えるのは、ユースケースの見極めからパイロット、利用の拡大までであり、顧客の組織再設計や、現場の知見を提供側のプロダクトへ戻す工程はコース名と説明文には現れない。パートナー企業の担当者を対象にした教材であることが、その範囲を決めていると考えられる。</p>
+<p>パスの本体は Claude Partner Network の会員向けだと Sharma は書く。このwikiが持つキャッシュはパスの一覧ページのみで、各コースの中身と、会員でない人がどこまで受講できるかは確認していない。</p>
+<h2>問い</h2>
+<ul>
+<li>Delivery Methodology が扱う「構造的な ROI があるユースケースの見極め」と「案件を頓挫させる失敗の型」は、<a href="../concepts/agent-adoption-walls.html">agent-adoption-walls</a> の 7 つの壁とどこまで重なるか</li>
+<li>パイロット計画の 4 要素（ベースライン・成功指標・最初に出荷する部分・最初の利用者群）は、個人や小規模な受託の提案書にそのまま使えるか</li>
+<li>会員でない個人が受けられる範囲はどこまでか。Claude Academy 上の 2 本以外は会員登録が要るのか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a> — この学習パスが対象にする職種。収益モデル・組織構造・批判の観点での整理</li>
+<li><a href="../tools/claude-academy.html">claude-academy</a> — 誰でも受けられる公式学習サイト。このパスの 1 番と 4 番は Academy 上の教材</li>
+<li><a href="../concepts/claude-code-learning-path.html">claude-code-learning-path</a> — 同じ公式講座（Claude Code 101・Claude Code in Action）を個人の独学向けに並べた 4 フェーズの教材地図</li>
+<li><a href="../companies/anthropic.html">anthropic</a> — 提供元。パートナー向け学習サイトと Claude Partner Network を運営</li>
+<li><a href="../concepts/agent-adoption-walls.html">agent-adoption-walls</a> — FDE のやり方で企業にエージェントを入れるときに詰まる 7 つの壁（@kzkhykw）。Delivery Methodology が扱う失敗の型と対になる現場側の記録</li>
+<li><a href="../business/openai-openworks.html">openai-openworks</a> — OpenAI が同じ日に発表した、地域の AI 専門家を小規模事業者へ送るプログラム。企業向けの FDE に対する小規模事業者向けの形</li>
+<li><a href="../business/marketing-engineer.html">marketing-engineer</a> — FDE と同じ進め方をグロース領域で行う職種という Kosuke の整理</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../business/marketing-engineer.html">marketing-engineer</a></li>
+<li><a href="../business/openai-openworks.html">openai-openworks</a></li>
+<li><a href="../companies/anthropic.html">anthropic</a></li>
+<li><a href="../concepts/agent-adoption-walls.html">agent-adoption-walls</a></li>
+<li><a href="../concepts/claude-code-learning-path.html">claude-code-learning-path</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2124903306065559784" rel="noopener" target="_blank">https://x.com/i/web/status/2124903306065559784</a></li>
+<li><a href="https://anthropic-partners.skilljar.com/path/claude-fde" rel="noopener" target="_blank">https://anthropic-partners.skilljar.com/path/claude-fde</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Claude Forward Deployed Engineer path
+
+&gt; **TL;DR**: Anthropic がパートナー向け学習サイトに置いた FDE（顧客の現場に入って AI を業務に組み込むエンジニア）向けの学習パス。11 コース・約 9.5 時間・自己ペースで、修了時の到達点は「顧客のユースケース 1 件についてパイロット計画を書ける」こと。
+
+```mermaid
+flowchart LR
+  A[&quot;Core&lt;br/&gt;4コース&quot;] --&gt; B[&quot;Role courses for building&lt;br/&gt;5コース&quot;]
+  B --&gt; C[&quot;Role courses for delivering the pilot&lt;br/&gt;2コース&quot;]
+  C --&gt; D[&quot;Claude Certified Developer&lt;br/&gt;Foundations 試験&quot;]
+  D --&gt; E[&quot;Developer Professional&quot;]
+  D --&gt; F[&quot;Architect Professional&quot;]
+  D --&gt; G[&quot;Claude Code partner badge&quot;]
+```
+
+[[concepts/forward-deployed-engineer]] はこれまで、収益モデルや組織構造の観点で論じられてきた。このパスは同じ職種を「何を学べば顧客をパイロットまで連れていけるか」という学習項目の並びとして示す。11 コースのうち実装に関わるのは 5 本で、最後の 2 本は効果の測り方と社内への広げ方に充てられている。Anthropic はパスの冒頭で対象者を「ソフトウェアを作り、クライアントのチームと直接働いた経験がある人」と書く。
+
+このパスを紹介した Suraj Sharma（@suraj_sharma14、自己紹介は「ビルダーが AI・スタートアップ・海外の機会に入るのを助ける」）は、FDE を OpenAI・Anthropic・Perplexity がそろって採用している職種だと述べ、「パス全体は Claude Partner Network の会員向けだが、AI FDE が実際に何をするかを最もはっきり示した地図だ」と評する。投稿の結びは「モデルを作らずに AI の仕事をしたいなら保存しておくとよい」である。
+
+## 到達点と前提
+
+Anthropic のパスページによると、修了時にできることは、顧客のユースケースについてパイロット計画を書くことである。計画に含めるものとして、比較の基準にするベースライン、作り始める前に合意する成功指標、ユースケースのうち最初に出荷する部分、最初の利用者群の迎え入れ方の 4 点が挙がる。
+
+パスは Claude Developer path と 9 コースを共有しており、そちらを修了済みなら残りは 2 コース・合計約 100 分だとページは書く。Core のコースは一度修了すると、それを含むすべてのパスで修了扱いになる。
+
+## 11 コース
+
+以下はパスページの記載の転記で、所要時間と説明文は Anthropic によるものである。
+
+| 番号 | 区分 | コース | 所要時間 | パスページの説明 |
+|---|---|---|---|---|
+| 1 | Core | AI Capabilities and Limitations | 約 60 分 | パイロット初日から利用者に説明することになる限界（Claude Academy 上のコース） |
+| 2 | Core | AI Fluency for Builders | 約 45 分 | 委任・記述・見極め・入念さの 4D フレームワークを、作る仕事に当てはめる |
+| 3 | Core | Claude Platform and Model Foundations | 約 60 分 | プロンプトを書く前に下す 4 つの決定（entry point・capability features・モデル・コンテキスト） |
+| 4 | Core | Choosing the right Claude model | 約 10 分 | どのモデルがどの種類のタスクに合うか、各モデルがレート制限をどう使うか（Claude Academy 上のチュートリアル） |
+| 5 | Building | Claude Platform 101 | 約 90 分 | 最初の API 呼び出しから、エージェントループ・ツール・拡張思考・スキル・MCP・コンテキスト管理・managed agents まで |
+| 6 | Building | Claude Code 101 | 約 60 分 | 顧客のリポジトリで試作に使うツール |
+| 7 | Building | Claude Code in action | 約 60 分 | 顧客のリポジトリで長時間の手放しセッションを走らせ、権限モード・フック・検証で制御する |
+| 8 | Building | Introduction to Model Context Protocol | 約 60 分 | Claude を顧客のシステムにつなぐ |
+| 9 | Building | Introduction to agent skills | 約 30 分 | うまくいったやり方を、顧客のチームが再利用できる形にまとめる |
+| 10 | Delivering | Delivery Methodology | 約 40 分 | ユースケースを見極め、パイロットを設計し、ベースラインを取り、定着とリスクを管理する |
+| 11 | Delivering | Driving enterprise adoption of Claude | 約 60 分 | 顧客が利用開始から全社規模へ進む過程（サクセスチーム・イネーブルメント・ローンチ・次のワークロード探し） |
+
+10 番の Delivery Methodology について、同じページ下部のコース概要は「技術的な導入は簡単なほうの部分だ」と書き出し、構造的な ROI があるユースケースの見極め、チャンピオン（社内の推進役）の育成、案件を頓挫させる失敗の型への先回りを扱う範囲に挙げる。11 番の概要は、成功している企業顧客が使う 3 段階の枠組みを教えると述べる。
+
+Sharma の投稿は同じ 11 本を Foundations・Building・Delivering の 3 区分で紹介しており、区分名はパスページの Core・Role courses for building・Role courses for delivering the pilot に対応する。
+
+## 修了後の進路
+
+パスページは、このパスが向かう資格を **Claude Certified Developer - Foundations** の試験だとし、この資格が Claude Partner Network のパートナー階級に算入されると書く。試験の準備コースは別にあり、プロンプト・エージェントとツール利用・評価・セキュリティを掘り下げる約 13 時間の内容だという。
+
+その先としてページが示す分岐は 3 つある。
+
+- 案件が本番運用へ進むなら、Claude Certified Developer - Professional の準備に進む。試験範囲はエージェントの設計・信頼性・可観測性・評価・コストと遅延・セキュリティ
+- ソリューション設計を率いるなら、Claude Certified Architect - Professional の準備を始める
+- 顧客に Claude Code を導入するなら、Claude Code partner badge を取る。バッジは無料で 8 コース・約 12 時間、その後にキャップストーンと評価がある。このパスにはバッジの 8 コースのうち 1 本が含まれる
+
+パスに算入されない任意の教材として、サブエージェント入門（4 レッスン）、人とエージェントのチーム作り（6 レッスン・ベータ）、Deployment Architecture、The AI-native SDLC playbook（14 レッスン）、Building with the Claude API（75 レッスン）、同じ内容の Amazon Bedrock 版（73 レッスン）と Google Cloud の Agent Platform 版（75 レッスン）が並ぶ。
+
+## 位置づけ
+
+以下は wiki 側の読みである。[[tools/claude-academy]] が製品の使い方と AI の基礎を誰にでも無料で開いているのに対し、このパスは同じ教材の一部（1 番と 4 番は Academy 上の教材）に、顧客への届け方の 2 コースを足して職種別に束ね直したものと考えられる。[[concepts/claude-code-learning-path]] で @soniacuts が並べた Claude Code 101 と Claude Code in Action は、ここでは「顧客のリポジトリで使う」という文脈つきで 6 番と 7 番に入っている。
+
+[[concepts/forward-deployed-engineer]] で @quxiaoyin は、組織図を作り直さない FDE の成果は小さいと批判し、@qumaiu は FDE の価値を現場と本体の循環に置いた。このパスが FDE の仕事として教えるのは、ユースケースの見極めからパイロット、利用の拡大までであり、顧客の組織再設計や、現場の知見を提供側のプロダクトへ戻す工程はコース名と説明文には現れない。パートナー企業の担当者を対象にした教材であることが、その範囲を決めていると考えられる。
+
+パスの本体は Claude Partner Network の会員向けだと Sharma は書く。このwikiが持つキャッシュはパスの一覧ページのみで、各コースの中身と、会員でない人がどこまで受講できるかは確認していない。
+
+## 問い
+
+- Delivery Methodology が扱う「構造的な ROI があるユースケースの見極め」と「案件を頓挫させる失敗の型」は、[[concepts/agent-adoption-walls]] の 7 つの壁とどこまで重なるか
+- パイロット計画の 4 要素（ベースライン・成功指標・最初に出荷する部分・最初の利用者群）は、個人や小規模な受託の提案書にそのまま使えるか
+- 会員でない個人が受けられる範囲はどこまでか。Claude Academy 上の 2 本以外は会員登録が要るのか
+
+## 関連
+
+- [[concepts/forward-deployed-engineer]] — この学習パスが対象にする職種。収益モデル・組織構造・批判の観点での整理
+- [[tools/claude-academy]] — 誰でも受けられる公式学習サイト。このパスの 1 番と 4 番は Academy 上の教材
+- [[concepts/claude-code-learning-path]] — 同じ公式講座（Claude Code 101・Claude Code in Action）を個人の独学向けに並べた 4 フェーズの教材地図
+- [[companies/anthropic]] — 提供元。パートナー向け学習サイトと Claude Partner Network を運営
+- [[concepts/agent-adoption-walls]] — FDE のやり方で企業にエージェントを入れるときに詰まる 7 つの壁（@kzkhykw）。Delivery Methodology が扱う失敗の型と対になる現場側の記録
+- [[business/openai-openworks]] — OpenAI が同じ日に発表した、地域の AI 専門家を小規模事業者へ送るプログラム。企業向けの FDE に対する小規模事業者向けの形
+- [[business/marketing-engineer]] — FDE と同じ進め方をグロース領域で行う職種という Kosuke の整理
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

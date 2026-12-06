@@ -21,3 +21,4 @@
 - [[tools/hermes-agent]] — ポスト本文で例に挙がったハーネス（Nous Research製OSSエージェント基盤）
 - [[business/ai-agent-era-strategy]] — AIエージェント時代の企業戦略（ToA・Authorize権限設計・器を大きくする思考・梶谷健人）
 - [[business/yc-request-for-startups-fall-2026]] — YC公式RFSのMultiplayer AI/A Cloud for Small Softwareが本テーゼの具体形
+- [[business/marketing-engineer]] — 同じ Greg Isenberg が「新しいタイプの FDE」と呼んだとされる職種の解説（Kosuke・原典は未確認）

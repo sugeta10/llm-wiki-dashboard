@@ -105,3 +105,4 @@ Koe は Eden の創業者で、記事はその製品のデータ（「数十億�
 - [[concepts/philosophy-external-memory]] — 思想を外部記憶に出して AI に任せる設計。ブランド文書と同型だが、Koe は声の複製を諦め発想の出発点に置く
 - [[business/hensu-kyokushouka]] — 変数を削って一人で高粗利。1〜3 クライアントの設計と同型
 - [[business/statiq-ai-disruption]] — 「腕のあるマーケターが数百本を自分で作る」変化を、仕事を奪われた制作会社の CEO（Simon Robert）が書いた記録
+- [[business/marketing-engineer]] — マーケティング業務をエージェントのシステムに変える職種の解説（Kosuke）。同じく著者の自社製品が記事に組み込まれている
