@@ -88,3 +88,4 @@ Dan McAteer（@daniel_mac8・AnswerRocket で Agentic Ops を担当し Latent Sp
 - [[concepts/career-advice-ai-age]] — 「問題の最も野心的な形に取り組む」。問題選びの側の野心
 - [[concepts/output-outcome-impact]] — アウトプットよりアウトカム。Altitude の背景にある価値観
 - [[business/ai-lifeplan-simulation]] — Depth の「生データを渡す」「外部の審判を使う」を家計に当てた例。審判は決定論的なシミュレータで、AI は設定生成とレポート化だけを担う（Kuniwak）
+- [[concepts/verification-engineering]] — Shopify CEO が AI から価値を引き出せない最大の原因を「野心不足のプロンプト」としたという @iwashi86 のメモ

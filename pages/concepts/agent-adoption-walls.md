@@ -53,3 +53,4 @@ mindmap
 - [[business/gitlab-ai-fluent-teams]] — ③オーナーシップ不在と⑤ガバナンスへの大企業側の制度的回答。Enterprise AI（中央のガードレール）・AI Transformation Owner（機能別オーナー）・AIチャンピオン（現場CoE）の3層連合型モデル（GitLab公式）
 - [[companies/proton]] — CTO Bart Butler が「ボトルネックがどこか分かる道具に投資していない」「全社の作り直しに資源を投じていない」と自認した宣言文。可視化とオーナーシップの壁を認めたうえでメンタリティ転換を先に求めた事例
 - [[tools/claude-fde-path]] — Anthropic のパートナー向け FDE 学習パス。Delivery Methodology コースが案件を頓挫させる失敗の型を扱う
+- [[papers/2026-wilmers-working-with-ai]] — Anthropic が顧客 58 社に聞いた導入の 3 つの型。「個人には仕事を変える権限がない」という回答がオーナーシップ不在の壁と重なる

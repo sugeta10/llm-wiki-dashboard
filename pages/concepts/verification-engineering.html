@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>verification-engineering - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>verification-engineering</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="verification-engineering.md">Markdownで表示</a></div>
+  <div class="meta">concepts/verification-engineering · concepts · <span title="2026-12-07">今日</span></div>
+  <article><h1>検証エンジニアリング（Shopify CEO の見立て・@iwashi86 のメモ）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: コードを書く作業が AI に移った後、エンジニアリングで最も重要になるのは「作られたシステムが正しいと証明する」検証エンジニアリングであり、その中心は形式検証になる、という Shopify CEO のポッドキャストでの発言を @iwashi86 が日本語でメモしたもの。</p>
+</blockquote>
+<p>元の発言はポッドキャストで、このページが拠っているのは @iwashi86（Yoshimasa Iwase、X プロフィールによれば NTT ドコモビジネスのエンジニアリングマネージャー）による 2026-11-24 の箇条書きメモである。動画本編と文字起こしは未収集なので、以下の内容はすべて「@iwashi86 のメモによれば」という二次情報として読む。メモは発言者を「Shopify CEO」とだけ書く。リンク先の YouTube 動画の題は「Jensen Huang, AI &amp; Why Founders Are Irreplaceable | Tobi Lütke, Shopify」で、チャンネルは David Senra である（YouTube の oEmbed で wiki 側が確認）。</p>
+<h2>メモの内容</h2>
+<p><strong>プログラマー職の終わりと役割の変化。</strong> メモによれば、エディタにコードを手で打つ従来のプログラマー職と Web 2.0 の時代は 2026 年で実質的に終わり、開発者の役割は、コンピューターに意図を伝えてシステム全体を設計・創造するクリエイターへ変わった。発言者自身も CEO 業と並行して、社内のコアシステムや全社員向けツールを自分で開発する「フルタイムのプロダクトクリエイター」になっているという。</p>
+<p><strong>価値を引き出せない原因は野心不足のプロンプト。</strong> AI から価値を引き出せない最大の原因は、人間が解決策を決めつけて狭い作業だけを指示することにある、とメモは記す。AI には問題の本質や別の解決策そのものを探索させるべきだという主張である。</p>
+<p><strong>人間向けのフレームワークは邪魔になる。</strong> 人間の生産性を高めるために積み重ねたフレームワークは AI エージェントにとって邪魔になり、厳格なリンターのもとで大量のコードを直接生成させる手法が主流になる、とメモは記す。</p>
+<p><strong>検証エンジニアリング。</strong> これからのエンジニアリングで最も重要な仕事は検証エンジニアリング（verification engineering）、つまり作られたシステムが確実に正しいと証明することだとされる。具体的には形式検証（formal verification）が主役になり、システムが取りうる全状態を数学的に定義して、例外なく正しく動くことを自動で検証していく。メモが例として挙げる、Claude Code のような AI に自社のコードベースを読ませて出す指示は次のとおり。</p>
+<blockquote>
+<p>このコードベースに暗黙のうちに存在している状態遷移をすべて見つけ出し、明示的なモデルに書き直せ
+次に、それに対するTLA+のモデルを作成し、すべてのケースを検証しろ</p>
+</blockquote>
+<p>メモによれば、これだけでどんなコードベースからでも 1,000 個はバグが見つかり、DeepSec のようなツールで脆弱性をスキャンさせれば、人間がコードを書くべきでないと痛感するという。</p>
+<p><strong>その先の姿。</strong> 形式検証と AI による再構築でソフトウェアはほぼバグが無くなり、処理速度は 100 倍になって 10 年前のノート PC でも瞬時に起動する軽さを取り戻すのではないか、とメモは記す。利用者が「ここをこう動かしたい」と伝えるとプログラムがその場で書き換わる、自在に作り変えられる（malleable）ソフトウェアの時代が急速に来るという見立ても並ぶ。</p>
+<p><strong>格差と助言。</strong> AI を使いこなす人とそうでない人の生産性の差は「現代の工場と中世の鍛冶屋ほど」開いており、優秀な仲間と切磋琢磨して無視できない存在（Be too good to ignore）になるとよい、とメモは締める。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>「TLA+ のモデルを作らせて全ケースを検証させる」という指示は、Kuniwak が <a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> で扱った使い方そのものにあたる。Kuniwak は、形式手法の知識なしに AI 対話だけで TLA+ や Lean を使うと、利用者が認識する保証範囲と実際の保証範囲がずれると指摘し、オラクルの言語化・感度分析・モデルと環境仮定の忠実さの検査を求めていた。メモの「全状態を定義し例外なく正しいことを検証」は、モデルがコードを忠実に写しているかという前提に依存するので、2 つのページは「期待／その期待が成り立つ条件」の対として読むのがよいと考えられる。</p>
+<p>検証が委任の規模を決めるという主張は、Addy Osmani が Claude Code チームの実践として書いた <a href="../concepts/agent-era-verification.html">agent-era-verification</a> と向きが同じである。Osmani の記事がテスト・レビュー・検証ループという現在の運用を扱うのに対し、このメモは形式検証を主役に置く点でより先の状態を語っている。「解決策を決めつけず問題そのものを探索させる」は、Felix Rieseberg の 4 型のうちタスクでなく成果を渡す Altitude（<a href="../concepts/ai-ambition-four-types.html">ai-ambition-four-types</a>）と同じ方向の助言と読める。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-11-24: 「世界中の本番環境で動いている人間が書いたコードは、今後 6〜12 か月以内に Rust のようなより安全な言語へ全面的に書き換えなければならない」（@iwashi86 のメモ経由の発言。2027 年 5〜11 月に答え合わせできる）</li>
+<li>2026-11-24: 「状態遷移の明示化と TLA+ での検証だけで、どんなコードベースからでも 1,000 個はバグが見つかる」（同上。根拠となる実例はメモに無い）</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>動画の文字起こしを取得し、メモの各項目が発言のどの部分に対応するか、条件や留保が落ちていないかを確かめる</li>
+<li>自分のリポジトリ（取り込みパイプラインの状態遷移）で同じ指示を試し、見つかる指摘のうち本物のバグは何件か。Kuniwak の 3 手順を当てて保証範囲を確認する</li>
+<li>「プログラミングは死んだ」と社内に宣言した <a href="../companies/proton.html">proton</a> の CTO と、発言の内容はどこが同じでどこが違うか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> — AI 対話だけで TLA+ や Lean を使うときの保証範囲のずれ（Kuniwak）。本ページの指示例を実行するときの注意点にあたる</li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a> — Claude Code チームの検証工程（Addy Osmani）。検証が委任の規模を決めるという同じ向きの、現在の運用の記述</li>
+<li><a href="../concepts/ai-ambition-four-types.html">ai-ambition-four-types</a> — 「もっと野心的に使え」の 4 型（Felix Rieseberg）。本ページの「野心不足のプロンプト」と Altitude が重なる</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
+<li><a href="../concepts/ai-ambition-four-types.html">ai-ambition-four-types</a></li>
+<li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a></li>
+<li><a href="../companies/proton.html">proton</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2125061867399680139" rel="noopener" target="_blank">https://x.com/i/web/status/2125061867399680139</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># 検証エンジニアリング（Shopify CEO の見立て・@iwashi86 のメモ）
+
+&gt; **TL;DR**: コードを書く作業が AI に移った後、エンジニアリングで最も重要になるのは「作られたシステムが正しいと証明する」検証エンジニアリングであり、その中心は形式検証になる、という Shopify CEO のポッドキャストでの発言を @iwashi86 が日本語でメモしたもの。
+
+元の発言はポッドキャストで、このページが拠っているのは @iwashi86（Yoshimasa Iwase、X プロフィールによれば NTT ドコモビジネスのエンジニアリングマネージャー）による 2026-11-24 の箇条書きメモである。動画本編と文字起こしは未収集なので、以下の内容はすべて「@iwashi86 のメモによれば」という二次情報として読む。メモは発言者を「Shopify CEO」とだけ書く。リンク先の YouTube 動画の題は「Jensen Huang, AI &amp; Why Founders Are Irreplaceable | Tobi Lütke, Shopify」で、チャンネルは David Senra である（YouTube の oEmbed で wiki 側が確認）。
+
+## メモの内容
+
+**プログラマー職の終わりと役割の変化。** メモによれば、エディタにコードを手で打つ従来のプログラマー職と Web 2.0 の時代は 2026 年で実質的に終わり、開発者の役割は、コンピューターに意図を伝えてシステム全体を設計・創造するクリエイターへ変わった。発言者自身も CEO 業と並行して、社内のコアシステムや全社員向けツールを自分で開発する「フルタイムのプロダクトクリエイター」になっているという。
+
+**価値を引き出せない原因は野心不足のプロンプト。** AI から価値を引き出せない最大の原因は、人間が解決策を決めつけて狭い作業だけを指示することにある、とメモは記す。AI には問題の本質や別の解決策そのものを探索させるべきだという主張である。
+
+**人間向けのフレームワークは邪魔になる。** 人間の生産性を高めるために積み重ねたフレームワークは AI エージェントにとって邪魔になり、厳格なリンターのもとで大量のコードを直接生成させる手法が主流になる、とメモは記す。
+
+**検証エンジニアリング。** これからのエンジニアリングで最も重要な仕事は検証エンジニアリング（verification engineering）、つまり作られたシステムが確実に正しいと証明することだとされる。具体的には形式検証（formal verification）が主役になり、システムが取りうる全状態を数学的に定義して、例外なく正しく動くことを自動で検証していく。メモが例として挙げる、Claude Code のような AI に自社のコードベースを読ませて出す指示は次のとおり。
+
+&gt; このコードベースに暗黙のうちに存在している状態遷移をすべて見つけ出し、明示的なモデルに書き直せ
+&gt; 次に、それに対するTLA+のモデルを作成し、すべてのケースを検証しろ
+
+メモによれば、これだけでどんなコードベースからでも 1,000 個はバグが見つかり、DeepSec のようなツールで脆弱性をスキャンさせれば、人間がコードを書くべきでないと痛感するという。
+
+**その先の姿。** 形式検証と AI による再構築でソフトウェアはほぼバグが無くなり、処理速度は 100 倍になって 10 年前のノート PC でも瞬時に起動する軽さを取り戻すのではないか、とメモは記す。利用者が「ここをこう動かしたい」と伝えるとプログラムがその場で書き換わる、自在に作り変えられる（malleable）ソフトウェアの時代が急速に来るという見立ても並ぶ。
+
+**格差と助言。** AI を使いこなす人とそうでない人の生産性の差は「現代の工場と中世の鍛冶屋ほど」開いており、優秀な仲間と切磋琢磨して無視できない存在（Be too good to ignore）になるとよい、とメモは締める。
+
+## 位置づけ（wiki 側の読み）
+
+「TLA+ のモデルを作らせて全ケースを検証させる」という指示は、Kuniwak が [[concepts/vibe-formal-methods]] で扱った使い方そのものにあたる。Kuniwak は、形式手法の知識なしに AI 対話だけで TLA+ や Lean を使うと、利用者が認識する保証範囲と実際の保証範囲がずれると指摘し、オラクルの言語化・感度分析・モデルと環境仮定の忠実さの検査を求めていた。メモの「全状態を定義し例外なく正しいことを検証」は、モデルがコードを忠実に写しているかという前提に依存するので、2 つのページは「期待／その期待が成り立つ条件」の対として読むのがよいと考えられる。
+
+検証が委任の規模を決めるという主張は、Addy Osmani が Claude Code チームの実践として書いた [[concepts/agent-era-verification]] と向きが同じである。Osmani の記事がテスト・レビュー・検証ループという現在の運用を扱うのに対し、このメモは形式検証を主役に置く点でより先の状態を語っている。「解決策を決めつけず問題そのものを探索させる」は、Felix Rieseberg の 4 型のうちタスクでなく成果を渡す Altitude（[[concepts/ai-ambition-four-types]]）と同じ方向の助言と読める。
+
+## 観察ログ（未検証）
+
+- 2026-11-24: 「世界中の本番環境で動いている人間が書いたコードは、今後 6〜12 か月以内に Rust のようなより安全な言語へ全面的に書き換えなければならない」（@iwashi86 のメモ経由の発言。2027 年 5〜11 月に答え合わせできる）
+- 2026-11-24: 「状態遷移の明示化と TLA+ での検証だけで、どんなコードベースからでも 1,000 個はバグが見つかる」（同上。根拠となる実例はメモに無い）
+
+## 問い
+
+- 動画の文字起こしを取得し、メモの各項目が発言のどの部分に対応するか、条件や留保が落ちていないかを確かめる
+- 自分のリポジトリ（取り込みパイプラインの状態遷移）で同じ指示を試し、見つかる指摘のうち本物のバグは何件か。Kuniwak の 3 手順を当てて保証範囲を確認する
+- 「プログラミングは死んだ」と社内に宣言した [[companies/proton]] の CTO と、発言の内容はどこが同じでどこが違うか
+
+## 関連
+
+- [[concepts/vibe-formal-methods]] — AI 対話だけで TLA+ や Lean を使うときの保証範囲のずれ（Kuniwak）。本ページの指示例を実行するときの注意点にあたる
+- [[concepts/agent-era-verification]] — Claude Code チームの検証工程（Addy Osmani）。検証が委任の規模を決めるという同じ向きの、現在の運用の記述
+- [[concepts/ai-ambition-four-types]] — 「もっと野心的に使え」の 4 型（Felix Rieseberg）。本ページの「野心不足のプロンプト」と Altitude が重なる
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

@@ -88,3 +88,4 @@ Osmani が実用上の改善として最も強調するのは、テストスイ�
 - [[concepts/software-factory-cost-equation]] — Uber が code-mode でリクエストあたりのトークンを削った実測。本機能が数値を示していない部分の参考値
 - [[concepts/claude-code-long-task-harness]] — 権限とフックを含む長いタスク用の7層。バックグラウンド実行と権限審査の変化が直接かかわる
 - [[concepts/agent-era-verification]] — 同じ Addy Osmani による Claude Code チームの検証工程の記事
+- [[concepts/uber-skill-evals]] — Uber が Code Mode のユーティリティスクリプトをパッケージにし、社内の他のスキルから名前で参照させている運用

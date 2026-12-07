@@ -56,3 +56,4 @@ Matt Stockton は AI/ML 導入を支援する立場（自己紹介とリンク�
 - [[concepts/cognitive-debt]] — 生成速度に理解が追いつかない負債。ペンテスト期間を「負け犬の思考」とした経営判断はそのセキュリティ版
 - [[concepts/team-leader-transition]] — 新任リーダーが評価軸をチームの総量へ移す論。宣言文は「エンジニア全員がチームリーダーで部下はエージェント」とこれを全員に課す
 - [[business/ai-native-management]] — 深津貴之の「消す仕事を先に決める」経営論。宣言文の「古い仕事は消えた」を経営側から言った形
+- [[papers/2026-wilmers-working-with-ai]] — Anthropic の 58 社への聞き取り。上からの自動化が専門家の抵抗と監視への不安を招くという観察で、本事例を位置づける枠になる
