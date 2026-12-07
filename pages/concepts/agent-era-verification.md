@@ -89,3 +89,4 @@ Claude Code リポジトリには見逃しをルールに変える方法が 2 �
 - [[tools/claude-code]] — verify スキル・`/code-review`・hook の置き場となる製品
 - [[companies/anthropic]]
 - [[tools/claude-code-code-mode]] — 同じ Addy Osmani が紹介した Claude Code の実験機能 Code Mode
+- [[tools/claude-ship]] — 同じ Addy Osmani が紹介した Claude Ship。本ページのレビュー運用を外部チーム向けに Code Review・PR Steward・Claude Approvals として提供する

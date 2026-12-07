@@ -113,3 +113,4 @@ Claude Code チームの Addy Osmani（X プロフィールは「Claude Code @an
 - [[concepts/critical-thinking-with-agents]] — Osmani が本ページの「チェックが見逃すものを言えないなら本物のレビューを」を深く見るべきときの目安として引き、レビューがゴム印に変わる前に「エージェントが決めたこと」を一覧させ自分にクイズを課す、個人の側の習慣を書いた X 記事
 - [[concepts/coding-agents-as-management]] — Osmani が本ページのチーム規模のレビュー再設計を個人の運用に引き下ろした X 記事。「テストが緑で名前が妥当だから承認」をコードレビューでなく追認（code ratification）と呼び、`/code-review` を「著者は自分の PR を承認しない」の実装として置く
 - [[concepts/agent-era-verification]] — Osmani が本ページの続編として検証の側を深掘りした X 記事。E2E・プロパティ・差分の 3 種のテスト、verify スキル、3 巡で人を呼ぶ、39 項目の信頼性チェックリスト、`REVIEW.md` を base ブランチから読む、commit gate の off/observe/enforce、見逃しをルール化する 2 つの方法
+- [[tools/claude-ship]] — 本ページの社内工程（AI レビュー→リスク別の人間承認）に対応する製品と考えられる Claude Ship。承認人数は `.claude/approvals.yml` の `seats`、無人承認は `claude: approves` で書く

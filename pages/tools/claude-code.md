@@ -437,3 +437,4 @@ Claude Codeにアプリのフロー構造をHTML + JSONで文書化させ、そ�
 - [[concepts/claude-code-parallel-oversight]]（ヘルパー・管理セッション・Side Chat／Split Screen・Docs・`/skill-doctor`・Mods など直近の変更 7 項目を試すプロンプトつきで並べた AI Edge のガイド。`/btw` の Side Chat は左上のタブメニューからも開ける）
 - [[tools/claude-code-output-styles]]（出力スタイル：`~/.claude/output-styles/` に Markdown 1枚を置いて `/output-style` で切り替える仕組み。pstack の `/bro` を常時適用にした uehaj の設定例つき）
 - [[tools/claude-code-code-mode]]（実験機能 Code Mode：Claude が JavaScript を書いて複数のツール呼び出しを並列・連鎖させ、必要な部分だけを文脈に戻す。`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` で有効化）
+- [[tools/claude-ship]]（Claude Ship：GitHub の PR を Code Review・PR Steward・Claude Approvals の3エージェントでレビュー・修正・承認判定まで運ぶ Team／Enterprise 向け機能。手元の CLI では `/ship` と `/steward`）
