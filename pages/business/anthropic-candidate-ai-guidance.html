@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>anthropic-candidate-ai-guidance - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#d29922"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>anthropic-candidate-ai-guidance</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="anthropic-candidate-ai-guidance.md">Markdownで表示</a></div>
+  <div class="meta">business/anthropic-candidate-ai-guidance · business · <span title="2026-12-07">今日</span></div>
+  <article><h1>Anthropic の候補者向け AI 利用ガイダンス（採用選考で Claude をいつ使ってよいか）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Anthropic が公式サイトで公開している、応募者が選考の各場面で Claude などの AI をどう使ってよいかの指針。応募書類の推敲と面接準備は推奨、持ち帰り課題とライブ面接は明示の許可がない限り AI なしとし、自社が採用業務で Claude を使う範囲も同じページで開示している。</p>
+</blockquote>
+<p>応募者が AI を使うこと自体を禁じる企業と黙認する企業のあいだで、Anthropic は場面ごとに線を引く方式を取っている。Anthropic はページの冒頭で、社内で毎日 Claude を使っているので AI との協働に優れた候補者を探していると述べ、使ってよい場面では Claude を使って「あなた自身」（独自の視点・スキル・経験）をより多く見せてほしいと書いている。分ける基準は一貫しており、本人の経験と思考を伝える助けになる使い方は推奨、経験や思考そのものを AI に置き換える使い方は不可である。</p>
+<h2>選考の場面ごとの扱い</h2>
+<p>Anthropic が示す 4 つの場面は次のとおり。</p>
+<ul>
+<li><strong>応募時（履歴書と応募フォームの質問）</strong>: 最初の下書きは自分で書き、その後 Claude で磨く。Anthropic は、見たいのは本人の実際の経験であり、Claude はその伝え方を整えられると説明する</li>
+<li><strong>持ち帰り課題</strong>: 指示がない限り Claude なしで完了する。AI を使ってよい場合は「このコーディング課題では Claude を使ってよい」のように明示すると Anthropic は書いている</li>
+<li><strong>面接の準備</strong>: Claude を使って Anthropic を調べ、回答を練習し、質問を準備してよい</li>
+<li><strong>ライブ面接</strong>: 指示がない限り AI の補助なし。Anthropic は、問題をその場でどう考えるかを見たいと述べる。配慮が要る場合は早めにリクルーターへ伝えるよう求めている</li>
+</ul>
+<h2>推奨される使い方と許されない使い方</h2>
+<p>次の表は Anthropic のページからの転記である（日本語訳は wiki 側による）。</p>
+<table>
+<thead>
+<tr>
+<th>場面</th>
+<th>扱い</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude を使って自分の経験をより良く言語化する</td>
+<td>推奨</td>
+<td>自分の下書き「チームの新プラットフォームへの移行を主導した」に対し、「私が主導した移行のインパクトを定量化する方法を一緒に考えて」と頼む</td>
+</tr>
+<tr>
+<td>Claude を使って経験を作り出す</td>
+<td>不可</td>
+<td>「Anthropic の AI セーフティ研究者職の応募質問への回答を書いて」と頼む。結果は、実際にはしていない経験を含む一般的な内容になる</td>
+</tr>
+<tr>
+<td>Claude を面接準備に使う</td>
+<td>推奨</td>
+<td>「公開情報から見て Anthropic は候補者の何を重視しているか」「transformer モデルの経験を説明する練習を手伝って」</td>
+</tr>
+<tr>
+<td>課題の最中に Claude を使う（許可がない場合）</td>
+<td>不可</td>
+<td>明示的に許可されていないのに Claude にコードを書かせる</td>
+</tr>
+</tbody>
+</table>
+<h2>候補者に求める3点</h2>
+<p>Anthropic は職種にかかわらず次の 3 点を期待すると書いている。</p>
+<ol>
+<li><strong>Claude を思慮深く使う</strong>。応募を強くし面接に備えるために使い、Claude を「本物の自分の話を見せるための協力者」と考える</li>
+<li><strong>自分自身でいる</strong>。AI はアイデアを磨くために使い、置き換えるためには使わない。見たいのは実際の経験と考え方で、AI が生成した回答ではない</li>
+<li><strong>透明である</strong>。Anthropic が自社の利用を開示するのと同じ透明性を、候補者にも求める</li>
+</ol>
+<h2>Anthropic が採用で Claude を使う範囲</h2>
+<p>Anthropic は、Claude を求人票の作成、面接質問の作成、候補者への連絡文の下書きと推敲、採用指標の分析、面接の文字起こし、声をかける候補者の特定に使っていると開示している。あわせて、候補者のデータを Claude の学習に使わないこと、採用の判断を Claude にさせないことを明記している。このガイダンス自体も人間が Claude と協働して書いたと Anthropic は付け加え、AI の能力の変化に合わせて定期的に見直す予定だとしている。</p>
+<p>ページの末尾で Anthropic は、採用プロセスを設計する他の組織に向けて、この枠組みを自由に翻案してよいと述べている。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>以下は wiki 側の推論で、Anthropic の主張ではない。</p>
+<ul>
+<li><strong>「使ったか」でなく「どこで使ったか」を問う設計</strong>。<a href="../concepts/ai-engineer-interview-questions.html">ai-engineer-interview-questions</a> は、「AI を使っています」という自己申告が候補者を区別しなくなったという前提から面接の質問を組み直している。Anthropic の指針は同じ前提に対して、評価したい能力が現れる場面（持ち帰り課題とライブ面接）だけを AI なしにし、それ以外は使用を勧めるという場面の切り分けで答えていると考えられる。</li>
+<li><strong>双方向の開示が規範の根拠になっている</strong>。候補者に透明性を求める条項は、会社が先に自分の利用範囲と使わない範囲（学習と採否判断）を書くことで成り立っている。自社で同様の指針を作るなら、候補者向けのルールより先に会社が使う範囲を書くのが順序になると考えられる。</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>持ち帰り課題で AI を許可する職種と許可しない職種を、Anthropic はどう分けているか（個別の求人票や選考案内に記載があるか確かめる）</li>
+<li>自分が採用する立場になったとき、「下書きは自分で、推敲は AI で」という線は実際に見分けられるか。見分けられない前提なら、面接で何を聞けば同じ能力を確かめられるか</li>
+<li><a href="../companies/anthropic.html">anthropic</a> のほか、OpenAI や Google など他社は候補者の AI 利用にどういう指針を出しているか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../companies/anthropic.html">anthropic</a> — この指針を出している企業。採用業務で Claude を使う範囲も同じページで開示している</li>
+<li><a href="../concepts/ai-engineer-interview-questions.html">ai-engineer-interview-questions</a> — AI を使う候補者を面接でどう見極めるかの 20 問。本ページは選考のどの場面で AI を使わせるかという会社の決め方</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../companies/anthropic.html">anthropic</a></li>
+<li><a href="../concepts/ai-engineer-interview-questions.html">ai-engineer-interview-questions</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://www.anthropic.com/candidate-ai-guidance" rel="noopener" target="_blank">https://www.anthropic.com/candidate-ai-guidance</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Anthropic の候補者向け AI 利用ガイダンス（採用選考で Claude をいつ使ってよいか）
+
+&gt; **TL;DR**: Anthropic が公式サイトで公開している、応募者が選考の各場面で Claude などの AI をどう使ってよいかの指針。応募書類の推敲と面接準備は推奨、持ち帰り課題とライブ面接は明示の許可がない限り AI なしとし、自社が採用業務で Claude を使う範囲も同じページで開示している。
+
+応募者が AI を使うこと自体を禁じる企業と黙認する企業のあいだで、Anthropic は場面ごとに線を引く方式を取っている。Anthropic はページの冒頭で、社内で毎日 Claude を使っているので AI との協働に優れた候補者を探していると述べ、使ってよい場面では Claude を使って「あなた自身」（独自の視点・スキル・経験）をより多く見せてほしいと書いている。分ける基準は一貫しており、本人の経験と思考を伝える助けになる使い方は推奨、経験や思考そのものを AI に置き換える使い方は不可である。
+
+## 選考の場面ごとの扱い
+
+Anthropic が示す 4 つの場面は次のとおり。
+
+- **応募時（履歴書と応募フォームの質問）**: 最初の下書きは自分で書き、その後 Claude で磨く。Anthropic は、見たいのは本人の実際の経験であり、Claude はその伝え方を整えられると説明する
+- **持ち帰り課題**: 指示がない限り Claude なしで完了する。AI を使ってよい場合は「このコーディング課題では Claude を使ってよい」のように明示すると Anthropic は書いている
+- **面接の準備**: Claude を使って Anthropic を調べ、回答を練習し、質問を準備してよい
+- **ライブ面接**: 指示がない限り AI の補助なし。Anthropic は、問題をその場でどう考えるかを見たいと述べる。配慮が要る場合は早めにリクルーターへ伝えるよう求めている
+
+## 推奨される使い方と許されない使い方
+
+次の表は Anthropic のページからの転記である（日本語訳は wiki 側による）。
+
+| 場面 | 扱い | 例 |
+|---|---|---|
+| Claude を使って自分の経験をより良く言語化する | 推奨 | 自分の下書き「チームの新プラットフォームへの移行を主導した」に対し、「私が主導した移行のインパクトを定量化する方法を一緒に考えて」と頼む |
+| Claude を使って経験を作り出す | 不可 | 「Anthropic の AI セーフティ研究者職の応募質問への回答を書いて」と頼む。結果は、実際にはしていない経験を含む一般的な内容になる |
+| Claude を面接準備に使う | 推奨 | 「公開情報から見て Anthropic は候補者の何を重視しているか」「transformer モデルの経験を説明する練習を手伝って」 |
+| 課題の最中に Claude を使う（許可がない場合） | 不可 | 明示的に許可されていないのに Claude にコードを書かせる |
+
+## 候補者に求める3点
+
+Anthropic は職種にかかわらず次の 3 点を期待すると書いている。
+
+1. **Claude を思慮深く使う**。応募を強くし面接に備えるために使い、Claude を「本物の自分の話を見せるための協力者」と考える
+2. **自分自身でいる**。AI はアイデアを磨くために使い、置き換えるためには使わない。見たいのは実際の経験と考え方で、AI が生成した回答ではない
+3. **透明である**。Anthropic が自社の利用を開示するのと同じ透明性を、候補者にも求める
+
+## Anthropic が採用で Claude を使う範囲
+
+Anthropic は、Claude を求人票の作成、面接質問の作成、候補者への連絡文の下書きと推敲、採用指標の分析、面接の文字起こし、声をかける候補者の特定に使っていると開示している。あわせて、候補者のデータを Claude の学習に使わないこと、採用の判断を Claude にさせないことを明記している。このガイダンス自体も人間が Claude と協働して書いたと Anthropic は付け加え、AI の能力の変化に合わせて定期的に見直す予定だとしている。
+
+ページの末尾で Anthropic は、採用プロセスを設計する他の組織に向けて、この枠組みを自由に翻案してよいと述べている。
+
+## 位置づけ（wiki 側の読み）
+
+以下は wiki 側の推論で、Anthropic の主張ではない。
+
+- **「使ったか」でなく「どこで使ったか」を問う設計**。[[concepts/ai-engineer-interview-questions]] は、「AI を使っています」という自己申告が候補者を区別しなくなったという前提から面接の質問を組み直している。Anthropic の指針は同じ前提に対して、評価したい能力が現れる場面（持ち帰り課題とライブ面接）だけを AI なしにし、それ以外は使用を勧めるという場面の切り分けで答えていると考えられる。
+- **双方向の開示が規範の根拠になっている**。候補者に透明性を求める条項は、会社が先に自分の利用範囲と使わない範囲（学習と採否判断）を書くことで成り立っている。自社で同様の指針を作るなら、候補者向けのルールより先に会社が使う範囲を書くのが順序になると考えられる。
+
+## 問い
+
+- 持ち帰り課題で AI を許可する職種と許可しない職種を、Anthropic はどう分けているか（個別の求人票や選考案内に記載があるか確かめる）
+- 自分が採用する立場になったとき、「下書きは自分で、推敲は AI で」という線は実際に見分けられるか。見分けられない前提なら、面接で何を聞けば同じ能力を確かめられるか
+- [[companies/anthropic]] のほか、OpenAI や Google など他社は候補者の AI 利用にどういう指針を出しているか
+
+## 関連
+
+- [[companies/anthropic]] — この指針を出している企業。採用業務で Claude を使う範囲も同じページで開示している
+- [[concepts/ai-engineer-interview-questions]] — AI を使う候補者を面接でどう見極めるかの 20 問。本ページは選考のどの場面で AI を使わせるかという会社の決め方
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

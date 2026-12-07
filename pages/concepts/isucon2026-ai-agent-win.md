@@ -94,3 +94,4 @@ Kawasaki は X の告知で、公開にあわせて作問チームの問題解�
 - [[concepts/claude-code-long-task-harness]] — 長いタスクを成果物・証拠・進捗記録で終わらせる 7 層（@beamnxw）。plateau-ledger は進捗記録の実例
 - [[concepts/harness-engineering]] — エージェント = モデル + ハーネスの全体論。本ページは競技で 1 位になったハーネスの外形
 - [[concepts/agent-autonomy-levels]] — エージェント自律度の 4 レベル（@Mahaximus_）。8 時間の競技を任せた事例として照合する先
+- [[concepts/isucon2026-problem-design]] — 作問チーム（whywaita）による同じ大会の問題解説と講評。AI 利用を制限しない前提の作問方針、想定最適解、申告モデルの分布、優勝チームへの言及がある

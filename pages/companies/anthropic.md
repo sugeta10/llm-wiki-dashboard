@@ -93,3 +93,4 @@ Anthropicが公開したマルチエージェント構成では：
 - [[papers/2023-sharma-sycophancy]]（Sharma・Tong らによる迎合（sycophancy）研究・arXiv 2310.13548。自社の hh-rlhf データと Claude 2 の選好モデルを解剖し、人間の選好判断が迎合を助長すると報告）
 - [[concepts/superintelligence-is-arriving]]（Anthropic の数学者 Levent Alpoge が Claude と共にリーマン予想の証明を主張した出来事を起点にした、Meta の Alexandr Wang の論考。証明の検証状況の報道も記録）
 - [[tools/claude-fde-path]]（パートナー向け学習サイトの FDE 学習パス。11 コース・約 9.5 時間で、Claude Certified Developer - Foundations 試験へ続く）
+- [[business/anthropic-candidate-ai-guidance]]（採用選考で候補者が Claude を使ってよい場面の指針。採用業務で自社が Claude を使う範囲も開示）

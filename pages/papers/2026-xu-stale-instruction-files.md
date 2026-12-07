@@ -86,3 +86,4 @@ Claude Code は 80 回中 79 回、最終返答で食い違いを指摘しなが
 - [[tools/claude-code]] — CLAUDE.md を読む側
 - [[tools/openai-codex]] — AGENTS.md を読む側。本研究では既存コードの書き換えがこちらだけで起きた
 - [[papers/2026-tsuchida-agents-md-wording]] — 同じ AIDB 経由の指示ファイル研究。こちらは「古いか」でなく「どう書くか」：条件つきと禁止形は言い切りより守られず、claude-sonnet-5 では書き方だけで 71.6%→17.3% まで落ちる（Tsuchida ら・NAIST）
+- [[concepts/isucon2026-problem-design]] — ISUCON2026 の運営が参加者のサーバーに置いた AGENTS.md の仕掛け。指示ファイルに従う性質を出題に使った例
