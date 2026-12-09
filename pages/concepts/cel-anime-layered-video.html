@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cel-anime-layered-video - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>cel-anime-layered-video</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="cel-anime-layered-video.md">Markdownで表示</a></div>
+  <div class="meta">concepts/cel-anime-layered-video · concepts · <span title="2026-12-09">今日</span></div>
+  <article><h1>セルアニメ方式のアニメ風動画（動画生成 AI を使わず、レイヤーを Opus 5.5 のコードで重ねる）</h1>
+<p>動画生成 AI を使わずに、1 枚のアニメ風画像から動画を作る方法。中崎工房（@nakazakifam・AI を使った業務効率化ツールの開発と動画編集の自動化を発信）が 2026-11-24 に実演を投稿し、テツメモ（@tetumemo・AI の図解と検証を発信）が翌日に引用して「こんなやり方あったんだ」「自分で操作できるから、ぜひ試してほしい」と紹介した。</p>
+<p>中崎工房の説明では、作り方は昔のセルアニメ（透明なシートに描いた人物を背景画に重ねて撮影する手法）と似ている。背景は人のいない 1 枚の絵、人物は人物だけのセルとして、レイヤー別に用意して重ねる。口パクは声に合わせて口の絵を差し替える。絵は GPT-Image に描かせ、タイムシートと撮影は <a href="../models/claude-opus-5-5.html">claude-opus-5-5</a> にコードで組ませた、と中崎工房は書く。テツメモはタイムシートを「動きの設計表」、撮影を「重ねて動画にする工程」と言い換えている。</p>
+<h2>使われたツール</h2>
+<p>中崎工房が投稿の末尾に列挙したのは次の 7 つである。</p>
+<ul>
+<li>Claude Code（Opus 5.5）</li>
+<li>Codex（GPT-Image）</li>
+<li>Gemini TTS</li>
+<li>ElevenLabs</li>
+<li>Soniox</li>
+<li>BiRefNet</li>
+<li>FFmpeg</li>
+</ul>
+<p>このうち役割が投稿に書かれているものは限られる。中崎工房自身が書いたのは「絵は GPT-Image」「タイムシートと撮影は Opus 5.5」の 2 点で、テツメモは「音声は Gemini TTS と ElevenLabs、人物の切り抜きは BiRefNet、合成は FFmpeg」と補っている。Soniox の役割はどちらの投稿にも無く、テツメモの列挙には Soniox 自体が無い。Soniox は音声認識のサービスなので、声のどの時点でどの口の絵に差し替えるかを決めるのに使ったと考えられるが、これは wiki 側の推測である。</p>
+<h2>動画生成（i2v）との違い</h2>
+<p>中崎工房がいちばんの利点に挙げるのは、後から直せることである。レイヤーが分かれているので、背景だけ差し替える、人物の大きさや位置を変える、服の色だけ変える、といった修正が自由にできる。i2v（画像 1 枚から動画を生成する方式）では全部作り直しになる、と中崎工房は対比する。本人は「細かいところはまだ粗い」と断ったうえで、「アニメの作り方そのものを AI でなぞれるのは面白い」と書いている。</p>
+<p><a href="../concepts/opus-motion-design-studio.html">opus-motion-design-studio</a>（@0xMovez）は、Opus 5.5 が動画でなく「任意の時刻のフレームを描く関数」を書き、修正は 1 行の編集と再レンダリングで済む、という構成を講座にまとめていた。本ページの方法は、その「コードで描く」部分を「用意した絵をコードで重ねる」に置き換えたものと読める（wiki 側の推論）。図形や文字のモーションはコードだけで描けるが、アニメ調の人物はコードで描きにくい。そこで絵は画像生成モデルに任せ、重ね方と時間の割り当てだけをコードに持たせる、という分担になっている。同じ講座に出てくる Donald の「generate-then-trace」は動画生成の出力をコードで描き直す方式で、生成した素材をコードの下に置く点は共通し、素材が動画か静止画のレイヤーかで分かれる。</p>
+<h2>未収集のもの</h2>
+<p>実演の動画と添付画像は本 vault に入っていない。中崎工房は「触れるリンクも返信欄におきました」と書いており、テツメモの「自分で操作できる」はこれを指すと考えられるが、返信欄のリンクは取得できていない。Opus 5.5 に渡した指示、タイムシートの形式、レイヤーの枚数、動画の長さと制作時間も投稿には書かれていない。</p>
+<h2>問い</h2>
+<ul>
+<li>タイムシートを Opus 5.5 にどういう形式で書かせるか。JSON の時刻表にして FFmpeg の重ね合わせに渡すのか、<a href="../tools/remotion.html">remotion</a> や <a href="../tools/hyperframes.html">hyperframes</a> のようなフレームワークに載せるのか</li>
+<li>口の絵は何種類あれば自然に見えるか。音声認識の時刻情報から母音ごとに差し替えるのと、音量だけで開閉させるのとで見た目はどれだけ違うか</li>
+<li>人物を 1 枚のセルでなく、腕・髪・目のまばたきに分けると修正の自由度は上がるが、絵の一貫性を GPT-Image でどこまで保てるか</li>
+<li>返信欄の「触れるリンク」は何か。デモページなら、レイヤーの差し替えを自分で試して記録する</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/opus-motion-design-studio.html">opus-motion-design-studio</a> — Opus 5.5 でコードから動画を描く 12 ステップ講座（@0xMovez）。本ページは絵を画像生成に任せ、重ね方だけをコードに持たせる変形</li>
+<li><a href="../models/claude-opus-5-5.html">claude-opus-5-5</a> — タイムシートと撮影のコードを書いたモデル</li>
+<li><a href="../tools/remotion.html">remotion</a> — 中崎工房が自己紹介に挙げる動画フレームワーク。今回のツール一覧には入っていない</li>
+<li><a href="../tools/hyperframes.html">hyperframes</a> — HTML から決定論的に MP4 を作るフレームワーク。レイヤーを重ねる工程の別の実装先</li>
+<li><a href="../tools/ffmpeg-skill.html">ffmpeg-skill</a> — FFmpeg をエージェントから使うスキル。本ページでは合成に FFmpeg が使われた</li>
+<li><a href="../tools/gemini-api-cli.html">gemini-api-cli</a> — Gemini の TTS をシェルから呼ぶ公式 CLI。音声に Gemini TTS を使う本ページの構成と接続できる</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/opus-motion-design-studio.html">opus-motion-design-studio</a></li>
+<li><a href="../models/claude-opus-5-5.html">claude-opus-5-5</a></li>
+<li><a href="../tools/ffmpeg-skill.html">ffmpeg-skill</a></li>
+<li><a href="../tools/gemini-api-cli.html">gemini-api-cli</a></li>
+<li><a href="../tools/hyperframes.html">hyperframes</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2125521457711309014" rel="noopener" target="_blank">https://x.com/i/web/status/2125521457711309014</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># セルアニメ方式のアニメ風動画（動画生成 AI を使わず、レイヤーを Opus 5.5 のコードで重ねる）
+
+動画生成 AI を使わずに、1 枚のアニメ風画像から動画を作る方法。中崎工房（@nakazakifam・AI を使った業務効率化ツールの開発と動画編集の自動化を発信）が 2026-11-24 に実演を投稿し、テツメモ（@tetumemo・AI の図解と検証を発信）が翌日に引用して「こんなやり方あったんだ」「自分で操作できるから、ぜひ試してほしい」と紹介した。
+
+中崎工房の説明では、作り方は昔のセルアニメ（透明なシートに描いた人物を背景画に重ねて撮影する手法）と似ている。背景は人のいない 1 枚の絵、人物は人物だけのセルとして、レイヤー別に用意して重ねる。口パクは声に合わせて口の絵を差し替える。絵は GPT-Image に描かせ、タイムシートと撮影は [[models/claude-opus-5-5]] にコードで組ませた、と中崎工房は書く。テツメモはタイムシートを「動きの設計表」、撮影を「重ねて動画にする工程」と言い換えている。
+
+## 使われたツール
+
+中崎工房が投稿の末尾に列挙したのは次の 7 つである。
+
+- Claude Code（Opus 5.5）
+- Codex（GPT-Image）
+- Gemini TTS
+- ElevenLabs
+- Soniox
+- BiRefNet
+- FFmpeg
+
+このうち役割が投稿に書かれているものは限られる。中崎工房自身が書いたのは「絵は GPT-Image」「タイムシートと撮影は Opus 5.5」の 2 点で、テツメモは「音声は Gemini TTS と ElevenLabs、人物の切り抜きは BiRefNet、合成は FFmpeg」と補っている。Soniox の役割はどちらの投稿にも無く、テツメモの列挙には Soniox 自体が無い。Soniox は音声認識のサービスなので、声のどの時点でどの口の絵に差し替えるかを決めるのに使ったと考えられるが、これは wiki 側の推測である。
+
+## 動画生成（i2v）との違い
+
+中崎工房がいちばんの利点に挙げるのは、後から直せることである。レイヤーが分かれているので、背景だけ差し替える、人物の大きさや位置を変える、服の色だけ変える、といった修正が自由にできる。i2v（画像 1 枚から動画を生成する方式）では全部作り直しになる、と中崎工房は対比する。本人は「細かいところはまだ粗い」と断ったうえで、「アニメの作り方そのものを AI でなぞれるのは面白い」と書いている。
+
+[[concepts/opus-motion-design-studio]]（@0xMovez）は、Opus 5.5 が動画でなく「任意の時刻のフレームを描く関数」を書き、修正は 1 行の編集と再レンダリングで済む、という構成を講座にまとめていた。本ページの方法は、その「コードで描く」部分を「用意した絵をコードで重ねる」に置き換えたものと読める（wiki 側の推論）。図形や文字のモーションはコードだけで描けるが、アニメ調の人物はコードで描きにくい。そこで絵は画像生成モデルに任せ、重ね方と時間の割り当てだけをコードに持たせる、という分担になっている。同じ講座に出てくる Donald の「generate-then-trace」は動画生成の出力をコードで描き直す方式で、生成した素材をコードの下に置く点は共通し、素材が動画か静止画のレイヤーかで分かれる。
+
+## 未収集のもの
+
+実演の動画と添付画像は本 vault に入っていない。中崎工房は「触れるリンクも返信欄におきました」と書いており、テツメモの「自分で操作できる」はこれを指すと考えられるが、返信欄のリンクは取得できていない。Opus 5.5 に渡した指示、タイムシートの形式、レイヤーの枚数、動画の長さと制作時間も投稿には書かれていない。
+
+## 問い
+
+- タイムシートを Opus 5.5 にどういう形式で書かせるか。JSON の時刻表にして FFmpeg の重ね合わせに渡すのか、[[tools/remotion]] や [[tools/hyperframes]] のようなフレームワークに載せるのか
+- 口の絵は何種類あれば自然に見えるか。音声認識の時刻情報から母音ごとに差し替えるのと、音量だけで開閉させるのとで見た目はどれだけ違うか
+- 人物を 1 枚のセルでなく、腕・髪・目のまばたきに分けると修正の自由度は上がるが、絵の一貫性を GPT-Image でどこまで保てるか
+- 返信欄の「触れるリンク」は何か。デモページなら、レイヤーの差し替えを自分で試して記録する
+
+## 関連
+
+- [[concepts/opus-motion-design-studio]] — Opus 5.5 でコードから動画を描く 12 ステップ講座（@0xMovez）。本ページは絵を画像生成に任せ、重ね方だけをコードに持たせる変形
+- [[models/claude-opus-5-5]] — タイムシートと撮影のコードを書いたモデル
+- [[tools/remotion]] — 中崎工房が自己紹介に挙げる動画フレームワーク。今回のツール一覧には入っていない
+- [[tools/hyperframes]] — HTML から決定論的に MP4 を作るフレームワーク。レイヤーを重ねる工程の別の実装先
+- [[tools/ffmpeg-skill]] — FFmpeg をエージェントから使うスキル。本ページでは合成に FFmpeg が使われた
+- [[tools/gemini-api-cli]] — Gemini の TTS をシェルから呼ぶ公式 CLI。音声に Gemini TTS を使う本ページの構成と接続できる
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

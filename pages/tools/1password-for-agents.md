@@ -72,3 +72,4 @@ sequenceDiagram
 - [[concepts/1password-cli-password-audit]] — 同じ 1Password を CLI 経由で Claude Code から読み、手持ちのパスワード 1,116 件を点数化して危ない順に変更する実践（チャエン・GOROman）。資格情報をエージェントに見せない本製品と向きが逆
 - [[concepts/grok-bot-ai-team-workspace]] — 炎鎮（@super_bonochin）が Grok Bot 7 体・自宅 PC・クラウド機の「認証情報の共有の土台」に 1Password を置き、ログインは本人だけ・お金は動かさない等の RULES と組み合わせた個人構成の図
 - [[tools/1password]] — 製品本体のページ。hayatosc（@sh_at_tus）の導入記から、パスキー共有・CLI・ゼロ知識暗号化と並べて本機能を「激アツ」と評した個人利用者の見方を収録
+- [[concepts/1password-incident-2026-11]] — 本機能の発表から約 1 か月後に 1Password が公表したバックエンド侵害。従業員の GitHub アカウント経由で一部顧客の氏名・メールアドレスが流出し、保管庫の内容と鍵は無事だったと同社は発表

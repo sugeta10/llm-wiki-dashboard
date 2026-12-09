@@ -40,3 +40,4 @@
 - [[concepts/claude-code-task-delegation]] — Claude Code に業務フローを渡す活用法 50 選。同じチャエンの自宅 Wi-Fi 診断と並ぶ、ソフトウェア開発以外への委任例
 - [[tools/claude-code]] — 本ページでダッシュボードを作り CLI を叩く側
 - [[tools/1password]] — 製品本体のページ。hayatosc（@sh_at_tus）は CLI の価値を「op:// 参照だけをローカルに置き、コーディングエージェントが API キーを読まずに実行できる」点に置く。本ページの CLI 経由で Claude Code に読ませる構成とは、エージェントに何を見せるかの向きが違う
+- [[concepts/1password-incident-2026-11]] — パスワードの集約先である 1Password 自身のバックエンド侵害（2026-11）。流出は氏名・メールアドレスなどのアカウント記録で、保管庫の内容は無事だったと同社は発表

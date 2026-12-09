@@ -119,3 +119,4 @@ Windows は PowerShell のスクリプト、Go 環境は `go install github.com/
 - [[concepts/claude-code-instruction-methods]] — 公式が配る CLAUDE.md 向け指示文が載る散文層の位置づけ
 - [[concepts/eval-loop]] — 別モデルの指摘をゲートにするかどうかの判断枠
 - [[tools/hyperframes]] — HeyGen 製の動画フレームワーク。その `/media-use` スキルがサインイン 1 つで音楽カタログ・素材検索・TTS をエージェントに渡す。本ページが Gemini のモデル群で満たす「耳と素材を足す」役割を HeyGen 側で担う対応物
+- [[concepts/cel-anime-layered-video]] — 音声に Gemini TTS と ElevenLabs を使い、レイヤーを Opus 5.5 のコードで重ねるセルアニメ方式のアニメ風動画（中崎工房）

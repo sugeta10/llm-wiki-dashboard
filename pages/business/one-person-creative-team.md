@@ -106,3 +106,4 @@ Koe は Eden の創業者で、記事はその製品のデータ（「数十億�
 - [[business/hensu-kyokushouka]] — 変数を削って一人で高粗利。1〜3 クライアントの設計と同型
 - [[business/statiq-ai-disruption]] — 「腕のあるマーケターが数百本を自分で作る」変化を、仕事を奪われた制作会社の CEO（Simon Robert）が書いた記録
 - [[business/marketing-engineer]] — マーケティング業務をエージェントのシステムに変える職種の解説（Kosuke）。同じく著者の自社製品が記事に組み込まれている
+- [[concepts/one-hour-deep-work]] — 同著者 Dan Koe の約 3 週間後の記事。毎朝 1 時間を 1 つのプロジェクトに充てる習慣と、雇用からライフワークへ移る理由。本ページの手順を 1 日のどこでやるかにあたる

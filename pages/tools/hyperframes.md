@@ -157,3 +157,4 @@ HeyGenの本業はAIアバター動画だが「アバターは動画の半分」
 - [[tools/threejs-assets]] — three.js 向けの無料・商用可・帰属不要の低ポリ GLB モデル群。「Three.js 等の Web 資産がそのまま使える」本フレームワークで、モデルを自作せずシーンに置ける素材の供給源
 - [[tools/creative-pipeline-repos]] — 磨き→動き→3D→画像→字幕→書き出しの 10 リポ一覧の 9 本目「HeyGen の無料ツール、Web ページを動画にする」（@flxrnc）
 - [[tools/gemini-api-cli]] — Google 公式の CLI でコーディングエージェントにシェルから image／tts／music／video の生成を渡す。`/media-use` が HeyGen のカタログと生成モデルで担う「エージェントに素材と耳を足す」役割の Google 側の対応物
+- [[concepts/cel-anime-layered-video]] — 背景と人物のレイヤーを Opus 5.5 のコードで重ねるセルアニメ方式のアニメ風動画（中崎工房）。合成は FFmpeg で行われた

@@ -23,3 +23,4 @@
 - [[tools/video-use]] — 同用途（無音カット・字幕）の先行OSS。ツール本体を持つ点が対照
 - [[tools/claude-real-video]] — 逆方向：ffmpegで動画をLLM可読な中間形式に整えて「見せる」前処理器
 - [[tools/akari-video]] — コーディングハーネスを活用する動画編集OSS。同系統の別アプローチ
+- [[concepts/cel-anime-layered-video]] — FFmpeg を合成に使い、背景と人物のレイヤーを Opus 5.5 のコードで重ねてアニメ風動画にする方法（中崎工房）

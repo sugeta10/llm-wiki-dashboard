@@ -21,3 +21,4 @@
 - [[concepts/gmail-ai-default-access]] — Gmail の AI が既定で受信トレイを読む問題と集団訴訟（メールの設定を見直す具体的な対象の1つ）
 - [[concepts/1password-cli-password-audit]] — 漏えい済み・使い回し・弱い・2 段階認証未設定の確認を、1Password CLI と Claude Code のダッシュボードで 1,116 件まとめて回した実践（チャエン）。本ページの手順を手作業でなく点数化して実行する側
 - [[tools/1password]] — 2026 年 10 月の相次ぐ不正アクセス事件（GMO・ソースネクスト・メドレー・デジタル庁・タイムズカー）を機に 1Password へ全面移行した hayatosc（@sh_at_tus）の導入記。本ページの「確認する設定」の先にある、パスワードとパスキーの置き場所を 1 つにする実装
+- [[concepts/1password-incident-2026-11]] — 1Password のバックエンド侵害（2026-11）。流出が氏名とメールアドレスなので、同社が利用者に求めたのはパスワード変更でなくフィッシングへの警戒
