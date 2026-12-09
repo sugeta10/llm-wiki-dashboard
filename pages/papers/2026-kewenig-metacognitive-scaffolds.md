@@ -106,3 +106,4 @@ flowchart LR
 - [[tools/claude-academy]] — AI Fluency の 4D（Delegation/Description/Discernment/Diligence）。本研究が「持ち運べる技能」と呼ぶ AI を指揮する力の教材側
 - [[concepts/agent-reflection-layer]] — エージェント側にメタ認知を実装する設計。本研究は人間側のメタ認知を足場で支える側
 - [[tools/tsuzuri]] — 書く前の目標の明確化（要件定義書・設計書・一文ごとの執筆意図）を AI 側の工程に置いた日本語執筆スキル
+- [[business/anthropic-candidate-ai-guidance]] — 「下書きは自分で、推敲は AI で」という Anthropic の候補者向け指針。Mustafa Al Bassam が AI で書く文章全般の指針として読んだ

@@ -21,3 +21,4 @@ Karpathy の前置きは、LLM の出力量が増えて人間側の「読んで�
 - [[concepts/llm-japanese-style-hooks]] — LLM の文体の癖を生成後に Hook で検査する手法。本手法は生成時に仕様で縛る側
 - [[concepts/dsl-as-harness]] — @snakajima が本ポストへの返信で紹介した、DSL でエージェントの出力を縛る設計論。制御言語を DSL の一種として並べた
 - [[concepts/feynman-technique-ai-era]] — 「わかった気」を説明で検証する学習法。読む側の理解を確かめる別方向の打ち手
+- [[tools/gemini-demolab]] — Gemini チームの deep-research スキル。最終報告書の文体に Simplified Technical English を指定している

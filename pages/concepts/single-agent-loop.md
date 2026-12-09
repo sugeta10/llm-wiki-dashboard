@@ -145,3 +145,4 @@ Stockton はさらに、記事を貫く主題として「AI 導入の多くは�
 - [[concepts/claude-code-parallel-oversight]] — `/skill-doctor` でコンテキストを食うスキルを見つける運用の紹介
 - [[tools/claude-managed-agents]] — 記事が前提にする Claude Platform
 - [[models/claude-opus-5-5]] — 記事が「thinking を切れない」と述べるモデル
+- [[tools/gemini-demolab]] — Gemini チームの deep-research スキル。並列サブエージェントを使う手順だが、狭い問いは直接答えるよう書き分けている

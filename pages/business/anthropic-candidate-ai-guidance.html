@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>anthropic-candidate-ai-guidance</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="anthropic-candidate-ai-guidance.md">Markdownで表示</a></div>
-  <div class="meta">business/anthropic-candidate-ai-guidance · business · <span title="2026-12-07">2日前</span></div>
+  <div class="meta">business/anthropic-candidate-ai-guidance · business · <span title="2026-12-10">今日</span></div>
   <article><h1>Anthropic の候補者向け AI 利用ガイダンス（採用選考で Claude をいつ使ってよいか）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: Anthropic が公式サイトで公開している、応募者が選考の各場面で Claude などの AI をどう使ってよいかの指針。応募書類の推敲と面接準備は推奨、持ち帰り課題とライブ面接は明示の許可がない限り AI なしとし、自社が採用業務で Claude を使う範囲も同じページで開示している。</p>
@@ -86,6 +86,15 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <h2>Anthropic が採用で Claude を使う範囲</h2>
 <p>Anthropic は、Claude を求人票の作成、面接質問の作成、候補者への連絡文の下書きと推敲、採用指標の分析、面接の文字起こし、声をかける候補者の特定に使っていると開示している。あわせて、候補者のデータを Claude の学習に使わないこと、採用の判断を Claude にさせないことを明記している。このガイダンス自体も人間が Claude と協働して書いたと Anthropic は付け加え、AI の能力の変化に合わせて定期的に見直す予定だとしている。</p>
 <p>ページの末尾で Anthropic は、採用プロセスを設計する他の組織に向けて、この枠組みを自由に翻案してよいと述べている。</p>
+<h2>AI で書く文章全般の指針として読む（Mustafa Al Bassam）</h2>
+<p>Celestia 共同創業者の Mustafa Al Bassam（@musalbas）は 2026-11-26 の X ポストで、この候補者向けガイダンスは採用に限らず AI を使って書く文章全般の良い指針になると述べた。Al Bassam の要約は「最初の下書きから自分の考えをよりうまく言語化するためと、データを集めてまとめるために AI を使い、考えること自体は AI にさせない」である。</p>
+<p>Anthropic のページが直接書いているのは応募書類と面接の場面で、「下書きは自分で書き、その後 Claude で磨く」「AI はアイデアを磨くために使い、置き換えるためには使わない」の 2 点が Al Bassam の要約の前半に対応する。「データを集めてまとめる」は Al Bassam の言い方で、ページには面接準備で Anthropic を調べる用途と、下書きの成果を定量化する方法を一緒に考える例が載っている。</p>
+<p>以下は wiki 側の推論である。この読み方をとると、ガイダンスが場面ごとに示した可否は「誰が最初の下書きを書いたか」という 1 つの問いに縮められ、採用以外の文章にも同じ問いを当てられる。</p>
+<ul>
+<li><a href="../papers/2026-kewenig-metacognitive-scaffolds.html">2026-kewenig-metacognitive-scaffolds</a> は、AI が下書きを書く前に利用者へ目標の明確化を促すと文章の質が上がったという実験で、「考える工程を人に残す」という同じ向きを測定で裏づけている。</li>
+<li><a href="../concepts/how-i-work-with-agents.html">how-i-work-with-agents</a> の Thorsten Ball は「人間向けの文章をエージェントに書かせるな」と、より強い線を引いている。Al Bassam の読みは推敲とデータ集めを AI に渡すぶん、それより緩い。</li>
+<li><a href="../concepts/kakeru-hito.html">kakeru-hito</a> は、AI で書いてもレビューできる人がいなければ文章は伸びないという @Books_Apps の主張で、下書きを書いた本人が推敲結果を判定するという前提が共通する。</li>
+</ul>
 <h2>位置づけ（wiki 側の読み）</h2>
 <p>以下は wiki 側の推論で、Anthropic の主張ではない。</p>
 <ul>
@@ -97,13 +106,21 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li>持ち帰り課題で AI を許可する職種と許可しない職種を、Anthropic はどう分けているか（個別の求人票や選考案内に記載があるか確かめる）</li>
 <li>自分が採用する立場になったとき、「下書きは自分で、推敲は AI で」という線は実際に見分けられるか。見分けられない前提なら、面接で何を聞けば同じ能力を確かめられるか</li>
 <li><a href="../companies/anthropic.html">anthropic</a> のほか、OpenAI や Google など他社は候補者の AI 利用にどういう指針を出しているか</li>
+<li>この wiki のページは AI が下書きから書いている。Al Bassam の読みに照らすと「考える工程」は取り込むソースを選ぶ時点にあるのか、ページを書く時点にあるのか</li>
 </ul>
 <h2>関連</h2>
 <ul>
 <li><a href="../companies/anthropic.html">anthropic</a> — この指針を出している企業。採用業務で Claude を使う範囲も同じページで開示している</li>
 <li><a href="../concepts/ai-engineer-interview-questions.html">ai-engineer-interview-questions</a> — AI を使う候補者を面接でどう見極めるかの 20 問。本ページは選考のどの場面で AI を使わせるかという会社の決め方</li>
+<li><a href="../papers/2026-kewenig-metacognitive-scaffolds.html">2026-kewenig-metacognitive-scaffolds</a> — AI が下書きを書く前に目標の明確化を挟むと文章の質が上がった実験。Al Bassam の「考えることは AI にさせない」を測定で扱った研究</li>
+<li><a href="../concepts/how-i-work-with-agents.html">how-i-work-with-agents</a> — 「人間向けの文章をエージェントに書かせるな」という Thorsten Ball のより強い制限</li>
+<li><a href="../concepts/kakeru-hito.html">kakeru-hito</a> — 書ける人の条件。AI の推敲結果を判定できる人が要るという主張</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../companies/anthropic.html">anthropic</a></li>
-<li><a href="../concepts/ai-engineer-interview-questions.html">ai-engineer-interview-questions</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://www.anthropic.com/candidate-ai-guidance" rel="noopener" target="_blank">https://www.anthropic.com/candidate-ai-guidance</a></li></ul></section></article>
+<li><a href="../concepts/ai-engineer-interview-questions.html">ai-engineer-interview-questions</a></li>
+<li><a href="../concepts/how-i-work-with-agents.html">how-i-work-with-agents</a></li>
+<li><a href="../concepts/kakeru-hito.html">kakeru-hito</a></li>
+<li><a href="../papers/2026-kewenig-metacognitive-scaffolds.html">2026-kewenig-metacognitive-scaffolds</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://www.anthropic.com/candidate-ai-guidance" rel="noopener" target="_blank">https://www.anthropic.com/candidate-ai-guidance</a></li>
+<li><a href="https://x.com/i/web/status/2125982680634605827" rel="noopener" target="_blank">https://x.com/i/web/status/2125982680634605827</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -164,6 +181,18 @@ Anthropic は、Claude を求人票の作成、面接質問の作成、候補者
 
 ページの末尾で Anthropic は、採用プロセスを設計する他の組織に向けて、この枠組みを自由に翻案してよいと述べている。
 
+## AI で書く文章全般の指針として読む（Mustafa Al Bassam）
+
+Celestia 共同創業者の Mustafa Al Bassam（@musalbas）は 2026-11-26 の X ポストで、この候補者向けガイダンスは採用に限らず AI を使って書く文章全般の良い指針になると述べた。Al Bassam の要約は「最初の下書きから自分の考えをよりうまく言語化するためと、データを集めてまとめるために AI を使い、考えること自体は AI にさせない」である。
+
+Anthropic のページが直接書いているのは応募書類と面接の場面で、「下書きは自分で書き、その後 Claude で磨く」「AI はアイデアを磨くために使い、置き換えるためには使わない」の 2 点が Al Bassam の要約の前半に対応する。「データを集めてまとめる」は Al Bassam の言い方で、ページには面接準備で Anthropic を調べる用途と、下書きの成果を定量化する方法を一緒に考える例が載っている。
+
+以下は wiki 側の推論である。この読み方をとると、ガイダンスが場面ごとに示した可否は「誰が最初の下書きを書いたか」という 1 つの問いに縮められ、採用以外の文章にも同じ問いを当てられる。
+
+- [[papers/2026-kewenig-metacognitive-scaffolds]] は、AI が下書きを書く前に利用者へ目標の明確化を促すと文章の質が上がったという実験で、「考える工程を人に残す」という同じ向きを測定で裏づけている。
+- [[concepts/how-i-work-with-agents]] の Thorsten Ball は「人間向けの文章をエージェントに書かせるな」と、より強い線を引いている。Al Bassam の読みは推敲とデータ集めを AI に渡すぶん、それより緩い。
+- [[concepts/kakeru-hito]] は、AI で書いてもレビューできる人がいなければ文章は伸びないという @Books_Apps の主張で、下書きを書いた本人が推敲結果を判定するという前提が共通する。
+
 ## 位置づけ（wiki 側の読み）
 
 以下は wiki 側の推論で、Anthropic の主張ではない。
@@ -176,11 +205,15 @@ Anthropic は、Claude を求人票の作成、面接質問の作成、候補者
 - 持ち帰り課題で AI を許可する職種と許可しない職種を、Anthropic はどう分けているか（個別の求人票や選考案内に記載があるか確かめる）
 - 自分が採用する立場になったとき、「下書きは自分で、推敲は AI で」という線は実際に見分けられるか。見分けられない前提なら、面接で何を聞けば同じ能力を確かめられるか
 - [[companies/anthropic]] のほか、OpenAI や Google など他社は候補者の AI 利用にどういう指針を出しているか
+- この wiki のページは AI が下書きから書いている。Al Bassam の読みに照らすと「考える工程」は取り込むソースを選ぶ時点にあるのか、ページを書く時点にあるのか
 
 ## 関連
 
 - [[companies/anthropic]] — この指針を出している企業。採用業務で Claude を使う範囲も同じページで開示している
 - [[concepts/ai-engineer-interview-questions]] — AI を使う候補者を面接でどう見極めるかの 20 問。本ページは選考のどの場面で AI を使わせるかという会社の決め方
+- [[papers/2026-kewenig-metacognitive-scaffolds]] — AI が下書きを書く前に目標の明確化を挟むと文章の質が上がった実験。Al Bassam の「考えることは AI にさせない」を測定で扱った研究
+- [[concepts/how-i-work-with-agents]] — 「人間向けの文章をエージェントに書かせるな」という Thorsten Ball のより強い制限
+- [[concepts/kakeru-hito]] — 書ける人の条件。AI の推敲結果を判定できる人が要るという主張
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

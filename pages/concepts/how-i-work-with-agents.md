@@ -65,3 +65,4 @@ Thorsten Ball（@thorstenball。記事中で自チームのツールとして Am
 - [[concepts/harness-seven-jobs]] — 「自律より先にセンサー」。SDLC を可読にする条と同じ診断
 - [[concepts/agent-era-code-review]] — リスク別に人間承認を絞る Anthropic の多層レビュー
 - [[papers/2026-li-skillsbench]] — スキルあり/なしの対試験ベンチマーク
+- [[business/anthropic-candidate-ai-guidance]] — Anthropic の候補者向け指針を AI で書く文章全般に広げた Mustafa Al Bassam の読み。推敲とデータ集めは AI に渡すぶん、本ページの「書かせるな」より緩い基準

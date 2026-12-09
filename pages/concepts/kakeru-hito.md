@@ -38,3 +38,4 @@
 - [[concepts/writing-norms-adoption]] — 日本語ライティング規範の採否を自分で判定する手順（@tetumemo）。規範を入れるかどうかを決めるには、本ページの言う「書ける人」の判断が要る
 - [[business/one-person-creative-team]] — Dan Koe が引く代理店の「AI は最良の投稿を書けない。今の仕事は下書きの見直しと書き直し」は、本ページの「レビューできる人がいなければ伸びない」を実務側から言ったもの
 - [[concepts/kirikuchi-seven-techniques]] — 川岸宏司（DIL・経営者の代筆1万本以上と自称）の7技法。本ページの「書ける人は現実の切り取り方から違う」の切り取り方を、直球／特徴3リズム／再現VTR／他者引用／天秤対比／電卓／通訳の型に分けて「切り口の在庫数」として数える側
+- [[business/anthropic-candidate-ai-guidance]] — 「下書きは自分で、推敲は AI で」という Anthropic の候補者向け指針と、それを文章全般に広げた Mustafa Al Bassam の読み

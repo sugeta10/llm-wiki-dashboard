@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gemini-demolab - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#58a6ff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>gemini-demolab</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="gemini-demolab.md">Markdownで表示</a></div>
+  <div class="meta">tools/gemini-demolab · tools · <span title="2026-12-10">今日</span></div>
+  <article><h1>Gemini DemoLab（Gemini チームのスキル集と deep-research スキル）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Gemini チームが GitHub の google-gemini/demolab で公開しているエージェントスキル集（Apache 2.0）。収録 3 本のうち deep-research は、主担当のエージェントが並列のサブエージェントに調査を割り振り、一次情報で裏を取って引用つきの報告書にまとめる手順を 5 ステップで書いたもので、Claude Code・Cursor・Codex などにも入れられる。</p>
+</blockquote>
+<pre class="mermaid">flowchart TD
+  A[&quot;1. Orient: 範囲を確かめ 3〜5 の副質問に分ける&quot;] --&gt; B[&quot;2. Gather: research サブエージェントを並列に起動&quot;]
+  B --&gt; C[&quot;3. Evidence: 一次情報で確認し引用を返させる&quot;]
+  C --&gt; D[&quot;4. Gaps: 止まった担当を打ち切り 追加調査は 1 回&quot;]
+  D --&gt; E[&quot;5. Synthesize: 引用つき報告書を書く&quot;]</pre>
+<p>調査を 1 体のエージェントに任せると、検索結果の抜粋をそのまま根拠にしたり、1 つの切り口を掘り続けて終わらなかったりする。deep-research スキルの SKILL.md は、この 2 点に対して「副質問を重ならないよう分けて並列に走らせる」「検索回数の上限に達したら、確認できた分と残った空白を返させる」という予算つきの分業で答えている。あきらパパ（@akira_papa_IT、システム開発とプログラミング教育を仕事にしていると自己紹介する個人）は 2026-11-28 の X ポストで、Google の Deep Research のスキルがオープンソースで公開され Claude Code・Codex・Cursor でも動かせると紹介し、手順が 5 ステップだけで作り込みの跡が分かるので、これを見て自分のディープリサーチスキルを自作するのがおすすめだと述べた。</p>
+<h2>リポジトリの位置づけ</h2>
+<p>README は DemoLab を「Gemini チームによる、クリエイティブ・フロントエンド・実験的なエージェントスキルのライブラリ」と説明している。末尾の Disclaimer には、Google が公式にサポートする製品ではなく、Google のオープンソース脆弱性報奨プログラムの対象でもないと書かれている。Gemini API・Live API・公式 SDK を扱うスキルは別リポジトリの google-gemini/gemini-skills にあると README は案内している。</p>
+<p>収録スキルは次の 3 本（README の表からの転記、日本語訳は wiki 側による）。</p>
+<table>
+<thead>
+<tr>
+<th>スキル</th>
+<th>README の説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deep-research</code></td>
+<td>並列のサブエージェントを起動し、各自が検索・一次情報の確認を行い、引用つきの報告書に統合する、複雑な主題のマルチエージェント調査</td>
+</tr>
+<tr>
+<td><code>gemini-frontend-design</code></td>
+<td>依頼内容に合わせて洗練された Web サイト・Web アプリを設計し作る。最初の画面の形式・レイアウト・色・タイポグラフィ・独自の画像・コピー・モーションを扱う</td>
+</tr>
+<tr>
+<td><code>nano-banana-parallax</code></td>
+<td>Gemini Nano Banana 3 の透過画像・Node.js と sharp の RGBA パイプライン・Playwright のピクセルコントラスト QA を使い、スクロール連動の 4K 多層 2.5D パララックスのストーリーサイトを作る</td>
+</tr>
+</tbody>
+</table>
+<h2>deep-research の 5 ステップ</h2>
+<p>SKILL.md は冒頭でエージェントに「並列のサブエージェントを指揮する主任研究者として振る舞い、根拠のある報告書に統合せよ」と指示し、続けて次の 5 ステップを置いている。description には、広い調査・多角的な調査・網羅的な比較に使い、単純な事実確認には使わないと書かれている。</p>
+<ol>
+<li><strong>方向を定める</strong>。範囲の確認は本当に曖昧なときだけ行う。不慣れな主題なら全体像をつかむ検索を 1 回走らせる。狭い問いや単一の事実確認は直接答えるかサブエージェントを多くて 2 体にとどめ、広い主題は重ならない 3〜5 の副質問に分ける（遅いモデルや思考量の多いモデルでは 2〜3 に抑える）</li>
+<li><strong>並列に集める</strong>。<code>research</code> サブエージェントを同時に起動する。副質問がライブのページやログインが要るページの全文読みを必要とするときは <code>browser</code> を使う。サブエージェントのツールが無い環境では検索の各系統を自分で実行する。各サブエージェントには別々の切り口・期間・情報源の範囲と、Web 検索またはツール操作 8〜12 回までの予算を渡す</li>
+<li><strong>根拠を一次情報に保つ</strong>。検索結果の抜粋でなく一次情報で主張を確かめ、重要な数値には原文の引用か生の出力を付けるようサブエージェントに伝える。予算に達したときは同じ検索を繰り返さず、確認できた部分的な発見と残った空白を返させる</li>
+<li><strong>空白を埋め、遅い担当で止まらない</strong>。結果は届いた順に読む。大半が終わって 1 系統だけ止まっているなら、その担当を打ち切って先へ進む。重要な空白が残る場合だけ的を絞った追加調査を 1 回行い、検証用のサブエージェントを新しく立てるのは重大な判断に使う報告書かデータの多い報告書に限る</li>
+<li><strong>統合する</strong>。セッションの成果物ディレクトリがあればそこへ、ヘッドレス実行なら返信に、最終報告書を書く。文体は Simplified Technical English、引用はクリックできるインライン形式、冒頭に 2 文の要約を置き、情報源が食い違うかデータが欠けるときは短い Unresolved 節を付ける。成果物を書いたときのチャット出力は短い案内と主な判断だけにする</li>
+</ol>
+<p>SKILL.md の frontmatter は author を Google Gemini、version を 1.0.0 としている。</p>
+<h2>README が示す評価</h2>
+<p>README の Performance 節は次のように書いている。いずれも Gemini チームの自己評価で、評価データや手順はリポジトリに含まれていない。</p>
+<ul>
+<li><code>deep-research</code>: Gemini 4 モデルでの数百回のブラインド評価で、審査者はこのスキルを使った出力を 90% 超の割合で好んだ</li>
+<li><code>gemini-frontend-design</code>: 利用者は、スキルなしの出力に対して 67%、人気のあるサードパーティ製フロントエンドデザインスキルに対して 75% の割合で、このスキルを使った出力を好んだ。README は、モデルごとにデザインの癖があり、このスキルは Gemini 4 モデルから最良の結果を引き出すために書いたと説明している</li>
+<li><code>nano-banana-parallax</code>: README は Nano Banana 3 を、画像の透過をネイティブに扱える最初の Nano Banana モデルと説明し、レイアウトの一貫性・被写体が隠れないこと・WCAG コントラスト・Playwright による自動 QA を広く試験したと書いている</li>
+</ul>
+<h2>インストール</h2>
+<p>README は個別のスキルを入れる方法を推奨とし、次の経路を載せている（コマンドは README からの転記）。</p>
+<table>
+<thead>
+<tr>
+<th>経路</th>
+<th>コマンド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vercel skills CLI</td>
+<td><code>npx skills add google-gemini/demolab --skill deep-research</code></td>
+</tr>
+<tr>
+<td>Context7 skills CLI</td>
+<td><code>npx ctx7 skills install /google-gemini/demolab deep-research</code></td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td><code>agy plugin install https://github.com/google-gemini/demolab</code></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>/plugin marketplace add google-gemini/demolab</code> の後に <code>/plugin install demolab@demolab</code></td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td><code>/add-plugin google-gemini/demolab</code></td>
+</tr>
+<tr>
+<td>OpenAI Codex</td>
+<td><code>codex plugin marketplace add https://github.com/google-gemini/demolab</code> の後に <code>codex plugin add demolab@demolab</code></td>
+</tr>
+</tbody>
+</table>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>以下は wiki 側の推論で、Gemini チームやあきらパパの主張ではない。</p>
+<ul>
+<li><strong>製品の Deep Research そのものの公開ではないと考えられる</strong>。README と SKILL.md に、Gemini アプリや API の Deep Research 機能と同じ実装だという記述は無い。公開されたのは、コーディングエージェントに調査の進め方を教える 5 ステップの手順書である。API 経由で Google の Deep Research エージェントを呼ぶ経路は <a href="../tools/gemini-api-cli.html">gemini-api-cli</a> の <code>agent run</code> にあり、こちらは調査を Google のサーバーで実行させる方式、本スキルは手元のエージェントとその検索ツールで実行する方式という違いがある。</li>
+<li><strong>「90% 超」は Gemini 4 モデルでの値</strong>。あきらパパが書くとおりスキルは Claude Code・Codex・Cursor に入れられるが、README の評価は Gemini 4 モデルで行われており、他のモデルで同じ差が出るかは書かれていない。<code>research</code> と <code>browser</code> というサブエージェント名も実行環境が用意している前提で、無い環境では手順 2 の代替（自分で検索の各系統を実行する）に切り替わる。</li>
+<li><strong>手順の大半は止め方の指定</strong>。5 ステップのうち、副質問の数の上限・検索 8〜12 回の予算・予算切れ時の返し方・止まった担当の打ち切り・追加調査は 1 回という指定は、どれも調査を終わらせるための条件である。<a href="../concepts/multi-agent-patterns.html">multi-agent-patterns</a> の Fan-Out 型に、各担当の予算と打ち切りの規則を足した形と読める。<a href="../concepts/single-agent-loop.html">single-agent-loop</a> はサブエージェントを主ループに畳む方向を示す Anthropic の記事で、本スキルも狭い問いでは直接答えるよう書いており、分業を常に選ぶ設計ではない。</li>
+<li><strong>報告書の文体に制御言語を指定している</strong>。手順 5 の Simplified Technical English は、<a href="../concepts/asd-ste100-llm-writing.html">asd-ste100-llm-writing</a> で Andrej Karpathy が LLM の説明を読みやすくする tip として挙げた ASD-STE100 と同じ系統の指定と考えられる。</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-10: 「数百回のブラインド評価で 90% 超」「67%／75%」は README の自己申告で、比較対象の出力・審査者・課題の内訳は公開されていない。GitHub API で確認したスター数は 6,365、deep-research の SKILL.md は 2026-11-27 のコミット 1 件で追加されている</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この vault の調査系スキル（wiki-research-radar など）に、検索回数の予算と「予算切れなら確認済みの分と空白を返す」という返し方を入れると、調査が終わらない事例は減るか</li>
+<li>Claude Code に入れて同じ問いをスキルあり・なしで走らせたとき、Gemini 4 での「90% 超」に近い差が出るか（<a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a> の対試験の考え方で確かめられる）</li>
+<li><code>gemini-frontend-design</code> と、<a href="../tools/ui-skills.html">ui-skills</a> に載っている他社製デザインスキルは、指示の中身がどこで違うか（SKILL.md 本文は未収集）</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../tools/gemini-api-cli.html">gemini-api-cli</a> — Google 公式の CLI。Google の Deep Research エージェントを API 経由で呼ぶ経路で、本スキルは手元のエージェントに調査手順を持たせる経路</li>
+<li><a href="../concepts/multi-agent-patterns.html">multi-agent-patterns</a> — Fan-Out 型のマルチエージェント設計。本スキルはその型に予算と打ち切りの規則を足した実例</li>
+<li><a href="../tools/claude-code-subagents.html">claude-code-subagents</a> — Claude Code のサブエージェント。本スキルの手順 2 を Claude Code で実行するときの実体</li>
+<li><a href="../concepts/single-agent-loop.html">single-agent-loop</a> — サブエージェントを主ループに畳む Anthropic Applied AI の記事。分業する条件を絞る向きの議論</li>
+<li><a href="../concepts/asd-ste100-llm-writing.html">asd-ste100-llm-writing</a> — 制御言語 ASD-STE100 で LLM に説明させる Karpathy の tip。本スキルは報告書の文体に Simplified Technical English を指定している</li>
+<li><a href="../tools/ui-skills.html">ui-skills</a> — UI 向けスキルのカタログ。本リポジトリの <code>gemini-frontend-design</code> と同じ用途のスキル群</li>
+<li><a href="../companies/google.html">google</a> — Gemini チームの所属先。README は公式サポート製品ではないと断っている</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/asd-ste100-llm-writing.html">asd-ste100-llm-writing</a></li>
+<li><a href="../concepts/multi-agent-patterns.html">multi-agent-patterns</a></li>
+<li><a href="../concepts/single-agent-loop.html">single-agent-loop</a></li>
+<li><a href="../tools/gemini-api-cli.html">gemini-api-cli</a></li>
+<li><a href="../tools/ui-skills.html">ui-skills</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2126811792169168974" rel="noopener" target="_blank">https://x.com/i/web/status/2126811792169168974</a></li>
+<li><a href="https://github.com/google-gemini/demolab" rel="noopener" target="_blank">https://github.com/google-gemini/demolab</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Gemini DemoLab（Gemini チームのスキル集と deep-research スキル）
+
+&gt; **TL;DR**: Gemini チームが GitHub の google-gemini/demolab で公開しているエージェントスキル集（Apache 2.0）。収録 3 本のうち deep-research は、主担当のエージェントが並列のサブエージェントに調査を割り振り、一次情報で裏を取って引用つきの報告書にまとめる手順を 5 ステップで書いたもので、Claude Code・Cursor・Codex などにも入れられる。
+
+```mermaid
+flowchart TD
+  A[&quot;1. Orient: 範囲を確かめ 3〜5 の副質問に分ける&quot;] --&gt; B[&quot;2. Gather: research サブエージェントを並列に起動&quot;]
+  B --&gt; C[&quot;3. Evidence: 一次情報で確認し引用を返させる&quot;]
+  C --&gt; D[&quot;4. Gaps: 止まった担当を打ち切り 追加調査は 1 回&quot;]
+  D --&gt; E[&quot;5. Synthesize: 引用つき報告書を書く&quot;]
+```
+
+調査を 1 体のエージェントに任せると、検索結果の抜粋をそのまま根拠にしたり、1 つの切り口を掘り続けて終わらなかったりする。deep-research スキルの SKILL.md は、この 2 点に対して「副質問を重ならないよう分けて並列に走らせる」「検索回数の上限に達したら、確認できた分と残った空白を返させる」という予算つきの分業で答えている。あきらパパ（@akira_papa_IT、システム開発とプログラミング教育を仕事にしていると自己紹介する個人）は 2026-11-28 の X ポストで、Google の Deep Research のスキルがオープンソースで公開され Claude Code・Codex・Cursor でも動かせると紹介し、手順が 5 ステップだけで作り込みの跡が分かるので、これを見て自分のディープリサーチスキルを自作するのがおすすめだと述べた。
+
+## リポジトリの位置づけ
+
+README は DemoLab を「Gemini チームによる、クリエイティブ・フロントエンド・実験的なエージェントスキルのライブラリ」と説明している。末尾の Disclaimer には、Google が公式にサポートする製品ではなく、Google のオープンソース脆弱性報奨プログラムの対象でもないと書かれている。Gemini API・Live API・公式 SDK を扱うスキルは別リポジトリの google-gemini/gemini-skills にあると README は案内している。
+
+収録スキルは次の 3 本（README の表からの転記、日本語訳は wiki 側による）。
+
+| スキル | README の説明 |
+|---|---|
+| `deep-research` | 並列のサブエージェントを起動し、各自が検索・一次情報の確認を行い、引用つきの報告書に統合する、複雑な主題のマルチエージェント調査 |
+| `gemini-frontend-design` | 依頼内容に合わせて洗練された Web サイト・Web アプリを設計し作る。最初の画面の形式・レイアウト・色・タイポグラフィ・独自の画像・コピー・モーションを扱う |
+| `nano-banana-parallax` | Gemini Nano Banana 3 の透過画像・Node.js と sharp の RGBA パイプライン・Playwright のピクセルコントラスト QA を使い、スクロール連動の 4K 多層 2.5D パララックスのストーリーサイトを作る |
+
+## deep-research の 5 ステップ
+
+SKILL.md は冒頭でエージェントに「並列のサブエージェントを指揮する主任研究者として振る舞い、根拠のある報告書に統合せよ」と指示し、続けて次の 5 ステップを置いている。description には、広い調査・多角的な調査・網羅的な比較に使い、単純な事実確認には使わないと書かれている。
+
+1. **方向を定める**。範囲の確認は本当に曖昧なときだけ行う。不慣れな主題なら全体像をつかむ検索を 1 回走らせる。狭い問いや単一の事実確認は直接答えるかサブエージェントを多くて 2 体にとどめ、広い主題は重ならない 3〜5 の副質問に分ける（遅いモデルや思考量の多いモデルでは 2〜3 に抑える）
+2. **並列に集める**。`research` サブエージェントを同時に起動する。副質問がライブのページやログインが要るページの全文読みを必要とするときは `browser` を使う。サブエージェントのツールが無い環境では検索の各系統を自分で実行する。各サブエージェントには別々の切り口・期間・情報源の範囲と、Web 検索またはツール操作 8〜12 回までの予算を渡す
+3. **根拠を一次情報に保つ**。検索結果の抜粋でなく一次情報で主張を確かめ、重要な数値には原文の引用か生の出力を付けるようサブエージェントに伝える。予算に達したときは同じ検索を繰り返さず、確認できた部分的な発見と残った空白を返させる
+4. **空白を埋め、遅い担当で止まらない**。結果は届いた順に読む。大半が終わって 1 系統だけ止まっているなら、その担当を打ち切って先へ進む。重要な空白が残る場合だけ的を絞った追加調査を 1 回行い、検証用のサブエージェントを新しく立てるのは重大な判断に使う報告書かデータの多い報告書に限る
+5. **統合する**。セッションの成果物ディレクトリがあればそこへ、ヘッドレス実行なら返信に、最終報告書を書く。文体は Simplified Technical English、引用はクリックできるインライン形式、冒頭に 2 文の要約を置き、情報源が食い違うかデータが欠けるときは短い Unresolved 節を付ける。成果物を書いたときのチャット出力は短い案内と主な判断だけにする
+
+SKILL.md の frontmatter は author を Google Gemini、version を 1.0.0 としている。
+
+## README が示す評価
+
+README の Performance 節は次のように書いている。いずれも Gemini チームの自己評価で、評価データや手順はリポジトリに含まれていない。
+
+- `deep-research`: Gemini 4 モデルでの数百回のブラインド評価で、審査者はこのスキルを使った出力を 90% 超の割合で好んだ
+- `gemini-frontend-design`: 利用者は、スキルなしの出力に対して 67%、人気のあるサードパーティ製フロントエンドデザインスキルに対して 75% の割合で、このスキルを使った出力を好んだ。README は、モデルごとにデザインの癖があり、このスキルは Gemini 4 モデルから最良の結果を引き出すために書いたと説明している
+- `nano-banana-parallax`: README は Nano Banana 3 を、画像の透過をネイティブに扱える最初の Nano Banana モデルと説明し、レイアウトの一貫性・被写体が隠れないこと・WCAG コントラスト・Playwright による自動 QA を広く試験したと書いている
+
+## インストール
+
+README は個別のスキルを入れる方法を推奨とし、次の経路を載せている（コマンドは README からの転記）。
+
+| 経路 | コマンド |
+|---|---|
+| Vercel skills CLI | `npx skills add google-gemini/demolab --skill deep-research` |
+| Context7 skills CLI | `npx ctx7 skills install /google-gemini/demolab deep-research` |
+| Antigravity | `agy plugin install https://github.com/google-gemini/demolab` |
+| Claude Code | `/plugin marketplace add google-gemini/demolab` の後に `/plugin install demolab@demolab` |
+| Cursor | `/add-plugin google-gemini/demolab` |
+| OpenAI Codex | `codex plugin marketplace add https://github.com/google-gemini/demolab` の後に `codex plugin add demolab@demolab` |
+
+## 位置づけ（wiki 側の読み）
+
+以下は wiki 側の推論で、Gemini チームやあきらパパの主張ではない。
+
+- **製品の Deep Research そのものの公開ではないと考えられる**。README と SKILL.md に、Gemini アプリや API の Deep Research 機能と同じ実装だという記述は無い。公開されたのは、コーディングエージェントに調査の進め方を教える 5 ステップの手順書である。API 経由で Google の Deep Research エージェントを呼ぶ経路は [[tools/gemini-api-cli]] の `agent run` にあり、こちらは調査を Google のサーバーで実行させる方式、本スキルは手元のエージェントとその検索ツールで実行する方式という違いがある。
+- **「90% 超」は Gemini 4 モデルでの値**。あきらパパが書くとおりスキルは Claude Code・Codex・Cursor に入れられるが、README の評価は Gemini 4 モデルで行われており、他のモデルで同じ差が出るかは書かれていない。`research` と `browser` というサブエージェント名も実行環境が用意している前提で、無い環境では手順 2 の代替（自分で検索の各系統を実行する）に切り替わる。
+- **手順の大半は止め方の指定**。5 ステップのうち、副質問の数の上限・検索 8〜12 回の予算・予算切れ時の返し方・止まった担当の打ち切り・追加調査は 1 回という指定は、どれも調査を終わらせるための条件である。[[concepts/multi-agent-patterns]] の Fan-Out 型に、各担当の予算と打ち切りの規則を足した形と読める。[[concepts/single-agent-loop]] はサブエージェントを主ループに畳む方向を示す Anthropic の記事で、本スキルも狭い問いでは直接答えるよう書いており、分業を常に選ぶ設計ではない。
+- **報告書の文体に制御言語を指定している**。手順 5 の Simplified Technical English は、[[concepts/asd-ste100-llm-writing]] で Andrej Karpathy が LLM の説明を読みやすくする tip として挙げた ASD-STE100 と同じ系統の指定と考えられる。
+
+## 観察ログ（未検証）
+
+- 2026-12-10: 「数百回のブラインド評価で 90% 超」「67%／75%」は README の自己申告で、比較対象の出力・審査者・課題の内訳は公開されていない。GitHub API で確認したスター数は 6,365、deep-research の SKILL.md は 2026-11-27 のコミット 1 件で追加されている
+
+## 問い
+
+- この vault の調査系スキル（wiki-research-radar など）に、検索回数の予算と「予算切れなら確認済みの分と空白を返す」という返し方を入れると、調査が終わらない事例は減るか
+- Claude Code に入れて同じ問いをスキルあり・なしで走らせたとき、Gemini 4 での「90% 超」に近い差が出るか（[[papers/2026-li-skillsbench]] の対試験の考え方で確かめられる）
+- `gemini-frontend-design` と、[[tools/ui-skills]] に載っている他社製デザインスキルは、指示の中身がどこで違うか（SKILL.md 本文は未収集）
+
+## 関連
+
+- [[tools/gemini-api-cli]] — Google 公式の CLI。Google の Deep Research エージェントを API 経由で呼ぶ経路で、本スキルは手元のエージェントに調査手順を持たせる経路
+- [[concepts/multi-agent-patterns]] — Fan-Out 型のマルチエージェント設計。本スキルはその型に予算と打ち切りの規則を足した実例
+- [[tools/claude-code-subagents]] — Claude Code のサブエージェント。本スキルの手順 2 を Claude Code で実行するときの実体
+- [[concepts/single-agent-loop]] — サブエージェントを主ループに畳む Anthropic Applied AI の記事。分業する条件を絞る向きの議論
+- [[concepts/asd-ste100-llm-writing]] — 制御言語 ASD-STE100 で LLM に説明させる Karpathy の tip。本スキルは報告書の文体に Simplified Technical English を指定している
+- [[tools/ui-skills]] — UI 向けスキルのカタログ。本リポジトリの `gemini-frontend-design` と同じ用途のスキル群
+- [[companies/google]] — Gemini チームの所属先。README は公式サポート製品ではないと断っている
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

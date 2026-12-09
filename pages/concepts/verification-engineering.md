@@ -45,3 +45,4 @@
 - [[concepts/vibe-formal-methods]] — AI 対話だけで TLA+ や Lean を使うときの保証範囲のずれ（Kuniwak）。本ページの指示例を実行するときの注意点にあたる
 - [[concepts/agent-era-verification]] — Claude Code チームの検証工程（Addy Osmani）。検証が委任の規模を決めるという同じ向きの、現在の運用の記述
 - [[concepts/ai-ambition-four-types]] — 「もっと野心的に使え」の 4 型（Felix Rieseberg）。本ページの「野心不足のプロンプト」と Altitude が重なる
+- [[concepts/formal-verification-against-slop]] — 同じ iwashi による Latent Space 記事のメモ。AI が証明を書き Lean が検査する方式と、提供企業 4 社の取り組み

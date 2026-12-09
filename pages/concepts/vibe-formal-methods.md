@@ -186,3 +186,4 @@ S1 は段階 1 の終わり（A または A2 と同じ状態）、S3 は最後�
 - [[concepts/critical-thinking-with-agents]] — Addy Osmani の「検証の降伏」。本稿はその現象を形式手法で観察した実験記録
 - [[concepts/superintelligence-is-arriving]] — 1,700万行の Lean で書かれたリーマン予想の証明主張を前提にした Alexandr Wang の論考。Lean の検査が通ることと人間が証明を理解することの差が報道で論点になっている
 - [[concepts/verification-engineering]] — Shopify CEO が「TLA+ のモデルを作らせ全ケースを検証させる」指示を勧めたという @iwashi86 のメモ。本ページはその使い方の保証範囲を問う
+- [[concepts/formal-verification-against-slop]] — Latent Space による形式検証企業 4 社（&Truth・Harmonic・Theorem・Axiom Math）の整理。提供企業が「仕様を詰めれば最初から動く」と述べる工程が、本ページの扱う保証範囲のずれの出どころにあたる
