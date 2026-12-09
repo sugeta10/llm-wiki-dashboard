@@ -29,3 +29,4 @@
 - [[concepts/spec-driven-development]] — Vibe Codingの限界を受けて生まれた仕様駆動スタイル
 - [[tools/google-ai-studio]] — 自然言語アプリ構築〜無料デプロイ・pretty URL配布までを受けるGoogleのプラットフォーム
 - [[design/vibe-coding-design-gap]] — デザイナー視点での批判：Vibe Codingだけでは「使われるプロダクト」は作れない
+- [[concepts/usaciv]] — 提唱者の Karpathy が 1 文の依頼から公開まで Claude に進めさせた 2026 年 11 月の実例

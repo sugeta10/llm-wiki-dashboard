@@ -95,3 +95,4 @@ Gondala は、今年の大半をエンジニアを速くすることに使い、
 - [[companies/proton]] — Proton CTO Bart Butler の社内宣言文。「ボトルネックを消すと次が現れる」「人間レビューの大半は終わる」と本ページと同じ診断を、計測の積み上げでなく宣言・追跡ソフト・再面接で進め、404 Media が「恐怖の文化」と報じた対照例
 - [[concepts/superintelligence-is-arriving]] — Alexandr Wang の「残る壁は知能でなく領域固有のノウハウ・配管・実験」という主張。本ページの「次のボトルネックは決めること」を業界全体の見通しとして述べた側
 - [[papers/2026-wilmers-working-with-ai]] — Anthropic の 58 社への聞き取り。役割を広げて所有を寄せる・ボトルネック業務へ人を移すという再編を複数社で観察した報告
+- [[concepts/hundred-prs-per-week]] — 発端の問いを投げた Larson 自身の記録。週 100 PR までに解いた 10 のボトルネックを時系列で並べ、残る詰まりを「難しい仕事」とする

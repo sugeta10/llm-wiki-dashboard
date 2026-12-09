@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>usaciv - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>usaciv</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="usaciv.md">Markdownで表示</a></div>
+  <div class="meta">concepts/usaciv · concepts · <span title="2026-12-09">今日</span></div>
+  <article><h1>usaciv：米国の公開データを Civilization 風の地図にした Karpathy の実験</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Andrej Karpathy が Claude に「Civilization 風のゲーム地図を米国の実データで埋めて」と頼み、Opus 5.5 が 31 の公開データ源を取得・解析して 7 時間・4.5 万行のコードで動く地図を作った。GDP を Gold 収量に、都市の産業特化を区域に読み替え、karpathy.ai/usaciv で公開している。</p>
+<p>📌 X bookmark: 16,710（2026-12-06 時点）</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  A[&quot;31 の公開データ源&lt;br/&gt;Census・BEA・BLS・EIA・NOAA・USGS ほか&quot;] --&gt; B[&quot;1 枚の 25 km 六角形グリッドへ統合&quot;]
+  B --&gt; C[&quot;Civilization の用語へ変換&lt;br/&gt;GDP → Gold・産業特化 → 区域&quot;]
+  C --&gt; D[&quot;19 のレンズ&quot;]
+  C --&gt; E[&quot;City View&lt;br/&gt;524 都市圏&quot;]
+  C --&gt; F[&quot;9 人の助言役と Explorer&quot;]
+  F --&gt; G[&quot;3,100 超の郡の任意の列を&lt;br/&gt;表と散布図に&quot;]</pre>
+<p>この投稿の見どころは、できあがった地図そのものより、頼み方と作業量の比にある。Karpathy が書いた依頼は冒頭の 1 文で、データ源の選定・ダウンロード・解析・グリッドへの統合・ゲーム用語への読み替え・公開までを Opus 5.5 が進めた。Karpathy 自身は「これでどこへ向かうつもりだったのか正確には分からないが、眺めて触るのがとても楽しい」と書き、ゲームへ発展させる余地に触れつつ、週の Claude の利用枠が半分しか残っていないので続きは誰かに任せる、と冗談めかして結んでいる。</p>
+<h2>何を作ったか（Karpathy の投稿から転記）</h2>
+<ul>
+<li><strong>データ源</strong>: 31 の実データ源。投稿が名前を挙げるのは Census・BEA・BLS・EIA・NOAA・USGS・DoD・NPS・FAA・FEMA・CDC</li>
+<li><strong>載せた内容</strong>: 実際の標高・土地被覆・GDP・雇用・発電所・鉱山・港・空港・基地・公園・大学・貨物の流れ・災害。すべてを 1 枚の 25 km 六角形グリッドに整合させた</li>
+<li><strong>表示</strong>: 19 のレンズ（所得・学位・信仰・災害など）、524 都市圏の City View、9 人の助言役と Explorer</li>
+<li><strong>Explorer</strong>: 3,100 を超える郡のどの列でも表と散布図に変換し、地図と連動させる</li>
+<li><strong>欠け</strong>: Karpathy は「Claude はいくつかの州と準州を飛ばすことにした、すまない」と書く。どの州かは投稿に無い</li>
+</ul>
+<h2>Civilization の用語への読み替え</h2>
+<p>Karpathy が例に挙げる対応は次のとおりである。</p>
+<table>
+<thead>
+<tr>
+<th>ゲームの要素</th>
+<th>当てた実データ（投稿の記載）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gold 収量</td>
+<td>GDP</td>
+</tr>
+<tr>
+<td>都市の区域</td>
+<td>その都市の実際の産業特化。San Jose は Campus を持ち、Detroit は「Motor city」</td>
+</tr>
+<tr>
+<td>都市の市民</td>
+<td>実際の労働力。San Jose の労働者は 4 人に 1 人がエンジニア・コーダー・科学者で、全国では 14 人に 1 人</td>
+</tr>
+<tr>
+<td>遺産（Wonders）</td>
+<td>公開された規則で選ぶ。国立公園は来訪者数、大学は研究開発費など</td>
+</tr>
+</tbody>
+</table>
+<p>この表は投稿が挙げた例の転記で、対応の全体ではない（投稿は「etc etc」で列挙を切っている）。</p>
+<h2>作り方</h2>
+<p>Karpathy によると、使ったのは <strong>Claude Code のデスクトップアプリ</strong>、モデルは <strong>Opus 5.5 を effort medium</strong> で、<strong>ultracode をオン</strong>にした。所要は 7 時間、コードは 4.5 万行である。予告編の動画も Claude が作ったと Karpathy は書く（動画はこの wiki に未収録）。</p>
+<p>公開先は karpathy.ai/usaciv で、Karpathy は画面の「?」からソースへのリンクもたどれると書く。公開ページの説明文は「実際の米国を 4X ストラテジーの地図として描いた」とし、六角形の地形・収量を持つ都市・レンズ・資源がすべて公開データに基づくと述べる。画像の代替テキストは「米国本土（contiguous United States）の六角形地図」となっており、飛ばされた地域の少なくとも一部が本土の外であることと整合する（どの地域が欠けているかの確認は wiki 側ではしていない）。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>以下は wiki 側の推論である。<a href="../concepts/vibe-coding.html">vibe-coding</a> を提唱した Karpathy 本人が、1 文の依頼から 7 時間の自走で 4.5 万行の公開物まで進んだ例を示したことになる。<a href="../tools/claude-code-ultracode.html">claude-code-ultracode</a> は多数のサブエージェントを編成するモードで、31 のデータ源をそれぞれ取得・解析する作業は並列に分けやすい題材と考えられるが、編成の体数や内訳は投稿に書かれていない。</p>
+<p>effort を最大でなく medium にした点は、<a href="../design/opus-5-5-slide-generation.html">opus-5-5-slide-generation</a> で太田賢一が報告した「max は費用と時間が増える割に差が小さい」という観察と同じ向きの選択に見える。ただし Karpathy は medium を選んだ理由を書いていない。</p>
+<p>データの正しさについて、投稿が示すのは「動く」ことまでである。31 のデータ源を 1 枚のグリッドへ整合させた結果が元データと合っているかを、Karpathy が検算したかどうかは投稿から分からない。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-09: 「7 時間・4.5 万行・31 データ源」は Karpathy の自己申告。7 時間が放置した実時間か、途中で指示を足した合計かは投稿に無い</li>
+<li>2026-12-09: 週の利用枠の約半分をこの 1 件で使ったとも読める記述があるが、契約プランと開始時の残量は不明</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>公開されたソースで、データ源ごとの取得・整合のコードはどう分かれているか。ultracode の編成がそのまま構造に残っているか</li>
+<li>「公開データを 1 つのグリッドへ整合させ、別の語彙に読み替える」という型は、日本の統計（e-Stat・国土数値情報）でも同じ頼み方で成り立つか</li>
+<li>飛ばされた州と準州はどこで、Claude はなぜ飛ばしたのか（データの欠け・投影の都合・作業量のどれか）</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../people/andrej-karpathy.html">andrej-karpathy</a> — 作者。vibe coding と LLM Wiki の提唱者</li>
+<li><a href="../models/claude-opus-5-5.html">claude-opus-5-5</a> — 使われたモデル。effort は medium</li>
+<li><a href="../tools/claude-code-ultracode.html">claude-code-ultracode</a> — オンにしたモード。多数のサブエージェントを自動で編成する</li>
+<li><a href="../tools/claude-code.html">claude-code</a> — 実行環境（デスクトップアプリ）</li>
+<li><a href="../concepts/vibe-coding.html">vibe-coding</a> — Karpathy が提唱した、AI に任せて作るプログラミングの様式</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/vibe-coding.html">vibe-coding</a></li>
+<li><a href="../models/claude-opus-5-5.html">claude-opus-5-5</a></li>
+<li><a href="../people/andrej-karpathy.html">andrej-karpathy</a></li>
+<li><a href="../tools/claude-code-ultracode.html">claude-code-ultracode</a></li>
+<li><a href="../design/opus-5-5-slide-generation.html">opus-5-5-slide-generation</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2125779541952246039" rel="noopener" target="_blank">https://x.com/i/web/status/2125779541952246039</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># usaciv：米国の公開データを Civilization 風の地図にした Karpathy の実験
+
+&gt; **TL;DR**: Andrej Karpathy が Claude に「Civilization 風のゲーム地図を米国の実データで埋めて」と頼み、Opus 5.5 が 31 の公開データ源を取得・解析して 7 時間・4.5 万行のコードで動く地図を作った。GDP を Gold 収量に、都市の産業特化を区域に読み替え、karpathy.ai/usaciv で公開している。
+
+&gt; 📌 X bookmark: 16,710（2026-12-06 時点）
+
+```mermaid
+flowchart LR
+  A[&quot;31 の公開データ源&lt;br/&gt;Census・BEA・BLS・EIA・NOAA・USGS ほか&quot;] --&gt; B[&quot;1 枚の 25 km 六角形グリッドへ統合&quot;]
+  B --&gt; C[&quot;Civilization の用語へ変換&lt;br/&gt;GDP → Gold・産業特化 → 区域&quot;]
+  C --&gt; D[&quot;19 のレンズ&quot;]
+  C --&gt; E[&quot;City View&lt;br/&gt;524 都市圏&quot;]
+  C --&gt; F[&quot;9 人の助言役と Explorer&quot;]
+  F --&gt; G[&quot;3,100 超の郡の任意の列を&lt;br/&gt;表と散布図に&quot;]
+```
+
+この投稿の見どころは、できあがった地図そのものより、頼み方と作業量の比にある。Karpathy が書いた依頼は冒頭の 1 文で、データ源の選定・ダウンロード・解析・グリッドへの統合・ゲーム用語への読み替え・公開までを Opus 5.5 が進めた。Karpathy 自身は「これでどこへ向かうつもりだったのか正確には分からないが、眺めて触るのがとても楽しい」と書き、ゲームへ発展させる余地に触れつつ、週の Claude の利用枠が半分しか残っていないので続きは誰かに任せる、と冗談めかして結んでいる。
+
+## 何を作ったか（Karpathy の投稿から転記）
+
+- **データ源**: 31 の実データ源。投稿が名前を挙げるのは Census・BEA・BLS・EIA・NOAA・USGS・DoD・NPS・FAA・FEMA・CDC
+- **載せた内容**: 実際の標高・土地被覆・GDP・雇用・発電所・鉱山・港・空港・基地・公園・大学・貨物の流れ・災害。すべてを 1 枚の 25 km 六角形グリッドに整合させた
+- **表示**: 19 のレンズ（所得・学位・信仰・災害など）、524 都市圏の City View、9 人の助言役と Explorer
+- **Explorer**: 3,100 を超える郡のどの列でも表と散布図に変換し、地図と連動させる
+- **欠け**: Karpathy は「Claude はいくつかの州と準州を飛ばすことにした、すまない」と書く。どの州かは投稿に無い
+
+## Civilization の用語への読み替え
+
+Karpathy が例に挙げる対応は次のとおりである。
+
+| ゲームの要素 | 当てた実データ（投稿の記載） |
+|---|---|
+| Gold 収量 | GDP |
+| 都市の区域 | その都市の実際の産業特化。San Jose は Campus を持ち、Detroit は「Motor city」 |
+| 都市の市民 | 実際の労働力。San Jose の労働者は 4 人に 1 人がエンジニア・コーダー・科学者で、全国では 14 人に 1 人 |
+| 遺産（Wonders） | 公開された規則で選ぶ。国立公園は来訪者数、大学は研究開発費など |
+
+この表は投稿が挙げた例の転記で、対応の全体ではない（投稿は「etc etc」で列挙を切っている）。
+
+## 作り方
+
+Karpathy によると、使ったのは **Claude Code のデスクトップアプリ**、モデルは **Opus 5.5 を effort medium** で、**ultracode をオン**にした。所要は 7 時間、コードは 4.5 万行である。予告編の動画も Claude が作ったと Karpathy は書く（動画はこの wiki に未収録）。
+
+公開先は karpathy.ai/usaciv で、Karpathy は画面の「?」からソースへのリンクもたどれると書く。公開ページの説明文は「実際の米国を 4X ストラテジーの地図として描いた」とし、六角形の地形・収量を持つ都市・レンズ・資源がすべて公開データに基づくと述べる。画像の代替テキストは「米国本土（contiguous United States）の六角形地図」となっており、飛ばされた地域の少なくとも一部が本土の外であることと整合する（どの地域が欠けているかの確認は wiki 側ではしていない）。
+
+## 位置づけ（wiki 側の読み）
+
+以下は wiki 側の推論である。[[concepts/vibe-coding]] を提唱した Karpathy 本人が、1 文の依頼から 7 時間の自走で 4.5 万行の公開物まで進んだ例を示したことになる。[[tools/claude-code-ultracode]] は多数のサブエージェントを編成するモードで、31 のデータ源をそれぞれ取得・解析する作業は並列に分けやすい題材と考えられるが、編成の体数や内訳は投稿に書かれていない。
+
+effort を最大でなく medium にした点は、[[design/opus-5-5-slide-generation]] で太田賢一が報告した「max は費用と時間が増える割に差が小さい」という観察と同じ向きの選択に見える。ただし Karpathy は medium を選んだ理由を書いていない。
+
+データの正しさについて、投稿が示すのは「動く」ことまでである。31 のデータ源を 1 枚のグリッドへ整合させた結果が元データと合っているかを、Karpathy が検算したかどうかは投稿から分からない。
+
+## 観察ログ（未検証）
+
+- 2026-12-09: 「7 時間・4.5 万行・31 データ源」は Karpathy の自己申告。7 時間が放置した実時間か、途中で指示を足した合計かは投稿に無い
+- 2026-12-09: 週の利用枠の約半分をこの 1 件で使ったとも読める記述があるが、契約プランと開始時の残量は不明
+
+## 問い
+
+- 公開されたソースで、データ源ごとの取得・整合のコードはどう分かれているか。ultracode の編成がそのまま構造に残っているか
+- 「公開データを 1 つのグリッドへ整合させ、別の語彙に読み替える」という型は、日本の統計（e-Stat・国土数値情報）でも同じ頼み方で成り立つか
+- 飛ばされた州と準州はどこで、Claude はなぜ飛ばしたのか（データの欠け・投影の都合・作業量のどれか）
+
+## 関連
+
+- [[people/andrej-karpathy]] — 作者。vibe coding と LLM Wiki の提唱者
+- [[models/claude-opus-5-5]] — 使われたモデル。effort は medium
+- [[tools/claude-code-ultracode]] — オンにしたモード。多数のサブエージェントを自動で編成する
+- [[tools/claude-code]] — 実行環境（デスクトップアプリ）
+- [[concepts/vibe-coding]] — Karpathy が提唱した、AI に任せて作るプログラミングの様式
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

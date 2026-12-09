@@ -37,3 +37,4 @@
 - [[concepts/grok-bot-opus-5-5-harness]] — SpaceX の Grok Bot が本モデルをバックエンドの筆頭に据えた後、他社製ハーネスの上で Opus 5.5 を動かす 10 手順（@0xMorlex）。本モデルの 1M 文脈・128K 出力・Terminal-Bench 約 3 倍の記述はこの記事由来
 - [[design/opus-5-5-slide-generation]] — 型を捨てて全レイアウトを本モデルに任せたスライド生成の報告（太田賢一）。SVG を描いて見て直す自己調整の観察と、effort high と max の費用・時間の比較を含む
 - [[concepts/cel-anime-layered-video]] — 動画生成 AI を使わず、背景と人物のレイヤーを Opus 5.5 のコードで重ねてアニメ風動画にする方法（中崎工房）
+- [[concepts/usaciv]] — Karpathy が本モデル（effort medium・ultracode）に米国の公開データ 31 源を取得・統合させ、7 時間・4.5 万行で Civilization 風の地図を公開した例

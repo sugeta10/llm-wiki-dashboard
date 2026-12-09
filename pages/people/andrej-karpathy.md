@@ -41,3 +41,4 @@ Karpathy の LLM Wiki 実装について NickSpisak_ が詳細解説（41,000件
 - [[concepts/attention]] — Transformer中核機構。Karpathyのコンテンツが追加学習先として推奨される
 - [[concepts/research-methodology]] — Karpathyの「single batch overfit」「raw data を手で見る」技法が引用
 - [[concepts/asd-ste100-llm-writing]] — LLM に ASD-STE100（制御言語）で説明させると出力が理解しやすいという Karpathy の tip
+- [[concepts/usaciv]] — Claude Code と Opus 5.5 に 1 文で頼み、米国の公開データ 31 源を Civilization 風の六角形地図にした実験（7 時間・4.5 万行）

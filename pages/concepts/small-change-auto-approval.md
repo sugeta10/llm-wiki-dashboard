@@ -85,3 +85,4 @@ Larson が small-change のコメント禁止の理由に挙げるのが、Simon
 - [[tools/grok-bot]] — 高確信・低影響の PR を自動マージする別事例
 - [[concepts/ai-native-engineering-org]] — Larson の「EM の AI スキルをどう評価するか」の問いに答えた FurtherAI の Sashank Gondala の組織論。低リスク変更の無人マージ（最大 3 分の 1）を含む出荷工程の月ごとの自動化と、次のボトルネックは「決めること」という観察
 - [[tools/claude-ship]] — Anthropic の Claude Approvals。固定条件の CI check でなく、PR の事実と自然言語の分類器を条件にしたポリシーファイルで承認の要否を判定する
+- [[concepts/hundred-prs-per-week]] — 約 1 か月後の Larson の記事。small-change を 10 個の打ち手の 6 番目に置き、承認の遅さは読み違いで本当の詰まりは PR の品質だったと振り返る

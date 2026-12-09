@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hundred-prs-per-week - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>hundred-prs-per-week</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="hundred-prs-per-week.md">Markdownで表示</a></div>
+  <div class="meta">concepts/hundred-prs-per-week · concepts · <span title="2026-12-09">今日</span></div>
+  <article><h1>週 100 PR までに解いた 10 のボトルネック（Will Larson・Imprint）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Imprint の CTO Will Larson が、開発に使える時間が約 5 割の立場で週 100 本超の PR を本番へ出すまでに、開発ループのどこが詰まり、何で解いたかを時系列で 10 個並べた記録。特効薬は無く、詰まりを 1 つ解くと次の詰まりが現れることの繰り返しだったと Larson は書く。日本語では kaito（@cu30rry_）が 10 項目を要約している。</p>
+</blockquote>
+<pre class="mermaid">flowchart TD
+  A[&quot;デプロイとリリース&lt;br/&gt;2025年12月〜2026年1月&quot;] --&gt; B[&quot;知識ベースの誤った文脈&lt;br/&gt;2月&quot;]
+  B --&gt; C[&quot;課題管理を Linear へ&lt;br/&gt;6月&quot;]
+  C --&gt; D[&quot;クラウドのハーネス fleet&lt;br/&gt;7〜10月&quot;]
+  D --&gt; E[&quot;社内 MCP&lt;br/&gt;9月&quot;]
+  E --&gt; F[&quot;PR の承認&lt;br/&gt;10月&quot;]
+  F --&gt; G[&quot;検証ファイル&lt;br/&gt;10月&quot;]
+  G --&gt; H[&quot;簡単な仕事の枯渇&lt;br/&gt;10〜11月&quot;]
+  H --&gt; I[&quot;/my-open-work&lt;br/&gt;11月&quot;]
+  I --&gt; J[&quot;難しい仕事の加速&lt;br/&gt;11月〜&quot;]</pre>
+<p>Imprint は創業 6 年のフィンテック企業で、Larson は自社のソフトウェアを信頼性・セキュリティ・収益のいずれでも重要なものと位置づける。AI ネイティブとして一から作られた会社ではなく、各段階でやり方を後から作り替えてきた、というのが記事の前提である。業界には自分よりはるかに多くの PR を出す人が大勢いると断ったうえで、Larson はその制約のある環境でどう進んだかを書く。この記事を引用した Lauren（@poteto、Grok Bot チーム）は「人間のレビューがまだ要る工程、つまりコーディングの流れを律速している箇所を定期的に洗い出して考え、そこをエージェントかコードに任せられるよう手を入れることに尽きる」と評した。</p>
+<h2>到達点の数字（Larson の記事から転記）</h2>
+<ul>
+<li>11 月 9 日の週に 115 本を本番へ出し、初めて週 100 本を超えた</li>
+<li>暦週でなく最も多い連続 7 日間で取ると、マージ済み PR は 170 本</li>
+<li>170 本のうち 17 本は UX まわりの微妙な判断を伴うもので手元のノート PC のハーネスで書き、残る 153 本は Imprint の社内クラウドハーネス <code>fleet</code> で書いた</li>
+<li>約 150 本が継続デプロイで本番に入った PR（デプロイされたがリリースされたとは限らない）、残りの約 20 本はスキルや社内ツールなど</li>
+<li>週あたりの本数は 5〜10 本、20 本、40 本、80〜100 本と上がってきた。X の投稿で Larson は、これを開発時間が約 5 割の状態で、かなりの時間を使って達成したと書く</li>
+</ul>
+<h2>考え方：同じ開発ループを最適化し続ける</h2>
+<p>Larson によれば、AI を使った生産性は、業界が昔から最適化してきた開発ループ（仕事→構造化された課題→PR→リリース）の最適化に行き着く。違いは、ループを最適化する新しい技法が多くあることと、形式検証のように以前は大半の会社に手が届かなかったものが、粘り強く試す会社なら使えるようになったことだという。本数が上がるたびに、ループの別の場所が次の詰まりになった。</p>
+<h2>10 のボトルネック</h2>
+<p>以下は Larson の記事の順番と時期の転記である。時期は記事の表記（December/January '26 など）による。右端の列は kaito の要約にあって本記事の本文に無い数値・固有名で、記事がリンクする Larson の過去記事に同じ記述があることを wiki 側で確認した。</p>
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>時期</th>
+<th>詰まっていたこと</th>
+<th>打ち手（Larson の記事）</th>
+<th>kaito の要約にある補足と出どころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2025年12月〜2026年1月</td>
+<td>デプロイとリリース</td>
+<td>CI/CD とフィーチャーフラグによる標準的で現代的な工程へ移行。これが無ければ以降の詰まりには到達しなかった</td>
+<td>手動デプロイ週約 6 回→週 200〜400 回。デプロイとリリースをフィーチャーフラグで分離（6 月の記事「Revised rules of engineering leadership」）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2月</td>
+<td>知識ベースの「文脈の毒」</td>
+<td>RFC や PRD をエージェントの文脈に入れ始めて、多くが誤りだと気づいた。可能な文脈はリポジトリへ移し（クラウド設定を terraform で管理し、ハーネスがネットワークとオーケストレーションの全体を見られるようにする）、Notion の文書を作り直して完全に誤った文書を除いた。その後マネージャーの 1 人がコード変更に基づいて古い文書を更新するループを足した</td>
+<td>期限切れの文書を約 1,500 ページ保管庫へ移した（2 月の記事「Refactoring internal docs in Notion」）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6月</td>
+<td>課題管理が統一されていない</td>
+<td>全社を Jira から Linear へ移行。画面・Slack・エージェントのどこからでも課題を足しやすい 1 つの場所にした</td>
+<td>決め手は MCP の機能と Slack 連携（6 月の同記事）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7〜10月</td>
+<td>ノート PC だけで動かす限界</td>
+<td>手元で多数のエージェントを動かしても、同時に追える数を超えること、マージ衝突・PR コメントへの返答・CI/CD 失敗への対処といった手入れの仕事が想定より多いことが問題になり、クラウドハーネス <code>fleet</code> を作った</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>9月</td>
+<td>設定の確認と更新に人手が要る</td>
+<td>社内の設定管理画面と同じ機能を持つ社内 MCP を導入。誰でも下書きを提案でき、安全性の自動レビューが入るが、承認は画面からだけ使える業務別ロールが行う</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10月</td>
+<td>PR の承認が遅い</td>
+<td><code>small-change</code>（<a href="../concepts/small-change-auto-approval.html">small-change-auto-approval</a>）と、クラウドハーネスで作った一部の変更を 1 人で承認できる仕組み。変更の約半分がどちらかを通る</td>
+<td>1,000 行未満などの条件（10 月の記事「small-changes」）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>10月</td>
+<td>承認できる PR が作れていない</td>
+<td>@poteto の pstack（<a href="../tools/pstack.html">pstack</a>）の一部を採り入れて検証のやり方を構造化し、その後 pstack の形式検証の手法も採用</td>
+<td>PR ごとに <code>verifications/{PR番号}.md</code> が無いと draft から ready へ動かせない（10 月の記事「Adopting the verification pattern」）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>10〜11月</td>
+<td>簡単に片づく仕事が尽きる</td>
+<td>検証の維持・直近リリースの点検・新しいエラーの確認・安定したフィーチャーフラグの削除などのループ、ソフトウェアファクトリーのパターン、仕事を生むイベント（静的解析のセキュリティ指摘・エラーログ・顧客サポートで出た懸念・ハーネス自身が問題を知らせる <code>distress</code> ツール）</td>
+<td><code>/linear-project-loop</code> スキル（9 月の記事「The software factory experiment」）</td>
+</tr>
+<tr>
+<td>9</td>
+<td>11月</td>
+<td>並行する仕事の采配が重い</td>
+<td>1 日に 1〜2 回走らせる <code>/my-open-work</code> スキルで自分の仕掛かりを仕分ける</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>11月〜</td>
+<td>難しい仕事が遅い</td>
+<td>Explorer パターンを試している</td>
+<td>作業グループは最大 5 人。大半の作業を同じ少人数で通し、他チームは後から非同期に知る（11 月の記事「The Explorer pattern」）</td>
+</tr>
+</tbody>
+</table>
+<p>kaito の 4 番目の要約は「ローカル開発をやめる」だが、Larson の記事の見出しは「ノート PC だけで動かすのでなく」であり、上の 170 本のうち 17 本は手元で書かれている。</p>
+<h3>各項目で Larson が補足していること</h3>
+<p><strong>fleet が手元の体験を超えるまで（4 番）</strong>。最初の版は速く作れたが、多くの人が使うところまで磨くのに想定より時間がかかったと Larson は書く。信頼できるだけでは足りず、手元の体験より良くなければ移る理由にならなかった。その基準を超えた点として Larson が挙げるのは、並行数（好きなだけ走らせられる）、ノート PC からの切り離し（閉じていても起動し応答する）、MCP とツールが最初から使えること（連携の維持が不要で、特に非エンジニアに意味がある）、ポーリングでなくイベントへの反応（新しいコメントやビルドの問題をすぐ拾う）の 4 つである。</p>
+<p><strong>社内 MCP の副次効果（5 番）</strong>。エージェントは全設定値を取得でき、更新を提案できるが、更新は必ず全体の文脈を持つ人間がレビューして承認する。この社内 MCP により、多くの人はベンダーが出すツール別の MCP に頼らなくてよくなった。Larson の例では、全員にフィーチャーフラグのツールの権限を配る予定は無かったが、本人とそのエージェントがデータへ直接届くので、ほぼ誰もその権限を必要としなくなった。Slack のエージェントからも使え、振る舞いの変化の原因を調べる際の権限の壁をほぼ無くしたという。</p>
+<p><strong>承認は本当の詰まりではなかった（6 番と 7 番）</strong>。Larson は、承認がボトルネックだという見立ては状況の読み違いに近かったと振り返る。より大きな問題は PR の品質が足りないことで、エージェントが検証を最後までやっていないか、何を検証したかが曖昧なために承認しづらかった。詰まっていたのは承認でなく「承認できる PR を作ること」だった、というのが Larson の整理である。現在 Larson は主に検証ファイルをレビューし、そこから PR を詳しく見る必要があるかを決めている。</p>
+<p><strong>やらなくなっていた仕事が戻ってくる（8 番）</strong>。検証の質が上がると確認が速くなり、簡単な仕事のほうが先に尽きた。Larson は、片づけの類は価値があるのに注意を払うだけの見返りが無いので考えないよう自分たちを訓練してきた仕事だが、今はそうではなく十分にやれる、と書く。ソフトウェアファクトリーのパターンは、領域ごとの準備と提案の選別に集中した注意が要るものの、中堅のエンジニアが問題を先回りして考えてくれるのに近いという。</p>
+<p><strong>/my-open-work が最後の一押し（9 番）</strong>。小さすぎて言いにくいが、と前置きして Larson は、週 100 本を超える最後の突破口はこのスキルだったと書く。スキルが行うのは、クラウドハーネスを失敗から自律的に復旧させること、新しい課題の作業を予定に入れること、人間の入力が役立つ未決の問いを順に確認させること、本人のレビューが要る変更を特定することである。1〜2 か月のうちに毎朝全員に対して自動で走る工程になるだろうが、今はまだ手で動かして細部を確かめている、とのことである。</p>
+<h2>記事の時点で残る 3 つのボトルネック</h2>
+<ol>
+<li>難しい仕事を終える力を上げること</li>
+<li>より複雑で微妙な仕事まで検証できるよう、検証の範囲を広げること。Larson の例では、クラウドの fleet が検証のためにフィーチャーフラグを操作する使い捨ての仕掛けをたびたび作っており、フラグの変更を模擬する再利用可能なツールを用意すべきだという</li>
+<li>人間が関わらない采配を進めること。<code>/my-open-work</code> を改良し、毎朝自動で走って各人に更新を届けるようにする</li>
+</ol>
+<p>ボトルネックは 1 年を通じて動き続けたので、また動くはずだと Larson は書く。</p>
+<h2>「CI/CD は死んだ」「コードレビューは死んだ」への Larson の立場</h2>
+<p>Larson は、そうした主張を裏づける証拠を自分はまだあまり見ていないと書く。エンジニア 1 人あたり週に数千本の PR に達すればそうなるのかもしれないが、正しさ・セキュリティ・コンプライアンス・提携先との統合の要件が重く、毎日それに頼る人間が理解できる状態を保つ必要がある Imprint のようなソフトウェアで、それが予想される結末だとは考えにくいという。強い反論ではないとも断っており、今日やっていることはすべて長期的には間違いだろうと思うほど最良の実践が速く変わっている、と添える。</p>
+<h2>週あたりのマージ数は重要か</h2>
+<p>Larson の答えは「いいえ、あまり」である。週あたりのマージ PR 数は問いを立てる数字であって、問いに答える数字ではない。自分が扱う PR の多くは、最上級のエンジニアが扱う PR より客観的にずっと単純だとも認める。それでも、1 年前のエンジニア 1 人あたり週の中央値の 50 倍をマージしているという事実は、ソフトウェア開発の基本がどれだけ変わったかの興味深いしるしだと Larson は書く。</p>
+<h2>kaito の読み</h2>
+<p>kaito（@cu30rry_、日本のソフトウェアエンジニア・テックリード）は 10 項目を要約したうえで、内容は pstack の考え方と同じで特別なことは無く、「検証」「コンテキストの整理」「コードベースから考える」「Outer Loop で肉のプロキシ化を防ぐ」に集約できると書く。ボトルネックを定期的に考えて解消するというエンジニアの本質的な仕事を繰り返しているだけで、変わったのはその中身だ、というのが kaito の結論である。「肉のプロキシ」は、レビュアーが手元のハーネスに書かせたコメントをそのまま PR へ流し、人間が中継役になるレビューを指す語で、Larson が small-change の記事で meat proxy レビューとして取り上げている（<a href="../concepts/small-change-auto-approval.html">small-change-auto-approval</a>）。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>以下は wiki 側の推論である。<a href="../concepts/small-change-auto-approval.html">small-change-auto-approval</a> は 6 番の打ち手を単独で詳しく書いた記事のページで、その時点の Larson は「全く解決していない」と書いていた。本ページの記事はその 1 か月後に、承認の遅さは読み違いで PR の品質が本当の詰まりだったと位置づけ直しており、small-change と 1 人承認を合わせた該当率も約 10% から約半分へ変わっている（後者は 2 つの仕組みの合計なので、同じ指標の伸びではない）。</p>
+<p><a href="../concepts/ai-native-engineering-org.html">ai-native-engineering-org</a> の Sashank Gondala（FurtherAI）も工程を月ごとに自動化した記録を書き、次のボトルネックを「何を作るか決める工程」とした。Larson の 10 番「難しい仕事」は、提携先の要望や会員体験についての深い思考を要する仕事と説明されており、両者は開発の帯域が詰まりでなくなった後に同じ種類の仕事が残ると見ている。違いは順序で、Gondala はコード・テスト・レビューという工程順に進めたのに対し、Larson はデプロイ・文書・課題管理という周辺の整備から入っている。</p>
+<p><a href="../concepts/agent-era-ci-speedup.html">agent-era-ci-speedup</a> の owen（Boardy）は CI の待ち時間を縮めた後の詰まりを「自分がマージを押すこと」と書いた。Larson の 1 番（デプロイ）と 6 番（承認）の間に 4 つの整備が挟まっていることは、CI を速くしただけでは承認の問題まで到達しない会社があることを示す例と考えられる。</p>
+<p><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a> と <a href="../concepts/organic-architecture.html">organic-architecture</a> で @poteto が示した「人間レビューを最小にし、検証と環境へ労力を移す」という指針を、Larson は 7 番で pstack を名指しして採用している。@poteto がこの記事を引用して評価しているので、指針を出した当人が適用例として認めた形になる。</p>
+<p>9 番の <code>/my-open-work</code> は、並行する多数のセッションを人間がどう見渡すかという <a href="../concepts/claude-code-parallel-oversight.html">claude-code-parallel-oversight</a> と同じ問題への、スキル 1 本での答えである。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-09: 週 115 本・連続 7 日で 170 本・1 年前の中央値の 50 倍・変更の約半分が small-change か 1 人承認、はいずれも Larson の自己申告の単一ソース。品質の指標（インシデント数など）はこの記事に無い</li>
+<li>2026-12-09: Larson の予測「<code>/my-open-work</code> は 1〜2 か月で毎朝の自動工程になる」。2027 年 1 月ごろに続報で確かめる</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この 10 個を自分の開発の流れに当てはめると、いま詰まっているのは何番か。一人運用では 6 番（承認）が自分自身になるので、7 番の検証ファイルを先に入れるほうが筋が通るか</li>
+<li><code>/my-open-work</code> に相当する「1 日 1〜2 回、仕掛かりを仕分けるスキル」を、このリポの handover ノートと roadmap から作れるか</li>
+<li>Larson の過去記事（検証パターン・ソフトウェアファクトリー・Explorer パターン）は本 wiki に未収録で、照合用の抜粋だけがある。独立ページにする価値があるのはどれか</li>
+<li>「簡単な仕事が尽きる」は検証が速くなった後に初めて起きる。検証が遅い段階でループを増やすと何が起きるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/small-change-auto-approval.html">small-change-auto-approval</a> — 6 番の打ち手を単独で書いた Larson の前の記事。条件表・meat proxy レビュー・fleet の説明</li>
+<li><a href="../tools/pstack.html">pstack</a> — 7 番で Imprint が検証の構造化に採り入れた @poteto のスキル群</li>
+<li><a href="../concepts/ai-native-engineering-org.html">ai-native-engineering-org</a> — 工程を月ごとに自動化した FurtherAI の記録。Larson の問いかけが発端</li>
+<li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a> — 人間レビューを最小にする @poteto の指針。7 番の考え方の出どころ</li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a> — @poteto の講演を kaito がまとめたページ。外側ループと検証への投資</li>
+<li><a href="../concepts/agent-era-ci-speedup.html">agent-era-ci-speedup</a> — CI を速くした後の詰まりが「マージを押す自分」になった Boardy の記録</li>
+<li><a href="../concepts/claude-code-parallel-oversight.html">claude-code-parallel-oversight</a> — 並行セッションを 1 か所から見渡す Claude Code の機能群。9 番と同じ問題</li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a> — 検証ループが委任できる体数を広げるという Claude Code チームの考え方。7 番と対応</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-ci-speedup.html">agent-era-ci-speedup</a></li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
+<li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a></li>
+<li><a href="../concepts/ai-native-engineering-org.html">ai-native-engineering-org</a></li>
+<li><a href="../concepts/claude-code-parallel-oversight.html">claude-code-parallel-oversight</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2125897853973172683" rel="noopener" target="_blank">https://x.com/i/web/status/2125897853973172683</a></li>
+<li><a href="https://lethain.com/passing-100-prs-in-a-week/" rel="noopener" target="_blank">https://lethain.com/passing-100-prs-in-a-week/</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># 週 100 PR までに解いた 10 のボトルネック（Will Larson・Imprint）
+
+&gt; **TL;DR**: Imprint の CTO Will Larson が、開発に使える時間が約 5 割の立場で週 100 本超の PR を本番へ出すまでに、開発ループのどこが詰まり、何で解いたかを時系列で 10 個並べた記録。特効薬は無く、詰まりを 1 つ解くと次の詰まりが現れることの繰り返しだったと Larson は書く。日本語では kaito（@cu30rry_）が 10 項目を要約している。
+
+```mermaid
+flowchart TD
+  A[&quot;デプロイとリリース&lt;br/&gt;2025年12月〜2026年1月&quot;] --&gt; B[&quot;知識ベースの誤った文脈&lt;br/&gt;2月&quot;]
+  B --&gt; C[&quot;課題管理を Linear へ&lt;br/&gt;6月&quot;]
+  C --&gt; D[&quot;クラウドのハーネス fleet&lt;br/&gt;7〜10月&quot;]
+  D --&gt; E[&quot;社内 MCP&lt;br/&gt;9月&quot;]
+  E --&gt; F[&quot;PR の承認&lt;br/&gt;10月&quot;]
+  F --&gt; G[&quot;検証ファイル&lt;br/&gt;10月&quot;]
+  G --&gt; H[&quot;簡単な仕事の枯渇&lt;br/&gt;10〜11月&quot;]
+  H --&gt; I[&quot;/my-open-work&lt;br/&gt;11月&quot;]
+  I --&gt; J[&quot;難しい仕事の加速&lt;br/&gt;11月〜&quot;]
+```
+
+Imprint は創業 6 年のフィンテック企業で、Larson は自社のソフトウェアを信頼性・セキュリティ・収益のいずれでも重要なものと位置づける。AI ネイティブとして一から作られた会社ではなく、各段階でやり方を後から作り替えてきた、というのが記事の前提である。業界には自分よりはるかに多くの PR を出す人が大勢いると断ったうえで、Larson はその制約のある環境でどう進んだかを書く。この記事を引用した Lauren（@poteto、Grok Bot チーム）は「人間のレビューがまだ要る工程、つまりコーディングの流れを律速している箇所を定期的に洗い出して考え、そこをエージェントかコードに任せられるよう手を入れることに尽きる」と評した。
+
+## 到達点の数字（Larson の記事から転記）
+
+- 11 月 9 日の週に 115 本を本番へ出し、初めて週 100 本を超えた
+- 暦週でなく最も多い連続 7 日間で取ると、マージ済み PR は 170 本
+- 170 本のうち 17 本は UX まわりの微妙な判断を伴うもので手元のノート PC のハーネスで書き、残る 153 本は Imprint の社内クラウドハーネス `fleet` で書いた
+- 約 150 本が継続デプロイで本番に入った PR（デプロイされたがリリースされたとは限らない）、残りの約 20 本はスキルや社内ツールなど
+- 週あたりの本数は 5〜10 本、20 本、40 本、80〜100 本と上がってきた。X の投稿で Larson は、これを開発時間が約 5 割の状態で、かなりの時間を使って達成したと書く
+
+## 考え方：同じ開発ループを最適化し続ける
+
+Larson によれば、AI を使った生産性は、業界が昔から最適化してきた開発ループ（仕事→構造化された課題→PR→リリース）の最適化に行き着く。違いは、ループを最適化する新しい技法が多くあることと、形式検証のように以前は大半の会社に手が届かなかったものが、粘り強く試す会社なら使えるようになったことだという。本数が上がるたびに、ループの別の場所が次の詰まりになった。
+
+## 10 のボトルネック
+
+以下は Larson の記事の順番と時期の転記である。時期は記事の表記（December/January &#x27;26 など）による。右端の列は kaito の要約にあって本記事の本文に無い数値・固有名で、記事がリンクする Larson の過去記事に同じ記述があることを wiki 側で確認した。
+
+| 番号 | 時期 | 詰まっていたこと | 打ち手（Larson の記事） | kaito の要約にある補足と出どころ |
+|---|---|---|---|---|
+| 1 | 2025年12月〜2026年1月 | デプロイとリリース | CI/CD とフィーチャーフラグによる標準的で現代的な工程へ移行。これが無ければ以降の詰まりには到達しなかった | 手動デプロイ週約 6 回→週 200〜400 回。デプロイとリリースをフィーチャーフラグで分離（6 月の記事「Revised rules of engineering leadership」） |
+| 2 | 2月 | 知識ベースの「文脈の毒」 | RFC や PRD をエージェントの文脈に入れ始めて、多くが誤りだと気づいた。可能な文脈はリポジトリへ移し（クラウド設定を terraform で管理し、ハーネスがネットワークとオーケストレーションの全体を見られるようにする）、Notion の文書を作り直して完全に誤った文書を除いた。その後マネージャーの 1 人がコード変更に基づいて古い文書を更新するループを足した | 期限切れの文書を約 1,500 ページ保管庫へ移した（2 月の記事「Refactoring internal docs in Notion」） |
+| 3 | 6月 | 課題管理が統一されていない | 全社を Jira から Linear へ移行。画面・Slack・エージェントのどこからでも課題を足しやすい 1 つの場所にした | 決め手は MCP の機能と Slack 連携（6 月の同記事） |
+| 4 | 7〜10月 | ノート PC だけで動かす限界 | 手元で多数のエージェントを動かしても、同時に追える数を超えること、マージ衝突・PR コメントへの返答・CI/CD 失敗への対処といった手入れの仕事が想定より多いことが問題になり、クラウドハーネス `fleet` を作った | — |
+| 5 | 9月 | 設定の確認と更新に人手が要る | 社内の設定管理画面と同じ機能を持つ社内 MCP を導入。誰でも下書きを提案でき、安全性の自動レビューが入るが、承認は画面からだけ使える業務別ロールが行う | — |
+| 6 | 10月 | PR の承認が遅い | `small-change`（[[concepts/small-change-auto-approval]]）と、クラウドハーネスで作った一部の変更を 1 人で承認できる仕組み。変更の約半分がどちらかを通る | 1,000 行未満などの条件（10 月の記事「small-changes」） |
+| 7 | 10月 | 承認できる PR が作れていない | @poteto の pstack（[[tools/pstack]]）の一部を採り入れて検証のやり方を構造化し、その後 pstack の形式検証の手法も採用 | PR ごとに `verifications/{PR番号}.md` が無いと draft から ready へ動かせない（10 月の記事「Adopting the verification pattern」） |
+| 8 | 10〜11月 | 簡単に片づく仕事が尽きる | 検証の維持・直近リリースの点検・新しいエラーの確認・安定したフィーチャーフラグの削除などのループ、ソフトウェアファクトリーのパターン、仕事を生むイベント（静的解析のセキュリティ指摘・エラーログ・顧客サポートで出た懸念・ハーネス自身が問題を知らせる `distress` ツール） | `/linear-project-loop` スキル（9 月の記事「The software factory experiment」） |
+| 9 | 11月 | 並行する仕事の采配が重い | 1 日に 1〜2 回走らせる `/my-open-work` スキルで自分の仕掛かりを仕分ける | — |
+| 10 | 11月〜 | 難しい仕事が遅い | Explorer パターンを試している | 作業グループは最大 5 人。大半の作業を同じ少人数で通し、他チームは後から非同期に知る（11 月の記事「The Explorer pattern」） |
+
+kaito の 4 番目の要約は「ローカル開発をやめる」だが、Larson の記事の見出しは「ノート PC だけで動かすのでなく」であり、上の 170 本のうち 17 本は手元で書かれている。
+
+### 各項目で Larson が補足していること
+
+**fleet が手元の体験を超えるまで（4 番）**。最初の版は速く作れたが、多くの人が使うところまで磨くのに想定より時間がかかったと Larson は書く。信頼できるだけでは足りず、手元の体験より良くなければ移る理由にならなかった。その基準を超えた点として Larson が挙げるのは、並行数（好きなだけ走らせられる）、ノート PC からの切り離し（閉じていても起動し応答する）、MCP とツールが最初から使えること（連携の維持が不要で、特に非エンジニアに意味がある）、ポーリングでなくイベントへの反応（新しいコメントやビルドの問題をすぐ拾う）の 4 つである。
+
+**社内 MCP の副次効果（5 番）**。エージェントは全設定値を取得でき、更新を提案できるが、更新は必ず全体の文脈を持つ人間がレビューして承認する。この社内 MCP により、多くの人はベンダーが出すツール別の MCP に頼らなくてよくなった。Larson の例では、全員にフィーチャーフラグのツールの権限を配る予定は無かったが、本人とそのエージェントがデータへ直接届くので、ほぼ誰もその権限を必要としなくなった。Slack のエージェントからも使え、振る舞いの変化の原因を調べる際の権限の壁をほぼ無くしたという。
+
+**承認は本当の詰まりではなかった（6 番と 7 番）**。Larson は、承認がボトルネックだという見立ては状況の読み違いに近かったと振り返る。より大きな問題は PR の品質が足りないことで、エージェントが検証を最後までやっていないか、何を検証したかが曖昧なために承認しづらかった。詰まっていたのは承認でなく「承認できる PR を作ること」だった、というのが Larson の整理である。現在 Larson は主に検証ファイルをレビューし、そこから PR を詳しく見る必要があるかを決めている。
+
+**やらなくなっていた仕事が戻ってくる（8 番）**。検証の質が上がると確認が速くなり、簡単な仕事のほうが先に尽きた。Larson は、片づけの類は価値があるのに注意を払うだけの見返りが無いので考えないよう自分たちを訓練してきた仕事だが、今はそうではなく十分にやれる、と書く。ソフトウェアファクトリーのパターンは、領域ごとの準備と提案の選別に集中した注意が要るものの、中堅のエンジニアが問題を先回りして考えてくれるのに近いという。
+
+**/my-open-work が最後の一押し（9 番）**。小さすぎて言いにくいが、と前置きして Larson は、週 100 本を超える最後の突破口はこのスキルだったと書く。スキルが行うのは、クラウドハーネスを失敗から自律的に復旧させること、新しい課題の作業を予定に入れること、人間の入力が役立つ未決の問いを順に確認させること、本人のレビューが要る変更を特定することである。1〜2 か月のうちに毎朝全員に対して自動で走る工程になるだろうが、今はまだ手で動かして細部を確かめている、とのことである。
+
+## 記事の時点で残る 3 つのボトルネック
+
+1. 難しい仕事を終える力を上げること
+2. より複雑で微妙な仕事まで検証できるよう、検証の範囲を広げること。Larson の例では、クラウドの fleet が検証のためにフィーチャーフラグを操作する使い捨ての仕掛けをたびたび作っており、フラグの変更を模擬する再利用可能なツールを用意すべきだという
+3. 人間が関わらない采配を進めること。`/my-open-work` を改良し、毎朝自動で走って各人に更新を届けるようにする
+
+ボトルネックは 1 年を通じて動き続けたので、また動くはずだと Larson は書く。
+
+## 「CI/CD は死んだ」「コードレビューは死んだ」への Larson の立場
+
+Larson は、そうした主張を裏づける証拠を自分はまだあまり見ていないと書く。エンジニア 1 人あたり週に数千本の PR に達すればそうなるのかもしれないが、正しさ・セキュリティ・コンプライアンス・提携先との統合の要件が重く、毎日それに頼る人間が理解できる状態を保つ必要がある Imprint のようなソフトウェアで、それが予想される結末だとは考えにくいという。強い反論ではないとも断っており、今日やっていることはすべて長期的には間違いだろうと思うほど最良の実践が速く変わっている、と添える。
+
+## 週あたりのマージ数は重要か
+
+Larson の答えは「いいえ、あまり」である。週あたりのマージ PR 数は問いを立てる数字であって、問いに答える数字ではない。自分が扱う PR の多くは、最上級のエンジニアが扱う PR より客観的にずっと単純だとも認める。それでも、1 年前のエンジニア 1 人あたり週の中央値の 50 倍をマージしているという事実は、ソフトウェア開発の基本がどれだけ変わったかの興味深いしるしだと Larson は書く。
+
+## kaito の読み
+
+kaito（@cu30rry_、日本のソフトウェアエンジニア・テックリード）は 10 項目を要約したうえで、内容は pstack の考え方と同じで特別なことは無く、「検証」「コンテキストの整理」「コードベースから考える」「Outer Loop で肉のプロキシ化を防ぐ」に集約できると書く。ボトルネックを定期的に考えて解消するというエンジニアの本質的な仕事を繰り返しているだけで、変わったのはその中身だ、というのが kaito の結論である。「肉のプロキシ」は、レビュアーが手元のハーネスに書かせたコメントをそのまま PR へ流し、人間が中継役になるレビューを指す語で、Larson が small-change の記事で meat proxy レビューとして取り上げている（[[concepts/small-change-auto-approval]]）。
+
+## 位置づけ（wiki 側の読み）
+
+以下は wiki 側の推論である。[[concepts/small-change-auto-approval]] は 6 番の打ち手を単独で詳しく書いた記事のページで、その時点の Larson は「全く解決していない」と書いていた。本ページの記事はその 1 か月後に、承認の遅さは読み違いで PR の品質が本当の詰まりだったと位置づけ直しており、small-change と 1 人承認を合わせた該当率も約 10% から約半分へ変わっている（後者は 2 つの仕組みの合計なので、同じ指標の伸びではない）。
+
+[[concepts/ai-native-engineering-org]] の Sashank Gondala（FurtherAI）も工程を月ごとに自動化した記録を書き、次のボトルネックを「何を作るか決める工程」とした。Larson の 10 番「難しい仕事」は、提携先の要望や会員体験についての深い思考を要する仕事と説明されており、両者は開発の帯域が詰まりでなくなった後に同じ種類の仕事が残ると見ている。違いは順序で、Gondala はコード・テスト・レビューという工程順に進めたのに対し、Larson はデプロイ・文書・課題管理という周辺の整備から入っている。
+
+[[concepts/agent-era-ci-speedup]] の owen（Boardy）は CI の待ち時間を縮めた後の詰まりを「自分がマージを押すこと」と書いた。Larson の 1 番（デプロイ）と 6 番（承認）の間に 4 つの整備が挟まっていることは、CI を速くしただけでは承認の問題まで到達しない会社があることを示す例と考えられる。
+
+[[concepts/agent-trust-inverse-pyramid]] と [[concepts/organic-architecture]] で @poteto が示した「人間レビューを最小にし、検証と環境へ労力を移す」という指針を、Larson は 7 番で pstack を名指しして採用している。@poteto がこの記事を引用して評価しているので、指針を出した当人が適用例として認めた形になる。
+
+9 番の `/my-open-work` は、並行する多数のセッションを人間がどう見渡すかという [[concepts/claude-code-parallel-oversight]] と同じ問題への、スキル 1 本での答えである。
+
+## 観察ログ（未検証）
+
+- 2026-12-09: 週 115 本・連続 7 日で 170 本・1 年前の中央値の 50 倍・変更の約半分が small-change か 1 人承認、はいずれも Larson の自己申告の単一ソース。品質の指標（インシデント数など）はこの記事に無い
+- 2026-12-09: Larson の予測「`/my-open-work` は 1〜2 か月で毎朝の自動工程になる」。2027 年 1 月ごろに続報で確かめる
+
+## 問い
+
+- この 10 個を自分の開発の流れに当てはめると、いま詰まっているのは何番か。一人運用では 6 番（承認）が自分自身になるので、7 番の検証ファイルを先に入れるほうが筋が通るか
+- `/my-open-work` に相当する「1 日 1〜2 回、仕掛かりを仕分けるスキル」を、このリポの handover ノートと roadmap から作れるか
+- Larson の過去記事（検証パターン・ソフトウェアファクトリー・Explorer パターン）は本 wiki に未収録で、照合用の抜粋だけがある。独立ページにする価値があるのはどれか
+- 「簡単な仕事が尽きる」は検証が速くなった後に初めて起きる。検証が遅い段階でループを増やすと何が起きるか
+
+## 関連
+
+- [[concepts/small-change-auto-approval]] — 6 番の打ち手を単独で書いた Larson の前の記事。条件表・meat proxy レビュー・fleet の説明
+- [[tools/pstack]] — 7 番で Imprint が検証の構造化に採り入れた @poteto のスキル群
+- [[concepts/ai-native-engineering-org]] — 工程を月ごとに自動化した FurtherAI の記録。Larson の問いかけが発端
+- [[concepts/agent-trust-inverse-pyramid]] — 人間レビューを最小にする @poteto の指針。7 番の考え方の出どころ
+- [[concepts/organic-architecture]] — @poteto の講演を kaito がまとめたページ。外側ループと検証への投資
+- [[concepts/agent-era-ci-speedup]] — CI を速くした後の詰まりが「マージを押す自分」になった Boardy の記録
+- [[concepts/claude-code-parallel-oversight]] — 並行セッションを 1 か所から見渡す Claude Code の機能群。9 番と同じ問題
+- [[concepts/agent-era-verification]] — 検証ループが委任できる体数を広げるという Claude Code チームの考え方。7 番と対応
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

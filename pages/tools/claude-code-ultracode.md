@@ -40,3 +40,4 @@
 - [[concepts/claude-code-dynamic-workflows]] — ultracodeが強制起動するオーケストレーション機構の本体（`agent()`/`parallel()`/`pipeline()`）
 - [[concepts/graph-engineering]] — 複数サブエージェントを束ねる調整層としての位置づけ・コスト判断基準
 - [[tools/claude-code]] — Claude Code本体
+- [[concepts/usaciv]] — Karpathy が ultracode をオンにして作らせた公開物の実例（31 データ源・7 時間・4.5 万行）

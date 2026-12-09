@@ -175,3 +175,4 @@ README は「Cursor にはすでに優れたプランモードがあり pstack �
 - [[concepts/organic-architecture]] — 作者の AIE 講演「All Code Is Slop (Except Mine)」。`/create-verification-skill` を検証層の道具として挙げ、トークンの大半を検証に使い月 11,000 PR を revert 率約 0.5% で出すと述べる（kaito まとめ経由）
 - [[concepts/automate-me-mode-skill]] — `/automate-me` の SKILL.md 本体（既存確認→採掘→質問→分類→下書き→削る→PR の流れとガードレール 6 条）と、Carnage（@0xCarnagee）による Grok Bot 向け 1 本プロンプトへの移植
 - [[concepts/agent-era-verification]] — Anthropic の Claude Code チーム（Addy Osmani）の検証工程。`/create-verification-skill` と同じく verify スキルを `.claude/skills/` に置き、機能マップを採点基準に使うと書く
+- [[concepts/hundred-prs-per-week]] — Imprint の Will Larson が pstack の検証と形式検証の手法を採り入れ、週 100 PR までの 7 番目の打ち手に挙げた記録
