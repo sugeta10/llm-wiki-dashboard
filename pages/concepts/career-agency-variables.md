@@ -37,3 +37,4 @@
 - [[concepts/human-3-0]] — Dan Koe の自己開発モデル。Vocation 象限の Job → Career → Calling という進行に対し、本ページは交渉力の要らない「どうやるか・なぜやるか」から着手する実務論として対になる
 - [[concepts/one-day-life-reset]] — 同著者（@ysk_motoyama）が Dan Koe の 7 メッセージを自分の実践で読んだ備忘録。「普通の火曜日」を書くビジョン法は、本ページの「どうやるか」を具体的な一日の記述として先に決める手順と読める
 - [[concepts/action-before-analysis-40s]] — 宮﨑達也（DIL・46歳で起業）の「ぶっ飛んだ理想像→すぐできる小さな目標→即行動」。本ページが難易度の高い「何をやるか」でなく今日から自分次第の変数から着手せよと説くのと、同じ着手点の選び方
+- [[business/high-agency-personal-brand]] — Hussain Ibarra の主体性（agency）論。主体性は立場でなく心の持ち方だと断りつつ、結論を創業と個人ブランドに置く

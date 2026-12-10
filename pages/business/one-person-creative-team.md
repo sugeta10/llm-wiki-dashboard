@@ -108,3 +108,4 @@ Koe は Eden の創業者で、記事はその製品のデータ（「数十億�
 - [[business/marketing-engineer]] — マーケティング業務をエージェントのシステムに変える職種の解説（Kosuke）。同じく著者の自社製品が記事に組み込まれている
 - [[concepts/one-hour-deep-work]] — 同著者 Dan Koe の約 3 週間後の記事。毎朝 1 時間を 1 つのプロジェクトに充てる習慣と、雇用からライフワークへ移る理由。本ページの手順を 1 日のどこでやるかにあたる
 - [[business/addictive-storytelling-five-steps]] — Tuan Le の動画の 5 段階。注意の獲得を短尺動画でどう設計するかの実務
+- [[business/high-agency-personal-brand]] — 本記事でワークショップの共催者として紹介される Hussain Ibarra の記事。個人ブランドを始める動機づけと、コーチング・デジタル商品・コミュニティの 3 種の商品を扱う

@@ -33,3 +33,4 @@
 - [[concepts/kakeru-hito]] — 「書ける人」＝主観を発信し推敲を惜しまず読者に親切な人（@Books_Apps）。他者視線前提の出力設計と同じ方向
 - [[concepts/feynman-technique-ai-era]] — 出力を定着でなく理解の検査に使う AI 時代のファインマンテクニック（@iwashi86）
 - [[concepts/second-brain-hard-drive]] — JA Westenberg の「第二の脳はただのハードディスク」。保存では学ばず、書いて間違え直すところでしか学ばない理由を、予測と誤りの評価で説明する
+- [[concepts/correction-speed-learning]] — msclz の学習ルーティン。出力するだけでなく、誤りを告げる相手からその日のうちに訂正を受けることを条件にする

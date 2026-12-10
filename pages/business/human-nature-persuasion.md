@@ -48,3 +48,4 @@ Koe は persuasion を道具として位置づけ、「倫理的かどうかは�
 - [[concepts/kirikuchi-seven-techniques]] — 川岸宏司（DIL）の文章7技法。天秤対比型の「自分はどっち側か」の踏み絵はアイデンティティのレバー、電卓型の損の数値化は生存のレバーを、同じ一文の書き分けとして実装したものと読める
 - [[concepts/one-hour-deep-work]] — 同著者 Dan Koe の「毎朝 1 時間のディープワーク」。忙しさと余暇、雇用と自営の対比で読者の自己像を押す書き方が、本ページの技法の実例と読める
 - [[business/addictive-storytelling-five-steps]] — Tuan Le の動画の 5 段階。「人は自分を良く見せるものを共有する」はアイデンティティのレバーの共有場面での使い方
+- [[concepts/correction-speed-learning]] — msclz の「訂正される速さで学ぶ」。買い手の反応を審判にする転売の例は、知識を現実で試すという学習観の具体例

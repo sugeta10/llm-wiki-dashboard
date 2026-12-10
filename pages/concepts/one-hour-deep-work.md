@@ -89,3 +89,4 @@ Koe は Eden の創業者で、記事は Eden を 3 回案内する。第 I 節�
 - [[concepts/human-3-0]] — 同著者の自己開発モデル。Vocation 象限の Job → Career → Calling が、本ページの「雇用からライフワークへ」に対応する
 - [[concepts/creativity-recovery-protocol]] — 同著者。AI の多用で創造性が枯れた経験と、意味のあるプロジェクトを持つことの重要性
 - [[business/human-nature-persuasion]] — 同著者の説得論。本ページの対比の書き方はその技法の実例と読める
+- [[business/high-agency-personal-brand]] — Hussain Ibarra の「雇われようのない人になる」。雇用から自分の仕事へ移る先を個人ブランドとして描く

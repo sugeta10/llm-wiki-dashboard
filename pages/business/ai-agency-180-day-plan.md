@@ -64,3 +64,4 @@
 - [[business/statiq-ai-disruption]] — 定額・定型のエージェンシーが価値を失った当事者の証言（Statiq CEO Simon Robert）。解約率約1.5倍・成長停止を経て伴走型サービスと製品の二方向へ作り直し中
 - [[business/marketing-engineer]] — マーケティング業務をエージェントのシステムに変える職種の解説（Kosuke）。受託で売る中身の候補
 - [[business/openai-openworks]] — OpenAI が費用を持って小規模事業者を無償で手伝わせるプログラム。有償のエージェンシーと対象が重なる
+- [[business/high-agency-personal-brand]] — Hussain Ibarra が勧める個人ブランド起点のコーチング販売。本ページが批判する「ブランドに頼る助言型の提案」の実例

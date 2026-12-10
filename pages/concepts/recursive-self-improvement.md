@@ -53,3 +53,4 @@
 - [[concepts/ai-native-engineering-org]] — 同じ Amdahl 構造をスタートアップ規模で月ごとに追った FurtherAI の記録。工程を自動化し切るとボトルネックはエンジニアリングの外の「何を作るか決める工程」へ出る、とする（Sashank Gondala）
 - [[companies/proton]] — Proton CTO の宣言文が「ボトルネックを 1 つ消すと別のものが取って代わる」「人間のコードレビューの大半が終わる地点に至る」と、本ページの Amdahl 構造を社内方針として書いた例
 - [[concepts/superintelligence-is-arriving]] — Meta の Alexandr Wang が、リーマン予想の証明を根拠に「AI 研究はそれより知的に易しいので全自動化される」と推論した X 記事。本ページの観測値による議論に対し、難問を物差しにした推論の側
+- [[business/high-agency-personal-brand]] — Hussain Ibarra が METR を「7 か月ごとに 2 倍良くなる」と引く記事。指標の中身と周期が本ページの記録と食い違う例
