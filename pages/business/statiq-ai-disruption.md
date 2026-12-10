@@ -79,3 +79,4 @@ Robert は、この変化は静止画広告で止まらずマーケティング�
 - [[business/ai-vertical-integration]] — AI 企業の垂直統合と受託業界への影響の分析。本ページは打撃を受けた当事者側の記録
 - [[business/ai-agency-180-day-plan]] — AI エージェンシーを立ち上げる側の計画。本ページは定額・定型サービスの価格前提が崩れた側の証言
 - [[business/one-person-creative-team]] — 一人でクリエイティブチームの職務を受注する構想。本ページの「マーケターが自分で数百本作る」と同じ変化の反対側
+- [[business/software-starving-to-death]] — ソフトウェア企業の保有者 Andrew Wilkinson による SaaS 終焉論。本ページは制作会社で先に起きた当事者の記録

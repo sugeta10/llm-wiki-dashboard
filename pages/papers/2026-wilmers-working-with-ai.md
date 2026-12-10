@@ -96,3 +96,4 @@ Mollick の 2 点目（抵抗の一部は組織を変えることに起因する
 - [[concepts/agent-adoption-walls]] — 企業のエージェント導入で詰まる 7 つの壁（@kzkhykw）。実務者の整理で、本ページは 58 社への聞き取りによる裏づけにあたる
 - [[concepts/ai-native-engineering-org]] — FurtherAI の 9 か月の記録。役割を広げて所有を寄せるという本ページの「再編」を 1 社で実行した例
 - [[companies/proton]] — CTO の宣言文と CEO の再面接通告。本ページの分類でトップダウンの極にあたる事例
+- [[concepts/organizational-ai-gap]] — Ethan Mollick の「The Organizational AI Gap」。この調査を引き、自動化は 1 人でできるが産出の拡大は協働の問題だと論じる

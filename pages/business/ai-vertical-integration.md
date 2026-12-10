@@ -98,3 +98,4 @@ NTT・ソフトバンク・KDDI・NEC・[[companies/fujitsu]]・SCSK・TIS・ア
 - [[people/pieter-levels]] — 「大手AIがインディーハッカーのアプリを食う」と個人開発者側から同じ地形を語る実践者のアーカイブ
 - [[business/ai-agency-180-day-plan]] — 監査$3K→構築$30K→リテイナーで年商50万ドルを狙う AI エージェンシーの立ち上げ計画。受託側の現在の価格感の一例
 - [[business/statiq-ai-disruption]] — 静止画広告の制作会社 Statiq の CEO が書いた当事者の記録。打撃はモデル提供企業の参入でなく、顧客が自分で作れるようになったことから来た
+- [[business/software-starving-to-death]] — Andrew Wilkinson が同じ動きをパッケージソフトウェアの領域で論じた X 記事。AI ラボがチャット欄で要望を受け取り、ソフトウェアをその場で生成するという予測

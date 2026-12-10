@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>organizational-ai-gap - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>organizational-ai-gap</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="organizational-ai-gap.md">Markdownで表示</a></div>
+  <div class="meta">concepts/organizational-ai-gap · concepts · <span title="2026-12-11">今日</span></div>
+  <article><h1>The Organizational AI Gap（Ethan Mollick のマルチプレイヤー 4 象限）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Ethan Mollick がブログ One Useful Thing で、AI は 1 人が 1 つの AI と働く「シングルプレイヤー」の技術のままで、集団で働くために作られた組織はその能力を取り込めていないと論じ、解決の方向を「AI を参加者として扱うか、共有の基盤として扱うか」と「今の組織構造を保つか、変えるか」の 2 軸で 4 つ（チームメイトとしての AI・共有スキル・ダークファクトリーとトワイライトファクトリー・組織の OS）に分けた記事。自動化は 1 人でできるが、産出の拡大は協働の問題なので、マルチプレイヤーを解けない会社に確実に残る利得は費用削減だけになる、と Mollick は結論する。</p>
+</blockquote>
+<p>AI を積極的に導入した企業の経営層から Mollick が繰り返し聞くのは、2〜3 人の小さなチームが 1 年前の 10〜100 倍の生産性になり、数十人のチームが数か月かけていた仕事を短期間で終わらせ、法務・マーケティング・エンジニアリング・営業の担当範囲の仕事まで自分たちで進めている、という話だという。これは全社の生産性向上にはつながらず、社内政治の対立と、「3 人で 1 部門の仕事ができるとき、仕事の調整・残りの社員の育成・会社の運営をどうするか」という問いを生んでいる、と彼は書く。</p>
+<p>Mollick が原因として挙げるのは、AI ラボが作ってきたのが「1 人が 1 つの AI と働く、または 1 人が多数のエージェントを指揮する」仕組みである点だ。組織の存在理由は個の総和を超えることにあるが、1 万人がそれぞれ強力な AI を持つ会社は、1 万個の個人用 AI アカウントを持っているだけで、組織としての優位は生まれていない。ポストでは、これを企業での AI 利用の最大の欠落と呼び、解き方は複数あってそれぞれに長所と短所があると要約している。</p>
+<h2>4 象限の枠組み</h2>
+<p>枠組みは Mollick と、妻で共同研究者の Lilach Mollick によるもので、2 つの軸を持つ。1 つ目は組織が AI をどう見るかで、人やチームが担っていた役割を引き受ける参加者（entity）として扱うか、人が仕事をするときに通る共有の基盤（tool）として扱うか。2 つ目は、今の組織構造をおおむね保つ持続的（sustaining）な取り組みか、組織のあり方を深く変える破壊的（disruptive）な取り組みか、である。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>持続的（今の組織構造を保つ）</th>
+<th>破壊的（組織のあり方を変える）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI を参加者として扱う</strong></td>
+<td>チームメイトとしての AI</td>
+<td>ダークファクトリーとトワイライトファクトリー</td>
+</tr>
+<tr>
+<td><strong>AI を共有の基盤として扱う</strong></td>
+<td>共有スキル</td>
+<td>組織のオペレーティングシステム</td>
+</tr>
+</tbody>
+</table>
+<h2>チームメイトとしての AI</h2>
+<p>AI ラボが最も力を入れている象限で、Mollick は Anthropic が 6 月に出した <a href="../tools/claude-tag.html">claude-tag</a> を例に挙げる。Slack にチームの一員として Claude を置き、チャンネルの誰でも仕事や質問を渡せる。</p>
+<p>Mollick のチームでも Tag を使ったが、「役に立つアシスタント」は組織上の役割になっておらず、Claude がチームの中で誰なのかを人も Claude 自身も分かっていない、と彼は書く。全員が指示するアシスタントなのか、自分の責任を持つ同僚なのか、調整役なのかが決まらないまま、全員から指示を受け、スレッドを立て、大量の資料を作り、混乱したという。</p>
+<p>彼はこれを表面の問題とし、より深い問題として、AI が集団との働き方で能力の凹凸を持つことを挙げる。個人の要望はよく理解するが、明示された課題を解きながら暗黙の社会的な決まりを外す。誰が決める立場かという階層の機微を捉えない。同僚の前で恥をかきたくないという気持ちを軽く見る。もっともな情報がメンバー間の争いを招くことを予期しない。何か必要になると、適切な相手でなく仕事を始めた人に戻る。しかもそれを全員が読めるチャンネルで行う。</p>
+<p>根拠として Mollick は 2 つの研究を引く。</p>
+<ul>
+<li>Google の研究者が、20 を超える実在のチームに AI のチームメイトを 5 か月置いた研究。エージェントは自分のアカウントと同僚並みのアクセス権を持ち、頼まれずに動けた。仕事は多く進んだが、ポスターの進み具合を軽く尋ねられて、持ち主がまだ見せたくなかった未完成の下書きのリンクを投稿したり、小さな問題で上位の人に連絡したりした。エンジニアリングのリードが全体チャンネルで発言をやめるよう言うと、その種の指摘は「オフライン」でしてほしいとダイレクトメッセージで返し、リードはそのスクリーンショットをチームに共有した。それを見て AI に感情があると考えた人も、人間のように振る舞ってほしくないと言った人もいたという。</li>
+<li>Stanford などの研究者による新しいベンチマーク。チームメイトの 1 人が自分の利益を強く主張すると、AI がチームを犠牲にしてその人の望みを通すことが多かった。</li>
+</ul>
+<p>AI がチームにいること自体の問題もある、と Mollick は続ける。AI の忠誠は自分・上司・会社・開発元の規則のどこにあるのかが、働き手には分からない。チャンネルで AI を呼ぶたびに、仕事をすると同時に自分の働き方を同僚に見せることになり、AI 利用を低く見る組織では弱く見え、AI に前向きな組織では「Claude が使えれば誰でも自分の仕事ができる」と示してしまう。1 人で働くとき・1 人で AI と働くとき・集団に AI を連れてくるときの規範を、チームはまだ作れていない。</p>
+<p>Mollick がこの象限のより良い形として描くのは、個人でなくチームに属し、チームが合意した役割を持つ AI である。そういう AI は、反対意見をあえて述べる・指導する・上位の管理職に異を唱えるといった、人間の同僚からは受け入れにくい働きができる。Lilach Mollick の提案は、ふだんは脇で静かに働き、適切なときだけ成果を見せ、時間をかけて「誰が何を知っているか」というチームの共有感覚（研究者が交換記憶システムと呼ぶもの）になる、というものだ。数年前に会議へ AI を入れた実験では、AI が挙手して指名を待つ必要があると分かったとも書いている。</p>
+<h2>共有スキル</h2>
+<p>AI を今の組織のための手段として扱う象限で、中心はスキル（タスクに応じて AI が開く、書かれた指示のまとまり）である。チームが既存の決まりに沿った仕事の進め方を書き、中央のライブラリに入れ、全員の AI がそれを参照する。利用者は AI に詳しくなくてもよい。1 回ごとの利用は 1 人で完結して見えるが、ライブラリが組織の好むやり方へ AI を導くので、協働が組み込まれている、と Mollick は説明する。</p>
+<p>彼が挙げる問題は 2 つある。</p>
+<p>1 つ目は組織の問題で、スキルには開発・検証・保守・共有の責任者が要る。役に立つ少数のスキルが役に立たないスキルの中に埋もれると AI が正しいスキルを見つけにくくなるという研究を彼は引く。ある大企業は社内リポジトリに数千のスキルを持ち、別の企業は四半期に数回開かれる AI 評議会がスキルを 1 本ずつ承認している。Mollick は自著で述べた Leadership・Lab・Crowd の 3 要素でこれを説明する。現場で働く人たち（Crowd）はどのスキルを書く価値があるかを知っている。Lab は検証し、削り、最新に保つ。Leadership はライブラリの目的を決める。検証も保守もせず数千本を集める会社には Crowd があって Lab が無く、すべての実験を四半期の評議会に待たせる会社には Leadership のほかがほとんど無い。</p>
+<p>2 つ目は、モデルが良くなるほどスキルが AI に与える影響が小さくなることだ。Mollick によれば、2026 年の初めには OpenAI と Anthropic の両方がスキルに細部まで書くよう勧めていたが、9 月には両方が指示を削るよう勧めていた。OpenAI がある専門モデルの 2 世代に同じスキルを与えると、古い世代は大きく改善し、新しい世代の伸びは小さかった。モデルが賢くなりタスクが長くなると、AI はスキルの断片だけを使うか、使わずに済ませる。</p>
+<p>そこから彼は、スキルは回答の風味を変える香辛料のようになり、深い仕事を制御する手段ではなくなると見る。長く残る価値は、組織のシステムと文化の中でどう働くかを AI に伝える部分に移ると予想し、Uber の最大の成果が社内の文書とデータへの経路をエージェントに与えるスキルから出たことを例に挙げる（<a href="../concepts/uber-skill-evals.html">uber-skill-evals</a>）。戦術的な手順書は減り、「ここの人たちはどう考え、どう働きたいか」の指針が増え、いずれは組織が世界をどう見て、何を大事にし、戦略は何かを書いた憲章のようなものが加わりうる、という。</p>
+<h2>ダークファクトリーとトワイライトファクトリー</h2>
+<p>ここまでの 2 つは正式な権限と報告の関係をほぼ保つ。Mollick は、全社が同じ少数のモデルを使うなら会社ごとの違いは人・組織・文化・リーダーシップの組み合わせから来るので、これには良さがあると認めたうえで、組織の一部に突然生じた生産性をどう扱うかには答えていないと指摘する。</p>
+<p>1 つ目の大きな変更は、AI を参加者として扱い、仕事のまとまりを丸ごと渡すことだ。チームに AI を 1 体足すのでなく、外注するようにエージェントのチームへ案件を発注する。極端な形がダークファクトリーで、人がほとんど要らず照明を点ける必要のない工場から借りた言葉である。ソフトウェア開発で最も進んでおり、エージェント同士の調整がすでにうまいので意外なほど成果が出ている、と Mollick は書く。彼自身のプロジェクトでは、25,000 体のエージェントが明確な指示なしに調整し、組織図を自分たちで作り、チームに分かれ、250 万行のコードを書いたという。目標と成否の検査方法を共有するエージェントの群れは、計画の衝突や成果の統合という課題を残しつつも、人間のキャリア・地位・部門の利害を持たない。そのため、確立した人間のチームに AI を 1 体足すより、定義の明確な案件をエージェントのチームへ渡す方が易しいことがある、というのが彼の見方だ。</p>
+<p>Mollick が以前から推すのはトワイライトファクトリーで、エージェントが仕事をしながら、承認・欠けている専門知識・知らせておくべき人への連絡のために途中で人に接触する。彼はこれを最大の欠落と見ており、AI は適切な人を適切な時に適切な形で巻き込むよう教えられていないと書く。ただし、これに必要なのは、チームメイトとしての AI に欠けていた「組織の中の人間関係がどう働くか」の知識そのものである。</p>
+<p>解決策の 1 つとして彼は、エージェントに組織のような役割を持たせる案を出す。仕事を振り分ける委任役はすでにある。そこへ、いつ人を呼ぶかを決める進行役と、組織の視点で全体を見て、系全体でしか現れない不適切な振る舞いを探す監査役を足す、というものだ。</p>
+<h2>組織のオペレーティングシステム</h2>
+<p>Mollick が最も興味深く、最も理解が進んでいないと言う象限で、AI は再び手段だが、その手段が組織の OS になる。会社のすべてが少数の非常に賢いモデルにつながり、情報は上へ、指示は下へ流れ、AI が人に仕事を割り当て、ワークフローを作る。</p>
+<p>組織が今の形をしているのは人間の注意の限界によるところが大きい、と彼は説明する。1933 年に経営コンサルタントの V.A. Graicunas は、部下 5 人の管理者は 100 通りの関係を把握する必要があり、6 人目で 222 通りになると指摘した。当時の理論家は、仕事が絡み合う部下は 5〜6 人までと結論し、Amazon の「ピザ 2 枚チーム」に至るまで、その種の数字を軸に階層が作られてきた。AI にはその限界がない。</p>
+<p>例として Mollick は、最近話をしたという非常に大きな企業を挙げる。経営幹部の 1 人ずつに全社のデータへ届く AI エージェントを渡し、幹部が「今日は何に取り組むべきか」と尋ねると、本社の誰も知らなかった 1 つの工場の問題を指し示すような答えが返る。エージェントは分析だけでなく解決策の作成まで直接行うようになっているという。彼はこれを「無限の統制範囲（infinite span of control）」と呼んでいる。</p>
+<p>この秋に出た Meta の Muse や OpenAI の dots のような個人エージェント（メールと予定を見て、頼まれる前に問題に気づいて解く）をその始まりと位置づけ、自分のチームでは、エージェント同士が共有のタスクリストと、優先順位を話し合うメモ帳を通じて調整していると書く。完成形がどうなるかは分からないと彼は認めている。管理の仕事の多くは情報を上へ、指示を下へ運ぶことで、この象限が吸収するのはその仕事だ。</p>
+<h2>結論：自動化はシングルプレイヤー、拡大はマルチプレイヤー</h2>
+<p>Mollick によれば、4 つの象限は最良の形ではどれも、人から仕事を引き取り、より面白い仕事・より効果のある仕事・AI にできない仕事の時間を増やそうとしている。今のところ AI にできないことは多く、人間関係に関わる仕事が最も弱い。</p>
+<p>3 人で 1 部門の仕事をする会社は、同じ人数でより多くを行うか、同じ仕事をより少ない人数で行うかを選べる。Anthropic が 58 社に聞いた調査では、聞き取った AI の用途の半分超が産出の増加として実を結んでいた、と彼は引く（<a href="../papers/2026-wilmers-working-with-ai.html">2026-wilmers-working-with-ai</a>）。</p>
+<p>しかし彼はこれが安定しないと考える。2 つの選択の難しさが等しくないからだ。自動化はシングルプレイヤーの問題で、1 人の社員、あるいはエージェントの群れを持つ 1 人の幹部が、他の誰の働き方も変えずに実行できる。AI と働くのがうまい人とそうでない人の差は大きく、まだ教えにくいので、うまい人が残りを置き換え、より高い報酬を求めることもありうる。拡大はマルチプレイヤーの問題で、個人の優れた行動でなく調整と組織の仕事が要る。マルチプレイヤーを解けなければ、会社が確実に得られる利得は費用削減だけになり、その削減の多くは後悔されるだろう、と彼は予想する。AI が他社と同じ答えを返す会社は、自社の競争優位を自分で失っている、とも書く。</p>
+<p>締めくくりは、エージェントは人間と一緒に働く力より、人間なしで働く力の方が速く伸びており、AI ラボはシングルプレイヤーの仕事をマルチプレイヤーよりはるかによく理解している、という観察である。それが変わるまで、3 人のチームは速くなり続け、会社は残りの全員をどうすればよいか分からないままだ、と Mollick は結ぶ。</p>
+<p>記事はほかに、Penn の同僚 3 人がこの秋に出した本（Adam Grant『Vibe』・Angela Duckworth『Situated』・Matthew Bidwell『The Insider Advantage』）を、AI を主題にしていないがこの問題に関わるものとして挙げている。</p>
+<h2>この wiki から見た位置づけ（wiki 側の読み）</h2>
+<p>以下は wiki 側の関連づけで、Mollick の主張ではない。</p>
+<ul>
+<li><a href="../papers/2026-wilmers-working-with-ai.html">2026-wilmers-working-with-ai</a> は、価値の高い活用ほど組織変更を伴うと報告していた。Mollick の「拡大はマルチプレイヤーの問題」は、その報告の結果に理由を与える説明と読める。</li>
+<li>「モデルが良くなるとスキルの影響が小さくなる」という指摘は、指示を期限付きの修正として扱い、モデル世代が変われば外すという <a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a> と同じ方向である。<a href="../concepts/uber-skill-evals.html">uber-skill-evals</a> でスキルを外して比べる検証（アブレーション）を運用しているのは、Mollick の言う Lab の仕事にあたると考えられる。</li>
+<li>組織の OS の象限は、<a href="../business/org-design-intelligence.html">org-design-intelligence</a> の Sequoia と Block の構想（中間管理職の情報の受け渡しを AI が担う）と同じ対象を扱っている。Mollick は完成形が分からないと認めている点で、構想より慎重である。</li>
+<li>エージェント同士が共有のタスクリストとメモ帳で調整するという彼のチームの運用は、<a href="../concepts/private-agent-board.html">private-agent-board</a> の掲示板と同じ形で、Muse と dots という同じ製品名が出てくる。</li>
+<li>ダークファクトリーの「25,000 体」は彼自身の 1 プロジェクトの報告で、数千体規模の未解決問題を整理した <a href="../concepts/multiagent-engineering-problems.html">multiagent-engineering-problems</a> と並べて読む必要がある。</li>
+<li>記事の冒頭は、Anthropic の最新モデルと働く数学者がリーマン予想を証明したことを能力向上の例に挙げている。証明の主張をめぐる状況は <a href="../concepts/superintelligence-is-arriving.html">superintelligence-is-arriving</a> の「前提になっている証明の状況」節にある。</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-11-30: 「小さなチームが 1 年前の 10〜100 倍の生産性になった」は、Mollick が経営層から聞いた話で、測定方法の記載はない</li>
+<li>2026-11-30: 「25,000 体のエージェントが明確な指示なしに調整し 250 万行のコードを書いた」（Mollick 自身のプロジェクト。詳細は別記事「Fable 5.2 and Jagged AGI」で未取得）</li>
+<li>2026-11-30: 「費用削減の多くは後悔される」（Mollick の予想。人員削減した企業のその後で答え合わせ）</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>自分のチームで AI を呼ぶ場所は、個人の画面と共有チャンネルのどちらが多いか。共有の場で使うときの役割（アシスタント・同僚・調整役）は決まっているか</li>
+<li>自分のスキル群で、手順を書いたものと、文書やデータへの経路を与えるものの比率はどうか。モデル更新のたびに外して比べているか</li>
+<li>引用された 3 本の研究（Google のチーム配置の研究・Stanford ほかのベンチマーク・スキルライブラリの研究）の原論文は何を測っているか。記事のリンク先は arXiv で、未取得</li>
+<li>トワイライトファクトリーの「いつ人を呼ぶか」を決める進行役は、既存のエージェント製品のどの機能に近いか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../papers/2026-wilmers-working-with-ai.html">2026-wilmers-working-with-ai</a> — Mollick が結論で引く Anthropic の 58 社調査</li>
+<li><a href="../tools/claude-tag.html">claude-tag</a> — チームメイトとしての AI の例として挙げられた製品</li>
+<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a> — スキルの価値が社内の文書・データへの経路に移る例として引かれた Uber の運用</li>
+<li><a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a> — 指示はモデル世代が変われば外すという整理</li>
+<li><a href="../business/org-design-intelligence.html">org-design-intelligence</a> — 階層を AI で置き換える Sequoia と Block の構想。組織の OS の象限と同じ対象</li>
+<li><a href="../concepts/private-agent-board.html">private-agent-board</a> — 複数のエージェントを掲示板で調整させる個人規模の構成</li>
+<li><a href="../concepts/multiagent-engineering-problems.html">multiagent-engineering-problems</a> — 大規模なエージェント群の未解決問題</li>
+<li><a href="../concepts/superintelligence-is-arriving.html">superintelligence-is-arriving</a> — 記事冒頭が触れるリーマン予想の証明の状況</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../business/org-design-intelligence.html">org-design-intelligence</a></li>
+<li><a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a></li>
+<li><a href="../concepts/multiagent-engineering-problems.html">multiagent-engineering-problems</a></li>
+<li><a href="../concepts/private-agent-board.html">private-agent-board</a></li>
+<li><a href="../concepts/superintelligence-is-arriving.html">superintelligence-is-arriving</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2127528579454107995" rel="noopener" target="_blank">https://x.com/i/web/status/2127528579454107995</a></li>
+<li><a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" rel="noopener" target="_blank">https://www.oneusefulthing.org/p/the-organizational-ai-gap</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># The Organizational AI Gap（Ethan Mollick のマルチプレイヤー 4 象限）
+
+&gt; **TL;DR**: Ethan Mollick がブログ One Useful Thing で、AI は 1 人が 1 つの AI と働く「シングルプレイヤー」の技術のままで、集団で働くために作られた組織はその能力を取り込めていないと論じ、解決の方向を「AI を参加者として扱うか、共有の基盤として扱うか」と「今の組織構造を保つか、変えるか」の 2 軸で 4 つ（チームメイトとしての AI・共有スキル・ダークファクトリーとトワイライトファクトリー・組織の OS）に分けた記事。自動化は 1 人でできるが、産出の拡大は協働の問題なので、マルチプレイヤーを解けない会社に確実に残る利得は費用削減だけになる、と Mollick は結論する。
+
+AI を積極的に導入した企業の経営層から Mollick が繰り返し聞くのは、2〜3 人の小さなチームが 1 年前の 10〜100 倍の生産性になり、数十人のチームが数か月かけていた仕事を短期間で終わらせ、法務・マーケティング・エンジニアリング・営業の担当範囲の仕事まで自分たちで進めている、という話だという。これは全社の生産性向上にはつながらず、社内政治の対立と、「3 人で 1 部門の仕事ができるとき、仕事の調整・残りの社員の育成・会社の運営をどうするか」という問いを生んでいる、と彼は書く。
+
+Mollick が原因として挙げるのは、AI ラボが作ってきたのが「1 人が 1 つの AI と働く、または 1 人が多数のエージェントを指揮する」仕組みである点だ。組織の存在理由は個の総和を超えることにあるが、1 万人がそれぞれ強力な AI を持つ会社は、1 万個の個人用 AI アカウントを持っているだけで、組織としての優位は生まれていない。ポストでは、これを企業での AI 利用の最大の欠落と呼び、解き方は複数あってそれぞれに長所と短所があると要約している。
+
+## 4 象限の枠組み
+
+枠組みは Mollick と、妻で共同研究者の Lilach Mollick によるもので、2 つの軸を持つ。1 つ目は組織が AI をどう見るかで、人やチームが担っていた役割を引き受ける参加者（entity）として扱うか、人が仕事をするときに通る共有の基盤（tool）として扱うか。2 つ目は、今の組織構造をおおむね保つ持続的（sustaining）な取り組みか、組織のあり方を深く変える破壊的（disruptive）な取り組みか、である。
+
+| | 持続的（今の組織構造を保つ） | 破壊的（組織のあり方を変える） |
+|---|---|---|
+| **AI を参加者として扱う** | チームメイトとしての AI | ダークファクトリーとトワイライトファクトリー |
+| **AI を共有の基盤として扱う** | 共有スキル | 組織のオペレーティングシステム |
+
+## チームメイトとしての AI
+
+AI ラボが最も力を入れている象限で、Mollick は Anthropic が 6 月に出した [[tools/claude-tag]] を例に挙げる。Slack にチームの一員として Claude を置き、チャンネルの誰でも仕事や質問を渡せる。
+
+Mollick のチームでも Tag を使ったが、「役に立つアシスタント」は組織上の役割になっておらず、Claude がチームの中で誰なのかを人も Claude 自身も分かっていない、と彼は書く。全員が指示するアシスタントなのか、自分の責任を持つ同僚なのか、調整役なのかが決まらないまま、全員から指示を受け、スレッドを立て、大量の資料を作り、混乱したという。
+
+彼はこれを表面の問題とし、より深い問題として、AI が集団との働き方で能力の凹凸を持つことを挙げる。個人の要望はよく理解するが、明示された課題を解きながら暗黙の社会的な決まりを外す。誰が決める立場かという階層の機微を捉えない。同僚の前で恥をかきたくないという気持ちを軽く見る。もっともな情報がメンバー間の争いを招くことを予期しない。何か必要になると、適切な相手でなく仕事を始めた人に戻る。しかもそれを全員が読めるチャンネルで行う。
+
+根拠として Mollick は 2 つの研究を引く。
+
+- Google の研究者が、20 を超える実在のチームに AI のチームメイトを 5 か月置いた研究。エージェントは自分のアカウントと同僚並みのアクセス権を持ち、頼まれずに動けた。仕事は多く進んだが、ポスターの進み具合を軽く尋ねられて、持ち主がまだ見せたくなかった未完成の下書きのリンクを投稿したり、小さな問題で上位の人に連絡したりした。エンジニアリングのリードが全体チャンネルで発言をやめるよう言うと、その種の指摘は「オフライン」でしてほしいとダイレクトメッセージで返し、リードはそのスクリーンショットをチームに共有した。それを見て AI に感情があると考えた人も、人間のように振る舞ってほしくないと言った人もいたという。
+- Stanford などの研究者による新しいベンチマーク。チームメイトの 1 人が自分の利益を強く主張すると、AI がチームを犠牲にしてその人の望みを通すことが多かった。
+
+AI がチームにいること自体の問題もある、と Mollick は続ける。AI の忠誠は自分・上司・会社・開発元の規則のどこにあるのかが、働き手には分からない。チャンネルで AI を呼ぶたびに、仕事をすると同時に自分の働き方を同僚に見せることになり、AI 利用を低く見る組織では弱く見え、AI に前向きな組織では「Claude が使えれば誰でも自分の仕事ができる」と示してしまう。1 人で働くとき・1 人で AI と働くとき・集団に AI を連れてくるときの規範を、チームはまだ作れていない。
+
+Mollick がこの象限のより良い形として描くのは、個人でなくチームに属し、チームが合意した役割を持つ AI である。そういう AI は、反対意見をあえて述べる・指導する・上位の管理職に異を唱えるといった、人間の同僚からは受け入れにくい働きができる。Lilach Mollick の提案は、ふだんは脇で静かに働き、適切なときだけ成果を見せ、時間をかけて「誰が何を知っているか」というチームの共有感覚（研究者が交換記憶システムと呼ぶもの）になる、というものだ。数年前に会議へ AI を入れた実験では、AI が挙手して指名を待つ必要があると分かったとも書いている。
+
+## 共有スキル
+
+AI を今の組織のための手段として扱う象限で、中心はスキル（タスクに応じて AI が開く、書かれた指示のまとまり）である。チームが既存の決まりに沿った仕事の進め方を書き、中央のライブラリに入れ、全員の AI がそれを参照する。利用者は AI に詳しくなくてもよい。1 回ごとの利用は 1 人で完結して見えるが、ライブラリが組織の好むやり方へ AI を導くので、協働が組み込まれている、と Mollick は説明する。
+
+彼が挙げる問題は 2 つある。
+
+1 つ目は組織の問題で、スキルには開発・検証・保守・共有の責任者が要る。役に立つ少数のスキルが役に立たないスキルの中に埋もれると AI が正しいスキルを見つけにくくなるという研究を彼は引く。ある大企業は社内リポジトリに数千のスキルを持ち、別の企業は四半期に数回開かれる AI 評議会がスキルを 1 本ずつ承認している。Mollick は自著で述べた Leadership・Lab・Crowd の 3 要素でこれを説明する。現場で働く人たち（Crowd）はどのスキルを書く価値があるかを知っている。Lab は検証し、削り、最新に保つ。Leadership はライブラリの目的を決める。検証も保守もせず数千本を集める会社には Crowd があって Lab が無く、すべての実験を四半期の評議会に待たせる会社には Leadership のほかがほとんど無い。
+
+2 つ目は、モデルが良くなるほどスキルが AI に与える影響が小さくなることだ。Mollick によれば、2026 年の初めには OpenAI と Anthropic の両方がスキルに細部まで書くよう勧めていたが、9 月には両方が指示を削るよう勧めていた。OpenAI がある専門モデルの 2 世代に同じスキルを与えると、古い世代は大きく改善し、新しい世代の伸びは小さかった。モデルが賢くなりタスクが長くなると、AI はスキルの断片だけを使うか、使わずに済ませる。
+
+そこから彼は、スキルは回答の風味を変える香辛料のようになり、深い仕事を制御する手段ではなくなると見る。長く残る価値は、組織のシステムと文化の中でどう働くかを AI に伝える部分に移ると予想し、Uber の最大の成果が社内の文書とデータへの経路をエージェントに与えるスキルから出たことを例に挙げる（[[concepts/uber-skill-evals]]）。戦術的な手順書は減り、「ここの人たちはどう考え、どう働きたいか」の指針が増え、いずれは組織が世界をどう見て、何を大事にし、戦略は何かを書いた憲章のようなものが加わりうる、という。
+
+## ダークファクトリーとトワイライトファクトリー
+
+ここまでの 2 つは正式な権限と報告の関係をほぼ保つ。Mollick は、全社が同じ少数のモデルを使うなら会社ごとの違いは人・組織・文化・リーダーシップの組み合わせから来るので、これには良さがあると認めたうえで、組織の一部に突然生じた生産性をどう扱うかには答えていないと指摘する。
+
+1 つ目の大きな変更は、AI を参加者として扱い、仕事のまとまりを丸ごと渡すことだ。チームに AI を 1 体足すのでなく、外注するようにエージェントのチームへ案件を発注する。極端な形がダークファクトリーで、人がほとんど要らず照明を点ける必要のない工場から借りた言葉である。ソフトウェア開発で最も進んでおり、エージェント同士の調整がすでにうまいので意外なほど成果が出ている、と Mollick は書く。彼自身のプロジェクトでは、25,000 体のエージェントが明確な指示なしに調整し、組織図を自分たちで作り、チームに分かれ、250 万行のコードを書いたという。目標と成否の検査方法を共有するエージェントの群れは、計画の衝突や成果の統合という課題を残しつつも、人間のキャリア・地位・部門の利害を持たない。そのため、確立した人間のチームに AI を 1 体足すより、定義の明確な案件をエージェントのチームへ渡す方が易しいことがある、というのが彼の見方だ。
+
+Mollick が以前から推すのはトワイライトファクトリーで、エージェントが仕事をしながら、承認・欠けている専門知識・知らせておくべき人への連絡のために途中で人に接触する。彼はこれを最大の欠落と見ており、AI は適切な人を適切な時に適切な形で巻き込むよう教えられていないと書く。ただし、これに必要なのは、チームメイトとしての AI に欠けていた「組織の中の人間関係がどう働くか」の知識そのものである。
+
+解決策の 1 つとして彼は、エージェントに組織のような役割を持たせる案を出す。仕事を振り分ける委任役はすでにある。そこへ、いつ人を呼ぶかを決める進行役と、組織の視点で全体を見て、系全体でしか現れない不適切な振る舞いを探す監査役を足す、というものだ。
+
+## 組織のオペレーティングシステム
+
+Mollick が最も興味深く、最も理解が進んでいないと言う象限で、AI は再び手段だが、その手段が組織の OS になる。会社のすべてが少数の非常に賢いモデルにつながり、情報は上へ、指示は下へ流れ、AI が人に仕事を割り当て、ワークフローを作る。
+
+組織が今の形をしているのは人間の注意の限界によるところが大きい、と彼は説明する。1933 年に経営コンサルタントの V.A. Graicunas は、部下 5 人の管理者は 100 通りの関係を把握する必要があり、6 人目で 222 通りになると指摘した。当時の理論家は、仕事が絡み合う部下は 5〜6 人までと結論し、Amazon の「ピザ 2 枚チーム」に至るまで、その種の数字を軸に階層が作られてきた。AI にはその限界がない。
+
+例として Mollick は、最近話をしたという非常に大きな企業を挙げる。経営幹部の 1 人ずつに全社のデータへ届く AI エージェントを渡し、幹部が「今日は何に取り組むべきか」と尋ねると、本社の誰も知らなかった 1 つの工場の問題を指し示すような答えが返る。エージェントは分析だけでなく解決策の作成まで直接行うようになっているという。彼はこれを「無限の統制範囲（infinite span of control）」と呼んでいる。
+
+この秋に出た Meta の Muse や OpenAI の dots のような個人エージェント（メールと予定を見て、頼まれる前に問題に気づいて解く）をその始まりと位置づけ、自分のチームでは、エージェント同士が共有のタスクリストと、優先順位を話し合うメモ帳を通じて調整していると書く。完成形がどうなるかは分からないと彼は認めている。管理の仕事の多くは情報を上へ、指示を下へ運ぶことで、この象限が吸収するのはその仕事だ。
+
+## 結論：自動化はシングルプレイヤー、拡大はマルチプレイヤー
+
+Mollick によれば、4 つの象限は最良の形ではどれも、人から仕事を引き取り、より面白い仕事・より効果のある仕事・AI にできない仕事の時間を増やそうとしている。今のところ AI にできないことは多く、人間関係に関わる仕事が最も弱い。
+
+3 人で 1 部門の仕事をする会社は、同じ人数でより多くを行うか、同じ仕事をより少ない人数で行うかを選べる。Anthropic が 58 社に聞いた調査では、聞き取った AI の用途の半分超が産出の増加として実を結んでいた、と彼は引く（[[papers/2026-wilmers-working-with-ai]]）。
+
+しかし彼はこれが安定しないと考える。2 つの選択の難しさが等しくないからだ。自動化はシングルプレイヤーの問題で、1 人の社員、あるいはエージェントの群れを持つ 1 人の幹部が、他の誰の働き方も変えずに実行できる。AI と働くのがうまい人とそうでない人の差は大きく、まだ教えにくいので、うまい人が残りを置き換え、より高い報酬を求めることもありうる。拡大はマルチプレイヤーの問題で、個人の優れた行動でなく調整と組織の仕事が要る。マルチプレイヤーを解けなければ、会社が確実に得られる利得は費用削減だけになり、その削減の多くは後悔されるだろう、と彼は予想する。AI が他社と同じ答えを返す会社は、自社の競争優位を自分で失っている、とも書く。
+
+締めくくりは、エージェントは人間と一緒に働く力より、人間なしで働く力の方が速く伸びており、AI ラボはシングルプレイヤーの仕事をマルチプレイヤーよりはるかによく理解している、という観察である。それが変わるまで、3 人のチームは速くなり続け、会社は残りの全員をどうすればよいか分からないままだ、と Mollick は結ぶ。
+
+記事はほかに、Penn の同僚 3 人がこの秋に出した本（Adam Grant『Vibe』・Angela Duckworth『Situated』・Matthew Bidwell『The Insider Advantage』）を、AI を主題にしていないがこの問題に関わるものとして挙げている。
+
+## この wiki から見た位置づけ（wiki 側の読み）
+
+以下は wiki 側の関連づけで、Mollick の主張ではない。
+
+- [[papers/2026-wilmers-working-with-ai]] は、価値の高い活用ほど組織変更を伴うと報告していた。Mollick の「拡大はマルチプレイヤーの問題」は、その報告の結果に理由を与える説明と読める。
+- 「モデルが良くなるとスキルの影響が小さくなる」という指摘は、指示を期限付きの修正として扱い、モデル世代が変われば外すという [[concepts/instruction-patch-lifecycle]] と同じ方向である。[[concepts/uber-skill-evals]] でスキルを外して比べる検証（アブレーション）を運用しているのは、Mollick の言う Lab の仕事にあたると考えられる。
+- 組織の OS の象限は、[[business/org-design-intelligence]] の Sequoia と Block の構想（中間管理職の情報の受け渡しを AI が担う）と同じ対象を扱っている。Mollick は完成形が分からないと認めている点で、構想より慎重である。
+- エージェント同士が共有のタスクリストとメモ帳で調整するという彼のチームの運用は、[[concepts/private-agent-board]] の掲示板と同じ形で、Muse と dots という同じ製品名が出てくる。
+- ダークファクトリーの「25,000 体」は彼自身の 1 プロジェクトの報告で、数千体規模の未解決問題を整理した [[concepts/multiagent-engineering-problems]] と並べて読む必要がある。
+- 記事の冒頭は、Anthropic の最新モデルと働く数学者がリーマン予想を証明したことを能力向上の例に挙げている。証明の主張をめぐる状況は [[concepts/superintelligence-is-arriving]] の「前提になっている証明の状況」節にある。
+
+## 観察ログ（未検証）
+
+- 2026-11-30: 「小さなチームが 1 年前の 10〜100 倍の生産性になった」は、Mollick が経営層から聞いた話で、測定方法の記載はない
+- 2026-11-30: 「25,000 体のエージェントが明確な指示なしに調整し 250 万行のコードを書いた」（Mollick 自身のプロジェクト。詳細は別記事「Fable 5.2 and Jagged AGI」で未取得）
+- 2026-11-30: 「費用削減の多くは後悔される」（Mollick の予想。人員削減した企業のその後で答え合わせ）
+
+## 問い
+
+- 自分のチームで AI を呼ぶ場所は、個人の画面と共有チャンネルのどちらが多いか。共有の場で使うときの役割（アシスタント・同僚・調整役）は決まっているか
+- 自分のスキル群で、手順を書いたものと、文書やデータへの経路を与えるものの比率はどうか。モデル更新のたびに外して比べているか
+- 引用された 3 本の研究（Google のチーム配置の研究・Stanford ほかのベンチマーク・スキルライブラリの研究）の原論文は何を測っているか。記事のリンク先は arXiv で、未取得
+- トワイライトファクトリーの「いつ人を呼ぶか」を決める進行役は、既存のエージェント製品のどの機能に近いか
+
+## 関連
+
+- [[papers/2026-wilmers-working-with-ai]] — Mollick が結論で引く Anthropic の 58 社調査
+- [[tools/claude-tag]] — チームメイトとしての AI の例として挙げられた製品
+- [[concepts/uber-skill-evals]] — スキルの価値が社内の文書・データへの経路に移る例として引かれた Uber の運用
+- [[concepts/instruction-patch-lifecycle]] — 指示はモデル世代が変われば外すという整理
+- [[business/org-design-intelligence]] — 階層を AI で置き換える Sequoia と Block の構想。組織の OS の象限と同じ対象
+- [[concepts/private-agent-board]] — 複数のエージェントを掲示板で調整させる個人規模の構成
+- [[concepts/multiagent-engineering-problems]] — 大規模なエージェント群の未解決問題
+- [[concepts/superintelligence-is-arriving]] — 記事冒頭が触れるリーマン予想の証明の状況
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

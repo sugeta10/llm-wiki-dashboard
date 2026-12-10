@@ -36,3 +36,4 @@ Claudeが使う「ツール」へのアクセスは、外部サービスとの�
 - [[concepts/agent-scale-source-control]] — Anthropic のソース管理チームが Claude Tag で、1コンポーネントの健全性だけを監視する Claude（「superfan」）を Slack チャンネルごとに置いた運用例
 - [[tools/openai-codex]] — OpenAI 側の対応物。Slack で @Codex をメンションするとリポジトリに紐づくクラウドタスクが起動する（2026-10 の本人試行は失敗で終了）
 - [[concepts/ai-native-engineering-org]] — FurtherAI が ClaudeTag をバグ受付に使う運用例。Slack で誰でも報告でき、重複判定・起票・担当割当まで行い、バグチケットの 60% を起票する（Sashank Gondala・2026-10）
+- [[concepts/organizational-ai-gap]] — Ethan Mollick が自分のチームで Tag を使った所感。Claude のチーム内の役割が決まらず混乱したと書き、チームに属し合意した役割を持つ AI を提案する

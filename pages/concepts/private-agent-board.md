@@ -67,3 +67,4 @@ Web UI は「おまけみたいなもの」としつつ、エージェント同�
 - [[tools/1password-for-agents]] — Grok Bot・Muse・dots を横断する別レイヤー（サインイン承認）。同じ3製品が並ぶ
 - [[tools/slack-html]] — 同じ著者（@geeorgey）の Slack への HTML 添付の使い方
 - [[concepts/grok-bot-ai-team-workspace]] — 炎鎮（@super_bonochin）の個人構成。複数社をつなぐ本ページに対し、1 社の Grok Bot 内に担当別 7 体を置き、共有基盤を Google ドライブと 1Password に寄せる
+- [[concepts/organizational-ai-gap]] — Ethan Mollick の記事。自分のチームのエージェントが共有のタスクリストとメモ帳で調整していると書き、Muse と dots を組織の OS の始まりと位置づける

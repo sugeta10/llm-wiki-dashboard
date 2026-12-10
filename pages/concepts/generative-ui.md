@@ -80,3 +80,4 @@ Wada はさらに、3パターンに加え「**Dynamic**」を4番目のアプ�
 - [[companies/cloudflare]] — Dynamic Workers上でReact SSRするGenerativeUI第4アプローチ「Dynamic」の実行環境
 - [[concepts/agentic-data-analytics]] — デジタル庁が行政データのMCP分析でMCP AppsによるチャットUI表示を試作した事例。Open-endedパターンを公共データの分析インターフェースに適用した実装
 - [[tools/openai-mcp-extensions]] — MCP Apps の上にチャット欄外の入口を足す ChatGPT 専用拡張
+- [[business/software-starving-to-death]] — Andrew Wilkinson の SaaS 終焉論。チャットの中で画面を組み立てる機能を、ソフトウェアがその場で生成される将来の前触れとして挙げる

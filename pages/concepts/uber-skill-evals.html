@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>uber-skill-evals</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="uber-skill-evals.md">Markdownで表示</a></div>
-  <div class="meta">concepts/uber-skill-evals · concepts · <span title="2026-12-07">3日前</span></div>
+  <div class="meta">concepts/uber-skill-evals · concepts · <span title="2026-12-07">4日前</span></div>
   <article><h1>Uber の Agent Skills 運用：月 100 万回の実行を評価する</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: Uber は社内のスキル共有リポジトリを 1 年で 1 本から 5,000 本超へ増やし、月 100 万回を超えるスキル実行を、仕様書からの生成・リンター・3 種類の eval・スキルを外して比べるアブレーション・呼び出し単位の費用計測・エージェント自身による不具合報告（papercut）で保守している、と Uber Engineering が公式ブログで報告した。</p>
@@ -198,11 +198,12 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a> — 指示は期限付きパッチで、モデル世代が変われば外すという整理。Uber はこれをアブレーションと引退の工程として運用している</li>
 <li><a href="../concepts/skill-self-improving-loop.html">skill-self-improving-loop</a> — 会話履歴から失敗シグナルを拾ってスキルを直す外部ループ。papercut はシグナルをエージェントがその場で申告する形</li>
 <li><a href="../tools/claude-code-code-mode.html">claude-code-code-mode</a> — Claude Code 本体の実験機能 Code Mode。Uber は同じ考え方をスキルから参照するユーティリティスクリプトとして先に運用していた</li>
+<li><a href="../concepts/organizational-ai-gap.html">organizational-ai-gap</a> — Ethan Mollick の組織と AI の 4 象限。共有スキルの象限で、Uber の成果が社内の文書とデータへの経路を与えるスキルから出たと引く</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a></li>
+<li><a href="../concepts/organizational-ai-gap.html">organizational-ai-gap</a></li>
 <li><a href="../concepts/skill-self-improving-loop.html">skill-self-improving-loop</a></li>
 <li><a href="../concepts/software-factory-cost-equation.html">software-factory-cost-equation</a></li>
-<li><a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a></li>
-<li><a href="../tools/claude-code-code-mode.html">claude-code-code-mode</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2125008806249930999" rel="noopener" target="_blank">https://x.com/i/web/status/2125008806249930999</a></li></ul></section></article>
+<li><a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2125008806249930999" rel="noopener" target="_blank">https://x.com/i/web/status/2125008806249930999</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -359,6 +360,7 @@ papercut はグループ化・トリアージ・根本原因分析・修正・�
 - [[concepts/instruction-patch-lifecycle]] — 指示は期限付きパッチで、モデル世代が変われば外すという整理。Uber はこれをアブレーションと引退の工程として運用している
 - [[concepts/skill-self-improving-loop]] — 会話履歴から失敗シグナルを拾ってスキルを直す外部ループ。papercut はシグナルをエージェントがその場で申告する形
 - [[tools/claude-code-code-mode]] — Claude Code 本体の実験機能 Code Mode。Uber は同じ考え方をスキルから参照するユーティリティスクリプトとして先に運用していた
+- [[concepts/organizational-ai-gap]] — Ethan Mollick の組織と AI の 4 象限。共有スキルの象限で、Uber の成果が社内の文書とデータへの経路を与えるスキルから出たと引く
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

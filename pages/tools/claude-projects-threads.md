@@ -47,12 +47,31 @@ flowchart LR
 
 同日に @Voxyz_ai は、Anthropic が Claude Code Projects の「完全ガイド」を公開したと紹介し、Opus 5.5 にそのガイドを読ませて最近のセッションを振り返らせ、毎回セッション冒頭で説明し直している背景を（Projects の設定へ）移す使い方を勧めた。投稿はガイド本体へのリンクや中身を含まず、移し先が Goal・Project instructions・Memory のどれかも書いていない（括弧内は推論）。ガイドが本ページの元になった @dani_avila7 の解説と同じ内容かは未確認。過去セッションから繰り返し説明している文脈を抽出して常設の指示へ昇格させる発想は、[[concepts/ai-session-handover]] の引き継ぎを都度でなく恒久化する方向と考えられる（推論）。
 
+### Team・Enterprise への拡大（2026-11-30）
+
+@ClaudeDevs（公式）は 2026-11-30、Claude Code Projects の公開ベータを Team と Enterprise に広げたと発表した。使い始めるには組織の Owner が有効にする必要があり、場所は Organization settings > Projects の Project coordinator だと案内している。
+
+この発表が引用している最初の告知で @ClaudeDevs は、Projects を「Claude との 1 本の会話」と説明し、Claude が仕事を自分でスレッドに分け、並列のクラウドセッションとして走らせ、スレッド間で文脈を渡し、利用者が離れても進め続けると書いている（当時は一部の利用者向けのベータ）。この節の冒頭で推論としていた「Claude Code Projects は本ページのコーディネーター＋スレッド型と同じ製品」は、この公式の説明で裏づけられた。
+
+公式ドキュメント「Let Claude coordinate ongoing work with Projects」（2026-12-11 取得）には、発表に無い条件が書かれている。
+
+- **対象プラン**: Pro・Max・Ultra・Team・Enterprise で公開ベータ。Pro・Max・Ultra は段階的な提供で、Projects の項目が見えなければ waitlist に登録する。
+- **Owner が有効にする設定は 3 つ**: Cloud sessions（Organization settings > Claude Code）、Chat and Cowork unified（Organization settings > Capabilities）、Project coordinator（Organization settings > Projects）をこの順にオンにする。発表が挙げたのは 3 つ目だけである。有効になったかは claude.ai/code/projects/browse に New project ボタンがあるかで確かめる。
+- **使えない組織**: HIPAA を有効にした組織、Zero Data Retention、顧客管理の暗号鍵（CMEK）、一部のカスタムデータ保持設定を持つ組織。
+- **席と権限**: Enterprise では Lite 以外の席種が要る。カスタムロールのメンバーには 6 つの権限（Chat・Code execution and file creation・Chat and Cowork unified・Projects・Claude Code・Claude Code cloud sessions）が要る。
+- **従来の Projects**: 有効化後もメンバーは従来型のプロジェクト（ドキュメントの呼び方では classic project）を持ち続け、自分が作ったものは新しい形式へアップグレードできる。アップグレードすると指示・ファイル・メモリの複製を持つ新プロジェクトができ、元はアーカイブされる。
+- **オフにしたとき**: メンバーは自分のプロジェクトを開く・読む・一時停止・アーカイブ・削除はできるが、メッセージ送信とスレッド開始はできない。走っているスレッドは中断されず、プロジェクト内の定期実行は実行を飛ばす。Team プランでは、切り替えの下に「チームで Projects が有効になる」という通知が出ている場合、Keep disabled を選ぶとオフのままにできる。
+- **共有**: プロジェクトは 1 人の利用者に属し、他の利用者と共有できない。
+
+Team・Enterprise に広がってもプロジェクトは個人単位で、組織で同じプロジェクトを共同で持つ機能ではない。Ethan Mollick が [[concepts/organizational-ai-gap]] で述べた「AI は 1 人が多数のエージェントを指揮するシングルプレイヤーの技術のまま」という指摘に当てはまる例と考えられる（推論）。
+
 ## 問い
 
 - 自分のリポジトリ群で、Project instructions の「正本と衝突時の優先」節を書くと、各リポの CLAUDE.md とどこで食い違うか
 - API credentials のプロキシ注入は、ローカル Claude Code で .env にキーを置く運用と比べてどこまで漏えい面を減らすか。ローカルに同等の仕組みを持てるか
 - waitlist 解放後の Pro / Max で、1日200スレッドの上限や初期セットアップの25ドル負担は変わったか。公式のウォークスルー動画で確かめる
 - 自分の直近セッションを Opus 5.5 に振り返らせたとき、毎回説明し直している背景はどれくらいあり、Project instructions の16,000字に収まるか。公式ガイドの所在も確かめる
+- Team・Enterprise で Owner が 3 つの設定をオンにしたとき、課金とデータのエクスポートはどう変わるか。ドキュメントが案内する Help Center の記事は未取得
 - 「PR 1本 = スレッド1本」は、判断理由の追跡を PR description に頼る運用とどちらが後で読みやすいか
 
 ## 関連
@@ -66,3 +85,4 @@ flowchart LR
 - [[concepts/ai-session-handover]] — 都度の引き継ぎ。過去セッションで繰り返し説明した背景を Project instructions へ恒久化する使い方（@Voxyz_ai）の対になる手法
 - [[tools/haro]] — LayerX バクラクが内製したクラウド型 Background Agent。Temporal Workflow と EKS で環境を払い出し、社内 MCP を鍵管理なしで接続する自前実装の側
 - [[tools/1password-for-agents]] — 個人エージェントのサインインで、承認後に 1Password がフォームへ直接入力しパスワードをエージェントに渡さない仕組み。API credentials のプロキシ注入と同じ「秘密は AI に渡さず別の層が代行する」形
+- [[concepts/organizational-ai-gap]] — Ethan Mollick の組織と AI の 4 象限。プロジェクトが 1 人の利用者に属し共有できない点は、彼の言うシングルプレイヤーの例と読める

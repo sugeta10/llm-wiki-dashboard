@@ -111,3 +111,4 @@ Boris Chernyは同じYC対談で、希少なスキルはもうプロンプトエ
 - [[papers/2026-xu-stale-instruction-files]] — 古くなったパッチの害を実測した研究（Xu & Wu）。AI 設定ファイルの 73.8% は一度書かれたきりで、古い行はコードと食い違っても「指示」として勝ち続ける。棚卸しで古い行を探さなくても効く「コード優先の 1 文」という対策
 - [[design/opus-5-5-slide-generation]] — モデルの世代が上がって数十の型（指示）を捨てたスライド生成の実例（太田賢一）。残したのは出力先の制約とアイコン見本帳だけ
 - [[concepts/uber-skill-evals]] — Uber がスキルから言葉を削る試験と引退を工程として運用している例。仕様書（spec.md）から SKILL.md をモデルごとに再コンパイルする
+- [[concepts/organizational-ai-gap]] — Ethan Mollick の記事。モデルが良くなるほどスキルが AI に与える影響は小さくなり、価値は組織のシステムと文化の伝達に移ると述べる

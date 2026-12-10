@@ -27,3 +27,4 @@
 - [[tools/openai-codex]] — Dan Shipperが主作業環境として使うCodex
 - [[tools/claude-code]] — 競合ポジションにありながらDanが事前に注目していたツール
 - [[business/startups-for-agents]] — 「エージェントがデフォルトで手を伸ばすツールを作れ」という供給側の投資テーゼ（@gregisenberg）。需要側の本ページと表裏
+- [[business/software-starving-to-death]] — Tiny 共同創業者 Andrew Wilkinson の SaaS 終焉論。エージェントの中から SaaS を使う本ページに対し、SaaS 自体がその場の生成で置き換わると主張する

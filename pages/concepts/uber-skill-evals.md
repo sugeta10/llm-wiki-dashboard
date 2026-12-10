@@ -134,3 +134,4 @@ papercut はグループ化・トリアージ・根本原因分析・修正・�
 - [[concepts/instruction-patch-lifecycle]] — 指示は期限付きパッチで、モデル世代が変われば外すという整理。Uber はこれをアブレーションと引退の工程として運用している
 - [[concepts/skill-self-improving-loop]] — 会話履歴から失敗シグナルを拾ってスキルを直す外部ループ。papercut はシグナルをエージェントがその場で申告する形
 - [[tools/claude-code-code-mode]] — Claude Code 本体の実験機能 Code Mode。Uber は同じ考え方をスキルから参照するユーティリティスクリプトとして先に運用していた
+- [[concepts/organizational-ai-gap]] — Ethan Mollick の組織と AI の 4 象限。共有スキルの象限で、Uber の成果が社内の文書とデータへの経路を与えるスキルから出たと引く
