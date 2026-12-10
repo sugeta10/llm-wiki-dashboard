@@ -73,3 +73,4 @@ Theorem と Anthropic の記事について、Latent Space は次の点を紹介
 - [[concepts/agent-era-verification]] — Claude Code チームの検証工程（Addy Osmani）。Barrett が「終わりが分からない」とした既存手段の現在の運用
 - [[concepts/superintelligence-is-arriving]] — Lean で書かれたリーマン予想の証明主張を前提にした Alexandr Wang の論考と、その報道
 - [[companies/anthropic]] — Theorem と協業して LLM による大規模な形式検証の記事を出した企業
+- [[concepts/etriel-research-swarm]] — AI の成果を Lean の証明検査つきで公開した個人の例（Yuki Obuchi の ETRIEL）。README は査読なしの研究ノートと明記

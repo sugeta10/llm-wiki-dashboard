@@ -44,3 +44,4 @@ flowchart LR
 - [[concepts/llm-model-selection-strategy]] — 上流に濃い文脈を渡し切る原則の事実供給版
 - [[concepts/token-management]] — Fable 5に大量投入する運用のコスト面
 - [[concepts/ai-curriculum-builder]] — 本ページのYouTube→NotebookLM→Claude Projectの橋渡しを、専門分野習得のカリキュラム構築に応用した実装例
+- [[tools/gemini-notebook-api]] — 公式 API と MCP サーバー。本ページの分業のうち NotebookLM へ資料を渡す前半を自動化できる

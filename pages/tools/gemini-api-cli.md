@@ -121,3 +121,4 @@ Windows は PowerShell のスクリプト、Go 環境は `go install github.com/
 - [[tools/hyperframes]] — HeyGen 製の動画フレームワーク。その `/media-use` スキルがサインイン 1 つで音楽カタログ・素材検索・TTS をエージェントに渡す。本ページが Gemini のモデル群で満たす「耳と素材を足す」役割を HeyGen 側で担う対応物
 - [[concepts/cel-anime-layered-video]] — 音声に Gemini TTS と ElevenLabs を使い、レイヤーを Opus 5.5 のコードで重ねるセルアニメ方式のアニメ風動画（中崎工房）
 - [[tools/gemini-demolab]] — Gemini チームのスキル集。deep-research スキルは手元のエージェントに並列調査の手順を持たせるもので、本 CLI の `agent run` で Google の Deep Research を呼ぶ経路と対になる
+- [[tools/gemini-notebook-api]] — 同じ Google の Gemini Notebook（旧 NotebookLM）公式 API と MCP サーバー。エージェントからノートブック作成と資料追加を実行する

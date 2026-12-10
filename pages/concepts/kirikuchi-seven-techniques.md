@@ -57,3 +57,4 @@
 - [[concepts/writing-norms-adoption]] — 規範は「正しさを求める文章」にだけ入れるという @tetumemo の判定。川岸の直球型の適用範囲（謝罪文・障害報告）と同じ区分
 - [[concepts/action-before-analysis-40s]] — 同じ DIL の宮﨑達也による40代の挑戦の順番論。同じコミュニティ案内で締められる記事
 - [[business/x-article-logical-operation]] — 同じ DIL の高橋雅人による X 記事の8つの型と4つの設計。文単位の本ページに対し、タイトルと冒頭の主語をどこに置くかという記事単位の設計
+- [[business/addictive-storytelling-five-steps]] — Tuan Le の動画の 5 段階。文単位の本ページに対し、冒頭 2 秒から共有までの視聴の流れを扱う

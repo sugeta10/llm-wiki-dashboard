@@ -74,3 +74,4 @@ async with await NotebookLMClient.from_storage() as client:
 - [[concepts/modular-research-pipeline]] — 本ライブラリを「分析エンジン」層として組み込む研究ワークフロー
 - [[companies/google]] — NotebookLM本体を含むGoogle OneのAIサブスクバンドル
 - [[tools/papers-cli]] — arXiv/J-STAGE/IRDBから論文PDFを集めるCLI。取得したPDFを本ライブラリでNotebookLMに流すパイプラインが組める
+- [[tools/gemini-notebook-api]] — Google 公式の API と MCP サーバー（Public Preview）。公式で実行できるのはノートブック作成と資料追加までで、質問や生成物の取得はロードマップ段階

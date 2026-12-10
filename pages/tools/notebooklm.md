@@ -55,3 +55,4 @@ Googleが提供するAI搭載のノートブックツール。PDFやWebページ
 - [[concepts/obsidian-personal-os]] — Obsidian+Claude Code+N8NによるパーソナルOS設計
 - [[companies/google]] — NotebookLMを含むGoogle OneのAIサブスクバンドル
 - [[concepts/notebooklm-claude-workflow]] — NotebookLMを「知る」入口、Claudeを「考える」本体に分業するコピペ連携ワークフロー（@ai_jitan）
+- [[tools/gemini-notebook-api]] — 公式 REST API とリモート MCP サーバー（Public Preview）。ノートブック作成と資料追加を Claude Code などから実行できる

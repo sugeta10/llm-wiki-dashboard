@@ -72,3 +72,4 @@ Wang の「AI 研究そのものに及ぶ」の議論は、[[concepts/recursive-
 - [[concepts/vibe-formal-methods]] — AI と Lean を使うとき、利用者が認識する保証範囲と実際の保証範囲がずれるという実験記録。1,700万行の Lean による証明をどう受け取るかの参考
 - [[companies/anthropic]] — 証明を主張した数学者の所属先で、使われたモデル Claude の開発元
 - [[concepts/formal-verification-against-slop]] — Latent Space の形式検証の記事。Lean で公開されたリーマン予想の証明主張を、AI と証明検査の組み合わせの直近の例として挙げている
+- [[concepts/etriel-research-swarm]] — 小さな未解決問題 6 件を 4 日で処理したという Yuki Obuchi の報告。大きな 1 問に長い証明を付けたリーマン予想の主張と規模の取り方が違う

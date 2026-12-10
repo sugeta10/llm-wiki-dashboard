@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gemini-notebook-api - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#58a6ff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>gemini-notebook-api</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="gemini-notebook-api.md">Markdownで表示</a></div>
+  <div class="meta">tools/gemini-notebook-api · tools · <span title="2026-12-10">今日</span></div>
+  <article><h1>Gemini Notebook API（旧 NotebookLM の公式 API と MCP サーバー）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Google が Public Preview で公開している Gemini Notebook（旧 NotebookLM）の公式 REST API とリモート MCP サーバー。個人の Google アカウントで、ノートブックの作成と資料の追加（Web・YouTube・テキスト・PDF・音声・画像など）をプログラムや Claude Code から実行できる。ノートブックの中身を取り出す操作と生成物の作成はロードマップ段階で、現時点の API でできるのは資料を入れる操作までである。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  A[&quot;コーディングエージェント / スクリプト&quot;] --&gt; B[&quot;REST API または MCP サーバー&quot;]
+  B --&gt; C[&quot;create_notebook: ノートブック作成&quot;]
+  B --&gt; D[&quot;create_source: Web / YouTube / テキスト&quot;]
+  B --&gt; E[&quot;upload_source: PDF / 音声 / 画像&quot;]
+  D --&gt; F[&quot;処理状態 PROCESSING → ACTIVE&quot;]
+  E --&gt; F
+  F --&gt; G[&quot;Gemini Notebook の画面で読む・質問する&quot;]</pre>
+<p>これまで NotebookLM に資料を入れるには、ブラウザで URL や PDF を 1 件ずつ登録するか、<a href="../tools/notebooklm-py.html">notebooklm-py</a> のような非公式ライブラリで Google の非公開 API を呼ぶかの二択だった。公式ドキュメントは Gemini Notebook API を「ノートブックと資料をプログラムから作成・管理する REST インターフェース」と説明しており、資料を集めて登録する工程を公式の経路で自動化できるようになった。かぶまる（@kabumaru555、AI Creator &amp; Indie Developer と自己紹介する個人）は 2026-11-29 の X ポストでこの公開を紹介し、手で登録する作業を「AI の下請け作業」と呼んで、Claude Code や Codex と組み合わせれば寝ている間に資料が集まり自分専用の知識データベースが育つ仕組みを個人でも組めると述べた。</p>
+<h2>公式ドキュメントが定める範囲</h2>
+<p>以下は Google の公式ドキュメント（developers.google.com/notebook/docs、2026-12-10 取得）の記載による。</p>
+<ul>
+<li><strong>提供段階と料金</strong>: Public Preview で開発が続いている。Public Preview の期間中は無料で、下のレート制限と容量の上限が掛かる</li>
+<li><strong>使えるアカウント</strong>: Public Preview の間は個人の Google アカウントに限られる。Google Workspace アカウントからの要求は <code>403 PERMISSION_DENIED</code> で失敗する。使うアカウントで Gemini Notebook（notebook.google.com）に 1 回サインインしておく必要があり、未サインインだとノートブック作成が <code>404 NOT_FOUND</code> になる</li>
+<li><strong>認証</strong>: OAuth 2.0。Google Cloud プロジェクトで API（notebook.googleapis.com）を有効にし、<code>notebook</code> スコープ付きのアクセストークンを発行する。標準の <code>gcloud auth print-access-token</code> はこのスコープを含まないとクイックスタートが注意している</li>
+<li><strong>入れられる資料</strong>: 公開の Web ページ（ログインや課金の壁が無い https の URL）、字幕のある公開または限定公開の YouTube 動画、プレーンテキストと Markdown の直接入力、ファイルのアップロード</li>
+<li><strong>アップロードできる形式</strong>: PDF・Word（DOCX）・PowerPoint（PPTX）・ODT・EPUB・RTF・HWP・CSV・プレーンテキスト・Markdown・音声（<code>audio/*</code>）・動画（3GPP）・画像（<code>image/*</code>）。1 ファイル 200 MiB まで</li>
+<li><strong>資料の処理状態</strong>: 追加した資料は <code>PROCESSING</code> から始まり、<code>ACTIVE</code> か <code>FAILED</code> に移る。クイックスタートは 2 秒おきに状態を取得して <code>ACTIVE</code> を待つ手順を示している</li>
+</ul>
+<h3>MCP サーバーの 8 ツール</h3>
+<p>リモート MCP サーバーは <code>https://notebook.googleapis.com/mcp</code> にあり、Streamable HTTP で接続する。Claude Code では <code>claude mcp add gemini-notebook-api --transport http …</code> にアクセストークンとプロジェクト ID のヘッダーを付けて登録する。公開されているツールは次の 8 本（公式の表からの転記、日本語訳は wiki 側による）。</p>
+<table>
+<thead>
+<tr>
+<th>ツール</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create_notebook</code></td>
+<td>新しいノートブックを作る</td>
+</tr>
+<tr>
+<td><code>get_notebook</code></td>
+<td>ノートブックのメタデータを取得する</td>
+</tr>
+<tr>
+<td><code>list_notebooks</code></td>
+<td>呼び出し元がアクセスできるノートブックを一覧する</td>
+</tr>
+<tr>
+<td><code>update_notebook</code></td>
+<td>ノートブックの表示名を更新する</td>
+</tr>
+<tr>
+<td><code>create_source</code></td>
+<td>Web URL・YouTube 動画・プレーンテキスト・Markdown をノートブックに取り込む</td>
+</tr>
+<tr>
+<td><code>upload_source</code></td>
+<td>小さいローカルファイル（4 MiB まで、base64 エンコード）を資料としてアップロードする</td>
+</tr>
+<tr>
+<td><code>get_source</code></td>
+<td>資料のメタデータと処理状態を取得する</td>
+</tr>
+<tr>
+<td><code>list_sources</code></td>
+<td>ノートブック内の資料を一覧する</td>
+</tr>
+</tbody>
+</table>
+<p>MCP 経由のアップロードは 4 MiB まで、REST の <code>UploadSource</code> は 200 MiB までと上限が違う。大きい PDF や音声を入れるときは REST を直接呼ぶことになる。</p>
+<h3>レート制限と容量の上限</h3>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>読み取り要求（プロジェクト単位）</td>
+<td>毎分 100 回</td>
+</tr>
+<tr>
+<td>書き込み要求（プロジェクト単位）</td>
+<td>毎分 100 回</td>
+</tr>
+<tr>
+<td><code>CreateSource</code>（ユーザー単位）</td>
+<td>毎分 20 回</td>
+</tr>
+<tr>
+<td><code>UploadSource</code>（ユーザー単位）</td>
+<td>毎分 20 件</td>
+</tr>
+<tr>
+<td>1 資料の長さ</td>
+<td>50 万語</td>
+</tr>
+<tr>
+<td>直接入力するテキスト</td>
+<td>1 MB</td>
+</tr>
+</tbody>
+</table>
+<p>ノートブック数と 1 ノートブックあたりの資料数は契約プランで決まる。</p>
+<table>
+<thead>
+<tr>
+<th>プラン</th>
+<th>ノートブック数の上限</th>
+<th>1 ノートブックの資料数の上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>100</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Plus</td>
+<td>200</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>500</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>500</td>
+<td>600</td>
+</tr>
+</tbody>
+</table>
+<h3>ロードマップに載っている機能</h3>
+<p>公式のロードマップは、今後の対応として次の 5 項目を挙げている。現時点の API はこれらを提供していない。</p>
+<ul>
+<li>Google Workspace アカウントへの対応</li>
+<li>ノートブックと資料の削除</li>
+<li>Drive の URL を資料として追加</li>
+<li>ノートブックからの情報の取得</li>
+<li>生成物（artifacts）の作成</li>
+</ul>
+<h2>紹介ポストの主張と公式記載の照合</h2>
+<p>かぶまるのポストの主張を公式ドキュメントと照らした結果を 4 区分で示す（照合は wiki 側による）。</p>
+<ul>
+<li><strong>一致</strong>: Google 側の API 利用料が現在ゼロであること。Web と YouTube に加えて PDF・音声・画像を入れられること。MCP を設定すれば Claude Code から会話でノートブック作成と資料追加を頼めること。情報の取得と生成物の作成がロードマップに載っていること</li>
+<li><strong>公式に記載があり、ポストに無い制約</strong>: Workspace アカウントは対象外であること。削除が API から実行できないこと。レート制限とプラン別の上限。MCP 経由のアップロードが 4 MiB までであること</li>
+<li><strong>公式ドキュメントで確認できなかった主張</strong>: 「これまで法人向けだった公式 API が個人にも開放された」という経緯。取得した 6 ページに以前の法人向け API への言及は無い</li>
+<li><strong>かぶまる自身の構想</strong>: Claude に調査と収集、Codex にノート作成と整理、DeepSeek に選別と登録を任せる分担や、スマホのメモから自動でノートが育つ環境。ポストに実装手順は書かれていない。公式のクイックスタートが例に挙げるコーディングエージェントは Claude Code と Cursor である</li>
+</ul>
+<p>正式提供後の料金についてかぶまるは「未定」と書いており、公式ドキュメントにも Public Preview 後の料金の記載は無い。</p>
+<h2>位置づけ</h2>
+<p>この API で自動化できるのは資料を入れる工程で、ノートブックに質問して答えを得る工程と音声解説などの生成は、引き続き Gemini Notebook の画面か非公式の <a href="../tools/notebooklm-py.html">notebooklm-py</a> で行うことになると考えられる。<a href="../concepts/notebooklm-claude-workflow.html">notebooklm-claude-workflow</a> が扱う「NotebookLM で知り、Claude で考える」分業のうち、公式 API で自動化できるのは NotebookLM へ資料を渡す前半までで、NotebookLM の出力を Claude へ渡す後半はコピー＆ペーストのまま残る。</p>
+<p>削除が API に無い点は自動化の設計に影響する。エージェントが誤って作ったノートブックや重複した資料は画面から手で消すことになるため、自動登録を組むなら登録前の重複確認（<code>list_sources</code> で既存の資料を見る）を挟むのが安全だと考えられる。</p>
+<p>この wiki は YouTube 動画の取り込みに <code>notebooklm</code> CLI を使っている。公式 API は要点の取得（情報の取得）を提供していないので、現時点でこの経路を置き換える材料にはならない。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-10: Public Preview 中は無料という条件がいつまで続くか、正式提供後の料金がどうなるかは公式ドキュメントに記載が無い。ロードマップの「情報の取得」「生成物の作成」に時期の記載も無い</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>ロードマップの「情報の取得」が提供されたら、この wiki の YouTube 取り込みを非公式 CLI から公式 API へ移せるか？</li>
+<li>資料の追加だけを自動化したノートブックは、読まれないまま資料が増える状態にならないか？（<a href="../concepts/second-brain-hard-drive.html">second-brain-hard-drive</a> の「保存は思考でない」という批判が当たる範囲）</li>
+<li>Free プランの「1 ノートブック 50 資料」の上限で、自動収集は何日で埋まるか？</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../tools/notebooklm.html">notebooklm</a> — Gemini Notebook（旧 NotebookLM）本体の活用ガイド</li>
+<li><a href="../tools/notebooklm-py.html">notebooklm-py</a> — Google の非公開 API を使う非公式ライブラリ。質問・生成物のダウンロードなど、公式 API がまだ提供していない操作を持つ</li>
+<li><a href="../concepts/notebooklm-claude-workflow.html">notebooklm-claude-workflow</a> — NotebookLM と Claude をコピー＆ペーストでつなぐ分業。公式 API で自動化できるのは資料を渡す前半</li>
+<li><a href="../tools/gemini-api-cli.html">gemini-api-cli</a> — 同じ Google の、コーディングエージェントがシェルから呼ぶ公式 CLI。エージェントから Google の機能を呼ぶ公式経路のもう 1 本</li>
+<li><a href="../concepts/second-brain-hard-drive.html">second-brain-hard-drive</a> — 溜めること自体を批判する JA Westenberg の記事。自動収集の設計で読むべき反対意見</li>
+<li><a href="../companies/google.html">google</a> — プラン（Free / Plus / Pro / Ultra）の構成</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/notebooklm-claude-workflow.html">notebooklm-claude-workflow</a></li>
+<li><a href="../tools/gemini-api-cli.html">gemini-api-cli</a></li>
+<li><a href="../tools/notebooklm.html">notebooklm</a></li>
+<li><a href="../tools/notebooklm-py.html">notebooklm-py</a></li>
+<li><a href="../companies/google.html">google</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2126904352497635816" rel="noopener" target="_blank">https://x.com/i/web/status/2126904352497635816</a></li>
+<li><a href="https://developers.google.com/notebook/docs" rel="noopener" target="_blank">https://developers.google.com/notebook/docs</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Gemini Notebook API（旧 NotebookLM の公式 API と MCP サーバー）
+
+&gt; **TL;DR**: Google が Public Preview で公開している Gemini Notebook（旧 NotebookLM）の公式 REST API とリモート MCP サーバー。個人の Google アカウントで、ノートブックの作成と資料の追加（Web・YouTube・テキスト・PDF・音声・画像など）をプログラムや Claude Code から実行できる。ノートブックの中身を取り出す操作と生成物の作成はロードマップ段階で、現時点の API でできるのは資料を入れる操作までである。
+
+```mermaid
+flowchart LR
+  A[&quot;コーディングエージェント / スクリプト&quot;] --&gt; B[&quot;REST API または MCP サーバー&quot;]
+  B --&gt; C[&quot;create_notebook: ノートブック作成&quot;]
+  B --&gt; D[&quot;create_source: Web / YouTube / テキスト&quot;]
+  B --&gt; E[&quot;upload_source: PDF / 音声 / 画像&quot;]
+  D --&gt; F[&quot;処理状態 PROCESSING → ACTIVE&quot;]
+  E --&gt; F
+  F --&gt; G[&quot;Gemini Notebook の画面で読む・質問する&quot;]
+```
+
+これまで NotebookLM に資料を入れるには、ブラウザで URL や PDF を 1 件ずつ登録するか、[[tools/notebooklm-py]] のような非公式ライブラリで Google の非公開 API を呼ぶかの二択だった。公式ドキュメントは Gemini Notebook API を「ノートブックと資料をプログラムから作成・管理する REST インターフェース」と説明しており、資料を集めて登録する工程を公式の経路で自動化できるようになった。かぶまる（@kabumaru555、AI Creator &amp; Indie Developer と自己紹介する個人）は 2026-11-29 の X ポストでこの公開を紹介し、手で登録する作業を「AI の下請け作業」と呼んで、Claude Code や Codex と組み合わせれば寝ている間に資料が集まり自分専用の知識データベースが育つ仕組みを個人でも組めると述べた。
+
+## 公式ドキュメントが定める範囲
+
+以下は Google の公式ドキュメント（developers.google.com/notebook/docs、2026-12-10 取得）の記載による。
+
+- **提供段階と料金**: Public Preview で開発が続いている。Public Preview の期間中は無料で、下のレート制限と容量の上限が掛かる
+- **使えるアカウント**: Public Preview の間は個人の Google アカウントに限られる。Google Workspace アカウントからの要求は `403 PERMISSION_DENIED` で失敗する。使うアカウントで Gemini Notebook（notebook.google.com）に 1 回サインインしておく必要があり、未サインインだとノートブック作成が `404 NOT_FOUND` になる
+- **認証**: OAuth 2.0。Google Cloud プロジェクトで API（notebook.googleapis.com）を有効にし、`notebook` スコープ付きのアクセストークンを発行する。標準の `gcloud auth print-access-token` はこのスコープを含まないとクイックスタートが注意している
+- **入れられる資料**: 公開の Web ページ（ログインや課金の壁が無い https の URL）、字幕のある公開または限定公開の YouTube 動画、プレーンテキストと Markdown の直接入力、ファイルのアップロード
+- **アップロードできる形式**: PDF・Word（DOCX）・PowerPoint（PPTX）・ODT・EPUB・RTF・HWP・CSV・プレーンテキスト・Markdown・音声（`audio/*`）・動画（3GPP）・画像（`image/*`）。1 ファイル 200 MiB まで
+- **資料の処理状態**: 追加した資料は `PROCESSING` から始まり、`ACTIVE` か `FAILED` に移る。クイックスタートは 2 秒おきに状態を取得して `ACTIVE` を待つ手順を示している
+
+### MCP サーバーの 8 ツール
+
+リモート MCP サーバーは `https://notebook.googleapis.com/mcp` にあり、Streamable HTTP で接続する。Claude Code では `claude mcp add gemini-notebook-api --transport http …` にアクセストークンとプロジェクト ID のヘッダーを付けて登録する。公開されているツールは次の 8 本（公式の表からの転記、日本語訳は wiki 側による）。
+
+| ツール | 説明 |
+|---|---|
+| `create_notebook` | 新しいノートブックを作る |
+| `get_notebook` | ノートブックのメタデータを取得する |
+| `list_notebooks` | 呼び出し元がアクセスできるノートブックを一覧する |
+| `update_notebook` | ノートブックの表示名を更新する |
+| `create_source` | Web URL・YouTube 動画・プレーンテキスト・Markdown をノートブックに取り込む |
+| `upload_source` | 小さいローカルファイル（4 MiB まで、base64 エンコード）を資料としてアップロードする |
+| `get_source` | 資料のメタデータと処理状態を取得する |
+| `list_sources` | ノートブック内の資料を一覧する |
+
+MCP 経由のアップロードは 4 MiB まで、REST の `UploadSource` は 200 MiB までと上限が違う。大きい PDF や音声を入れるときは REST を直接呼ぶことになる。
+
+### レート制限と容量の上限
+
+| 対象 | 上限 |
+|---|---|
+| 読み取り要求（プロジェクト単位） | 毎分 100 回 |
+| 書き込み要求（プロジェクト単位） | 毎分 100 回 |
+| `CreateSource`（ユーザー単位） | 毎分 20 回 |
+| `UploadSource`（ユーザー単位） | 毎分 20 件 |
+| 1 資料の長さ | 50 万語 |
+| 直接入力するテキスト | 1 MB |
+
+ノートブック数と 1 ノートブックあたりの資料数は契約プランで決まる。
+
+| プラン | ノートブック数の上限 | 1 ノートブックの資料数の上限 |
+|---|---|---|
+| Free | 100 | 50 |
+| Plus | 200 | 100 |
+| Pro | 500 | 300 |
+| Ultra | 500 | 600 |
+
+### ロードマップに載っている機能
+
+公式のロードマップは、今後の対応として次の 5 項目を挙げている。現時点の API はこれらを提供していない。
+
+- Google Workspace アカウントへの対応
+- ノートブックと資料の削除
+- Drive の URL を資料として追加
+- ノートブックからの情報の取得
+- 生成物（artifacts）の作成
+
+## 紹介ポストの主張と公式記載の照合
+
+かぶまるのポストの主張を公式ドキュメントと照らした結果を 4 区分で示す（照合は wiki 側による）。
+
+- **一致**: Google 側の API 利用料が現在ゼロであること。Web と YouTube に加えて PDF・音声・画像を入れられること。MCP を設定すれば Claude Code から会話でノートブック作成と資料追加を頼めること。情報の取得と生成物の作成がロードマップに載っていること
+- **公式に記載があり、ポストに無い制約**: Workspace アカウントは対象外であること。削除が API から実行できないこと。レート制限とプラン別の上限。MCP 経由のアップロードが 4 MiB までであること
+- **公式ドキュメントで確認できなかった主張**: 「これまで法人向けだった公式 API が個人にも開放された」という経緯。取得した 6 ページに以前の法人向け API への言及は無い
+- **かぶまる自身の構想**: Claude に調査と収集、Codex にノート作成と整理、DeepSeek に選別と登録を任せる分担や、スマホのメモから自動でノートが育つ環境。ポストに実装手順は書かれていない。公式のクイックスタートが例に挙げるコーディングエージェントは Claude Code と Cursor である
+
+正式提供後の料金についてかぶまるは「未定」と書いており、公式ドキュメントにも Public Preview 後の料金の記載は無い。
+
+## 位置づけ
+
+この API で自動化できるのは資料を入れる工程で、ノートブックに質問して答えを得る工程と音声解説などの生成は、引き続き Gemini Notebook の画面か非公式の [[tools/notebooklm-py]] で行うことになると考えられる。[[concepts/notebooklm-claude-workflow]] が扱う「NotebookLM で知り、Claude で考える」分業のうち、公式 API で自動化できるのは NotebookLM へ資料を渡す前半までで、NotebookLM の出力を Claude へ渡す後半はコピー＆ペーストのまま残る。
+
+削除が API に無い点は自動化の設計に影響する。エージェントが誤って作ったノートブックや重複した資料は画面から手で消すことになるため、自動登録を組むなら登録前の重複確認（`list_sources` で既存の資料を見る）を挟むのが安全だと考えられる。
+
+この wiki は YouTube 動画の取り込みに `notebooklm` CLI を使っている。公式 API は要点の取得（情報の取得）を提供していないので、現時点でこの経路を置き換える材料にはならない。
+
+## 観察ログ（未検証）
+
+- 2026-12-10: Public Preview 中は無料という条件がいつまで続くか、正式提供後の料金がどうなるかは公式ドキュメントに記載が無い。ロードマップの「情報の取得」「生成物の作成」に時期の記載も無い
+
+## 問い
+
+- ロードマップの「情報の取得」が提供されたら、この wiki の YouTube 取り込みを非公式 CLI から公式 API へ移せるか？
+- 資料の追加だけを自動化したノートブックは、読まれないまま資料が増える状態にならないか？（[[concepts/second-brain-hard-drive]] の「保存は思考でない」という批判が当たる範囲）
+- Free プランの「1 ノートブック 50 資料」の上限で、自動収集は何日で埋まるか？
+
+## 関連
+
+- [[tools/notebooklm]] — Gemini Notebook（旧 NotebookLM）本体の活用ガイド
+- [[tools/notebooklm-py]] — Google の非公開 API を使う非公式ライブラリ。質問・生成物のダウンロードなど、公式 API がまだ提供していない操作を持つ
+- [[concepts/notebooklm-claude-workflow]] — NotebookLM と Claude をコピー＆ペーストでつなぐ分業。公式 API で自動化できるのは資料を渡す前半
+- [[tools/gemini-api-cli]] — 同じ Google の、コーディングエージェントがシェルから呼ぶ公式 CLI。エージェントから Google の機能を呼ぶ公式経路のもう 1 本
+- [[concepts/second-brain-hard-drive]] — 溜めること自体を批判する JA Westenberg の記事。自動収集の設計で読むべき反対意見
+- [[companies/google]] — プラン（Free / Plus / Pro / Ultra）の構成
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>
