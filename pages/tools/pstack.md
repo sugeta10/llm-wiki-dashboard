@@ -176,3 +176,4 @@ README は「Cursor にはすでに優れたプランモードがあり pstack �
 - [[concepts/automate-me-mode-skill]] — `/automate-me` の SKILL.md 本体（既存確認→採掘→質問→分類→下書き→削る→PR の流れとガードレール 6 条）と、Carnage（@0xCarnagee）による Grok Bot 向け 1 本プロンプトへの移植
 - [[concepts/agent-era-verification]] — Anthropic の Claude Code チーム（Addy Osmani）の検証工程。`/create-verification-skill` と同じく verify スキルを `.claude/skills/` に置き、機能マップを採点基準に使うと書く
 - [[concepts/hundred-prs-per-week]] — Imprint の Will Larson が pstack の検証と形式検証の手法を採り入れ、週 100 PR までの 7 番目の打ち手に挙げた記録
+- [[concepts/agent-text-ablation-audit]] — 同じ著者のプロンプト。AGENTS.md やスキルの文章を棚卸しし、強制できる規則を lint とテストへ移して残りを ablation eval で選別する

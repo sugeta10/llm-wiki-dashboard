@@ -199,11 +199,13 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/skill-self-improving-loop.html">skill-self-improving-loop</a> — 会話履歴から失敗シグナルを拾ってスキルを直す外部ループ。papercut はシグナルをエージェントがその場で申告する形</li>
 <li><a href="../tools/claude-code-code-mode.html">claude-code-code-mode</a> — Claude Code 本体の実験機能 Code Mode。Uber は同じ考え方をスキルから参照するユーティリティスクリプトとして先に運用していた</li>
 <li><a href="../concepts/organizational-ai-gap.html">organizational-ai-gap</a> — Ethan Mollick の組織と AI の 4 象限。共有スキルの象限で、Uber の成果が社内の文書とデータへの経路を与えるスキルから出たと引く</li>
-</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a></li>
+<li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a> — Greg Isenberg の手引き。1 つのスキルに約 20 件のケースと PASS／FAIL の審判で eval を作る個人版</li>
+<li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a> — Lauren（@poteto）のプロンプト。指示とスキルを全部・ドメインだけ・最小限の 3 条件で比べ、基準に届かない文章を削除する 1 リポジトリ版のアブレーション</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a></li>
+<li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a></li>
+<li><a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a></li>
 <li><a href="../concepts/organizational-ai-gap.html">organizational-ai-gap</a></li>
-<li><a href="../concepts/skill-self-improving-loop.html">skill-self-improving-loop</a></li>
-<li><a href="../concepts/software-factory-cost-equation.html">software-factory-cost-equation</a></li>
-<li><a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2125008806249930999" rel="noopener" target="_blank">https://x.com/i/web/status/2125008806249930999</a></li></ul></section></article>
+<li><a href="../concepts/skill-self-improving-loop.html">skill-self-improving-loop</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2125008806249930999" rel="noopener" target="_blank">https://x.com/i/web/status/2125008806249930999</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -361,6 +363,8 @@ papercut はグループ化・トリアージ・根本原因分析・修正・�
 - [[concepts/skill-self-improving-loop]] — 会話履歴から失敗シグナルを拾ってスキルを直す外部ループ。papercut はシグナルをエージェントがその場で申告する形
 - [[tools/claude-code-code-mode]] — Claude Code 本体の実験機能 Code Mode。Uber は同じ考え方をスキルから参照するユーティリティスクリプトとして先に運用していた
 - [[concepts/organizational-ai-gap]] — Ethan Mollick の組織と AI の 4 象限。共有スキルの象限で、Uber の成果が社内の文書とデータへの経路を与えるスキルから出たと引く
+- [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。1 つのスキルに約 20 件のケースと PASS／FAIL の審判で eval を作る個人版
+- [[concepts/agent-text-ablation-audit]] — Lauren（@poteto）のプロンプト。指示とスキルを全部・ドメインだけ・最小限の 3 条件で比べ、基準に届かない文章を削除する 1 リポジトリ版のアブレーション
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

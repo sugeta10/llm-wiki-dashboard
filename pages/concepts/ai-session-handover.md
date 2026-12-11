@@ -40,3 +40,4 @@
 - [[concepts/claude-code-long-task-harness]] — progress.md に「現在のファイル・完了チェック・未解決の問い・次の行動」を段階ごとに残し、新セッションで再開を試して不足を補う手順
 - [[tools/claude-projects-threads]] — Claude Code Projects。毎回説明し直す背景を過去セッションから抽出し Project instructions に常設する方向（引き継ぎの恒久化）
 - [[tools/claude-recall]] — 引き継ぎノートを書かずに生の transcript を SQLite に溜め、`recap` prompt と TUI の `c` で「やったこと・決めたこと・残っていること」を後から引く pull 型（babarot製）
+- [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。context rot への対策として、4 項目・1 ページ以内の handoff.md を書かせて新しいセッションへ移る

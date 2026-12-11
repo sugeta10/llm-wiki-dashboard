@@ -112,11 +112,12 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/how-i-work-with-agents.html">how-i-work-with-agents</a> — Thorsten Ball の15か条。「影響範囲の大きい5ファイル未満だけレビューし、変数名や重複はもう気にしない」は本ページの人間レビュー最小化を個人運用で言い切った例</li>
 <li><a href="../concepts/organic-architecture.html">organic-architecture</a> — 同著者の AIE 講演版。verification 層を加えた 5 層と、ソフトウェアファクトリーの前提・Organic Architecture・外側ループ（kaito まとめ経由）</li>
 <li><a href="../concepts/hundred-prs-per-week.html">hundred-prs-per-week</a> — この指針を出した @poteto が引用して評価した Imprint の適用例（検証ファイルを PR の必須条件にする）</li>
+<li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a> — 同じ著者の 2026-12-03 のプロンプト。たまった文章の層をコード・型・lint・テストへ移し、残りを条件を伏せた ablation eval で選別する</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a></li>
+<li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a></li>
 <li><a href="../concepts/ai-coding-loop-formal.html">ai-coding-loop-formal</a></li>
 <li><a href="../concepts/claude-md-multilayer-design.html">claude-md-multilayer-design</a></li>
-<li><a href="../concepts/correction-routing.html">correction-routing</a></li>
-<li><a href="../concepts/goal-restatement-prompt.html">goal-restatement-prompt</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2111133080526495985" rel="noopener" target="_blank">https://x.com/i/web/status/2111133080526495985</a></li>
+<li><a href="../concepts/correction-routing.html">correction-routing</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2111133080526495985" rel="noopener" target="_blank">https://x.com/i/web/status/2111133080526495985</a></li>
 <li><a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener" target="_blank">https://github.com/cursor/plugins/tree/main/pstack</a></li>
 <li><a href="https://x.com/i/web/status/2122285049026380043" rel="noopener" target="_blank">https://x.com/i/web/status/2122285049026380043</a></li></ul></section></article>
 </main>
@@ -206,6 +207,7 @@ document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
 - [[concepts/how-i-work-with-agents]] — Thorsten Ball の15か条。「影響範囲の大きい5ファイル未満だけレビューし、変数名や重複はもう気にしない」は本ページの人間レビュー最小化を個人運用で言い切った例
 - [[concepts/organic-architecture]] — 同著者の AIE 講演版。verification 層を加えた 5 層と、ソフトウェアファクトリーの前提・Organic Architecture・外側ループ（kaito まとめ経由）
 - [[concepts/hundred-prs-per-week]] — この指針を出した @poteto が引用して評価した Imprint の適用例（検証ファイルを PR の必須条件にする）
+- [[concepts/agent-text-ablation-audit]] — 同じ著者の 2026-12-03 のプロンプト。たまった文章の層をコード・型・lint・テストへ移し、残りを条件を伏せた ablation eval で選別する
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

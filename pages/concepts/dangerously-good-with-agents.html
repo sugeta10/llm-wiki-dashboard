@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dangerously-good-with-agents - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>dangerously-good-with-agents</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="dangerously-good-with-agents.md">Markdownで表示</a></div>
+  <div class="meta">concepts/dangerously-good-with-agents · concepts · <span title="2026-12-11">今日</span></div>
+  <article><h1>AI エージェントを使いこなす 7 つの準備（Greg Isenberg）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: 同じモデルを使っていても差がつくのは、モデルの周りに作った準備（ブリーフの型・読ませる記憶フォルダ・繰り返す仕事の手順書・それが機能しているかを測るテスト）だとして、Greg Isenberg がゼロから始める人向けに 7 部構成でプロンプトとファイル例をまとめた手引き。全体を貫く動作は「頭の中にしかなかったものを、エージェントが読める場所に書く」の 1 つである。</p>
+<p>📌 X bookmark: 61,926（2026-12-06 時点）</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  E[&quot;eval を走らせ合格率を記録&quot;] --&gt; F[&quot;失敗を読み最も多い型を選ぶ&quot;]
+  F --&gt; C[&quot;スキルを 1 か所だけ変更&quot;]
+  C --&gt; R[&quot;eval を再実行&quot;]
+  R --&gt;|合格率が上がった| K[&quot;変更をコミット&quot;]
+  R --&gt;|上がらない| U[&quot;変更を取り消す&quot;]
+  K --&gt; L[&quot;log.md に試したことを 1 行&quot;]
+  U --&gt; L
+  L --&gt; E</pre>
+<p>題名は「How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)」。Isenberg は記事の署名で Startup Ideas Podcast のホスト、Late Checkout の運営者と名乗る。Isenberg の問題意識は、多くの人が毎日 AI を使いながらチャットを開いて質問し、そこそこの答えを得て終わっていること、そして「記憶の仕組みを作れ、自分のスキルを書け、eval を回せ」と言われるのに誰もやり方を見せないことにある。記事は使う場所の選び方に続けて 7 部を順に説明し、最後に全体をエージェント自身に準備させるプロンプトを置く。図は、第 4 部の後半で Isenberg が示す、スキルの改善をエージェントに任せるループである（記事中の 3 枚の図はブックマークの取得結果に入っておらず、図は本文の手順から描いた）。</p>
+<h2>最初に：エージェントを置く場所を選ぶ</h2>
+<p>Isenberg はツール選びに時間をかけるなと言い、2 種類があることだけ説明する。</p>
+<ul>
+<li><strong>自分のコンピュータのフォルダで動く種類</strong>: Claude Code・Codex と、自分でホストする Hermes Agent・OpenClaw。全ファイルが見え、git で管理でき、同じフォルダに別のモデルを向けられる。記事の例の大半はこちら向け</li>
+<li><strong>クラウドで動き、ノート PC を閉じても動き続ける種類</strong>: Isenberg は Grok Bot を例にする。Bot ごとに役割と記憶を持たせ、複数の Bot をグループチャットに入れて仕事を渡し合わせられる、と Isenberg は説明する</li>
+</ul>
+<p>Grok Bot を選ぶ場合の読み替えも Isenberg は書いている。AGENTS.md の規則は Bot の説明欄へ、記憶フォルダは Bot の記憶へ、スケジュールは routine へ、並列の構成はグループチャットへ対応する。Isenberg によれば Bot ごとに記憶は別でスキルは全 Bot で共有されるため、自分と事業についての事実は必要な Bot すべてに渡すか、全 Bot が読む共有ファイルに置く必要がある。どちらを選んでも、記憶・スキル・eval はプレーンなファイルの形で手元に残し、より良いものが出たら移れるようにせよ、というのが Isenberg の助言である。</p>
+<h2>1. 新入社員に渡すつもりでブリーフを書く</h2>
+<p>良いプロンプトの大半は良いブリーフを書くことだと Isenberg は言う。1 行だけ打って平凡な答えが返ると人はモデルのせいにするが、モデルには 1 行しか材料がなかった。Isenberg の型は次の 5 項目と最後の 1 文である（記事からの転記・訳）。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>書くこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>欲しいものと、それが大事な理由</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>誰のためか・すでにあるもの・先に読むファイル</td>
+</tr>
+<tr>
+<td>Done looks like</td>
+<td>正確な出力・形式・長さ</td>
+</tr>
+<tr>
+<td>Avoid</td>
+<td>以前見た失敗・要らないもの</td>
+</tr>
+<tr>
+<td>Check your work</td>
+<td>見せる前にどう確かめるか</td>
+</tr>
+</tbody>
+</table>
+<p>最後の 1 文は「始める前に、不明な点について最大 5 つ質問して」で、Isenberg はこの行がブリーフの他の部分より多くの働きをすると書く。エージェントが先に質問すると、考えの抜けが安く直せるうちに見つかるからである。Isenberg が加える運用上の助言は次のとおり。</p>
+<ul>
+<li>大きな仕事は計画を出させ、承認してから始めさせる。文体が大事なら好きな例と嫌いな例を 1 つずつ見せる</li>
+<li>ブリーフは打たずに口述する。人は打つと 1 行、話すと 2 分になり、その 2 分に足りなかった文脈が入る。散らかった口述はエージェントに型へ整理させればよい</li>
+<li>Avoid に入れて最も役立つのは、すでに試してだめだったこと</li>
+<li>エージェントは同意しがちなので、計画を見せられたら「自分のプロジェクトなら何を変えるか、私は何を見逃しているか」とあえて反対意見を求める</li>
+<li>結果が外れたら出力を手で直さず、ブリーフを直して再実行する。直したブリーフは次回も残る</li>
+<li>ブリーフはフォルダに保存する。繰り返し使うものが、次に書くべきスキルを教えてくれる</li>
+</ul>
+<h2>2. 記憶を持たせる</h2>
+<p>記憶が無いとセッションは毎回ゼロから始まる。Isenberg の言う記憶の仕組みは、エージェントが作業前に読むプレーンテキストのフォルダである（構成は記事からの転記）。</p>
+<pre><code>brain/
+  AGENTS.md     規則（先にこれらを読む・上書きしない・必ず日付を入れる）
+  me.md         自分は誰か、どう決めるか、何を大事にするか
+  voice.md      どう書くか。好きな例と嫌いな例つき
+  facts.md      自分と会社について、エージェントが言ってよい本当のこと
+  decisions.md  何を、いつ、なぜ決めたか
+  people/       一緒に働く人ごとに 1 ページ
+  projects/     プロジェクトごとに 1 ページ（目標・状況・試したこと）
+</code></pre>
+<p>最も大事なのは AGENTS.md で、他のすべての使い方をエージェントに伝える。Claude Code は CLAUDE.md、他の多くは AGENTS.md という名前を使うので、自分のツールがどちらを読むか確かめよと Isenberg は書く。記事が例示する規則は 5 つで、作業前に me.md・voice.md・facts.md を読む、人やプロジェクトの名前が出たらそのページも読む、フォルダ内のものは消さず新しい事実は日付つきで足す、2 つのファイルが食い違ったら知らせてどちらが正しいか聞く、本当かどうか不確かなら推測せず聞く、である。</p>
+<p>フォルダを満たす方法として Isenberg が挙げるのは 3 つある。20 分ほど声で質問に答えてエージェントに振り分けさせること、エージェントに 1 問ずつ最大 25 問のインタビューをさせること、送信済みメール・通話の書き起こし・過去の提案書から voice.md を実際の文の引用つきで書かせることである。古くならないよう、毎回の作業の終わりに「次回知っておきたいことを該当ファイルに日付つきで足し、誤りになったものは直して何が変わったか言って」と頼む。機能しているかの目安は、同じことを 2 回言わなくなることだと Isenberg は言う。</p>
+<p>維持の習慣として Isenberg は 2 つ挙げる。各ファイルを 1 ページ程度に保つこと（長いほど中身が読まれずに終わりやすく、超えたら 2 つに分ける）と、週 1 回の掃除（古い事実・ファイル間の食い違い・二重の記載を一覧させ、変更前に 1 件ずつ確認させる）である。日中の思いつきを声で入れる inbox.md を置き、1 日の終わりにエージェントに振り分けさせる方法も勧めている。</p>
+<p>1 つのセッションの中の記憶について、Isenberg は長く続くほど古い指示・行き止まり・ツール出力がたまって答えが悪くなる「context rot」に触れる。対策は、自然に感じるよりずっと頻繁に新しいセッションを始めることで、そのために handoff.md（決めたことと理由・済んだことと残り・大事なファイル・試してだめだったこと、を 1 ページ以内）を書かせる。1 タスク 1 セッションを基本にし、作業途中の調べものはサブエージェントに読ませて短い報告だけ受け取る。</p>
+<h2>3. 自分のスキルを書く</h2>
+<p>Isenberg の定義では、スキルは 1 つの仕事についての 1 ページの手順書で、平易な言葉で書く。白紙から書かず、エージェントと一度その仕事をやって結果が正しくなるまで直し、「今やったことをスキルにして」と頼む。含めさせるのは、いつ使うか・順番つきの手順・完了前の検査・今日直された誤りのすべて、である。</p>
+<p>Isenberg が強調する点は次のとおり。</p>
+<ul>
+<li>冒頭の description に最も手をかける。エージェントはその 1 行だけでスキルを使うか決めるので、仕事を頼むとき実際に口にする言い回しで書く</li>
+<li>最初の版は間違える。直すたびに訂正がファイルの 1 行になり、5〜6 回の実行で自分と同じやり方になる</li>
+<li>最初のスキルには、毎週の仕事のうち最も嫌いなものを選ぶ。次に毎日の仕事、その次に自分しかやり方を知らない仕事</li>
+<li>1 スキル 1 仕事にし、完了の姿を書く</li>
+<li>スキルはフォルダでもよい。気に入った出力の例 3 つは規則の段落を足すより多くを教える</li>
+<li>手順に理由を書く。「数字を推測しない」は従える規則だが、「このメールは転送されるので数字を推測しない」なら想定外の場面でも良い判断ができる</li>
+<li>完成の確認は、これまでの会話を持たない新しいセッションで仕事を頼むこと。チャットで文脈を足したくなったら、その文脈はファイルに入れるべきもの</li>
+</ul>
+<h2>4. eval でテストする</h2>
+<p>Isenberg はこの部分を最も重要で、言葉が技術的に聞こえるために最も飛ばされる部分だと位置づける。eval は、良い答えが分かっている仕事を与えて返ってきたものを採点するテストである。準備を 1 か所変えて再実行し、点が上がったときだけ変更を残す。Isenberg の手順は次の順である。</p>
+<ol>
+<li><strong>テストを書く前に読む</strong>: そのスキルの直近 30 回の実行を途中の手順まで含めて開き、合否と何が悪かったかを 1 行ずつ書く。Isenberg は、eval が上手い人ほどこれが最重要だと言うと書く。30 回読むと同じ 4〜5 種類の失敗が繰り返されているのが見える</li>
+<li><strong>実例を約 20 件集める</strong>: 過去の仕事から、入力（input.md）・最終的に送った版（great.md）・なぜ良かったか（notes.md）をケースごとのフォルダにする。少なくとも 3 分の 1 は難しいケースにする</li>
+<li><strong>採点方法を決める</strong>: 長さ・必須の事実・テストの通過はスクリプトで、それ以外は別のモデルを審判にする。質問は PASS／FAIL で 3〜6 個、どれも読んだセッションで見た失敗から作る。1〜5 の段階評価は使わない（3 点は何を直すか教えず、審判同士で 3 の意味が合わない）。迷ったら FAIL とさせる</li>
+<li><strong>審判を自分と照合する</strong>: 10 件を手で採点して審判と比べ、食い違うところは大体一致するまで採点基準を書き直す</li>
+</ol>
+<p>Isenberg は、審判には作業したモデルと別のモデルを使うよう勧める（モデルは自分の出力に甘くなりがちだという理由）。文章やデザインには、新旧の出力をどちらがどちらか伏せて渡し、良いほうと理由を答えさせる比較方式も挙げる。数字を信頼するための細部として、各ケースを 3 回走らせてばらつきを見ること、点の横に費用と時間を書くこと、調整中は見ない 5 件を取り分けて数週間ごとに走らせることを挙げる。同じテストは消すものを見つけるのにも使え、工程をオンとオフで走らせれば、その工程が役に立っているかが分かる。新しいモデルが出たときも再実行すれば自分の仕事での差が分かる。</p>
+<p>テストを信頼できたら、ループ全体をエージェントに渡せると Isenberg は書く（冒頭の図）。Isenberg は、このやり方は Andrej Karpathy がエージェントにモデルの学習コードを改善させるのに使って広まったと紹介する。設定は意図的に狭い。編集してよいのはスキルの 1 ファイルだけ、改善する数字は合格率 1 つ、変更は 1 回に 1 つ、最大 20 回で、合格率 95% に達したら早めに止め、取り分けた 5 件を 1 回走らせて報告させる。Isenberg が挙げる 2 つの安全策は、ケースと採点基準をエージェントに触らせないこと（触れるとテストを易しくしうる）と、取り分けたケースで「本当に良くなったのか、例を覚えただけか」を確かめることである。</p>
+<h2>5. taste と agency を鍛える</h2>
+<p>全員が同じモデルを使えると出力は似てくる。残る差は、良い仕事と平凡な仕事を見分けられるか（taste）と、どの問題に取り組むかを自分で決められるか（agency）だと Isenberg は言う。</p>
+<p>taste は書けるので鍛えやすい。Isenberg は taste.md に、好きな仕事 5 例と嫌いな仕事 5 例（各 1 行の理由つき）、Always、Never、基準（「自分の名前を付けて尊敬する人に送れる」）を書く。ファイルは却下で育つ。何かを却下するたびに理由を 1 文足す。白紙から書くのは難しいので、同じものを 5 版作らせて送るものを選び、他が負けた理由を 1 文ずつ書く方法を Isenberg は勧める。履歴がたまったら、taste.md と直近 20 件の承認・却下を読ませ、書いていない規則を証拠つきで挙げさせる。同じファイルをレビュー役のエージェントにも渡し、「出す・直す・やり直す」の判定と、基準に届かない行の引用とどの規則に反するかだけを言わせ、書き直しはさせない。</p>
+<p>agency はファイルにしにくいが練習できると Isenberg は書く。仕事で遅い・手作業・不具合と感じたことを 1 行ずつ足す一覧を持ち、週 1 回、最も時間を奪ったものを選んでその午後にエージェントに直させる。もう 1 つは最初の「できない」を受け入れないことで、できないと言われたら別の方法を 3 つ出させる。加えて、エージェントが聞かずにやってよい判断（やり直しやすいもの）と必ず自分に回す判断（お金を使うもの・顧客に送るもの）を AGENTS.md に短く書く。一覧が無いエージェントは何でも聞いてきて、それがモデルより自分を遅くすると Isenberg は言う。</p>
+<h2>6. 複数のエージェントを走らせる</h2>
+<p>最初の試みとして Isenberg は、互いに依存しない 3 つのタスクに 3 つのブリーフを書くことを勧める。各エージェントに専用の作業場所（コードなら git worktree、それ以外は別フォルダ）を与え、別のラボのモデルで動くレビュー役が taste ファイルと eval で結果を確かめ、自分はまとめを読んで承認・差し戻し・中止を決める。並列に向くのは完了の線がはっきりし eval があるタスクで、曖昧で判断の重いタスクは自分が座っているセッションに残す。管理役のエージェントには、ブリーフごとに 1 体を起動し、終わったら eval と taste レビューを走らせ、「出たもの・失敗したもの・自分の判断が要るもの」を 1 つのまとめで送り、3 体とも終わるか止まるまで質問しないよう指示する。</p>
+<p>Isenberg の助言は 2〜3 体から始めることである。走り出すと足りなくなるのは自分のレビュー時間で、限界は 1 体ずつ足して初めて分かる。各エージェントに進捗をログへ書かせ、1 日 2 回まとめて見る。書き済みのブリーフを backlog フォルダに置けば、管理役が次の仕事を待たずに配れる。計画とレビューには最も強いモデルを、間の大量の作業には速く安いモデルを使う。</p>
+<p>利用上限に昼前に達したときの問いとして Isenberg が挙げるのは、エージェントが上限を待っているのか自分を待っているのか、である。自分を待っているなら契約を増やしても変わらず、変えるのは良いブリーフだと Isenberg は書く。本当に上限が原因なら、まず別のラボのプランを足してレビュー役と作る役を別モデルにし、その後で主力の席を増やす。</p>
+<h2>7. ツールをつなぎ、スケジュールに載せる</h2>
+<p>最後は、仕事のある場所にエージェントが届き、自分から動き始めるようにすることである。Isenberg はツールを 1 つずつ、メールとカレンダーの読み取り専用からつなぎ、接続のたびに小さなテストをさせる。多くは MCP という標準を使うので自分で作る必要はほとんど無いと Isenberg は説明する。</p>
+<p>最初に任せる仕事として挙げるのは朝のブリーフィングで、平日 7:30 に受信箱とカレンダーを読み、返信が要る 3 通と下書き・今日の会議と準備 1 行・昨日から残っていることを送らせ、送信はさせず下書きだけにする。型は「一度手でやる→スキルに保存する→スキルをスケジュールに載せる」である。</p>
+<p>2 つ目に勧めるのが夜のレビューで、Isenberg はこれが準備全体を時間とともに良くすると言う。毎晩 11 時にその日のセッションを読ませ、自分がした訂正・2 回頼んだこと・2 回以上やった仕事を一覧させ、記憶ファイルやスキルへの具体的な変更案を brain/proposed/ に日付つきで書かせる。実ファイルは変えさせず、朝に自分が承認する。これを dreaming と呼ぶ人もいると Isenberg は書く。</p>
+<p>エージェントが自分で動けるようになると重みが増す規則として、Isenberg は 2 つ挙げる。パスワードとカード番号はツールの vault かパスワードマネージャーに置きチャットに書かないこと、送信・支払い・削除のように取り消せないことには「先に聞く」規則を付けることである。新しい routine は最初の 2 週間ほど下書きモードにし、下書きに 10 回続けて同意できたら任せる。</p>
+<h2>近道と結び</h2>
+<p>Isenberg は、全体をエージェントと 1 手順ずつ作るための 8 手順のプロンプトを載せている。brain/ のファイルとフォルダを作る、AGENTS.md に規則を書く、インタビューで me.md・voice.md・facts.md を埋める、最も嫌いな週次の仕事を一緒にやってスキルにする、その仕事の過去の例 10 件から eval を作る、eval を 1 回走らせ合格率を見せる、好き嫌い 5 つずつから taste.md を書く、スケジュールが使えるなら下書きだけの朝のブリーフィングと提案だけの夜のレビューを設定する、の順である。記事全体を先に貼っておくと、エージェントが各手順の理由を説明できると Isenberg は添える。</p>
+<p>結びで Isenberg は、どの部も同じ動作だと述べる。欲しいもの・知っていること・仕事のやり方・良いものの姿という、頭の中にしかなかったものを、エージェントが読める場所に書く。ファイルはツールより長生きし、数か月後のより良いモデルやアプリでもそのまま使える。1 つだけやるなら今日、記憶フォルダを作れというのが Isenberg の勧めである。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<ul>
+<li>記憶・スキル・eval を「書いて増やす」この手引きに対し、同じ週に Lauren（@poteto）は、コードベースにあるエージェント向けの文章は大半が負債で、残す文章は ablation eval で証明せよと書いた（<a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a>）。両者は対立して見えるが、対象が違うと考えられる。Isenberg が書かせるのは、人や事業についての事実・文体・好みといったコードにできない内容で、Lauren が削らせるのは、コードや型や lint で表せる規則である。また Isenberg 自身も、eval を工程のオンとオフで走らせて消すものを見つけよと書いており、「文章が役に立っているかは測って決める」という点では一致している</li>
+<li>取り分けたケース・審判を別モデルにする・スキルを外して比べる、という eval の作りは、Uber の <a href="../concepts/uber-skill-evals.html">uber-skill-evals</a> が組織の規模でやっていることの個人版にあたると読める</li>
+<li>訂正をスキルの 1 行として積む運用は、この vault の wiki-ingest が LESSONS.md でやっている <a href="../concepts/self-refining-skills.html">self-refining-skills</a> と同じ型である。Isenberg の案はそこに合格率という数字と、上がらなければ取り消す規則を足している</li>
+<li>handoff.md は <a href="../concepts/ai-session-handover.html">ai-session-handover</a> の引き継ぎと同じ目的で、Isenberg は項目を 4 つ・長さを 1 ページ以内に絞っている</li>
+<li>Grok Bot への読み替えは、Grok Bot チームの Lauren 本人による <a href="../concepts/grok-bot-team-guide.html">grok-bot-team-guide</a> と並べて読める。Isenberg の「Bot ごとに記憶は別・スキルは共有」という説明は、この wiki では公式ドキュメントで確かめていない</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-11: Isenberg は最上位プランを「1 つあたり月に数百ドル」とし、10 以上重ねるのは明確に書かれた仕事がそれだけあるときだけ引き合うと書く。価格は記事時点の本人の記述で、各社の料金ページでは確認していない</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この vault の wiki-ingest スキルで、直近 30 回の実行を読んで合否を付けると、繰り返す失敗は何種類になるか。LESSONS.md の記載と一致するか</li>
+<li>weekly 生成の品質を PASS／FAIL の質問 3〜6 個にするなら何を聞くか。過去に撤去した別モデルの再採点が誤検知で使えなかった経験と、Isenberg の「10 件を手で採点して審判と照合する」は、どこが違ったのか</li>
+<li>夜のレビュー（訂正・二度頼んだこと・繰り返した仕事から変更案を出す）は、既存の judgment-measure や retro と役割が重なる。提案を承認待ちフォルダに置く形にすると何が変わるか</li>
+<li>記憶ファイルを「1 ページ程度に保つ」規則を、この vault の CLAUDE.md と memory に当てると、どのファイルが分割の対象になるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a> — 同じ週の Lauren（@poteto）のプロンプト。エージェント向けの文章を削り、残すものを ablation eval で証明する</li>
+<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a> — Uber のスキル eval。ゴールデン・軌跡・作者判定とアブレーション</li>
+<li><a href="../concepts/self-refining-skills.html">self-refining-skills</a> — スキルに自己改善ループを組み込む設計（LESSONS.md アプローチ）</li>
+<li><a href="../concepts/eval-loop.html">eval-loop</a> — 生成→基準採点→閾値未満を出荷前に止める品質ゲート</li>
+<li><a href="../concepts/ai-session-handover.html">ai-session-handover</a> — セッションの文脈を引き継ぎ指示で後続へ持ち越すパターン</li>
+<li><a href="../concepts/agents-md-canonical.html">agents-md-canonical</a> — AGENTS.md を正本に Claude Code と Codex で設定を共通化する</li>
+<li><a href="../concepts/grok-bot-team-guide.html">grok-bot-team-guide</a> — Grok Bot チームの Lauren による Bot 設計と運用の 7 項目</li>
+<li><a href="../concepts/claude-code-orchestration.html">claude-code-orchestration</a> — subagent・agent teams・worktree の使い分け</li>
+<li><a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a> — Addy Osmani の記事。目標の桁を上げる前に検査を用意する、製品チームの単位の話</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a></li>
+<li><a href="../concepts/ai-session-handover.html">ai-session-handover</a></li>
+<li><a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a></li>
+<li><a href="../concepts/eval-loop.html">eval-loop</a></li>
+<li><a href="../concepts/grok-bot-team-guide.html">grok-bot-team-guide</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2128546860163879229" rel="noopener" target="_blank">https://x.com/i/web/status/2128546860163879229</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># AI エージェントを使いこなす 7 つの準備（Greg Isenberg）
+
+&gt; **TL;DR**: 同じモデルを使っていても差がつくのは、モデルの周りに作った準備（ブリーフの型・読ませる記憶フォルダ・繰り返す仕事の手順書・それが機能しているかを測るテスト）だとして、Greg Isenberg がゼロから始める人向けに 7 部構成でプロンプトとファイル例をまとめた手引き。全体を貫く動作は「頭の中にしかなかったものを、エージェントが読める場所に書く」の 1 つである。
+
+&gt; 📌 X bookmark: 61,926（2026-12-06 時点）
+
+```mermaid
+flowchart LR
+  E[&quot;eval を走らせ合格率を記録&quot;] --&gt; F[&quot;失敗を読み最も多い型を選ぶ&quot;]
+  F --&gt; C[&quot;スキルを 1 か所だけ変更&quot;]
+  C --&gt; R[&quot;eval を再実行&quot;]
+  R --&gt;|合格率が上がった| K[&quot;変更をコミット&quot;]
+  R --&gt;|上がらない| U[&quot;変更を取り消す&quot;]
+  K --&gt; L[&quot;log.md に試したことを 1 行&quot;]
+  U --&gt; L
+  L --&gt; E
+```
+
+題名は「How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)」。Isenberg は記事の署名で Startup Ideas Podcast のホスト、Late Checkout の運営者と名乗る。Isenberg の問題意識は、多くの人が毎日 AI を使いながらチャットを開いて質問し、そこそこの答えを得て終わっていること、そして「記憶の仕組みを作れ、自分のスキルを書け、eval を回せ」と言われるのに誰もやり方を見せないことにある。記事は使う場所の選び方に続けて 7 部を順に説明し、最後に全体をエージェント自身に準備させるプロンプトを置く。図は、第 4 部の後半で Isenberg が示す、スキルの改善をエージェントに任せるループである（記事中の 3 枚の図はブックマークの取得結果に入っておらず、図は本文の手順から描いた）。
+
+## 最初に：エージェントを置く場所を選ぶ
+
+Isenberg はツール選びに時間をかけるなと言い、2 種類があることだけ説明する。
+
+- **自分のコンピュータのフォルダで動く種類**: Claude Code・Codex と、自分でホストする Hermes Agent・OpenClaw。全ファイルが見え、git で管理でき、同じフォルダに別のモデルを向けられる。記事の例の大半はこちら向け
+- **クラウドで動き、ノート PC を閉じても動き続ける種類**: Isenberg は Grok Bot を例にする。Bot ごとに役割と記憶を持たせ、複数の Bot をグループチャットに入れて仕事を渡し合わせられる、と Isenberg は説明する
+
+Grok Bot を選ぶ場合の読み替えも Isenberg は書いている。AGENTS.md の規則は Bot の説明欄へ、記憶フォルダは Bot の記憶へ、スケジュールは routine へ、並列の構成はグループチャットへ対応する。Isenberg によれば Bot ごとに記憶は別でスキルは全 Bot で共有されるため、自分と事業についての事実は必要な Bot すべてに渡すか、全 Bot が読む共有ファイルに置く必要がある。どちらを選んでも、記憶・スキル・eval はプレーンなファイルの形で手元に残し、より良いものが出たら移れるようにせよ、というのが Isenberg の助言である。
+
+## 1. 新入社員に渡すつもりでブリーフを書く
+
+良いプロンプトの大半は良いブリーフを書くことだと Isenberg は言う。1 行だけ打って平凡な答えが返ると人はモデルのせいにするが、モデルには 1 行しか材料がなかった。Isenberg の型は次の 5 項目と最後の 1 文である（記事からの転記・訳）。
+
+| 項目 | 書くこと |
+|---|---|
+| Goal | 欲しいものと、それが大事な理由 |
+| Context | 誰のためか・すでにあるもの・先に読むファイル |
+| Done looks like | 正確な出力・形式・長さ |
+| Avoid | 以前見た失敗・要らないもの |
+| Check your work | 見せる前にどう確かめるか |
+
+最後の 1 文は「始める前に、不明な点について最大 5 つ質問して」で、Isenberg はこの行がブリーフの他の部分より多くの働きをすると書く。エージェントが先に質問すると、考えの抜けが安く直せるうちに見つかるからである。Isenberg が加える運用上の助言は次のとおり。
+
+- 大きな仕事は計画を出させ、承認してから始めさせる。文体が大事なら好きな例と嫌いな例を 1 つずつ見せる
+- ブリーフは打たずに口述する。人は打つと 1 行、話すと 2 分になり、その 2 分に足りなかった文脈が入る。散らかった口述はエージェントに型へ整理させればよい
+- Avoid に入れて最も役立つのは、すでに試してだめだったこと
+- エージェントは同意しがちなので、計画を見せられたら「自分のプロジェクトなら何を変えるか、私は何を見逃しているか」とあえて反対意見を求める
+- 結果が外れたら出力を手で直さず、ブリーフを直して再実行する。直したブリーフは次回も残る
+- ブリーフはフォルダに保存する。繰り返し使うものが、次に書くべきスキルを教えてくれる
+
+## 2. 記憶を持たせる
+
+記憶が無いとセッションは毎回ゼロから始まる。Isenberg の言う記憶の仕組みは、エージェントが作業前に読むプレーンテキストのフォルダである（構成は記事からの転記）。
+
+```
+brain/
+  AGENTS.md     規則（先にこれらを読む・上書きしない・必ず日付を入れる）
+  me.md         自分は誰か、どう決めるか、何を大事にするか
+  voice.md      どう書くか。好きな例と嫌いな例つき
+  facts.md      自分と会社について、エージェントが言ってよい本当のこと
+  decisions.md  何を、いつ、なぜ決めたか
+  people/       一緒に働く人ごとに 1 ページ
+  projects/     プロジェクトごとに 1 ページ（目標・状況・試したこと）
+```
+
+最も大事なのは AGENTS.md で、他のすべての使い方をエージェントに伝える。Claude Code は CLAUDE.md、他の多くは AGENTS.md という名前を使うので、自分のツールがどちらを読むか確かめよと Isenberg は書く。記事が例示する規則は 5 つで、作業前に me.md・voice.md・facts.md を読む、人やプロジェクトの名前が出たらそのページも読む、フォルダ内のものは消さず新しい事実は日付つきで足す、2 つのファイルが食い違ったら知らせてどちらが正しいか聞く、本当かどうか不確かなら推測せず聞く、である。
+
+フォルダを満たす方法として Isenberg が挙げるのは 3 つある。20 分ほど声で質問に答えてエージェントに振り分けさせること、エージェントに 1 問ずつ最大 25 問のインタビューをさせること、送信済みメール・通話の書き起こし・過去の提案書から voice.md を実際の文の引用つきで書かせることである。古くならないよう、毎回の作業の終わりに「次回知っておきたいことを該当ファイルに日付つきで足し、誤りになったものは直して何が変わったか言って」と頼む。機能しているかの目安は、同じことを 2 回言わなくなることだと Isenberg は言う。
+
+維持の習慣として Isenberg は 2 つ挙げる。各ファイルを 1 ページ程度に保つこと（長いほど中身が読まれずに終わりやすく、超えたら 2 つに分ける）と、週 1 回の掃除（古い事実・ファイル間の食い違い・二重の記載を一覧させ、変更前に 1 件ずつ確認させる）である。日中の思いつきを声で入れる inbox.md を置き、1 日の終わりにエージェントに振り分けさせる方法も勧めている。
+
+1 つのセッションの中の記憶について、Isenberg は長く続くほど古い指示・行き止まり・ツール出力がたまって答えが悪くなる「context rot」に触れる。対策は、自然に感じるよりずっと頻繁に新しいセッションを始めることで、そのために handoff.md（決めたことと理由・済んだことと残り・大事なファイル・試してだめだったこと、を 1 ページ以内）を書かせる。1 タスク 1 セッションを基本にし、作業途中の調べものはサブエージェントに読ませて短い報告だけ受け取る。
+
+## 3. 自分のスキルを書く
+
+Isenberg の定義では、スキルは 1 つの仕事についての 1 ページの手順書で、平易な言葉で書く。白紙から書かず、エージェントと一度その仕事をやって結果が正しくなるまで直し、「今やったことをスキルにして」と頼む。含めさせるのは、いつ使うか・順番つきの手順・完了前の検査・今日直された誤りのすべて、である。
+
+Isenberg が強調する点は次のとおり。
+
+- 冒頭の description に最も手をかける。エージェントはその 1 行だけでスキルを使うか決めるので、仕事を頼むとき実際に口にする言い回しで書く
+- 最初の版は間違える。直すたびに訂正がファイルの 1 行になり、5〜6 回の実行で自分と同じやり方になる
+- 最初のスキルには、毎週の仕事のうち最も嫌いなものを選ぶ。次に毎日の仕事、その次に自分しかやり方を知らない仕事
+- 1 スキル 1 仕事にし、完了の姿を書く
+- スキルはフォルダでもよい。気に入った出力の例 3 つは規則の段落を足すより多くを教える
+- 手順に理由を書く。「数字を推測しない」は従える規則だが、「このメールは転送されるので数字を推測しない」なら想定外の場面でも良い判断ができる
+- 完成の確認は、これまでの会話を持たない新しいセッションで仕事を頼むこと。チャットで文脈を足したくなったら、その文脈はファイルに入れるべきもの
+
+## 4. eval でテストする
+
+Isenberg はこの部分を最も重要で、言葉が技術的に聞こえるために最も飛ばされる部分だと位置づける。eval は、良い答えが分かっている仕事を与えて返ってきたものを採点するテストである。準備を 1 か所変えて再実行し、点が上がったときだけ変更を残す。Isenberg の手順は次の順である。
+
+1. **テストを書く前に読む**: そのスキルの直近 30 回の実行を途中の手順まで含めて開き、合否と何が悪かったかを 1 行ずつ書く。Isenberg は、eval が上手い人ほどこれが最重要だと言うと書く。30 回読むと同じ 4〜5 種類の失敗が繰り返されているのが見える
+2. **実例を約 20 件集める**: 過去の仕事から、入力（input.md）・最終的に送った版（great.md）・なぜ良かったか（notes.md）をケースごとのフォルダにする。少なくとも 3 分の 1 は難しいケースにする
+3. **採点方法を決める**: 長さ・必須の事実・テストの通過はスクリプトで、それ以外は別のモデルを審判にする。質問は PASS／FAIL で 3〜6 個、どれも読んだセッションで見た失敗から作る。1〜5 の段階評価は使わない（3 点は何を直すか教えず、審判同士で 3 の意味が合わない）。迷ったら FAIL とさせる
+4. **審判を自分と照合する**: 10 件を手で採点して審判と比べ、食い違うところは大体一致するまで採点基準を書き直す
+
+Isenberg は、審判には作業したモデルと別のモデルを使うよう勧める（モデルは自分の出力に甘くなりがちだという理由）。文章やデザインには、新旧の出力をどちらがどちらか伏せて渡し、良いほうと理由を答えさせる比較方式も挙げる。数字を信頼するための細部として、各ケースを 3 回走らせてばらつきを見ること、点の横に費用と時間を書くこと、調整中は見ない 5 件を取り分けて数週間ごとに走らせることを挙げる。同じテストは消すものを見つけるのにも使え、工程をオンとオフで走らせれば、その工程が役に立っているかが分かる。新しいモデルが出たときも再実行すれば自分の仕事での差が分かる。
+
+テストを信頼できたら、ループ全体をエージェントに渡せると Isenberg は書く（冒頭の図）。Isenberg は、このやり方は Andrej Karpathy がエージェントにモデルの学習コードを改善させるのに使って広まったと紹介する。設定は意図的に狭い。編集してよいのはスキルの 1 ファイルだけ、改善する数字は合格率 1 つ、変更は 1 回に 1 つ、最大 20 回で、合格率 95% に達したら早めに止め、取り分けた 5 件を 1 回走らせて報告させる。Isenberg が挙げる 2 つの安全策は、ケースと採点基準をエージェントに触らせないこと（触れるとテストを易しくしうる）と、取り分けたケースで「本当に良くなったのか、例を覚えただけか」を確かめることである。
+
+## 5. taste と agency を鍛える
+
+全員が同じモデルを使えると出力は似てくる。残る差は、良い仕事と平凡な仕事を見分けられるか（taste）と、どの問題に取り組むかを自分で決められるか（agency）だと Isenberg は言う。
+
+taste は書けるので鍛えやすい。Isenberg は taste.md に、好きな仕事 5 例と嫌いな仕事 5 例（各 1 行の理由つき）、Always、Never、基準（「自分の名前を付けて尊敬する人に送れる」）を書く。ファイルは却下で育つ。何かを却下するたびに理由を 1 文足す。白紙から書くのは難しいので、同じものを 5 版作らせて送るものを選び、他が負けた理由を 1 文ずつ書く方法を Isenberg は勧める。履歴がたまったら、taste.md と直近 20 件の承認・却下を読ませ、書いていない規則を証拠つきで挙げさせる。同じファイルをレビュー役のエージェントにも渡し、「出す・直す・やり直す」の判定と、基準に届かない行の引用とどの規則に反するかだけを言わせ、書き直しはさせない。
+
+agency はファイルにしにくいが練習できると Isenberg は書く。仕事で遅い・手作業・不具合と感じたことを 1 行ずつ足す一覧を持ち、週 1 回、最も時間を奪ったものを選んでその午後にエージェントに直させる。もう 1 つは最初の「できない」を受け入れないことで、できないと言われたら別の方法を 3 つ出させる。加えて、エージェントが聞かずにやってよい判断（やり直しやすいもの）と必ず自分に回す判断（お金を使うもの・顧客に送るもの）を AGENTS.md に短く書く。一覧が無いエージェントは何でも聞いてきて、それがモデルより自分を遅くすると Isenberg は言う。
+
+## 6. 複数のエージェントを走らせる
+
+最初の試みとして Isenberg は、互いに依存しない 3 つのタスクに 3 つのブリーフを書くことを勧める。各エージェントに専用の作業場所（コードなら git worktree、それ以外は別フォルダ）を与え、別のラボのモデルで動くレビュー役が taste ファイルと eval で結果を確かめ、自分はまとめを読んで承認・差し戻し・中止を決める。並列に向くのは完了の線がはっきりし eval があるタスクで、曖昧で判断の重いタスクは自分が座っているセッションに残す。管理役のエージェントには、ブリーフごとに 1 体を起動し、終わったら eval と taste レビューを走らせ、「出たもの・失敗したもの・自分の判断が要るもの」を 1 つのまとめで送り、3 体とも終わるか止まるまで質問しないよう指示する。
+
+Isenberg の助言は 2〜3 体から始めることである。走り出すと足りなくなるのは自分のレビュー時間で、限界は 1 体ずつ足して初めて分かる。各エージェントに進捗をログへ書かせ、1 日 2 回まとめて見る。書き済みのブリーフを backlog フォルダに置けば、管理役が次の仕事を待たずに配れる。計画とレビューには最も強いモデルを、間の大量の作業には速く安いモデルを使う。
+
+利用上限に昼前に達したときの問いとして Isenberg が挙げるのは、エージェントが上限を待っているのか自分を待っているのか、である。自分を待っているなら契約を増やしても変わらず、変えるのは良いブリーフだと Isenberg は書く。本当に上限が原因なら、まず別のラボのプランを足してレビュー役と作る役を別モデルにし、その後で主力の席を増やす。
+
+## 7. ツールをつなぎ、スケジュールに載せる
+
+最後は、仕事のある場所にエージェントが届き、自分から動き始めるようにすることである。Isenberg はツールを 1 つずつ、メールとカレンダーの読み取り専用からつなぎ、接続のたびに小さなテストをさせる。多くは MCP という標準を使うので自分で作る必要はほとんど無いと Isenberg は説明する。
+
+最初に任せる仕事として挙げるのは朝のブリーフィングで、平日 7:30 に受信箱とカレンダーを読み、返信が要る 3 通と下書き・今日の会議と準備 1 行・昨日から残っていることを送らせ、送信はさせず下書きだけにする。型は「一度手でやる→スキルに保存する→スキルをスケジュールに載せる」である。
+
+2 つ目に勧めるのが夜のレビューで、Isenberg はこれが準備全体を時間とともに良くすると言う。毎晩 11 時にその日のセッションを読ませ、自分がした訂正・2 回頼んだこと・2 回以上やった仕事を一覧させ、記憶ファイルやスキルへの具体的な変更案を brain/proposed/ に日付つきで書かせる。実ファイルは変えさせず、朝に自分が承認する。これを dreaming と呼ぶ人もいると Isenberg は書く。
+
+エージェントが自分で動けるようになると重みが増す規則として、Isenberg は 2 つ挙げる。パスワードとカード番号はツールの vault かパスワードマネージャーに置きチャットに書かないこと、送信・支払い・削除のように取り消せないことには「先に聞く」規則を付けることである。新しい routine は最初の 2 週間ほど下書きモードにし、下書きに 10 回続けて同意できたら任せる。
+
+## 近道と結び
+
+Isenberg は、全体をエージェントと 1 手順ずつ作るための 8 手順のプロンプトを載せている。brain/ のファイルとフォルダを作る、AGENTS.md に規則を書く、インタビューで me.md・voice.md・facts.md を埋める、最も嫌いな週次の仕事を一緒にやってスキルにする、その仕事の過去の例 10 件から eval を作る、eval を 1 回走らせ合格率を見せる、好き嫌い 5 つずつから taste.md を書く、スケジュールが使えるなら下書きだけの朝のブリーフィングと提案だけの夜のレビューを設定する、の順である。記事全体を先に貼っておくと、エージェントが各手順の理由を説明できると Isenberg は添える。
+
+結びで Isenberg は、どの部も同じ動作だと述べる。欲しいもの・知っていること・仕事のやり方・良いものの姿という、頭の中にしかなかったものを、エージェントが読める場所に書く。ファイルはツールより長生きし、数か月後のより良いモデルやアプリでもそのまま使える。1 つだけやるなら今日、記憶フォルダを作れというのが Isenberg の勧めである。
+
+## 位置づけ（wiki 側の読み）
+
+- 記憶・スキル・eval を「書いて増やす」この手引きに対し、同じ週に Lauren（@poteto）は、コードベースにあるエージェント向けの文章は大半が負債で、残す文章は ablation eval で証明せよと書いた（[[concepts/agent-text-ablation-audit]]）。両者は対立して見えるが、対象が違うと考えられる。Isenberg が書かせるのは、人や事業についての事実・文体・好みといったコードにできない内容で、Lauren が削らせるのは、コードや型や lint で表せる規則である。また Isenberg 自身も、eval を工程のオンとオフで走らせて消すものを見つけよと書いており、「文章が役に立っているかは測って決める」という点では一致している
+- 取り分けたケース・審判を別モデルにする・スキルを外して比べる、という eval の作りは、Uber の [[concepts/uber-skill-evals]] が組織の規模でやっていることの個人版にあたると読める
+- 訂正をスキルの 1 行として積む運用は、この vault の wiki-ingest が LESSONS.md でやっている [[concepts/self-refining-skills]] と同じ型である。Isenberg の案はそこに合格率という数字と、上がらなければ取り消す規則を足している
+- handoff.md は [[concepts/ai-session-handover]] の引き継ぎと同じ目的で、Isenberg は項目を 4 つ・長さを 1 ページ以内に絞っている
+- Grok Bot への読み替えは、Grok Bot チームの Lauren 本人による [[concepts/grok-bot-team-guide]] と並べて読める。Isenberg の「Bot ごとに記憶は別・スキルは共有」という説明は、この wiki では公式ドキュメントで確かめていない
+
+## 観察ログ（未検証）
+
+- 2026-12-11: Isenberg は最上位プランを「1 つあたり月に数百ドル」とし、10 以上重ねるのは明確に書かれた仕事がそれだけあるときだけ引き合うと書く。価格は記事時点の本人の記述で、各社の料金ページでは確認していない
+
+## 問い
+
+- この vault の wiki-ingest スキルで、直近 30 回の実行を読んで合否を付けると、繰り返す失敗は何種類になるか。LESSONS.md の記載と一致するか
+- weekly 生成の品質を PASS／FAIL の質問 3〜6 個にするなら何を聞くか。過去に撤去した別モデルの再採点が誤検知で使えなかった経験と、Isenberg の「10 件を手で採点して審判と照合する」は、どこが違ったのか
+- 夜のレビュー（訂正・二度頼んだこと・繰り返した仕事から変更案を出す）は、既存の judgment-measure や retro と役割が重なる。提案を承認待ちフォルダに置く形にすると何が変わるか
+- 記憶ファイルを「1 ページ程度に保つ」規則を、この vault の CLAUDE.md と memory に当てると、どのファイルが分割の対象になるか
+
+## 関連
+
+- [[concepts/agent-text-ablation-audit]] — 同じ週の Lauren（@poteto）のプロンプト。エージェント向けの文章を削り、残すものを ablation eval で証明する
+- [[concepts/uber-skill-evals]] — Uber のスキル eval。ゴールデン・軌跡・作者判定とアブレーション
+- [[concepts/self-refining-skills]] — スキルに自己改善ループを組み込む設計（LESSONS.md アプローチ）
+- [[concepts/eval-loop]] — 生成→基準採点→閾値未満を出荷前に止める品質ゲート
+- [[concepts/ai-session-handover]] — セッションの文脈を引き継ぎ指示で後続へ持ち越すパターン
+- [[concepts/agents-md-canonical]] — AGENTS.md を正本に Claude Code と Codex で設定を共通化する
+- [[concepts/grok-bot-team-guide]] — Grok Bot チームの Lauren による Bot 設計と運用の 7 項目
+- [[concepts/claude-code-orchestration]] — subagent・agent teams・worktree の使い分け
+- [[concepts/ambition-agent-bottleneck]] — Addy Osmani の記事。目標の桁を上げる前に検査を用意する、製品チームの単位の話
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

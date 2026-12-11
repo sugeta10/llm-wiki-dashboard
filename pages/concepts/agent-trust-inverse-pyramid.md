@@ -65,3 +65,4 @@
 - [[concepts/how-i-work-with-agents]] — Thorsten Ball の15か条。「影響範囲の大きい5ファイル未満だけレビューし、変数名や重複はもう気にしない」は本ページの人間レビュー最小化を個人運用で言い切った例
 - [[concepts/organic-architecture]] — 同著者の AIE 講演版。verification 層を加えた 5 層と、ソフトウェアファクトリーの前提・Organic Architecture・外側ループ（kaito まとめ経由）
 - [[concepts/hundred-prs-per-week]] — この指針を出した @poteto が引用して評価した Imprint の適用例（検証ファイルを PR の必須条件にする）
+- [[concepts/agent-text-ablation-audit]] — 同じ著者の 2026-12-03 のプロンプト。たまった文章の層をコード・型・lint・テストへ移し、残りを条件を伏せた ablation eval で選別する

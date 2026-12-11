@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>agent-text-ablation-audit - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>agent-text-ablation-audit</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="agent-text-ablation-audit.md">Markdownで表示</a></div>
+  <div class="meta">concepts/agent-text-ablation-audit · concepts · <span title="2026-12-11">今日</span></div>
+  <article><h1>エージェント向けの文章を棚卸しして ablation eval で残す分を決めるプロンプト（poteto）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: リポジトリにあるエージェント向けの文章（AGENTS.md・スキル・ルール・設計文書）を、できる限り実行可能なコード・型・lint・テストへ置き換え、残った文章は条件を伏せた ablation eval で「コンテキストを使うだけの働きがある」と示せたものだけ残す、という Grok Bot チームの Lauren（@poteto）の 4 手順のプロンプト。</p>
+<p>📌 X bookmark: 45,030（2026-12-06 時点）</p>
+</blockquote>
+<p>このプロンプトは、Lauren が同じ日に書いた自分の投稿への返信として出された。元の投稿で Lauren は、コードベースにある非構造の文章は大半か、あるいはすべてが負債だと感じるようになってきたと述べ、規律を持ってやるなら eval を回すべきで、文章がモデルの性能を下げうると知って驚くかもしれない、文章が要らなくなるようコードで明白にするほうがずっと良い、と書いている。返信は「試せるプロンプトがある」として、その主張を自分のリポジトリで確かめる手順をエージェントに渡せる形にしたものである。投稿はどちらも長文投稿で、ブックマークの取得結果では冒頭で途切れていたため、全文は X API から取得した（sources の全文メモに置いた）。Lauren は投稿の中で、文章が性能を下げた実測値は示していない。</p>
+<h2>プロンプトの 4 手順（投稿からの転記・訳）</h2>
+<p>冒頭の指示は「このリポジトリにあるエージェント向けの非構造の文章（AGENTS.md・スキル・cursor rules・アーキテクチャや仕様の Markdown 文書）をすべて監査し、できる限り実行可能なコード・型・lint・テストに置き換える。そのうえで、どの文章が実際にコンテキストウィンドウを使うだけの働きをしているかを実証的に示す」である。</p>
+<p><strong>1. 棚卸し。</strong> すべての文書・ルール・スキルのファイルをバイト数とともに一覧し、中の主張を 1 つずつ次の 3 つに分類する。</p>
+<table>
+<thead>
+<tr>
+<th>分類</th>
+<th>扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コードや型の言い直し</td>
+<td>削除する</td>
+</tr>
+<tr>
+<td>機械的に強制できるもの</td>
+<td>linter・コンパイラのチェック・型つき API・テストに変換し、その後で文章を削除する</td>
+</tr>
+<tr>
+<td>これ以上コードにできない判断</td>
+<td>残す候補。簡潔な場合に限る</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. 削って強制する。</strong> 強制できる規則を先に CI・lint・テストへ移し、役目を終えた文章を削除し、ルートの指示は自動チェックで捕まえられないものだけに縮める。</p>
+<p><strong>3. 残った指示とスキルを残す前に、条件を伏せた ablation eval を走らせる。</strong></p>
+<ul>
+<li>このリポジトリの代表的な実タスクを 1〜2 個選び、客観的な採点基準とストレステストを用意する</li>
+<li>走らせる前に、削る規則を事前登録する（例：文章が多い条件の中央値が、少ない条件を 2 点以上上回らなければ、多いほうを捨てる）</li>
+<li>条件ごとに 3 回、独立した新しい実行を行う。使うのは、テスト対象の文章だけが異なるクリーンなコミットである。条件は次の 3 つ</li>
+<li>A: 現在の指示とスキルをすべて入れる</li>
+<li>B: ドメインの指示だけ</li>
+<li>C: 最小限のルート指示だけ（スキルと追加文書は 0）</li>
+<li>トランスクリプトを監査して漏れを調べる（どのファイルが実際に開かれたのか、システムプロンプトに載っていただけなのかを確かめる）</li>
+<li>採点は、条件を伏せた差分とビルド成果物だけを対象にする（ブランチ名・SHA・メモは取り除く）。別の審判モデルと自動のプローブテストを使う</li>
+</ul>
+<p><strong>4. 報告して削除する。</strong> スコアカード、一度も開かれなかった文書とスキル、余分な文章が害になった箇所と助けになった箇所を報告し、事前登録した規則を満たさないものをすべて削除する。繰り返し起きる失敗の型は、新しい文章でなくテストか lint にする。</p>
+<h2>手順に入っている実験上の配慮（wiki 側の読み）</h2>
+<p>このプロンプトは「文章を減らせ」という主張だけでなく、減らしてよいかを判定する実験の作り方を指定している点に特徴がある。事前登録は、結果を見てから基準を動かすことを防ぐ。条件ごとに 3 回走らせるのは、エージェントの出力が毎回変わるためと考えられる。差分からブランチ名や SHA を除くのは、審判がどの条件の出力かを推測できないようにするためである。トランスクリプトの監査は、「置いてあるが読まれていない文書」と「読まれたうえで役に立っていない文書」を分ける。前者は点数に差が出なくても、コンテキストを使っていないので害も利益も小さい。</p>
+<p>一方で、代表タスクが 1〜2 個・各 3 回という規模は小さく、中央値 2 点差という例示の基準がどの採点尺度を前提にしているかは投稿に書かれていない。投稿も「例えば」と断っており、基準は自分で決める前提と読める。選んだタスクで使われなかったスキルは、別のタスクでは役立つ可能性があるため、「一度も開かれなかった」ことだけで削除するとタスクの選び方に結果が左右されると考えられる。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<ul>
+<li>同じ著者の <a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a> は、訂正を置く層を上から codebase・static analysis・prose・human review とし、文章の層は最小限に使えと述べていた。本ページのプロンプトは、すでにたまった文章の層を上の層へ移し、残りを実測で選別する作業手順にあたる。4 手順目の「失敗の型はテストか lint に」は、逆ピラミッドの配分をそのまま規則にしたものである</li>
+<li>指示ファイルが害になりうるという主張には、この wiki に実験の裏づけが 2 本ある。<a href="../papers/2026-xu-stale-instruction-files.html">2026-xu-stale-instruction-files</a> は、指示ファイルが既存コードと食い違うとエージェントが古いファイルに従うことを示した。<a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a> は、スキルあり・なしの対試験で、少数精鋭のスキルが勝ち、自己生成のスキルは逆効果だったと報告している。Lauren のプロンプトは、同じ種類の対試験を自分のリポジトリで小さく行う方法と読める</li>
+<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a> は、スキルを外して比べるアブレーションを組織の規模で運用している。本ページは同じ考えを 1 リポジトリ・1 本のプロンプトに縮めた形である</li>
+<li>同じ週に Greg Isenberg は、記憶・スキル・好みを文書にして増やす手引きを出した（<a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a>）。Lauren の棚卸しの 3 分類に当てると、Isenberg が書かせる内容の多くは「コードにできない判断」にあたり、削除の対象は主にコードで表せる規則なので、両者は対象が違うと考えられる。ただし Lauren は判断の文章にも「簡潔な場合に限る」と条件を付け、eval を通ったものだけ残すとしている</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-11: Lauren は「文章がモデルの性能を下げうる」と書くが、投稿に自身の eval の数値は無い。このプロンプトを実際に走らせた結果の報告が出たら照合する</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この vault の CLAUDE.md・スキル・memory・docs を棚卸しの 3 分類にかけると、validate_wiki.py や textlint フックへ移せる規則は何件あるか。すでにフックが強制している規則が文章にも残っていないか</li>
+<li>wiki-ingest スキルを条件 A・B・C で比べるなら、代表タスクと客観的な採点基準は何にするか。LESSONS.md の末尾 20 行を読む手順は、外すと結果が変わるか</li>
+<li>グローバルの CLAUDE.md にある文章の書き方の規則は「コードにできない判断」にあたる。これを eval で選別するとき、採点の審判をどう作れば、過去に撤去した別モデル再採点と同じ誤検知を避けられるか</li>
+<li>3 回・1〜2 タスクという規模で、条件間の差が偶然でないとどこまで言えるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a> — 同じ著者の 4 層の指針。文章の層は最小限にし、コードと静的解析へ寄せる</li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a> — 同じ著者の AIE 講演。5 層の逆ピラミッドと Organic Architecture</li>
+<li><a href="../tools/pstack.html">pstack</a> — 同じ著者のスキル群</li>
+<li><a href="../papers/2026-xu-stale-instruction-files.html">2026-xu-stale-instruction-files</a> — 指示ファイルがコードと食い違うとエージェントは古いファイルに従う、という実験</li>
+<li><a href="../papers/2026-tsuchida-agents-md-wording.html">2026-tsuchida-agents-md-wording</a> — 指示ファイルの 1 つのルールを 4 通りの書き方で比べた実験</li>
+<li><a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a> — スキルあり・なしの対試験ベンチマーク</li>
+<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a> — スキルを外して比べるアブレーションを含む Uber の eval</li>
+<li><a href="../concepts/gpt-6-astra-skills-prompting.html">gpt-6-astra-skills-prompting</a> — スキルは入れすぎない・AGENTS.md は各行を「まだ要るか」で再審査する、という OpenAI Codex DX の見直し</li>
+<li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a> — Greg Isenberg の手引き。記憶・スキル・eval を文書にして増やす向きで、対象の違いを位置づけ節に書いた</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a></li>
+<li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a></li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a></li>
+<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a></li>
+<li><a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2128595523787431957" rel="noopener" target="_blank">https://x.com/i/web/status/2128595523787431957</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># エージェント向けの文章を棚卸しして ablation eval で残す分を決めるプロンプト（poteto）
+
+&gt; **TL;DR**: リポジトリにあるエージェント向けの文章（AGENTS.md・スキル・ルール・設計文書）を、できる限り実行可能なコード・型・lint・テストへ置き換え、残った文章は条件を伏せた ablation eval で「コンテキストを使うだけの働きがある」と示せたものだけ残す、という Grok Bot チームの Lauren（@poteto）の 4 手順のプロンプト。
+
+&gt; 📌 X bookmark: 45,030（2026-12-06 時点）
+
+このプロンプトは、Lauren が同じ日に書いた自分の投稿への返信として出された。元の投稿で Lauren は、コードベースにある非構造の文章は大半か、あるいはすべてが負債だと感じるようになってきたと述べ、規律を持ってやるなら eval を回すべきで、文章がモデルの性能を下げうると知って驚くかもしれない、文章が要らなくなるようコードで明白にするほうがずっと良い、と書いている。返信は「試せるプロンプトがある」として、その主張を自分のリポジトリで確かめる手順をエージェントに渡せる形にしたものである。投稿はどちらも長文投稿で、ブックマークの取得結果では冒頭で途切れていたため、全文は X API から取得した（sources の全文メモに置いた）。Lauren は投稿の中で、文章が性能を下げた実測値は示していない。
+
+## プロンプトの 4 手順（投稿からの転記・訳）
+
+冒頭の指示は「このリポジトリにあるエージェント向けの非構造の文章（AGENTS.md・スキル・cursor rules・アーキテクチャや仕様の Markdown 文書）をすべて監査し、できる限り実行可能なコード・型・lint・テストに置き換える。そのうえで、どの文章が実際にコンテキストウィンドウを使うだけの働きをしているかを実証的に示す」である。
+
+**1. 棚卸し。** すべての文書・ルール・スキルのファイルをバイト数とともに一覧し、中の主張を 1 つずつ次の 3 つに分類する。
+
+| 分類 | 扱い |
+|---|---|
+| コードや型の言い直し | 削除する |
+| 機械的に強制できるもの | linter・コンパイラのチェック・型つき API・テストに変換し、その後で文章を削除する |
+| これ以上コードにできない判断 | 残す候補。簡潔な場合に限る |
+
+**2. 削って強制する。** 強制できる規則を先に CI・lint・テストへ移し、役目を終えた文章を削除し、ルートの指示は自動チェックで捕まえられないものだけに縮める。
+
+**3. 残った指示とスキルを残す前に、条件を伏せた ablation eval を走らせる。**
+
+- このリポジトリの代表的な実タスクを 1〜2 個選び、客観的な採点基準とストレステストを用意する
+- 走らせる前に、削る規則を事前登録する（例：文章が多い条件の中央値が、少ない条件を 2 点以上上回らなければ、多いほうを捨てる）
+- 条件ごとに 3 回、独立した新しい実行を行う。使うのは、テスト対象の文章だけが異なるクリーンなコミットである。条件は次の 3 つ
+  - A: 現在の指示とスキルをすべて入れる
+  - B: ドメインの指示だけ
+  - C: 最小限のルート指示だけ（スキルと追加文書は 0）
+- トランスクリプトを監査して漏れを調べる（どのファイルが実際に開かれたのか、システムプロンプトに載っていただけなのかを確かめる）
+- 採点は、条件を伏せた差分とビルド成果物だけを対象にする（ブランチ名・SHA・メモは取り除く）。別の審判モデルと自動のプローブテストを使う
+
+**4. 報告して削除する。** スコアカード、一度も開かれなかった文書とスキル、余分な文章が害になった箇所と助けになった箇所を報告し、事前登録した規則を満たさないものをすべて削除する。繰り返し起きる失敗の型は、新しい文章でなくテストか lint にする。
+
+## 手順に入っている実験上の配慮（wiki 側の読み）
+
+このプロンプトは「文章を減らせ」という主張だけでなく、減らしてよいかを判定する実験の作り方を指定している点に特徴がある。事前登録は、結果を見てから基準を動かすことを防ぐ。条件ごとに 3 回走らせるのは、エージェントの出力が毎回変わるためと考えられる。差分からブランチ名や SHA を除くのは、審判がどの条件の出力かを推測できないようにするためである。トランスクリプトの監査は、「置いてあるが読まれていない文書」と「読まれたうえで役に立っていない文書」を分ける。前者は点数に差が出なくても、コンテキストを使っていないので害も利益も小さい。
+
+一方で、代表タスクが 1〜2 個・各 3 回という規模は小さく、中央値 2 点差という例示の基準がどの採点尺度を前提にしているかは投稿に書かれていない。投稿も「例えば」と断っており、基準は自分で決める前提と読める。選んだタスクで使われなかったスキルは、別のタスクでは役立つ可能性があるため、「一度も開かれなかった」ことだけで削除するとタスクの選び方に結果が左右されると考えられる。
+
+## 位置づけ（wiki 側の読み）
+
+- 同じ著者の [[concepts/agent-trust-inverse-pyramid]] は、訂正を置く層を上から codebase・static analysis・prose・human review とし、文章の層は最小限に使えと述べていた。本ページのプロンプトは、すでにたまった文章の層を上の層へ移し、残りを実測で選別する作業手順にあたる。4 手順目の「失敗の型はテストか lint に」は、逆ピラミッドの配分をそのまま規則にしたものである
+- 指示ファイルが害になりうるという主張には、この wiki に実験の裏づけが 2 本ある。[[papers/2026-xu-stale-instruction-files]] は、指示ファイルが既存コードと食い違うとエージェントが古いファイルに従うことを示した。[[papers/2026-li-skillsbench]] は、スキルあり・なしの対試験で、少数精鋭のスキルが勝ち、自己生成のスキルは逆効果だったと報告している。Lauren のプロンプトは、同じ種類の対試験を自分のリポジトリで小さく行う方法と読める
+- [[concepts/uber-skill-evals]] は、スキルを外して比べるアブレーションを組織の規模で運用している。本ページは同じ考えを 1 リポジトリ・1 本のプロンプトに縮めた形である
+- 同じ週に Greg Isenberg は、記憶・スキル・好みを文書にして増やす手引きを出した（[[concepts/dangerously-good-with-agents]]）。Lauren の棚卸しの 3 分類に当てると、Isenberg が書かせる内容の多くは「コードにできない判断」にあたり、削除の対象は主にコードで表せる規則なので、両者は対象が違うと考えられる。ただし Lauren は判断の文章にも「簡潔な場合に限る」と条件を付け、eval を通ったものだけ残すとしている
+
+## 観察ログ（未検証）
+
+- 2026-12-11: Lauren は「文章がモデルの性能を下げうる」と書くが、投稿に自身の eval の数値は無い。このプロンプトを実際に走らせた結果の報告が出たら照合する
+
+## 問い
+
+- この vault の CLAUDE.md・スキル・memory・docs を棚卸しの 3 分類にかけると、validate_wiki.py や textlint フックへ移せる規則は何件あるか。すでにフックが強制している規則が文章にも残っていないか
+- wiki-ingest スキルを条件 A・B・C で比べるなら、代表タスクと客観的な採点基準は何にするか。LESSONS.md の末尾 20 行を読む手順は、外すと結果が変わるか
+- グローバルの CLAUDE.md にある文章の書き方の規則は「コードにできない判断」にあたる。これを eval で選別するとき、採点の審判をどう作れば、過去に撤去した別モデル再採点と同じ誤検知を避けられるか
+- 3 回・1〜2 タスクという規模で、条件間の差が偶然でないとどこまで言えるか
+
+## 関連
+
+- [[concepts/agent-trust-inverse-pyramid]] — 同じ著者の 4 層の指針。文章の層は最小限にし、コードと静的解析へ寄せる
+- [[concepts/organic-architecture]] — 同じ著者の AIE 講演。5 層の逆ピラミッドと Organic Architecture
+- [[tools/pstack]] — 同じ著者のスキル群
+- [[papers/2026-xu-stale-instruction-files]] — 指示ファイルがコードと食い違うとエージェントは古いファイルに従う、という実験
+- [[papers/2026-tsuchida-agents-md-wording]] — 指示ファイルの 1 つのルールを 4 通りの書き方で比べた実験
+- [[papers/2026-li-skillsbench]] — スキルあり・なしの対試験ベンチマーク
+- [[concepts/uber-skill-evals]] — スキルを外して比べるアブレーションを含む Uber の eval
+- [[concepts/gpt-6-astra-skills-prompting]] — スキルは入れすぎない・AGENTS.md は各行を「まだ要るか」で再審査する、という OpenAI Codex DX の見直し
+- [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。記憶・スキル・eval を文書にして増やす向きで、対象の違いを位置づけ節に書いた
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

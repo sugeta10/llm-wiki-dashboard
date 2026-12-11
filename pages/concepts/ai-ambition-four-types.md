@@ -89,3 +89,4 @@ Dan McAteer（@daniel_mac8・AnswerRocket で Agentic Ops を担当し Latent Sp
 - [[concepts/output-outcome-impact]] — アウトプットよりアウトカム。Altitude の背景にある価値観
 - [[business/ai-lifeplan-simulation]] — Depth の「生データを渡す」「外部の審判を使う」を家計に当てた例。審判は決定論的なシミュレータで、AI は設定生成とレポート化だけを担う（Kuniwak）
 - [[concepts/verification-engineering]] — Shopify CEO が AI から価値を引き出せない最大の原因を「野心不足のプロンプト」としたという @iwashi86 のメモ
+- [[concepts/ambition-agent-bottleneck]] — Addy Osmani（Claude Code チーム）が本エッセイに触れて書いた記事。野心を 2 倍・5 倍・10 倍・100 倍の倍率で分け、桁を上げるたびに詰まる検証・決定・中止を扱う

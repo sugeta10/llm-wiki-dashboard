@@ -93,3 +93,4 @@ Claude Code リポジトリには見逃しをルールに変える方法が 2 �
 - [[concepts/verification-engineering]] — 形式検証がエンジニアリングの主役になるという Shopify CEO の見立て（@iwashi86 のメモ）。本ページより先の状態を語る
 - [[concepts/hundred-prs-per-week]] — 検証ファイルの導入で「承認できる PR」が作れるようになり、次に簡単な仕事が尽きた Imprint の記録
 - [[concepts/formal-verification-against-slop]] — テストや自己レビューでは「見つけ終わったか」が分からないという cvc5 共同開発者 Clark Barrett の指摘と、形式検証を提供する 4 社の整理
+- [[concepts/ambition-agent-bottleneck]] — 同じ著者の記事。検証が無いまま目標の桁を上げるとレビューで行き詰まるとし、revert 率が上がったら 1 つ戻って検査を作れと書く

@@ -114,3 +114,4 @@ kaito（@cu30rry_、日本のソフトウェアエンジニア・テックリー
 - [[concepts/agent-era-ci-speedup]] — CI を速くした後の詰まりが「マージを押す自分」になった Boardy の記録
 - [[concepts/claude-code-parallel-oversight]] — 並行セッションを 1 か所から見渡す Claude Code の機能群。9 番と同じ問題
 - [[concepts/agent-era-verification]] — 検証ループが委任できる体数を広げるという Claude Code チームの考え方。7 番と対応
+- [[concepts/ambition-agent-bottleneck]] — Addy Osmani の記事。倍率を上げるたびに次のボトルネックを探せという主張で、本ページの時系列を一般化した形として読める

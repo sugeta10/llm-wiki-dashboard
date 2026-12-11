@@ -51,3 +51,4 @@ flowchart LR
 - [[tools/claude-code-plugin-eval]] — 同じ「あり/なし」の対比を手元のプラグイン・スキルに回すClaude Code公式コマンド。本論の測り方が一次ツールに載った形
 - [[tools/skillopt]] — Microsoft製のスキル最適化OSS。自己改訂でも held-out 検証を厳密改善した編集だけ採用する設計で、本論の「自己生成Skillは逆効果」への一つの回答になりうる
 - [[concepts/uber-skill-evals]] — スキルあり・なしの比較を自社の実プロンプトとブラインド審判で回す Uber の運用。ウェアハウスクエリのスキルで、スキルありが比較の 87% で勝ったと報告
+- [[concepts/agent-text-ablation-audit]] — Lauren（@poteto）のプロンプト。スキルと指示のあり・なしを自分のリポジトリの実タスクで比べ、基準に届かないものを削除する
