@@ -67,3 +67,4 @@ Dulait は 1 社のサイト群での設定で標本は 1 つだと断り、共�
 - [[concepts/instruction-patch-lifecycle]] — 失敗のたびに足して育てた規則をモデル世代交代時に外す運用論。本ページの `/doctor prompt-audit` はその棚卸しを機械化する公式コマンド
 - [[tools/claude-code]] — 本ページの 4 層と hook を持つ製品
 - [[business/marketing-engineer]] — SEO 改善を含むマーケティング業務をエージェントのシステムに変える職種の解説（Kosuke）。製品に任せる形の例として NoimosAI を挙げる
+- [[business/sushi-shop-seo-columns]] — AI に書かせたコラムで実店舗の検索表示を 1 年で約 9 倍にしたという柳岡亮の記録。ツールの構成でなく、動いた数字と測れなかった数字を扱う

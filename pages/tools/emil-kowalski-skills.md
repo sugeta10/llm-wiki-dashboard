@@ -45,3 +45,4 @@ Kowalski氏は 2026-11-30 に、スキルを「自分が実際に使っている
 - [[design/ai-skills-design]] — AIエージェントのSkillsとデザイン職のスキルが交差する現状の論考
 - [[tools/taste-skill]] — 同じ「agents don't have taste / anti-slop」問題意識のフロントエンド特化スキル集（ダイヤル調整・画像生成系統つき）
 - [[tools/unslop]] — 既存の AI っぽい画面を兆候の監査→製品由来の方向づけ→9 パスで直す事後修正型のスキル（Damir Sokolovsky）。原則蒸留でなく兆候と修正の対応表で当てる対照
+- [[tools/extract-taste]] — 原則を文章で与える代わりに、参照 1 つの配色・文字組み・UI 要素を実際のコードで作り直した canvas を置く Ibelick のスキル

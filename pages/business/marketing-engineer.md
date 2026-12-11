@@ -84,3 +84,4 @@ SEO 改善エージェントの実例としては、ChatSEO 共同創業者の N
 - [[concepts/claude-code-seo-second-brain]] — SEO 改善を Claude Code で自分で組んだ実例（Nicholas Dulait）。製品に任せる形との対比
 - [[business/one-person-creative-team]] — AI で 1 人がクリエイティブチーム分を担うという Dan Koe の事業論。同じく著者の自社製品が手順に組み込まれた記事
 - [[business/ai-agency-180-day-plan]] — AI 導入を受託で売るエージェンシーの立ち上げ計画。マーケティングエンジニアが社外で働く場合の売り方
+- [[business/sushi-shop-seo-columns]] — AI でコラムを毎日出す運用を回転寿司店の公式サイトに 1 年当てた柳岡亮の記録。Google 表示は約 9 倍だが、来店・売上とのつながりは分けて測れていないと本人が書く

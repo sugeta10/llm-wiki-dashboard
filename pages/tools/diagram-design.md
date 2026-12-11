@@ -26,3 +26,4 @@ AIに図を描かせると「なんか全部よくある箱」になる——そ
 - [[design/design-md]] — 「AIデザインがダサい」対策としてデザイン仕様を参照可能な形で渡すアプローチ。参照元をサイト自体にした変種
 - [[tools/hyperframes]] — HTML+data-*属性を決定論的な動画生成の入力に使う応用例。HTMLを中間表現に据える同系
 - [[concepts/intermediate-notation-pattern]] — AIにGUIでなく記法を操作させる設計手法。図をSVGコードとして扱う前提
+- [[tools/extract-taste]] — 同じく対象サイトを読んで色とフォントを取るが、図でなく UI 要素とモーションを canvas に作り直し、検査スクリプトで参照との差を確かめる Ibelick のスキル

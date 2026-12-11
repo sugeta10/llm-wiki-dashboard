@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>pstack</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="pstack.md">Markdownで表示</a></div>
-  <div class="meta">tools/pstack · tools · <span title="2026-10-18">1ヶ月前</span></div>
+  <div class="meta">tools/pstack · tools · <span title="2026-12-11">今日</span></div>
   <article><h1>pstack</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: @poteto が Cursor で日々使っているスキル群をプラグインにしたもの。入口の <code>/poteto-mode</code> がタスクを23のプレイブックに振り分け、工程ごとにスキルを呼び、24の原則の索引を常時参照する。狙いは「少なく、高品質に書く」ことと、検証できるコードを前提にした並列化で、計画スキルは意図的に持たない。cursor/plugins リポジトリで公開され、Claude Code からも同じプラグインを導入できる。</p>
@@ -288,6 +288,23 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 </tr>
 </tbody>
 </table>
+<h3><code>/no-prose</code> の追加（2026-12-04・0.15.51）</h3>
+<p>上の表は 2026-10-17 に取得した README の転記である。2026-12-04 にマージされた PR #1422 で、作者の @poteto は次の 1 行を README の一覧に加え、バージョンを 0.15.50 から 0.15.51 に上げた。</p>
+<table>
+<thead>
+<tr>
+<th>スキル</th>
+<th>使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/no-prose</code></td>
+<td>エージェント向け Markdown の肥大を削りたいとき。文書・ルール・スキルを棚卸しし、強制できる主張をコード・型・lint・テストに置き換え、役目を終えた文章を削除し、残った文章のうち条件を伏せた ablation を通らなかったものを捨てる</td>
+</tr>
+</tbody>
+</table>
+<p>PR のガイドは <code>/correct</code> との分担を、<code>/correct</code> は繰り返すエージェントの誤りから出発して修正をコードにする、<code>/no-prose</code> は既存の文書・ルール・スキルを上から監査する、と書く。pstack の利用者 kaito（@cu30rry_）はこの PR を紹介し、作者が前日に投稿したプロンプトと同じ内容なのでプロンプトを貼る必要がなくなったと述べている。手順の中身とプロンプトとの差は <a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a> に書いた。PR の説明によると、この時点の pstack はスキル 60・コマンド 36・原則 24・プレイブック 22・エージェント 2 で、プレイブックの数は本ページの見出しにある 23 と違う。差の理由は PR に書かれていない。</p>
 <h2>24の原則（README からの転記）</h2>
 <p>1原則1スキルの短いファイル群で、<code>poteto-mode</code> はその索引をインラインに持ち、タスク開始時に読む。独立ファイルがあるのは、他のスキルが原則を名前で参照し、索引から各原則の全文へ辿れるようにするためだと README は書く。</p>
 <table>
@@ -465,7 +482,9 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a></li>
 <li><a href="../concepts/automate-me-mode-skill.html">automate-me-mode-skill</a></li>
 <li><a href="../concepts/goal-restatement-prompt.html">goal-restatement-prompt</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2111227122308300976" rel="noopener" target="_blank">https://x.com/i/web/status/2111227122308300976</a></li>
-<li><a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener" target="_blank">https://github.com/cursor/plugins/tree/main/pstack</a></li></ul></section></article>
+<li><a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener" target="_blank">https://github.com/cursor/plugins/tree/main/pstack</a></li>
+<li><a href="https://x.com/i/web/status/2128753168138068442" rel="noopener" target="_blank">https://x.com/i/web/status/2128753168138068442</a></li>
+<li><a href="https://github.com/cursor/plugins/pull/1422" rel="noopener" target="_blank">https://github.com/cursor/plugins/pull/1422</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -587,6 +606,16 @@ README が示す手順は2つで、`/setup-pstack` で推論予算（reasoning b
 | `/unslop` | 文章を整えるとき。AI の癖（AI tells）を取り除く |
 | `/bro` | 直前のメッセージを専門用語なしの平易な言葉で言い直す |
 | `/technical-writing` | ドキュメント・RFC・README・PR 説明・コミットメッセージのための層構造の文書標準（Diátaxis、Google developer style、STE、Global English） |
+
+### `/no-prose` の追加（2026-12-04・0.15.51）
+
+上の表は 2026-10-17 に取得した README の転記である。2026-12-04 にマージされた PR #1422 で、作者の @poteto は次の 1 行を README の一覧に加え、バージョンを 0.15.50 から 0.15.51 に上げた。
+
+| スキル | 使いどころ |
+|---|---|
+| `/no-prose` | エージェント向け Markdown の肥大を削りたいとき。文書・ルール・スキルを棚卸しし、強制できる主張をコード・型・lint・テストに置き換え、役目を終えた文章を削除し、残った文章のうち条件を伏せた ablation を通らなかったものを捨てる |
+
+PR のガイドは `/correct` との分担を、`/correct` は繰り返すエージェントの誤りから出発して修正をコードにする、`/no-prose` は既存の文書・ルール・スキルを上から監査する、と書く。pstack の利用者 kaito（@cu30rry_）はこの PR を紹介し、作者が前日に投稿したプロンプトと同じ内容なのでプロンプトを貼る必要がなくなったと述べている。手順の中身とプロンプトとの差は [[concepts/agent-text-ablation-audit]] に書いた。PR の説明によると、この時点の pstack はスキル 60・コマンド 36・原則 24・プレイブック 22・エージェント 2 で、プレイブックの数は本ページの見出しにある 23 と違う。差の理由は PR に書かれていない。
 
 ## 24の原則（README からの転記）
 

@@ -37,3 +37,4 @@ UIエンジニア・デザインエンジニア向けのClaude Codeスキル専�
 - [[tools/impeccable]] — 本カタログ掲載の `impeccable` の独立ページ。24 コマンド・62 ルールの決定論検出器・design hook・live mode の README 詳細（Paul Bakaus）
 - [[tools/ui-design-repos]] — X の「AI っぽくない UI」15 リンク一覧（seeco）。本カタログ掲載の frontend-design・ui-ux-pro-max と、`shadcn` スキルの対象である shadcn/ui 本体を含む
 - [[tools/gemini-demolab]] — Gemini チームのスキル集。Gemini 4 モデル向けに書かれた `gemini-frontend-design` を収録
+- [[tools/extract-taste]] — 本カタログに 3 本が載る Ibelick の新しいスキル（2026-12-04 公開）。作者の README は本カタログの Ibelick のページへリンクする。サイト・画像・動画の見た目を測り、配色・フォント・UI 要素を実際のコードで作り直して 1 枚の canvas に並べる

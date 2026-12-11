@@ -44,3 +44,4 @@ CLAUDE.md / AGENTS.md がエージェントの**行動ルール**を与えるの
 - [[design/layout-as-explanation]] — 参照仕様を常駐させる本ページに対し、説明過多という 1 症状だけを 1 行のプロンプトで抑える最も軽い対処（Agata）
 - [[tools/impeccable]] — 有名ブランドの仕様を置く本ページの方式に対し、`document` コマンドで自分のコードから `DESIGN.md` を起こし、`PRODUCT.md`（誰のための何か・制約）を併置する方式。Anthropic frontend-design スキルから派生（Paul Bakaus）
 - [[tools/ui-design-repos]] — seeco の「AI っぽくない UI」15 リンク一覧。Google の DESIGN.md 仕様リポジトリ（google-labs-code/design.md）を 9 本目に挙げ、Meta の Astryx（出来合いのデザインシステム）・Google Labs の stitch-skills（プロンプトから画面）と「エージェントにデザインを与える 3 経路」として並べる
+- [[tools/extract-taste]] — 仕様を Markdown の文章で置く本ページの方式に対し、参照を測って作り直した実物の canvas と 3〜6 本の数値つきルールを `taste/` に置く Ibelick のスキル
