@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>skill-waste-audit-prompt - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>skill-waste-audit-prompt</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="skill-waste-audit-prompt.md">Markdownで表示</a></div>
+  <div class="meta">concepts/skill-waste-audit-prompt · concepts · <span title="2026-12-12">今日</span></div>
+  <article><h1>スキルの指示を「削除・スクリプト化・短縮・基準」に分けて使用量を減らすプロンプト（まかねこ）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: 自作スキルの指示を 1 つずつ「削除／スクリプト化／残す（短縮）／残す（基準）」の 4 つに分け、毎回同じ結果になる処理をスクリプトへ移して、同じ結果を少ないトークンと時間で出せるようにする、というまかねこ（@makaneko_AI）のプロンプト。結果を変えない・元に戻せる状態でだけ変える、という制約が付いている。</p>
+</blockquote>
+<p>まかねこは、決まった処理はスクリプトで機械的に処理すれば無料で早く終わるのに、Claude にやらせて使用量を無駄に使っている例が多いと述べる。この無駄がいちばん出やすいのが Claude Code などのスキルで、自分で作って内容や品質を検証していないスキルには「ほぼ 100%」無駄な内容が入っている、というのがまかねこの見立てである。</p>
+<p>理由としてまかねこが挙げるのは、最先端のモデルでも自分への最適な指示の仕方を理解していない点である。指示に細かい手順を書くべきでないと各社が主張しているのに、モデルにスキルを作らせるとほぼ確実に手順を書く、Opus や Neon のような最高性能のモデルでも同じだ、とまかねこは書く。</p>
+<p>この投稿は black（@blackright0）の投稿を引用している。引用元は「AI に Python を書かせてローカルで回せば無料なのに、毎回トークンを使って自動化している」という趣旨の会話形式の投稿で、定型処理まで毎回 LLM を呼ぶのは「電卓で済むのにスパコンを呼ぶ」ようなものだと登場人物に言わせている。まかねこはこれに同意したうえで、対象をスキルに絞り、点検のためのプロンプトを付けた。</p>
+<h2>プロンプト（投稿からの転記）</h2>
+<p>以下はまかねこの投稿にあるプロンプトの全文である。</p>
+<pre><code class="language-text"># 目的
+手元のスキル（SKILL.md などの指示ファイルと付属ファイル）を見直し、同じ結果をより少ないトークンと時間で出せるようにする。AIへの指示には細かい手順を書かずに、目標や完了条件、制約、判断の基準などを書き、決まった手順は消すかスクリプトに移す。
+
+# やること
+スキル内の指示を1つずつ次の4つに分けて書き直す。
+1. 削除：モデルが言われなくてもやること、一般的なやり方の説明、重複や言い換え。
+2. スクリプト化：毎回同じ入力から同じ結果になる処理（整形・変換・集計・照合・決まった順のコマンド実行・形式チェックなど）。続けて実行するものは1つのコマンドにまとめ、指示ファイルには「いつ何のために実行するか」とコマンドだけを残す。
+3. 残す（短縮）：その環境固有の事実（パス、ID、仕様）、守るべきルール、落とし穴。
+4. 残す（基準）：文章の質、優先順位、例外の扱いなど。手順ではなく判断の基準として書く。
+
+# 制約
+- 結果を変えない。作るファイルの形式と置き場所、利用者への返答、終了コード、確認の手順は見直し前と同じにする。スクリプトに移した決まりでも、止まる条件と確認が要る操作は指示ファイルに残す。迷ったら残す。
+- スクリプトは元の指示どおりに実装し、元に無いことを新しく決めない。決める必要があれば確認事項として報告する。
+- 変更は git などで元に戻せる状態でだけ行う。戻せないときは何も変えずに止まり、確認する。
+- 削除・外部送信・課金の前の確認は残し、確認した対象だけに行う。成果物は検査に通ってから書く。
+- 見直しの最中は、作業用のコピーの上でも本物の削除・外部送信・課金を起こさない。dry-run など本物にならない形でだけ試し、できなければ未確認とする。
+
+# 報告
+- スキルごとに、分類表（指示ごとに分類と一行の理由）、書き直した指示ファイル、追加したスクリプトと実行して確かめた結果、見直し前後の文字数。
+- 確認が必要な点（決めた解釈、試せなかった処理）。
+</code></pre>
+<h2>4 つの分類の読み方（wiki 側の読み）</h2>
+<p>4 つの分類は、指示の行き先を 3 通りに分けていると読める。消す（分類 1）、コードへ移す（分類 2）、文章のまま残す（分類 3 と 4）である。残す側を 2 つに分けているのは、環境固有の事実と判断の基準とで書き方が違うためと考えられる。事実は短く書けばよく、基準は「手順ではなく判断の基準として書く」と書き方まで指定されている。</p>
+<p>制約の節は、プロンプト 863 字のうち 339 字で、分量の約 4 割を占める（字数はこの wiki での計数）。内容は、見直しによってスキルの出力や確認の手順が変わることと、見直しの作業そのものが削除・外部送信・課金を起こすことの 2 つを防ぐものである。スクリプトへ移した処理でも「止まる条件と確認が要る操作」は指示ファイルに残す、という指定は、スクリプト化によって人間の確認が抜けることを防ぐ指定と読める。</p>
+<p>効果を確かめる方法としてプロンプトが求めるのは、追加したスクリプトを実行して確かめた結果と、見直し前後の文字数である。見直し後のスキルが同じ品質の結果を出すかを比べる試験は、プロンプトに含まれていない。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<ul>
+<li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a> は、Lauren（@poteto）が 2026-12-03 に出した、エージェント向けの文章を棚卸しするプロンプトを記録している。Lauren の分類は「削除／lint・型・テストへ変換／残す候補」の 3 つで、移す先は検査の仕組みである。まかねこの分類は 4 つで、移す先は処理を実行するスクリプトである。Lauren が残す文章を条件を伏せた ablation eval で選別するのに対し、まかねこのプロンプトは「結果を変えない」を制約として書き、試験は求めない。両者は同じ週に出ており、文章を減らしてコードへ移すという方向は一致している</li>
+<li>「手順を書くべきでないと各社が主張している」というまかねこの記述に対応する例として、<a href="../concepts/gpt-6-astra-skills-prompting.html">gpt-6-astra-skills-prompting</a> が OpenAI の Eric Provencher の指針（スキルを手順書にしない）を記録している。同じページには @29meat_ai が自作した監査プロンプトがあり、分類は「削除・短縮・適用条件の変更・維持」の 4 つである。まかねこの 4 分類との違いは、スクリプト化の有無にある</li>
+<li><a href="../concepts/loop-decision-cost.html">loop-decision-cost</a> は、自動化ループのうちコードの厳密比較で済む判断を先にコードへ回してトークンを削る手順を扱う。対象はループの判断、本ページの対象はスキルの指示という違いがあるが、決まった処理をモデルに渡さないという考えは同じである</li>
+<li>「モデルに素でスキルを作らせると無駄が多い」という主張については、<a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a> が自己生成のスキルは逆効果だったと報告している。ただしこの論文が測ったのはタスクの成否で、まかねこが言うトークンと時間の無駄を測ったものではない</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-04: まかねこは、このプロンプトで使用量と時間を「半分ぐらいに減らせるケースも多いはず」と書く（実測値や対象スキルは投稿に無い）</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この wiki の取り込みスキル（wiki-ingest の SKILL.md）にこのプロンプトを当てると、どの指示がスクリプト化に分類されるか。Tier 記録の追記はすでにスクリプトが担っているが、frontmatter の書式や index への登録は文章の指示のままである</li>
+<li>見直し前後の文字数が減っても、結果の質が保たれているかはどう確かめるか。<a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a> の ablation eval を組み合わせる価値はあるか</li>
+<li>「モデルが言われなくてもやること」の判定は、判定するモデル自身に任されている。モデルの世代が変わると削除してよい範囲も変わるのではないか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a> — Lauren（@poteto）の棚卸しプロンプト。文章を検査の仕組みへ移し、残りを ablation eval で選別する</li>
+<li><a href="../concepts/gpt-6-astra-skills-prompting.html">gpt-6-astra-skills-prompting</a> — スキルを手順書にしないという OpenAI Codex チームの指針と、@29meat_ai の監査プロンプト</li>
+<li><a href="../concepts/loop-decision-cost.html">loop-decision-cost</a> — 自動化ループの判断をコードの厳密比較へ先に回してトークンを削る手順</li>
+<li><a href="../concepts/token-management.html">token-management</a> — トークン消費を経営の論点として可視化・最適化する議論</li>
+<li><a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a> — スキルあり・なしの対試験。自己生成のスキルは逆効果という報告</li>
+<li><a href="../tools/pstack.html">pstack</a> — Lauren のプロンプトをスキルにした <code>/no-prose</code> を収録するスキル群</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a></li>
+<li><a href="../concepts/gpt-6-astra-skills-prompting.html">gpt-6-astra-skills-prompting</a></li>
+<li><a href="../concepts/loop-decision-cost.html">loop-decision-cost</a></li>
+<li><a href="../tools/pstack.html">pstack</a></li>
+<li><a href="../concepts/token-management.html">token-management</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2128783113539199422" rel="noopener" target="_blank">https://x.com/i/web/status/2128783113539199422</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># スキルの指示を「削除・スクリプト化・短縮・基準」に分けて使用量を減らすプロンプト（まかねこ）
+
+&gt; **TL;DR**: 自作スキルの指示を 1 つずつ「削除／スクリプト化／残す（短縮）／残す（基準）」の 4 つに分け、毎回同じ結果になる処理をスクリプトへ移して、同じ結果を少ないトークンと時間で出せるようにする、というまかねこ（@makaneko_AI）のプロンプト。結果を変えない・元に戻せる状態でだけ変える、という制約が付いている。
+
+まかねこは、決まった処理はスクリプトで機械的に処理すれば無料で早く終わるのに、Claude にやらせて使用量を無駄に使っている例が多いと述べる。この無駄がいちばん出やすいのが Claude Code などのスキルで、自分で作って内容や品質を検証していないスキルには「ほぼ 100%」無駄な内容が入っている、というのがまかねこの見立てである。
+
+理由としてまかねこが挙げるのは、最先端のモデルでも自分への最適な指示の仕方を理解していない点である。指示に細かい手順を書くべきでないと各社が主張しているのに、モデルにスキルを作らせるとほぼ確実に手順を書く、Opus や Neon のような最高性能のモデルでも同じだ、とまかねこは書く。
+
+この投稿は black（@blackright0）の投稿を引用している。引用元は「AI に Python を書かせてローカルで回せば無料なのに、毎回トークンを使って自動化している」という趣旨の会話形式の投稿で、定型処理まで毎回 LLM を呼ぶのは「電卓で済むのにスパコンを呼ぶ」ようなものだと登場人物に言わせている。まかねこはこれに同意したうえで、対象をスキルに絞り、点検のためのプロンプトを付けた。
+
+## プロンプト（投稿からの転記）
+
+以下はまかねこの投稿にあるプロンプトの全文である。
+
+```text
+# 目的
+手元のスキル（SKILL.md などの指示ファイルと付属ファイル）を見直し、同じ結果をより少ないトークンと時間で出せるようにする。AIへの指示には細かい手順を書かずに、目標や完了条件、制約、判断の基準などを書き、決まった手順は消すかスクリプトに移す。
+
+# やること
+スキル内の指示を1つずつ次の4つに分けて書き直す。
+1. 削除：モデルが言われなくてもやること、一般的なやり方の説明、重複や言い換え。
+2. スクリプト化：毎回同じ入力から同じ結果になる処理（整形・変換・集計・照合・決まった順のコマンド実行・形式チェックなど）。続けて実行するものは1つのコマンドにまとめ、指示ファイルには「いつ何のために実行するか」とコマンドだけを残す。
+3. 残す（短縮）：その環境固有の事実（パス、ID、仕様）、守るべきルール、落とし穴。
+4. 残す（基準）：文章の質、優先順位、例外の扱いなど。手順ではなく判断の基準として書く。
+
+# 制約
+- 結果を変えない。作るファイルの形式と置き場所、利用者への返答、終了コード、確認の手順は見直し前と同じにする。スクリプトに移した決まりでも、止まる条件と確認が要る操作は指示ファイルに残す。迷ったら残す。
+- スクリプトは元の指示どおりに実装し、元に無いことを新しく決めない。決める必要があれば確認事項として報告する。
+- 変更は git などで元に戻せる状態でだけ行う。戻せないときは何も変えずに止まり、確認する。
+- 削除・外部送信・課金の前の確認は残し、確認した対象だけに行う。成果物は検査に通ってから書く。
+- 見直しの最中は、作業用のコピーの上でも本物の削除・外部送信・課金を起こさない。dry-run など本物にならない形でだけ試し、できなければ未確認とする。
+
+# 報告
+- スキルごとに、分類表（指示ごとに分類と一行の理由）、書き直した指示ファイル、追加したスクリプトと実行して確かめた結果、見直し前後の文字数。
+- 確認が必要な点（決めた解釈、試せなかった処理）。
+```
+
+## 4 つの分類の読み方（wiki 側の読み）
+
+4 つの分類は、指示の行き先を 3 通りに分けていると読める。消す（分類 1）、コードへ移す（分類 2）、文章のまま残す（分類 3 と 4）である。残す側を 2 つに分けているのは、環境固有の事実と判断の基準とで書き方が違うためと考えられる。事実は短く書けばよく、基準は「手順ではなく判断の基準として書く」と書き方まで指定されている。
+
+制約の節は、プロンプト 863 字のうち 339 字で、分量の約 4 割を占める（字数はこの wiki での計数）。内容は、見直しによってスキルの出力や確認の手順が変わることと、見直しの作業そのものが削除・外部送信・課金を起こすことの 2 つを防ぐものである。スクリプトへ移した処理でも「止まる条件と確認が要る操作」は指示ファイルに残す、という指定は、スクリプト化によって人間の確認が抜けることを防ぐ指定と読める。
+
+効果を確かめる方法としてプロンプトが求めるのは、追加したスクリプトを実行して確かめた結果と、見直し前後の文字数である。見直し後のスキルが同じ品質の結果を出すかを比べる試験は、プロンプトに含まれていない。
+
+## 位置づけ（wiki 側の読み）
+
+- [[concepts/agent-text-ablation-audit]] は、Lauren（@poteto）が 2026-12-03 に出した、エージェント向けの文章を棚卸しするプロンプトを記録している。Lauren の分類は「削除／lint・型・テストへ変換／残す候補」の 3 つで、移す先は検査の仕組みである。まかねこの分類は 4 つで、移す先は処理を実行するスクリプトである。Lauren が残す文章を条件を伏せた ablation eval で選別するのに対し、まかねこのプロンプトは「結果を変えない」を制約として書き、試験は求めない。両者は同じ週に出ており、文章を減らしてコードへ移すという方向は一致している
+- 「手順を書くべきでないと各社が主張している」というまかねこの記述に対応する例として、[[concepts/gpt-6-astra-skills-prompting]] が OpenAI の Eric Provencher の指針（スキルを手順書にしない）を記録している。同じページには @29meat_ai が自作した監査プロンプトがあり、分類は「削除・短縮・適用条件の変更・維持」の 4 つである。まかねこの 4 分類との違いは、スクリプト化の有無にある
+- [[concepts/loop-decision-cost]] は、自動化ループのうちコードの厳密比較で済む判断を先にコードへ回してトークンを削る手順を扱う。対象はループの判断、本ページの対象はスキルの指示という違いがあるが、決まった処理をモデルに渡さないという考えは同じである
+- 「モデルに素でスキルを作らせると無駄が多い」という主張については、[[papers/2026-li-skillsbench]] が自己生成のスキルは逆効果だったと報告している。ただしこの論文が測ったのはタスクの成否で、まかねこが言うトークンと時間の無駄を測ったものではない
+
+## 観察ログ（未検証）
+
+- 2026-12-04: まかねこは、このプロンプトで使用量と時間を「半分ぐらいに減らせるケースも多いはず」と書く（実測値や対象スキルは投稿に無い）
+
+## 問い
+
+- この wiki の取り込みスキル（wiki-ingest の SKILL.md）にこのプロンプトを当てると、どの指示がスクリプト化に分類されるか。Tier 記録の追記はすでにスクリプトが担っているが、frontmatter の書式や index への登録は文章の指示のままである
+- 見直し前後の文字数が減っても、結果の質が保たれているかはどう確かめるか。[[concepts/agent-text-ablation-audit]] の ablation eval を組み合わせる価値はあるか
+- 「モデルが言われなくてもやること」の判定は、判定するモデル自身に任されている。モデルの世代が変わると削除してよい範囲も変わるのではないか
+
+## 関連
+
+- [[concepts/agent-text-ablation-audit]] — Lauren（@poteto）の棚卸しプロンプト。文章を検査の仕組みへ移し、残りを ablation eval で選別する
+- [[concepts/gpt-6-astra-skills-prompting]] — スキルを手順書にしないという OpenAI Codex チームの指針と、@29meat_ai の監査プロンプト
+- [[concepts/loop-decision-cost]] — 自動化ループの判断をコードの厳密比較へ先に回してトークンを削る手順
+- [[concepts/token-management]] — トークン消費を経営の論点として可視化・最適化する議論
+- [[papers/2026-li-skillsbench]] — スキルあり・なしの対試験。自己生成のスキルは逆効果という報告
+- [[tools/pstack]] — Lauren のプロンプトをスキルにした `/no-prose` を収録するスキル群
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

@@ -60,3 +60,4 @@ iwashiは、両手は塞がるが口と耳が空いている時間に、イン�
 - [[models/gpt-live-1-1]] — iwashi が説明相手に使う GPT-Live と同じ名前を持つ API 側の音声モデル。聞きながら話し、推論はバックエンドのテキストモデルへ委任する構成で、開発者が同種の対話を自分のアプリに組み込む入口
 - [[concepts/second-brain-hard-drive]] — JA Westenberg の学習観。予測を立てて誤りを評価しなければ学習は起きず、ノートへの保存はその過程を含まないとする
 - [[concepts/correction-speed-learning]] — msclz の学習ルーティン。学び終えたら閉じて書き出す・何も知らない人に説明するという同じ検査を、訂正の回数を記録する 7 手順に組み込む
+- [[concepts/gemini-live-english-speaking-practice]] — 睿奇Re7 の英語スピーキング練習法。音声 AI を相手に毎日 20 分話し、詰まった箇所から足りない表現を 3 つ挙げさせる

@@ -113,3 +113,4 @@ AI にコラムを書かせる運用そのものは、[[concepts/claude-code-seo
 - [[business/marketing-engineer]] — SEO・AI 検索を含むマーケティング業務をエージェントのシステムに変える職種の解説（Kosuke）。本ページは実店舗での 1 年分の数字
 - [[concepts/claude-code-seo-second-brain]] — 自社 SEO を Claude Code の 4 層で回す ChatSEO 共同創業者 Nicholas Dulait の構成。本ページはツールの中身でなく結果の数字を扱う
 - [[business/stock-gata-fukugyo]] — 検索流入が続く「ストック型」記事へ移す副業の設計。当たった型を横に広げる点と、文体や構成をファイルにして AI に書かせる点が共通する
+- [[business/marketing-engineer-15-skills]] — Kosuke の 15 項目。SEO 記事を作るエージェントは「自社の事例や実データを入れる」ことを条件に挙げる

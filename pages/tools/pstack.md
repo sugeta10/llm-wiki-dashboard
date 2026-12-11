@@ -187,3 +187,4 @@ README は「Cursor にはすでに優れたプランモードがあり pstack �
 - [[concepts/agent-era-verification]] — Anthropic の Claude Code チーム（Addy Osmani）の検証工程。`/create-verification-skill` と同じく verify スキルを `.claude/skills/` に置き、機能マップを採点基準に使うと書く
 - [[concepts/hundred-prs-per-week]] — Imprint の Will Larson が pstack の検証と形式検証の手法を採り入れ、週 100 PR までの 7 番目の打ち手に挙げた記録
 - [[concepts/agent-text-ablation-audit]] — 同じ著者のプロンプト。AGENTS.md やスキルの文章を棚卸しし、強制できる規則を lint とテストへ移して残りを ablation eval で選別する
+- [[concepts/skill-waste-audit-prompt]] — まかねこ（@makaneko_AI）のスキル点検プロンプト。`/no-prose` と同じ週に出た、スキルの指示をスクリプトへ移す手順

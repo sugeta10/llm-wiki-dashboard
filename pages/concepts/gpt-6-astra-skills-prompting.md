@@ -94,3 +94,4 @@ Codex 固有の点として、スキルが多すぎると説明文が黙って�
 - [[concepts/agents-md-canonical]] — AGENTS.md を正本にする設定設計。本記事は正本に置いた各行の再審査を求める
 - [[tools/skill-cleaner]] — Codex スキルの予算超過・重複・未使用を検出する CLI。「入れすぎ」を検出する道具側
 - [[concepts/skills-over-memory]] — 指示ファイルを短く保ち決定を変える行だけ残す同じ問題意識
+- [[concepts/skill-waste-audit-prompt]] — まかねこ（@makaneko_AI）のスキル点検プロンプト。@29meat_ai の 4 分類に無い「スクリプト化」を分類に持つ

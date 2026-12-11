@@ -87,3 +87,4 @@ Lauren はこのプロンプトを投稿した約 5 時間後（2026-12-04 01:57
 - [[concepts/uber-skill-evals]] — スキルを外して比べるアブレーションを含む Uber の eval
 - [[concepts/gpt-6-astra-skills-prompting]] — スキルは入れすぎない・AGENTS.md は各行を「まだ要るか」で再審査する、という OpenAI Codex DX の見直し
 - [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。記憶・スキル・eval を文書にして増やす向きで、対象の違いを位置づけ節に書いた
+- [[concepts/skill-waste-audit-prompt]] — まかねこ（@makaneko_AI）のスキル点検プロンプト。指示を削除・スクリプト化・短縮・基準の 4 つに分け、移す先は処理を実行するスクリプト。試験は求めず「結果を変えない」を制約に書く

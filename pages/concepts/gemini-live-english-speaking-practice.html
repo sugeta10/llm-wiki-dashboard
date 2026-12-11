@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gemini-live-english-speaking-practice - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>gemini-live-english-speaking-practice</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="gemini-live-english-speaking-practice.md">Markdownで表示</a></div>
+  <div class="meta">concepts/gemini-live-english-speaking-practice · concepts · <span title="2026-12-12">今日</span></div>
+  <article><h1>音声 AI で毎日 20 分の英語スピーキング練習（睿奇Re7 の練習法）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: 音声 AI との雑談では話せる表現しか使わず上達しないので、先に規則を決め、毎日 20 分を「3 分の準備・12 分の場面練習・5 分の振り返り」に分け、直すのは最も不自然な 3 文だけにして直後に言い直す、という睿奇Re7（@Re7_AI）の中国語の X 記事。IELTS スピーキング対策と、カメラ・画面共有を使う練習も扱う。</p>
+<p>📌 X bookmark: 24,734（2026-12-06 時点）</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  R[&quot;開始前に規則を決める（System Instructions か口頭）&quot;] --&gt; W[&quot;準備 3 分：今日あった小さな出来事を話す&quot;]
+  W --&gt; S[&quot;場面練習 12 分：実際に使う場面のロールプレイ&quot;]
+  S --&gt; V[&quot;振り返り 5 分：最も不自然な 3 文を選ばせる&quot;]
+  V --&gt; A[&quot;自然な言い方を聞き、すぐ声に出して言い直す&quot;]
+  A --&gt; N[&quot;同じ会話を文字に切り替え、振り返りをメモに保存&quot;]</pre>
+<p>Re7 は、自分が長いあいだ AI との英語練習を雑談で済ませていたと書く。「Let's talk English」と始めて話し続ければ上達すると考えていたが、実際には毎回すでに使える表現しか話さず、AI は誤りを直さず、こちらの水準に合わせたやさしい語で返すだけだった、というのが Re7 の振り返りである。逆に、1 文ごとにその場で誤りを指摘させるのもうまくいかないと Re7 は述べる。途中まで話したところで時制・前置詞・冠詞の説明が始まると、聞き続ける気がなくなるためである。</p>
+<p>この 2 つの失敗を避けるために、Re7 は話し始める前に AI へ規則を伝えることを勧める。Google AI Studio（<a href="../tools/google-ai-studio.html">google-ai-studio</a>）の Live 画面では System Instructions に書き、Gemini アプリでは話し始める前に口頭で伝える。規則を決めたあとの AI の振る舞いとして Re7 が挙げるのは、一度に多くの質問を出さない、こちらが言葉を探して止まっているあいだに話し始めない、会話のあとに直すのは最も不自然な 3 文だけで長い文法の説明を出さない、の 3 点である。</p>
+<p>記事は規則の本文を直後に掲げる書き方をしているが、その本文はこのwikiのソースには収録されていない。場面練習・表現の逆算・振り返りの各プロンプトも同じく未収録で、本ページが書けるのは本文の地の文にある説明までである。</p>
+<h2>使うサービスと、記事の前提</h2>
+<p>記事の題は「話せない英語から IELTS スピーキング 7 点の水準へ：Gemini 4 Live の毎日 20 分の完全な練習法」である。Re7 が勧めるのは Google の音声対話 Gemini 4 Live で、記事によれば公開は記事の 2 日前、使う場所はスマートフォンの Gemini アプリの Live 音声か、Google AI Studio の Live 画面である。</p>
+<p>一方で、Re7 自身が 2 か月あまりの練習に使ったのは ChatGPT の Live 音声だと記事の冒頭に書かれている。Re7 は、2 か月あまり前は読めても話せない状態だったが、海外に滞在したこの期間に毎日 20 分の練習を続け、さまざまな国の人と英語だけで話せるようになったと述べる。つまり、記事の練習法の実績は ChatGPT の音声で作られたもので、Gemini 4 Live については公開後 2 日間の使用感が書かれている。</p>
+<p>投稿の本文は「毎日 20 分話せば、2 か月後の IELTS で試験官に『ロンドンに何年住んでいたのか』と聞かれる」「スピーキングの個人指導と単語学習アプリは今日で廃業を宣言してよい」という趣旨である。記事の本文には、Re7 が IELTS を受けた記述も点数の記述も無い。題の「7 点の水準」と投稿の表現は、著者の受験結果ではなく宣伝の言い回しとして読むのが妥当と考えられる。</p>
+<h2>毎日 20 分の配分</h2>
+<p>Re7 は、毎日 1〜2 時間を自分に課す必要はないとし、長いと疲れて続かず、短いと効果が出ないので 20 分にしたと書く。配分は次のとおりである。</p>
+<table>
+<thead>
+<tr>
+<th>時間</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最初の 3 分</td>
+<td>準備。今日あった小さな出来事を話す。正誤は気にせず、まず声を出す</td>
+</tr>
+<tr>
+<td>中の 12 分</td>
+<td>自分が実際に使う場面に入る。出国を控えているならレストランの注文・ホテルの部屋の交換・カフェで知り合った外国人の同級生。仕事なら英語の会議での報告や顧客との進捗確認</td>
+</tr>
+<tr>
+<td>最後の 5 分</td>
+<td>振り返り。自然さを最も損なっている 3 文を選ばせ、自然な言い方を聞いたら、すぐ声に出して言い直す</td>
+</tr>
+</tbody>
+</table>
+<p>音声の会話が終わってもページを閉じず、同じ会話のまま文字入力に切り替えて振り返りのプロンプトを送り、結果をスマートフォンのメモか Obsidian に写す、という習慣も Re7 は勧めている。母語話者と実際に話す機会があった日は、うまく言えなかった文を AI に直させて記録する。</p>
+<h2>表現を自分の会話から逆算する</h2>
+<p>話せるようにはなったが中国語を直訳した英語になる、という段階について、Re7 は「診断からの逆算」と呼ぶ方法を挙げる。Re7 によれば、ネットにある「自然な口語表現 100 個」の類は、自分がふだん言いたいことから遠いので覚えにくい。代わりに、仕事の負荷・旅行・読んだばかりの AI のニュースのような自分がよく話す話題で 5 分自由に話し、言葉に詰まった箇所や簡単な語を繰り返した箇所から、いま最も足りていない連語を 3 つ AI に挙げさせる。</p>
+<p>Re7 は、母語話者は単語を 1 語ずつ訳して組み立てるのでなく、出来合いの語のまとまりを覚えていると述べ、次の例を挙げる。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>言いたいこと</td>
+<td>もっと早く返信するつもりだったが、忘れてしまった</td>
+</tr>
+<tr>
+<td>直訳</td>
+<td>I wanted to reply to you earlier, but I forgot</td>
+</tr>
+<tr>
+<td>母語話者の言い方（Re7 の例）</td>
+<td>I meant to get back to you sooner, it totally slipped my mind</td>
+</tr>
+</tbody>
+</table>
+<p>AI が自然な言い方を示したらすぐに復唱し、別の場面を 2 つ出させて、自分でその表現を思い出して使えるかを確かめる。</p>
+<p>話す材料を増やすための入力として Re7 が挙げるのは、外国人が中国で撮った旅行動画（自分がよく知る街や生活を英語でどう言うかが分かる）、TikTok のコメント欄での英語のやり取り、中国語の投稿を字幕を見ながら頭の中で英語にすること、の 3 つである。</p>
+<h2>IELTS スピーキング 7 点を目指す場合</h2>
+<p>Re7 は、IELTS のスピーキングで練習しにくいのは Part 2 の 2 分間の独白と Part 3 のその場での追加質問だとし、次の進め方を示す。</p>
+<ul>
+<li>模範解答を暗記しない。試験官は毎日数十人を聞いており、暗記した答えは聞けば分かり、1 つ追加で質問されると続かなくなる、と Re7 は書く。自分の実際の経験を使い、同じ問題を繰り返して滑らかにする</li>
+<li>AI の声は英国の発音を選び、実際の試験に近づける</li>
+<li>毎日 1 枚、頻出の題（忘れられない旅行・影響を受けた人・手放せないツールなど）を選ぶ。1 分でキーワードだけを書き、AI には口を挟ませずに聞かせて 2 分間話しきる</li>
+<li>1 回目は文が単純でも、ときどき止まってもよく、まず時間を埋める。終わったら、流暢さ・語彙・文法・発音のうち最も評価を下げている 3 点を挙げさせ、直してすぐ 2 回目を話す</li>
+<li>その題が滑らかになったら、話した内容に続けて Part 3 の一段深い質問を 3 つ出させる。「Yes, I think so」だけで止めず、まず立場を述べ、理由と身近な例を 1 つずつ足す</li>
+<li>週に 1 回、Part 1 から Part 3 までを通しで行い、詰まった文を記録する。Re7 は、数十回分の問題を闇雲に解くより役に立つと述べる</li>
+</ul>
+<p>外資系企業の英語面接の準備も同じ進め方で、試験官の役を面接官に替え、自分の経歴を先に中国語で整理してから繰り返し模擬面接をすればよい、と Re7 は添える。</p>
+<h2>カメラと画面共有を使う</h2>
+<p>Re7 は、以前の練習は話題がすぐに尽きたが、Gemini Live がカメラと画面共有に対応してから続けやすくなったと書く。</p>
+<ul>
+<li><strong>カメラ</strong>: 自宅の部屋・居間・寝室を映して 1 つずつ説明させ、毎日目に入る物の言い方から覚える。慣れたら職場・地下鉄での移動・よく行く朝食の店へ広げる。Re7 は、胸に付けた支えにスマートフォンを固定し、台所でカメラを開いたまま英語で話し続ける実演が以前に広く見られたことにも触れている</li>
+<li><strong>画面共有</strong>: 英語の AI のブログ・ニュース・動画を 1 段落読むか見るかしたら、中国語訳を見ずに、要点 2 つと自分が面白いと思った点を英語で言い、AI にその意見について質問を続けさせる</li>
+</ul>
+<h2>位置づけ（wiki 側の読み）</h2>
+<ul>
+<li>練習法の中身は、特定の音声 AI に依存する部分が少ない。規則を先に決める・20 分の配分・直すのは 3 文だけ・直後に言い直す、の 4 点は、Re7 自身が ChatGPT の音声で 2 か月続けた手順である。Gemini 4 Live に固有なのは、応答の速さについての Re7 の評価と、カメラ・画面共有を使う節である</li>
+<li><a href="../concepts/feynman-technique-ai-era.html">feynman-technique-ai-era</a> は、iwashi（@iwashi86）が学んだ内容を GPT-Live に説明し、詰まった箇所だけ調べさせる勉強法を記録している。音声 AI を相手に話し、詰まった箇所を次に学ぶ対象にするという形は Re7 の「診断からの逆算」と同じで、対象が技術の理解か英語の表現かが違う</li>
+<li>OpenAI の音声モデルについては <a href="../models/gpt-live-1-1.html">gpt-live-1-1</a> が、聞きながら話すフルデュプレックスの API 側のモデルを記録している。Re7 が「止まって言葉を探しているあいだに話し始めない」ことを規則で求めている点は、音声モデルがいつ話し始めるかが練習の質を左右することを示していると考えられる</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-05: Re7 は、Gemini 4 Live の最初の音が出るまでの時間は公式の数字で 0.39 秒、前の世代の 3 倍あまり速いと書く（Google の発表はこのwikiで未確認。記事は出典のリンクを示していない）</li>
+<li>2026-12-05: Re7 は、以前は外国人講師の授業に 1〜2 万（通貨の記載なし。中国語の記事なので人民元と推測される）かかったと書く（内訳や期間は記事に無い）</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>未収録の 4 つのプロンプト（規則・場面練習・表現の逆算・振り返り）は記事の原文でどう書かれているか。「3 文だけ直す」以外の規則があるか</li>
+<li>「直すのは最も不自然な 3 文だけ」という上限は、誤りを直さない雑談と、1 文ごとの指摘の中間として選ばれている。3 という数の根拠は記事に無い。自分で 3 文と 5 文を試して、言い直しまで続けられるのはどちらか</li>
+<li>この練習法は日本語話者でもそのまま使えるか。直訳の例は中国語からのものなので、日本語からの直訳で起きやすい誤りを AI に挙げさせる形に替える必要があるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/feynman-technique-ai-era.html">feynman-technique-ai-era</a> — iwashi が GPT-Live に説明して理解を確かめる勉強法。音声 AI を相手に話し、詰まった箇所を学ぶ対象にする点が共通</li>
+<li><a href="../models/gpt-live-1-1.html">gpt-live-1-1</a> — OpenAI のフルデュプレックス音声モデル。Re7 が 2 か月の練習に使った ChatGPT の音声と同じ系列の名前を持つ API 側のモデル</li>
+<li><a href="../tools/google-ai-studio.html">google-ai-studio</a> — Re7 が System Instructions を書く場所として挙げる Google の開発者向け画面</li>
+<li><a href="../concepts/output-first-learning.html">output-first-learning</a> — 出力を前提に学ぶ方法。話すことを先に置く点が共通</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/feynman-technique-ai-era.html">feynman-technique-ai-era</a></li>
+<li><a href="../concepts/output-first-learning.html">output-first-learning</a></li>
+<li><a href="../models/gpt-live-1-1.html">gpt-live-1-1</a></li>
+<li><a href="../tools/google-ai-studio.html">google-ai-studio</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2129102757449879856" rel="noopener" target="_blank">https://x.com/i/web/status/2129102757449879856</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># 音声 AI で毎日 20 分の英語スピーキング練習（睿奇Re7 の練習法）
+
+&gt; **TL;DR**: 音声 AI との雑談では話せる表現しか使わず上達しないので、先に規則を決め、毎日 20 分を「3 分の準備・12 分の場面練習・5 分の振り返り」に分け、直すのは最も不自然な 3 文だけにして直後に言い直す、という睿奇Re7（@Re7_AI）の中国語の X 記事。IELTS スピーキング対策と、カメラ・画面共有を使う練習も扱う。
+
+&gt; 📌 X bookmark: 24,734（2026-12-06 時点）
+
+```mermaid
+flowchart LR
+  R[&quot;開始前に規則を決める（System Instructions か口頭）&quot;] --&gt; W[&quot;準備 3 分：今日あった小さな出来事を話す&quot;]
+  W --&gt; S[&quot;場面練習 12 分：実際に使う場面のロールプレイ&quot;]
+  S --&gt; V[&quot;振り返り 5 分：最も不自然な 3 文を選ばせる&quot;]
+  V --&gt; A[&quot;自然な言い方を聞き、すぐ声に出して言い直す&quot;]
+  A --&gt; N[&quot;同じ会話を文字に切り替え、振り返りをメモに保存&quot;]
+```
+
+Re7 は、自分が長いあいだ AI との英語練習を雑談で済ませていたと書く。「Let&#x27;s talk English」と始めて話し続ければ上達すると考えていたが、実際には毎回すでに使える表現しか話さず、AI は誤りを直さず、こちらの水準に合わせたやさしい語で返すだけだった、というのが Re7 の振り返りである。逆に、1 文ごとにその場で誤りを指摘させるのもうまくいかないと Re7 は述べる。途中まで話したところで時制・前置詞・冠詞の説明が始まると、聞き続ける気がなくなるためである。
+
+この 2 つの失敗を避けるために、Re7 は話し始める前に AI へ規則を伝えることを勧める。Google AI Studio（[[tools/google-ai-studio]]）の Live 画面では System Instructions に書き、Gemini アプリでは話し始める前に口頭で伝える。規則を決めたあとの AI の振る舞いとして Re7 が挙げるのは、一度に多くの質問を出さない、こちらが言葉を探して止まっているあいだに話し始めない、会話のあとに直すのは最も不自然な 3 文だけで長い文法の説明を出さない、の 3 点である。
+
+記事は規則の本文を直後に掲げる書き方をしているが、その本文はこのwikiのソースには収録されていない。場面練習・表現の逆算・振り返りの各プロンプトも同じく未収録で、本ページが書けるのは本文の地の文にある説明までである。
+
+## 使うサービスと、記事の前提
+
+記事の題は「話せない英語から IELTS スピーキング 7 点の水準へ：Gemini 4 Live の毎日 20 分の完全な練習法」である。Re7 が勧めるのは Google の音声対話 Gemini 4 Live で、記事によれば公開は記事の 2 日前、使う場所はスマートフォンの Gemini アプリの Live 音声か、Google AI Studio の Live 画面である。
+
+一方で、Re7 自身が 2 か月あまりの練習に使ったのは ChatGPT の Live 音声だと記事の冒頭に書かれている。Re7 は、2 か月あまり前は読めても話せない状態だったが、海外に滞在したこの期間に毎日 20 分の練習を続け、さまざまな国の人と英語だけで話せるようになったと述べる。つまり、記事の練習法の実績は ChatGPT の音声で作られたもので、Gemini 4 Live については公開後 2 日間の使用感が書かれている。
+
+投稿の本文は「毎日 20 分話せば、2 か月後の IELTS で試験官に『ロンドンに何年住んでいたのか』と聞かれる」「スピーキングの個人指導と単語学習アプリは今日で廃業を宣言してよい」という趣旨である。記事の本文には、Re7 が IELTS を受けた記述も点数の記述も無い。題の「7 点の水準」と投稿の表現は、著者の受験結果ではなく宣伝の言い回しとして読むのが妥当と考えられる。
+
+## 毎日 20 分の配分
+
+Re7 は、毎日 1〜2 時間を自分に課す必要はないとし、長いと疲れて続かず、短いと効果が出ないので 20 分にしたと書く。配分は次のとおりである。
+
+| 時間 | すること |
+|---|---|
+| 最初の 3 分 | 準備。今日あった小さな出来事を話す。正誤は気にせず、まず声を出す |
+| 中の 12 分 | 自分が実際に使う場面に入る。出国を控えているならレストランの注文・ホテルの部屋の交換・カフェで知り合った外国人の同級生。仕事なら英語の会議での報告や顧客との進捗確認 |
+| 最後の 5 分 | 振り返り。自然さを最も損なっている 3 文を選ばせ、自然な言い方を聞いたら、すぐ声に出して言い直す |
+
+音声の会話が終わってもページを閉じず、同じ会話のまま文字入力に切り替えて振り返りのプロンプトを送り、結果をスマートフォンのメモか Obsidian に写す、という習慣も Re7 は勧めている。母語話者と実際に話す機会があった日は、うまく言えなかった文を AI に直させて記録する。
+
+## 表現を自分の会話から逆算する
+
+話せるようにはなったが中国語を直訳した英語になる、という段階について、Re7 は「診断からの逆算」と呼ぶ方法を挙げる。Re7 によれば、ネットにある「自然な口語表現 100 個」の類は、自分がふだん言いたいことから遠いので覚えにくい。代わりに、仕事の負荷・旅行・読んだばかりの AI のニュースのような自分がよく話す話題で 5 分自由に話し、言葉に詰まった箇所や簡単な語を繰り返した箇所から、いま最も足りていない連語を 3 つ AI に挙げさせる。
+
+Re7 は、母語話者は単語を 1 語ずつ訳して組み立てるのでなく、出来合いの語のまとまりを覚えていると述べ、次の例を挙げる。
+
+| | 文 |
+|---|---|
+| 言いたいこと | もっと早く返信するつもりだったが、忘れてしまった |
+| 直訳 | I wanted to reply to you earlier, but I forgot |
+| 母語話者の言い方（Re7 の例） | I meant to get back to you sooner, it totally slipped my mind |
+
+AI が自然な言い方を示したらすぐに復唱し、別の場面を 2 つ出させて、自分でその表現を思い出して使えるかを確かめる。
+
+話す材料を増やすための入力として Re7 が挙げるのは、外国人が中国で撮った旅行動画（自分がよく知る街や生活を英語でどう言うかが分かる）、TikTok のコメント欄での英語のやり取り、中国語の投稿を字幕を見ながら頭の中で英語にすること、の 3 つである。
+
+## IELTS スピーキング 7 点を目指す場合
+
+Re7 は、IELTS のスピーキングで練習しにくいのは Part 2 の 2 分間の独白と Part 3 のその場での追加質問だとし、次の進め方を示す。
+
+- 模範解答を暗記しない。試験官は毎日数十人を聞いており、暗記した答えは聞けば分かり、1 つ追加で質問されると続かなくなる、と Re7 は書く。自分の実際の経験を使い、同じ問題を繰り返して滑らかにする
+- AI の声は英国の発音を選び、実際の試験に近づける
+- 毎日 1 枚、頻出の題（忘れられない旅行・影響を受けた人・手放せないツールなど）を選ぶ。1 分でキーワードだけを書き、AI には口を挟ませずに聞かせて 2 分間話しきる
+- 1 回目は文が単純でも、ときどき止まってもよく、まず時間を埋める。終わったら、流暢さ・語彙・文法・発音のうち最も評価を下げている 3 点を挙げさせ、直してすぐ 2 回目を話す
+- その題が滑らかになったら、話した内容に続けて Part 3 の一段深い質問を 3 つ出させる。「Yes, I think so」だけで止めず、まず立場を述べ、理由と身近な例を 1 つずつ足す
+- 週に 1 回、Part 1 から Part 3 までを通しで行い、詰まった文を記録する。Re7 は、数十回分の問題を闇雲に解くより役に立つと述べる
+
+外資系企業の英語面接の準備も同じ進め方で、試験官の役を面接官に替え、自分の経歴を先に中国語で整理してから繰り返し模擬面接をすればよい、と Re7 は添える。
+
+## カメラと画面共有を使う
+
+Re7 は、以前の練習は話題がすぐに尽きたが、Gemini Live がカメラと画面共有に対応してから続けやすくなったと書く。
+
+- **カメラ**: 自宅の部屋・居間・寝室を映して 1 つずつ説明させ、毎日目に入る物の言い方から覚える。慣れたら職場・地下鉄での移動・よく行く朝食の店へ広げる。Re7 は、胸に付けた支えにスマートフォンを固定し、台所でカメラを開いたまま英語で話し続ける実演が以前に広く見られたことにも触れている
+- **画面共有**: 英語の AI のブログ・ニュース・動画を 1 段落読むか見るかしたら、中国語訳を見ずに、要点 2 つと自分が面白いと思った点を英語で言い、AI にその意見について質問を続けさせる
+
+## 位置づけ（wiki 側の読み）
+
+- 練習法の中身は、特定の音声 AI に依存する部分が少ない。規則を先に決める・20 分の配分・直すのは 3 文だけ・直後に言い直す、の 4 点は、Re7 自身が ChatGPT の音声で 2 か月続けた手順である。Gemini 4 Live に固有なのは、応答の速さについての Re7 の評価と、カメラ・画面共有を使う節である
+- [[concepts/feynman-technique-ai-era]] は、iwashi（@iwashi86）が学んだ内容を GPT-Live に説明し、詰まった箇所だけ調べさせる勉強法を記録している。音声 AI を相手に話し、詰まった箇所を次に学ぶ対象にするという形は Re7 の「診断からの逆算」と同じで、対象が技術の理解か英語の表現かが違う
+- OpenAI の音声モデルについては [[models/gpt-live-1-1]] が、聞きながら話すフルデュプレックスの API 側のモデルを記録している。Re7 が「止まって言葉を探しているあいだに話し始めない」ことを規則で求めている点は、音声モデルがいつ話し始めるかが練習の質を左右することを示していると考えられる
+
+## 観察ログ（未検証）
+
+- 2026-12-05: Re7 は、Gemini 4 Live の最初の音が出るまでの時間は公式の数字で 0.39 秒、前の世代の 3 倍あまり速いと書く（Google の発表はこのwikiで未確認。記事は出典のリンクを示していない）
+- 2026-12-05: Re7 は、以前は外国人講師の授業に 1〜2 万（通貨の記載なし。中国語の記事なので人民元と推測される）かかったと書く（内訳や期間は記事に無い）
+
+## 問い
+
+- 未収録の 4 つのプロンプト（規則・場面練習・表現の逆算・振り返り）は記事の原文でどう書かれているか。「3 文だけ直す」以外の規則があるか
+- 「直すのは最も不自然な 3 文だけ」という上限は、誤りを直さない雑談と、1 文ごとの指摘の中間として選ばれている。3 という数の根拠は記事に無い。自分で 3 文と 5 文を試して、言い直しまで続けられるのはどちらか
+- この練習法は日本語話者でもそのまま使えるか。直訳の例は中国語からのものなので、日本語からの直訳で起きやすい誤りを AI に挙げさせる形に替える必要があるか
+
+## 関連
+
+- [[concepts/feynman-technique-ai-era]] — iwashi が GPT-Live に説明して理解を確かめる勉強法。音声 AI を相手に話し、詰まった箇所を学ぶ対象にする点が共通
+- [[models/gpt-live-1-1]] — OpenAI のフルデュプレックス音声モデル。Re7 が 2 か月の練習に使った ChatGPT の音声と同じ系列の名前を持つ API 側のモデル
+- [[tools/google-ai-studio]] — Re7 が System Instructions を書く場所として挙げる Google の開発者向け画面
+- [[concepts/output-first-learning]] — 出力を前提に学ぶ方法。話すことを先に置く点が共通
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

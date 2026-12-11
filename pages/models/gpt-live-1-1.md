@@ -60,3 +60,4 @@ GPT-Live は「聞きながら話す」1 つのモデルで音声層を担い、
 - [[concepts/feynman-technique-ai-era]] — iwashi が GPT-Live を説明相手に使う学習法（消費者向け側の実践）
 - [[business/chatgpt-plan-api-credits]] — ChatGPT Pro / Business の月次 API クレジットの対象に GPT-Live・Realtime API が含まれる
 - [[tools/openai-codex]] — GPT-Live-1 発表で OpenAI が示した委任先の例（Codex SDK に会話文脈を渡し、回答を音声へ返す）
+- [[concepts/gemini-live-english-speaking-practice]] — 音声 AI を英語スピーキングの練習相手にする睿奇Re7 の手順。本人の 2 か月の練習は ChatGPT の音声で行い、記事は Gemini 4 Live を勧める

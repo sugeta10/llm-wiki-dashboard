@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>agent-text-ablation-audit</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="agent-text-ablation-audit.md">Markdownで表示</a></div>
-  <div class="meta">concepts/agent-text-ablation-audit · concepts · <span title="2026-12-11">今日</span></div>
+  <div class="meta">concepts/agent-text-ablation-audit · concepts · <span title="2026-12-11">1日前</span></div>
   <article><h1>エージェント向けの文章を棚卸しして ablation eval で残す分を決めるプロンプト（poteto）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: リポジトリにあるエージェント向けの文章（AGENTS.md・スキル・ルール・設計文書）を、できる限り実行可能なコード・型・lint・テストへ置き換え、残った文章は条件を伏せた ablation eval で「コンテキストを使うだけの働きがある」と示せたものだけ残す、という Grok Bot チームの Lauren（@poteto）の 4 手順のプロンプト。</p>
@@ -121,11 +121,12 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a> — スキルを外して比べるアブレーションを含む Uber の eval</li>
 <li><a href="../concepts/gpt-6-astra-skills-prompting.html">gpt-6-astra-skills-prompting</a> — スキルは入れすぎない・AGENTS.md は各行を「まだ要るか」で再審査する、という OpenAI Codex DX の見直し</li>
 <li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a> — Greg Isenberg の手引き。記憶・スキル・eval を文書にして増やす向きで、対象の違いを位置づけ節に書いた</li>
+<li><a href="../concepts/skill-waste-audit-prompt.html">skill-waste-audit-prompt</a> — まかねこ（@makaneko_AI）のスキル点検プロンプト。指示を削除・スクリプト化・短縮・基準の 4 つに分け、移す先は処理を実行するスクリプト。試験は求めず「結果を変えない」を制約に書く</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a></li>
 <li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a></li>
 <li><a href="../concepts/organic-architecture.html">organic-architecture</a></li>
-<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a></li>
-<li><a href="../papers/2026-li-skillsbench.html">2026-li-skillsbench</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2128595523787431957" rel="noopener" target="_blank">https://x.com/i/web/status/2128595523787431957</a></li>
+<li><a href="../concepts/skill-waste-audit-prompt.html">skill-waste-audit-prompt</a></li>
+<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2128595523787431957" rel="noopener" target="_blank">https://x.com/i/web/status/2128595523787431957</a></li>
 <li><a href="https://x.com/i/web/status/2128753168138068442" rel="noopener" target="_blank">https://x.com/i/web/status/2128753168138068442</a></li>
 <li><a href="https://github.com/cursor/plugins/pull/1422" rel="noopener" target="_blank">https://github.com/cursor/plugins/pull/1422</a></li></ul></section></article>
 </main>
@@ -237,6 +238,7 @@ Lauren はこのプロンプトを投稿した約 5 時間後（2026-12-04 01:57
 - [[concepts/uber-skill-evals]] — スキルを外して比べるアブレーションを含む Uber の eval
 - [[concepts/gpt-6-astra-skills-prompting]] — スキルは入れすぎない・AGENTS.md は各行を「まだ要るか」で再審査する、という OpenAI Codex DX の見直し
 - [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。記憶・スキル・eval を文書にして増やす向きで、対象の違いを位置づけ節に書いた
+- [[concepts/skill-waste-audit-prompt]] — まかねこ（@makaneko_AI）のスキル点検プロンプト。指示を削除・スクリプト化・短縮・基準の 4 つに分け、移す先は処理を実行するスクリプト。試験は求めず「結果を変えない」を制約に書く
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

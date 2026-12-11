@@ -89,3 +89,4 @@ Jev は送られた情報を state として評価するので、Issue・関連�
 - [[concepts/ai-pre-judgment-automation]] — 入江慎吾の「検知は通常プログラム・必要時だけモデル・軽量→強モデル」運用。Jev なしで同じ順序を組んだ対の実践
 - [[tools/claude-code-goal]] — 完了条件を表現する組み込みコマンド。評価器が会話の証拠を見るため検証結果をトランスクリプトに残す
 - [[concepts/jev-community-builds]] — Jev の制作物15件の解剖。理由を返さない判断は確率の低いものだけ説明できるモデルへ回す、という @kimuai08 の使い方は本ページの経路分けと同じ並べ方
+- [[concepts/skill-waste-audit-prompt]] — まかねこ（@makaneko_AI）のスキル点検プロンプト。毎回同じ結果になる処理をスキルの指示からスクリプトへ移す

@@ -85,3 +85,4 @@ SEO 改善エージェントの実例としては、ChatSEO 共同創業者の N
 - [[business/one-person-creative-team]] — AI で 1 人がクリエイティブチーム分を担うという Dan Koe の事業論。同じく著者の自社製品が手順に組み込まれた記事
 - [[business/ai-agency-180-day-plan]] — AI 導入を受託で売るエージェンシーの立ち上げ計画。マーケティングエンジニアが社外で働く場合の売り方
 - [[business/sushi-shop-seo-columns]] — AI でコラムを毎日出す運用を回転寿司店の公式サイトに 1 年当てた柳岡亮の記録。Google 表示は約 9 倍だが、来店・売上とのつながりは分けて測れていないと本人が書く
+- [[business/marketing-engineer-15-skills]] — Kosuke が 2026-12-05 に挙げた「学ぶべき 15 のスキル」。4 種のエージェントを 15 の作る対象に広げた一覧と、項目ごとの確かめる指標
