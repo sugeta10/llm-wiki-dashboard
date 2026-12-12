@@ -34,3 +34,4 @@
 - [[business/org-design-intelligence]] — 組織をインテリジェンス層中心に再設計する隣接構想
 - [[concepts/loop-engineering]] — 同じSatya引用が登場するエージェント工学側の論（L4ヒルクライミングループ）
 - [[concepts/models-as-insider-risks]] — 同じ Nadella のガバナンス論。単一モデルに依存しない Model diversity を統制面から求める
+- [[business/two-frontiers-of-intelligence]] — 同じ Nadella の 12 月の記事。主権のテストを「どのモデルに差し替えても成果を改善し続けられるか」と言い直し、課題に見合う知能を割り当てる 5 手順を示した

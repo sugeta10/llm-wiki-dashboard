@@ -70,3 +70,4 @@ Nadella が「観測可能性（observability）の原則」として挙げる7�
 - [[concepts/multiagent-engineering-problems]] — Anthropic head of platform の Katelyn Lesse が挙げる多エージェントの工学課題4領域。本ページの「権限・観測・停止をモデルの外に」を、改ざんできない横断トレース・資格情報ごと止めるキルスイッチ・人の代理（OBO）の同意として基盤側から列挙した形
 - [[concepts/managed-agents-security-principles]] — Anthropic の Managed Agents が「権限・観測・停止をモデルの外に置く」を製品の部品配置として実装した形：エージェントループ・履歴・秘密をサンドボックスの外に置き、資格情報はサンドボックス外のプロキシが付与し、全ステップを OpenTelemetry で既存監視へ出す
 - [[concepts/superintelligence-is-arriving]] — Alexandr Wang の論考。制約のない再帰的自己改善や人間の1000倍有能な超知能に対して制御を保てる世界は想像しにくいと述べ、業界の進み方の変更を求める
+- [[business/two-frontiers-of-intelligence]] — 同じ Nadella の 12 月の記事。定型業務に整合していない高能力なモデルを使うと内部脅威の問題を大きくしうる、という 1 文で本ページの論点に触れる

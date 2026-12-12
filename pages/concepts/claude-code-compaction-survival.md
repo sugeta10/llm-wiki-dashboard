@@ -67,3 +67,4 @@ Anthropic の Claude Code ドキュメント「context window」ページは、�
 - [[models/claude-haiku-5-5]] — `/autocompact 100k` で自動圧縮を早める設定の実例。本ページの「圧縮を待たずに打てる手」の一つ
 - [[concepts/prompt-caching]] — アイドル時に自動で圧縮が走る idle compaction。利用者が指示しなくても本ページの表の挙動が起きる経路
 - [[tools/claude-code]] — 本ページの機構を持つ製品
+- [[tools/projects-core]] — Yuichi Uemura（@u1）の plugin。Claude Projects では compact 後にプロジェクト指示と読み込んだ skill が要約に置き換わると報告し、hook で入れ直している（公式ドキュメントでは未確認）

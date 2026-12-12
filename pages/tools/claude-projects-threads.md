@@ -86,3 +86,4 @@ Team・Enterprise に広がってもプロジェクトは個人単位で、組�
 - [[tools/haro]] — LayerX バクラクが内製したクラウド型 Background Agent。Temporal Workflow と EKS で環境を払い出し、社内 MCP を鍵管理なしで接続する自前実装の側
 - [[tools/1password-for-agents]] — 個人エージェントのサインインで、承認後に 1Password がフォームへ直接入力しパスワードをエージェントに渡さない仕組み。API credentials のプロキシ注入と同じ「秘密は AI に渡さず別の層が代行する」形
 - [[concepts/organizational-ai-gap]] — Ethan Mollick の組織と AI の 4 象限。プロジェクトが 1 人の利用者に属し共有できない点は、彼の言うシングルプレイヤーの例と読める
+- [[tools/projects-core]] — Yuichi Uemura（@u1）の plugin。プロジェクト指示を設定リポジトリの AGENTS.md から毎時反映し、skill を marketplace で配り、compact の直後に指示と skill を入れ直す

@@ -35,3 +35,4 @@
 - [[concepts/dopamine-detox]] — 意志力でなく物理的な仕組み（配置・時間固定）で刺激への反射を断つ発想が共通
 - [[concepts/mitochondria-aging]] — 反芻や慢性的なストレス反応が身体のエネルギー予算を食い、修復に回る分を減らすという機構。休息設計が老化の側から見てなぜ効くのかを説明する
 - [[concepts/zeigarnik-fatigue-loop]] — 小さな未完了が注意を奪い続けて「休んでも疲れている」状態を作るという議論。外部化が効く理由を未完了の側から説明する
+- [[concepts/neuroplasticity-repetition]] — alexei（@alexeixbt）の神経可塑性の記事。反芻は繰り返すほど強まる回路で、気づいて向きを変えるたびに弱まるという項目が、本ページの反芻を断つ設計の説明にあたる

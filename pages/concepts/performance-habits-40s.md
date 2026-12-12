@@ -49,3 +49,4 @@
 - [[concepts/dopamine-detox]] — 同著者@antoshia2nによる続編。刺激・報酬系に特化した10のデトックス実践論
 - [[concepts/mitochondria-aging]] — 「悪習慣→ストレス→さらなる悪習慣」のループがなぜ老化として現れるのかを、エネルギー配分の機構から説明する研究者の視点
 - [[concepts/action-before-analysis-40s]] — 宮﨑達也（DIL・46歳で起業）の40代の挑戦論。本ページが活力を「引き算」で保つのに対し、あちらは自己分析という準備を省いて即行動する順番論。どちらも「頑張って準備する」を退ける40代論
+- [[concepts/neuroplasticity-repetition]] — alexei（@alexeixbt）の神経可塑性の記事。悪習慣も良い習慣も同じ繰り返しの仕組みで強まるという説明と、睡眠中に組み替えが固定されるという項目が重なる

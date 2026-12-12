@@ -89,3 +89,4 @@ eval loopは3か所で走り、それぞれ捕捉する失敗が違う：
 - [[tools/claude-api-build-eval-hillclimb]] — 試験づくりを人の確認つきで対話的に進める build-eval と、train/test 分割で過剰適合を防ぎながら1変更ずつ改善する hillclimb（Claude Code公式）
 - [[concepts/eval-harness]] — 本ページの「出荷前（回帰テスト）」をゲート設計まで実装した例（Tony・Confident AI）。閾値でスコアを切る代わりに各質問を3回流し「常に合格→常に不合格」だけ CI を赤にし、不安定なケースはボットの揺れか judge の揺れかを人が仕分ける。33/60→54/60 の実測つき
 - [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。直近 30 回の実行を読むところから始め、PASS／FAIL の質問と別モデルの審判でスキルの eval を作る手順
+- [[business/two-frontiers-of-intelligence]] — Satya Nadella の「eval は事業の成果を測るべき」という主張と、成果から始めて eval を書きモデルを選び直し続ける 5 手順

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>projects-core - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#58a6ff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>projects-core</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="projects-core.md">Markdownで表示</a></div>
+  <div class="meta">tools/projects-core · tools · <span title="2026-12-12">今日</span></div>
+  <article><h1>projects-core｜Claude Projects の指示と skill を 1 つの GitHub リポジトリからそろえる plugin</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Yuichi Uemura（@u1）が自作して公開した plugin で、private の設定リポジトリ 1 つに置いた AGENTS.md を毎時すべての Claude Projects のプロジェクト指示へ反映し、skill・hook・output style を marketplace 経由で配り、会話途中の更新時と compact の直後に最新の指示と skill を入れ直す。</p>
+</blockquote>
+<pre class="mermaid">flowchart TD
+  R[&quot;設定リポジトリ（private）&lt;br&gt;AGENTS.md と plugins/&quot;]
+  P[&quot;projects-core が毎時&lt;br&gt;AGENTS.md の変更を確認&quot;]
+  C[&quot;コーディネーターが&lt;br&gt;プロジェクト指示を更新&quot;]
+  M[&quot;claude.ai の marketplace&lt;br&gt;自分の plugin&quot;]
+  N[&quot;全プロジェクトの新しい会話&quot;]
+  H[&quot;projects-core の hook&quot;]
+  L[&quot;実行中の会話&lt;br&gt;compact 直後の会話&quot;]
+  R --&gt; P --&gt; C
+  R --&gt; M --&gt; N
+  R --&gt; H --&gt; L</pre>
+<p>図はこのページの本文から描いたもので、記事の図（図 3 など）は取得したソースに含まれていない。</p>
+<p>Uemura が解こうとしたのは、Claude Projects のプロジェクト数が増えると共通ルールの管理が手作業に戻るという問題である。Uemura は 10 プロジェクトほどで通常業務を回しており、毎日のように更新するプロジェクト指示と 30 個ほどの skill を全プロジェクトでそろえる作業が増えたと書く。ローカルの Claude Code では CLAUDE.md を 1 か所直せば済んだが、Claude Projects ではプロジェクトごとの設定画面に貼り直す必要があった。Uemura はがん治験支援のスタートアップ CLINIAL の取締役 COO で、開発・運用の職種を一通り経験したとプロフィールに書いている。</p>
+<h2>Uemura が Claude Projects へ移った理由</h2>
+<p>Uemura は移行前に試した構成と、止まった理由を次のように書く。</p>
+<ul>
+<li>ローカルの Claude Code: セッションが使い捨てで、切り替えも進捗確認もすべて自分が行う</li>
+<li>Grok Bot: トークン消費と日本語の調整で行き詰まった</li>
+<li>Orca bot とカンバンボードの組み合わせ: タスクの順番と合流を人が決め続けるので速度が出ない</li>
+</ul>
+<p>Uemura のまとめは、作業の切り分けと軌道修正を人が持つ限り、何並列にしても自分がボトルネックになる、である。Claude Projects（<a href="../tools/claude-projects-threads.html">claude-projects-threads</a>）では、プロジェクト全体の窓口であるコーディネーターと、クラウド上でリポジトリを clone して動く作業単位のスレッドが最初から分かれている。やりたいことをコーディネーターに話すと範囲と前提のついたスレッドが立ち、進捗の追跡と軌道修正もコーディネーターが行う。Uemura によると、コーディネーターはスレッドでの人と LLM の対話を常に見ていて、うまく動いていないときに割り込んだり、自走中のスレッドが止まっていたら続けさせたりする。人が担うのは「何を作るかと要件を決めること」だけになったと Uemura は書く。</p>
+<p>効果について Uemura は、測った数字ではないと断ったうえで、体感で生産性が 5 倍ほどに上がったと述べる。</p>
+<h2>プロジェクトが増えて起きた 3 つの問題</h2>
+<ol>
+<li><strong>プロジェクト指示の手作業と意図しない書き換え</strong>: 共通ルールを直すたびに各プロジェクトの設定画面で貼り直すことになり、履歴が残らず転記の漏れが起きる。UTF-8 で 16,000 バイトの上限は書き込むまで分からない。会話の中で Claude 自身が指示を書き換えてしまうので、普段の会話からの更新を外す必要があった</li>
+<li><strong>skill・hook・output style の配布</strong>: リポジトリに置くだけでは使えず、plugin にまとめて claude.ai の marketplace から入れる必要がある</li>
+<li><strong>会話途中の変更と compact 後のルール抜け</strong>: Claude Projects では compact 後にプロジェクト指示と読み込んだ skill が要約に置き換わってルールが落ち、会話途中の更新も実行中の会話には届かない。Uemura は、Claude Code 単体では compact の問題がここ数か月でかなり解消されていたと書いている</li>
+</ol>
+<h2>仕組み：設定リポジトリ 1 つと 2 つの plugin</h2>
+<p>自分の GitHub に private の設定リポジトリを 1 つ作り、指示（AGENTS.md）と自分の plugin（<code>plugins/&lt;名前&gt;/</code> 配下の skill・hook・output style）を置く。claude.ai には、公開の projects-core と自分の plugin の 2 つを marketplace から入れる。</p>
+<ul>
+<li><strong>プロジェクト指示の毎時反映</strong>: projects-core が毎時 AGENTS.md の変更を確かめ、変わったプロジェクトだけ UTF-8 で 16,000 バイト以下かを確認してコーディネーターに更新を頼む。変わっていなければ何もせず、上限を超えていれば書き換えずに知らせる</li>
+<li><strong>skill・hook・output style の配布</strong>: 設定リポジトリ自体を別の marketplace として claude.ai に登録し、自分の plugin として入れる。main を更新すると、claude.ai 標準の仕組みで新しいバージョンが全プロジェクトの新しい会話へ配られる</li>
+<li><strong>実行中の会話と compact 後の入れ直し</strong>: 会話途中の更新時と compact の直後に、projects-core の hook が最新の指示と読み込んだ skill の中身を動いている会話へ入れ直す</li>
+</ul>
+<p>設定リポジトリの AGENTS.md は、ルート（全プロジェクト共通）・グループ（任意）・プロジェクト個別の最大 3 階層に分けて書ける。標準の AGENTS.md の書式のままなので、Claude Code や Codex でもそのまま読めると Uemura は書く。</p>
+<p>設定画面や会話から直接変えた指示は次の反映で上書きされるので、変更は設定リポジトリの AGENTS.md に書く運用になる。</p>
+<h2>導入の 5 手順</h2>
+<p>必要なものは、Claude Projects が使えるアカウント（個人プランで可）、クラウド環境（Default で可）、GitHub である。コーディネーターとスレッドの最小の役割分担は、ひな形リポジトリ <code>u-ichi/projects-core-config-template</code> に入っている。窓口と調整を担う coordinator-rules と、利用者への確認を「目的や前提の変更・トレードオフ・戻せない操作・レビュー」の 4 つに絞る thread-rules が例として挙げられている。</p>
+<ol>
+<li><code>u-ichi/projects-core-config-template</code> の「Use this template」から自分の private リポジトリを作る。fork は private にできないのでテンプレートから作り、<code>plugins/example/</code> などを自分の名前に変える</li>
+<li><code>https://claude.ai/customize/plugins</code> で marketplace <code>u-ichi/agent-plugins</code> を追加し、projects-core を入れる。この時点で入れ直しの hook は全会話で動く</li>
+<li>同じ画面で手順 1 のリポジトリを marketplace として追加し、自分の plugin を入れる</li>
+<li>対象プロジェクトの Repositories に設定リポジトリを追加する（Claude GitHub App が必要）</li>
+<li>コーディネーター（project chat）で「skill『config-sync』の『新しいプロジェクトに入れる』に従って初期設定して」と頼む。対応ディレクトリが登録され、初回の反映と毎時の定期実行が作られる</li>
+</ol>
+<p>詳しい仕様は projects-core の README（<code>https://github.com/u-ichi/agent-plugins/tree/main/plugins/projects-core</code>）にあると Uemura は書く。この wiki では README を取得しておらず、上の内容は記事の記述だけに基づく。</p>
+<h2>Uemura の現状の評価</h2>
+<p>Uemura は、Claude Projects の導入で大量のスレッドの整理・処理漏れ・再構成が大きく改善し、設定の世代管理と自動適用もできるようになって、直近 1 か月ほどは快適に仕事ができていると書く。</p>
+<p>一方でモデルについては、Gemini 4 のリリース以降 Opus 5.5 が相対的に見劣りする度合いが日ごとに増していると述べ、コーディネーターによる管理の体験は大きく進んでいるので当面は併用になりそうだとしている。余談として、Claude Projects 自体の最適化はコーディネーターが自発的に進めようとするが、それに任せると設定が自己崩壊しやすいので、その修正を Gemini 4 Carbon にさせる仕組みを別に作って運用しており、これが最も合う形だと Uemura は勧めている。</p>
+<h2>この wiki での位置づけ</h2>
+<p>Uemura は 7 月の <a href="../concepts/claude-code-compact-recovery.html">claude-code-compact-recovery</a> で、ローカルの Claude Code の compact で判断の構造が失われる問題に、state file への退避と 2 つの hook による復旧で対処していた。projects-core の「compact の直後に指示と skill を入れ直す hook」は、同じ著者が同じ問題をクラウドの Claude Projects で解き直したものと読める。<a href="../concepts/claude-code-compaction-survival.html">claude-code-compaction-survival</a> の公式の一覧では root の CLAUDE.md は圧縮後に再読込されるが、Uemura の記述では Claude Projects のプロジェクト指示は要約に置き換わるので、両者で挙動が違うことになる（この違いは公式ドキュメントでは確認していない）。</p>
+<p>指示の正本を AGENTS.md に置いて複数のツールで読ませるやり方は <a href="../concepts/agents-md-canonical.html">agents-md-canonical</a> と同じ方針で、projects-core はその配布先に claude.ai のプロジェクト指示を加えた形と考えられる。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-07（Yuichi Uemura）: Claude Projects の導入で生産性が体感で 5 倍ほど。本人が「測った数字ではない」と断っている</li>
+<li>2026-12-07（Yuichi Uemura）: プロジェクト指示の上限は UTF-8 で 16,000 バイト。公式ドキュメントでは確認していない</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この vault のように CLAUDE.md と skill をリポジトリ内に持つ構成を Claude Projects へ移すとき、projects-core の 3 階層の AGENTS.md に何を移し、何をリポジトリ側に残すか</li>
+<li>compact 後にプロジェクト指示が要約へ置き換わるという挙動は、公式ドキュメントに記載があるか。README と合わせて確かめる</li>
+<li>毎時の反映がコーディネーターへの依頼で行われるなら、反映 1 回あたりの使用量はどの程度か。プロジェクト数が増えたときの費用を README か実測で確かめる</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../tools/claude-projects-threads.html">claude-projects-threads</a> — コーディネーターが仕事をスレッドに分けてクラウドの Claude Code セッションで並列に進める新しい Claude Projects。本ページの plugin が前提にする製品</li>
+<li><a href="../concepts/claude-code-compact-recovery.html">claude-code-compact-recovery</a> — 同じ著者 @u1 による、ローカルの Claude Code の compact への退避・復旧の設計</li>
+<li><a href="../concepts/claude-code-compaction-survival.html">claude-code-compaction-survival</a> — Claude Code の圧縮後に何が戻るかの公式の一覧。Claude Projects 側の挙動との比較対象</li>
+<li><a href="../concepts/agents-md-canonical.html">agents-md-canonical</a> — AGENTS.md を正本にして Claude Code と Codex で設定を共通化する方針</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agents-md-canonical.html">agents-md-canonical</a></li>
+<li><a href="../concepts/claude-code-compact-recovery.html">claude-code-compact-recovery</a></li>
+<li><a href="../concepts/claude-code-compaction-survival.html">claude-code-compaction-survival</a></li>
+<li><a href="../tools/claude-projects-threads.html">claude-projects-threads</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2129743404594823178" rel="noopener" target="_blank">https://x.com/i/web/status/2129743404594823178</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># projects-core｜Claude Projects の指示と skill を 1 つの GitHub リポジトリからそろえる plugin
+
+&gt; **TL;DR**: Yuichi Uemura（@u1）が自作して公開した plugin で、private の設定リポジトリ 1 つに置いた AGENTS.md を毎時すべての Claude Projects のプロジェクト指示へ反映し、skill・hook・output style を marketplace 経由で配り、会話途中の更新時と compact の直後に最新の指示と skill を入れ直す。
+
+```mermaid
+flowchart TD
+  R[&quot;設定リポジトリ（private）&lt;br&gt;AGENTS.md と plugins/&quot;]
+  P[&quot;projects-core が毎時&lt;br&gt;AGENTS.md の変更を確認&quot;]
+  C[&quot;コーディネーターが&lt;br&gt;プロジェクト指示を更新&quot;]
+  M[&quot;claude.ai の marketplace&lt;br&gt;自分の plugin&quot;]
+  N[&quot;全プロジェクトの新しい会話&quot;]
+  H[&quot;projects-core の hook&quot;]
+  L[&quot;実行中の会話&lt;br&gt;compact 直後の会話&quot;]
+  R --&gt; P --&gt; C
+  R --&gt; M --&gt; N
+  R --&gt; H --&gt; L
+```
+
+図はこのページの本文から描いたもので、記事の図（図 3 など）は取得したソースに含まれていない。
+
+Uemura が解こうとしたのは、Claude Projects のプロジェクト数が増えると共通ルールの管理が手作業に戻るという問題である。Uemura は 10 プロジェクトほどで通常業務を回しており、毎日のように更新するプロジェクト指示と 30 個ほどの skill を全プロジェクトでそろえる作業が増えたと書く。ローカルの Claude Code では CLAUDE.md を 1 か所直せば済んだが、Claude Projects ではプロジェクトごとの設定画面に貼り直す必要があった。Uemura はがん治験支援のスタートアップ CLINIAL の取締役 COO で、開発・運用の職種を一通り経験したとプロフィールに書いている。
+
+## Uemura が Claude Projects へ移った理由
+
+Uemura は移行前に試した構成と、止まった理由を次のように書く。
+
+- ローカルの Claude Code: セッションが使い捨てで、切り替えも進捗確認もすべて自分が行う
+- Grok Bot: トークン消費と日本語の調整で行き詰まった
+- Orca bot とカンバンボードの組み合わせ: タスクの順番と合流を人が決め続けるので速度が出ない
+
+Uemura のまとめは、作業の切り分けと軌道修正を人が持つ限り、何並列にしても自分がボトルネックになる、である。Claude Projects（[[tools/claude-projects-threads]]）では、プロジェクト全体の窓口であるコーディネーターと、クラウド上でリポジトリを clone して動く作業単位のスレッドが最初から分かれている。やりたいことをコーディネーターに話すと範囲と前提のついたスレッドが立ち、進捗の追跡と軌道修正もコーディネーターが行う。Uemura によると、コーディネーターはスレッドでの人と LLM の対話を常に見ていて、うまく動いていないときに割り込んだり、自走中のスレッドが止まっていたら続けさせたりする。人が担うのは「何を作るかと要件を決めること」だけになったと Uemura は書く。
+
+効果について Uemura は、測った数字ではないと断ったうえで、体感で生産性が 5 倍ほどに上がったと述べる。
+
+## プロジェクトが増えて起きた 3 つの問題
+
+1. **プロジェクト指示の手作業と意図しない書き換え**: 共通ルールを直すたびに各プロジェクトの設定画面で貼り直すことになり、履歴が残らず転記の漏れが起きる。UTF-8 で 16,000 バイトの上限は書き込むまで分からない。会話の中で Claude 自身が指示を書き換えてしまうので、普段の会話からの更新を外す必要があった
+2. **skill・hook・output style の配布**: リポジトリに置くだけでは使えず、plugin にまとめて claude.ai の marketplace から入れる必要がある
+3. **会話途中の変更と compact 後のルール抜け**: Claude Projects では compact 後にプロジェクト指示と読み込んだ skill が要約に置き換わってルールが落ち、会話途中の更新も実行中の会話には届かない。Uemura は、Claude Code 単体では compact の問題がここ数か月でかなり解消されていたと書いている
+
+## 仕組み：設定リポジトリ 1 つと 2 つの plugin
+
+自分の GitHub に private の設定リポジトリを 1 つ作り、指示（AGENTS.md）と自分の plugin（`plugins/&lt;名前&gt;/` 配下の skill・hook・output style）を置く。claude.ai には、公開の projects-core と自分の plugin の 2 つを marketplace から入れる。
+
+- **プロジェクト指示の毎時反映**: projects-core が毎時 AGENTS.md の変更を確かめ、変わったプロジェクトだけ UTF-8 で 16,000 バイト以下かを確認してコーディネーターに更新を頼む。変わっていなければ何もせず、上限を超えていれば書き換えずに知らせる
+- **skill・hook・output style の配布**: 設定リポジトリ自体を別の marketplace として claude.ai に登録し、自分の plugin として入れる。main を更新すると、claude.ai 標準の仕組みで新しいバージョンが全プロジェクトの新しい会話へ配られる
+- **実行中の会話と compact 後の入れ直し**: 会話途中の更新時と compact の直後に、projects-core の hook が最新の指示と読み込んだ skill の中身を動いている会話へ入れ直す
+
+設定リポジトリの AGENTS.md は、ルート（全プロジェクト共通）・グループ（任意）・プロジェクト個別の最大 3 階層に分けて書ける。標準の AGENTS.md の書式のままなので、Claude Code や Codex でもそのまま読めると Uemura は書く。
+
+設定画面や会話から直接変えた指示は次の反映で上書きされるので、変更は設定リポジトリの AGENTS.md に書く運用になる。
+
+## 導入の 5 手順
+
+必要なものは、Claude Projects が使えるアカウント（個人プランで可）、クラウド環境（Default で可）、GitHub である。コーディネーターとスレッドの最小の役割分担は、ひな形リポジトリ `u-ichi/projects-core-config-template` に入っている。窓口と調整を担う coordinator-rules と、利用者への確認を「目的や前提の変更・トレードオフ・戻せない操作・レビュー」の 4 つに絞る thread-rules が例として挙げられている。
+
+1. `u-ichi/projects-core-config-template` の「Use this template」から自分の private リポジトリを作る。fork は private にできないのでテンプレートから作り、`plugins/example/` などを自分の名前に変える
+2. `https://claude.ai/customize/plugins` で marketplace `u-ichi/agent-plugins` を追加し、projects-core を入れる。この時点で入れ直しの hook は全会話で動く
+3. 同じ画面で手順 1 のリポジトリを marketplace として追加し、自分の plugin を入れる
+4. 対象プロジェクトの Repositories に設定リポジトリを追加する（Claude GitHub App が必要）
+5. コーディネーター（project chat）で「skill『config-sync』の『新しいプロジェクトに入れる』に従って初期設定して」と頼む。対応ディレクトリが登録され、初回の反映と毎時の定期実行が作られる
+
+詳しい仕様は projects-core の README（`https://github.com/u-ichi/agent-plugins/tree/main/plugins/projects-core`）にあると Uemura は書く。この wiki では README を取得しておらず、上の内容は記事の記述だけに基づく。
+
+## Uemura の現状の評価
+
+Uemura は、Claude Projects の導入で大量のスレッドの整理・処理漏れ・再構成が大きく改善し、設定の世代管理と自動適用もできるようになって、直近 1 か月ほどは快適に仕事ができていると書く。
+
+一方でモデルについては、Gemini 4 のリリース以降 Opus 5.5 が相対的に見劣りする度合いが日ごとに増していると述べ、コーディネーターによる管理の体験は大きく進んでいるので当面は併用になりそうだとしている。余談として、Claude Projects 自体の最適化はコーディネーターが自発的に進めようとするが、それに任せると設定が自己崩壊しやすいので、その修正を Gemini 4 Carbon にさせる仕組みを別に作って運用しており、これが最も合う形だと Uemura は勧めている。
+
+## この wiki での位置づけ
+
+Uemura は 7 月の [[concepts/claude-code-compact-recovery]] で、ローカルの Claude Code の compact で判断の構造が失われる問題に、state file への退避と 2 つの hook による復旧で対処していた。projects-core の「compact の直後に指示と skill を入れ直す hook」は、同じ著者が同じ問題をクラウドの Claude Projects で解き直したものと読める。[[concepts/claude-code-compaction-survival]] の公式の一覧では root の CLAUDE.md は圧縮後に再読込されるが、Uemura の記述では Claude Projects のプロジェクト指示は要約に置き換わるので、両者で挙動が違うことになる（この違いは公式ドキュメントでは確認していない）。
+
+指示の正本を AGENTS.md に置いて複数のツールで読ませるやり方は [[concepts/agents-md-canonical]] と同じ方針で、projects-core はその配布先に claude.ai のプロジェクト指示を加えた形と考えられる。
+
+## 観察ログ（未検証）
+
+- 2026-12-07（Yuichi Uemura）: Claude Projects の導入で生産性が体感で 5 倍ほど。本人が「測った数字ではない」と断っている
+- 2026-12-07（Yuichi Uemura）: プロジェクト指示の上限は UTF-8 で 16,000 バイト。公式ドキュメントでは確認していない
+
+## 問い
+
+- この vault のように CLAUDE.md と skill をリポジトリ内に持つ構成を Claude Projects へ移すとき、projects-core の 3 階層の AGENTS.md に何を移し、何をリポジトリ側に残すか
+- compact 後にプロジェクト指示が要約へ置き換わるという挙動は、公式ドキュメントに記載があるか。README と合わせて確かめる
+- 毎時の反映がコーディネーターへの依頼で行われるなら、反映 1 回あたりの使用量はどの程度か。プロジェクト数が増えたときの費用を README か実測で確かめる
+
+## 関連
+
+- [[tools/claude-projects-threads]] — コーディネーターが仕事をスレッドに分けてクラウドの Claude Code セッションで並列に進める新しい Claude Projects。本ページの plugin が前提にする製品
+- [[concepts/claude-code-compact-recovery]] — 同じ著者 @u1 による、ローカルの Claude Code の compact への退避・復旧の設計
+- [[concepts/claude-code-compaction-survival]] — Claude Code の圧縮後に何が戻るかの公式の一覧。Claude Projects 側の挙動との比較対象
+- [[concepts/agents-md-canonical]] — AGENTS.md を正本にして Claude Code と Codex で設定を共通化する方針
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

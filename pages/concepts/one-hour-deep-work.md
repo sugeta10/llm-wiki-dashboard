@@ -90,3 +90,4 @@ Koe は Eden の創業者で、記事は Eden を 3 回案内する。第 I 節�
 - [[concepts/creativity-recovery-protocol]] — 同著者。AI の多用で創造性が枯れた経験と、意味のあるプロジェクトを持つことの重要性
 - [[business/human-nature-persuasion]] — 同著者の説得論。本ページの対比の書き方はその技法の実例と読める
 - [[business/high-agency-personal-brand]] — Hussain Ibarra の「雇われようのない人になる」。雇用から自分の仕事へ移る先を個人ブランドとして描く
+- [[concepts/neuroplasticity-repetition]] — alexei（@alexeixbt）の神経可塑性の記事。短く一貫した練習がまれな長時間の練習に勝つという項目が、本ページの毎日 1 時間の根拠の説明にあたる

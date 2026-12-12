@@ -37,3 +37,4 @@
 - [[concepts/mitochondria-aging]] — 反応し続ける対象を減らすことを、エネルギー配分（ストレス反応が成長・維持・修復の予算を奪う）の側から説明した視点
 - [[concepts/likable-questioning]] — 同著者@antoshia2nによる、教わる側が好かれる質問の10の型
 - [[concepts/human-3-0]] — Dan Koe の自己開発モデル。挑まないと退屈し快適さと気晴らしへ逃げるという「罠」の記述が、本ページの刺激への反射的逃避と重なる
+- [[concepts/neuroplasticity-repetition]] — alexei（@alexeixbt）の神経可塑性の記事。刺激への反射的な逃避も繰り返すほど強まる回路だという説明で、本ページのデトックスがなぜ要るかの仕組み側にあたる（出典の一覧は無い）

@@ -101,3 +101,4 @@ flowchart LR
 - [[models/diffusiongemma-jev]] — Google Gemma 公式が紹介した Jev API 互換モデル。Cloud Run に自前で立てられる、判断レイヤーの呼び先の差し替え候補
 - [[concepts/loop-decision-cost]] — 「LLM が作り、Jev が決め、コードが実行する」を自動化ループの起動・継続・停止の 3 点に当てた実装手順。シャドーモード評価・1 判断 1 レコード・決定予算の試算まで（@beamnxw）
 - [[concepts/jev-community-builds]] — 30事例と重なる制作物15件を、1件ごとに「Jev が判断すること・報告された数値・その数値の条件」に分けた表。外れたらプロンプトより先に渡している情報を見る、という jev-drone の教訓も載せる（@kimuai08）
+- [[business/two-frontiers-of-intelligence]] — Satya Nadella が「判断エンジン」と呼ぶ分類器で知能をいつ・どれだけ呼ぶかを決めるという企業戦略側の記述。本ページの設計と同じ種類のモデルを指していると考えられる

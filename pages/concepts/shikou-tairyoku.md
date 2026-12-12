@@ -67,3 +67,4 @@
 - [[concepts/thought-eliciting-questions]] — 問う側の技術。本ページは問われる側の体力
 - [[concepts/ai-red-teaming]] — AI に敵対ペルソナを演じさせる手法。コツCの AI 版
 - [[concepts/one-day-life-reset]] — 同著者(@ysk_motoyama)。Dan Koe の人生立て直し論を自分の実践で読んだ備忘録
+- [[concepts/neuroplasticity-repetition]] — alexei（@alexeixbt）の神経可塑性の記事。やりたくない課題に負荷をかけ続けると意志力に関わる部位が育つという主張を紹介しており、「鍛えて補える」の説明として読める（元の研究は未確認）
