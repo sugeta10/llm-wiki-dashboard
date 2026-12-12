@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>agent-era-verification</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="agent-era-verification.md">Markdownで表示</a></div>
-  <div class="meta">concepts/agent-era-verification · concepts · <span title="2026-11-18">3週間前</span></div>
+  <div class="meta">concepts/agent-era-verification · concepts · <span title="2026-12-13">今日</span></div>
   <article><h1>エージェント時代の検証（Claude Code チームの検証ループ・Addy Osmani）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: コードの約 90% を Claude が書く Claude Code チームは、エージェントに自分の仕事を証拠で検証させる「検証ループ」を、委任を増やすための基本部品と位置づける。投資すべきテストは E2E・プロパティ・差分の 3 種で、チームの工程は、verify スキルで実アプリを動かす・3 巡直らなければ人を呼ぶ・検査はコードオーナーが書く・39 項目の信頼性チェックリストを差分で発火させる・レビュアーは 1 体で複数巡・変更が自分を判定する検査に触れられないようにする・新しいゲートは observe モードから・検証器自体を revert 率と評価セットで採点する・見逃しをルールにして定期的に剪定する、で構成されると Addy Osmani（Claude Code チーム）が X 記事で書く。</p>
@@ -69,6 +69,18 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <h2>見逃しをルールにする</h2>
 <p>Claude Code リポジトリには見逃しをルールに変える方法が 2 つある。1 つ目は人間のレビューコメントと PR の revert からパターンを抽出すること。ルール候補になるには 2 つ以上の PR に現れ、差分から識別できなければならない。3 体のエージェントが反証を試み、人が PR でレビューして承認する。2 つ目は、既知のインシデントに結びつく PR に 3 つのバグ発見器を再実行すること。2 つ以上が見つければ「検出可能なバグ」で、小さな差分で見逃されていればそれは <code>REVIEW.md</code> のルールにする価値のある穴である。不安定なテストも同じ扱いで、Claude はスキップ・sleep の追加・通るまでの再試行をしてはならず、根本原因が見つからなければテストを削除して理由を書き残す。ルールにも掃除が要る。テストスイート・検証手順・.md ファイルは放っておけば増えるだけなので、定期的に片づける。</p>
 <p>締めくくりで Osmani は、検証層を他のシステムと同じように扱えと書く。判定対象の変更から手の届かない所に置き、自分にとって重要だったバグで採点し、見逃したら教訓を書き残して二度と起こさないようにし、その教訓も剪定して走らせる価値を保つ。そうすれば仕事は「すべての差分を読む」から「完了とは何かを定義し証拠をレビューする」へ移り、それが多数の Claude を同時に走らせることを可能にする。</p>
+<h2>広木大地の読み（2026-12-10）</h2>
+<p>レクター代表で『エンジニアリング組織論への招待』の著者である広木大地（@hiroki_daichi）は、この記事を「数字より、運用の細かさのほうに目がいった」と紹介し、次の 5 点を抜き出した。5 点とも記事の記述と一致することを、公式ブログ版の本文で確かめた。</p>
+<ul>
+<li>テストを 1 種類だけ選ぶなら E2E で、ユニットテストは通ったまま機能が動かなくなっていることがある（本ページの「E2E テスト」の節にあたる）</li>
+<li>チェックが 3 回直しても通らなければ Claude は止まって人を呼ぶ。全部の変更を人が読むのは無理なので、失敗を「人が見る場所」の目印にしている（「失敗したテストは人の注意を要する」にあたる）</li>
+<li>変更が、自分を判定するチェックを書き換えられないようにする。レビューの基準は変更前のブランチから読む（「変更は自分を判定する検査を変えられない」にあたる）</li>
+<li>信頼性のチェックリストは 39 項目で、差分に当てはまる項目だけを確認する。たいてい 3〜10 個（「信頼性チェックは差分で発火する」にあたる）</li>
+<li>不安定なテストを、スキップや待ち時間の追加やリトライで済ませさせない。原因が分からなければテストを消して理由を書き残す（「見逃しをルールにする」の節にあたる）</li>
+</ul>
+<p>その上で広木は、チームのやり方を「レビューする人を重ねるんじゃなくて、何を見るかを書いたファイルのほうを育てている」とまとめる。前半は記事の「レビュアーを積み重ねて改善しようとはしない」に、「何を見るかを書いたファイル」は <code>REVIEW.md</code> に対応し、「育てている」は広木の言い方である。記事の結びにある「すべての差分を読む」から「完了とは何かを定義し証拠をレビューする」への移行を引いたあと、広木は「これは人に任せるときも同じだと思う」と自分の意見を添える。記事が扱うのは Claude への委任で、人への委任に広げたのは広木である。</p>
+<p>Osmani 自身は <a href="../concepts/coding-agents-as-management.html">coding-agents-as-management</a> で、良いエンジニアリングマネージャーの実践をエージェントとの仕事に当てはめている。広木の一言はその逆の向きで、エージェント向けに書かれた検証の運用を人への委任に当てはめたもの、と読める（wiki 側の推論）。</p>
+<p>広木がリンクしたのは公式ブログ claude.dev の版で、ページのメタデータでは著者は Addy Osmani、公開日は 2026-11-16 である。本ページの元になった X 記事（2026-11-17）と題が同じで、上の 5 点と結びの記述はブログ版にもある。ブログ版では冒頭の「Claude がレビューしている」が前作のレビュー記事（<a href="../concepts/agent-era-code-review.html">agent-era-code-review</a> の元記事）へのリンクになっている。</p>
 <h2>他ページとのつながり（wiki 側の推論）</h2>
 <ul>
 <li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a> はレビュー工程の全体像（6 層・リスク別承認・収束対策）で、本ページはその 1 層目「PR 前の検証」と「レビュアー自体を良くするループ」を深掘りした続編と読める。前作に無い具体は、39 項目のチェックリスト・3 巡で人を呼ぶ・commit gate の 3 モード・ルール候補を 3 体で反証する手続き・1 体のレビュアーを複数巡させる方針である</li>
@@ -113,7 +125,9 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a></li>
 <li><a href="../concepts/coding-agents-as-management.html">coding-agents-as-management</a></li>
 <li><a href="../concepts/critical-thinking-with-agents.html">critical-thinking-with-agents</a></li>
-<li><a href="../concepts/e2e-testing-theory.html">e2e-testing-theory</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2122590683055993308" rel="noopener" target="_blank">https://x.com/i/web/status/2122590683055993308</a></li></ul></section></article>
+<li><a href="../concepts/e2e-testing-theory.html">e2e-testing-theory</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2122590683055993308" rel="noopener" target="_blank">https://x.com/i/web/status/2122590683055993308</a></li>
+<li><a href="https://x.com/i/web/status/2130822489261363426" rel="noopener" target="_blank">https://x.com/i/web/status/2130822489261363426</a></li>
+<li><a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/" rel="noopener" target="_blank">https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -189,6 +203,22 @@ flowchart TD
 Claude Code リポジトリには見逃しをルールに変える方法が 2 つある。1 つ目は人間のレビューコメントと PR の revert からパターンを抽出すること。ルール候補になるには 2 つ以上の PR に現れ、差分から識別できなければならない。3 体のエージェントが反証を試み、人が PR でレビューして承認する。2 つ目は、既知のインシデントに結びつく PR に 3 つのバグ発見器を再実行すること。2 つ以上が見つければ「検出可能なバグ」で、小さな差分で見逃されていればそれは `REVIEW.md` のルールにする価値のある穴である。不安定なテストも同じ扱いで、Claude はスキップ・sleep の追加・通るまでの再試行をしてはならず、根本原因が見つからなければテストを削除して理由を書き残す。ルールにも掃除が要る。テストスイート・検証手順・.md ファイルは放っておけば増えるだけなので、定期的に片づける。
 
 締めくくりで Osmani は、検証層を他のシステムと同じように扱えと書く。判定対象の変更から手の届かない所に置き、自分にとって重要だったバグで採点し、見逃したら教訓を書き残して二度と起こさないようにし、その教訓も剪定して走らせる価値を保つ。そうすれば仕事は「すべての差分を読む」から「完了とは何かを定義し証拠をレビューする」へ移り、それが多数の Claude を同時に走らせることを可能にする。
+
+## 広木大地の読み（2026-12-10）
+
+レクター代表で『エンジニアリング組織論への招待』の著者である広木大地（@hiroki_daichi）は、この記事を「数字より、運用の細かさのほうに目がいった」と紹介し、次の 5 点を抜き出した。5 点とも記事の記述と一致することを、公式ブログ版の本文で確かめた。
+
+- テストを 1 種類だけ選ぶなら E2E で、ユニットテストは通ったまま機能が動かなくなっていることがある（本ページの「E2E テスト」の節にあたる）
+- チェックが 3 回直しても通らなければ Claude は止まって人を呼ぶ。全部の変更を人が読むのは無理なので、失敗を「人が見る場所」の目印にしている（「失敗したテストは人の注意を要する」にあたる）
+- 変更が、自分を判定するチェックを書き換えられないようにする。レビューの基準は変更前のブランチから読む（「変更は自分を判定する検査を変えられない」にあたる）
+- 信頼性のチェックリストは 39 項目で、差分に当てはまる項目だけを確認する。たいてい 3〜10 個（「信頼性チェックは差分で発火する」にあたる）
+- 不安定なテストを、スキップや待ち時間の追加やリトライで済ませさせない。原因が分からなければテストを消して理由を書き残す（「見逃しをルールにする」の節にあたる）
+
+その上で広木は、チームのやり方を「レビューする人を重ねるんじゃなくて、何を見るかを書いたファイルのほうを育てている」とまとめる。前半は記事の「レビュアーを積み重ねて改善しようとはしない」に、「何を見るかを書いたファイル」は `REVIEW.md` に対応し、「育てている」は広木の言い方である。記事の結びにある「すべての差分を読む」から「完了とは何かを定義し証拠をレビューする」への移行を引いたあと、広木は「これは人に任せるときも同じだと思う」と自分の意見を添える。記事が扱うのは Claude への委任で、人への委任に広げたのは広木である。
+
+Osmani 自身は [[concepts/coding-agents-as-management]] で、良いエンジニアリングマネージャーの実践をエージェントとの仕事に当てはめている。広木の一言はその逆の向きで、エージェント向けに書かれた検証の運用を人への委任に当てはめたもの、と読める（wiki 側の推論）。
+
+広木がリンクしたのは公式ブログ claude.dev の版で、ページのメタデータでは著者は Addy Osmani、公開日は 2026-11-16 である。本ページの元になった X 記事（2026-11-17）と題が同じで、上の 5 点と結びの記述はブログ版にもある。ブログ版では冒頭の「Claude がレビューしている」が前作のレビュー記事（[[concepts/agent-era-code-review]] の元記事）へのリンクになっている。
 
 ## 他ページとのつながり（wiki 側の推論）
 
