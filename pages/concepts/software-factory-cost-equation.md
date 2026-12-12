@@ -60,3 +60,4 @@ MCPは1,000超のサーバーを単一ゲートウェイに集約した上で、
 - [[tools/haro]] — LayerX バクラクの内製 Background Agent。izumin5210 は Software Factory が整っても「何を流すか」は自動的に決まらず、仕様を決める工程へ戻るループが多いと論じる。本ページがコストを扱うのに対し、上流の不確実性を扱う側
 - [[tools/claude-code-code-mode]] — Claude Code 本体に入った実験機能の Code Mode。複数のツール呼び出しを1スクリプトに束ねる同じ考え方で、Anthropic 側は削減幅の数値を示していない
 - [[concepts/uber-skill-evals]] — 同じ Uber Engineering による 2026 年 11 月の続編。スキル 5,000 本超・月 100 万回超の実行を、eval・アブレーション・呼び出し単位の費用計測・papercut で保守する運用
+- [[concepts/agent-determinism-techniques]] — Lauren（@poteto）が「software factory」は意味が拡散した語だと述べ、代わりに挙げた技法の 7 分類の一覧

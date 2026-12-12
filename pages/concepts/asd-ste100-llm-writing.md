@@ -22,3 +22,4 @@ Karpathy の前置きは、LLM の出力量が増えて人間側の「読んで�
 - [[concepts/dsl-as-harness]] — @snakajima が本ポストへの返信で紹介した、DSL でエージェントの出力を縛る設計論。制御言語を DSL の一種として並べた
 - [[concepts/feynman-technique-ai-era]] — 「わかった気」を説明で検証する学習法。読む側の理解を確かめる別方向の打ち手
 - [[tools/gemini-demolab]] — Gemini チームの deep-research スキル。最終報告書の文体に Simplified Technical English を指定している
+- [[concepts/good-writing-useful-clear-yours]] — Addy Osmani の文章指針。ASD-STE100 での書き直しを、モデルが 1 分で済ませる機械的な指示の例に挙げる

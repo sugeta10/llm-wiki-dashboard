@@ -138,11 +138,12 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/spec-ssot-view-separation.html">spec-ssot-view-separation</a> — 形式手法（Z 言語の promotion）を検査でなく状態遷移図の読みやすさの側に使い、AI が書いた仕様図を静的解析と仕様アニメーションでレビュー前に検証する Kuniwak の技法</li>
 <li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> — Kuniwak が本ページの著者 mizchi の formal-methods-playbook.md（リビジョン 2133eced）を Claude Code に渡して試した実験。保証範囲の断りは 3 回とも出たが、根拠の足りない主張は 3 回中 2 回で手順書なしのどの試行より多かった。ツールの置き場の先にある「何を検査したか」の側</li>
 <li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a> — Latent Space による形式検証企業 4 社の整理。本ページが実務で使い分ける手法（Lean など）を製品として提供する企業の動き</li>
-</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a></li>
+<li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a> — Lauren（@poteto）の技法の 7 分類の一覧。TLA+ と Z3 を形式手法の分類に挙げる</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a></li>
+<li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a></li>
 <li><a href="../concepts/agents-md-canonical.html">agents-md-canonical</a></li>
 <li><a href="../concepts/eval-loop.html">eval-loop</a></li>
-<li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a></li>
-<li><a href="../concepts/goal-loop-routine.html">goal-loop-routine</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2107001240882475283" rel="noopener" target="_blank">https://x.com/i/web/status/2107001240882475283</a></li>
+<li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2107001240882475283" rel="noopener" target="_blank">https://x.com/i/web/status/2107001240882475283</a></li>
 <li><a href="https://zenn.dev/mizchi/articles/ai-coding-loop-formal" rel="noopener" target="_blank">https://zenn.dev/mizchi/articles/ai-coding-loop-formal</a></li></ul></section></article>
 </main>
 <script>
@@ -270,6 +271,7 @@ mizchi は形式手法を「実装しようとしている仕様がそもそも�
 - [[concepts/spec-ssot-view-separation]] — 形式手法（Z 言語の promotion）を検査でなく状態遷移図の読みやすさの側に使い、AI が書いた仕様図を静的解析と仕様アニメーションでレビュー前に検証する Kuniwak の技法
 - [[concepts/vibe-formal-methods]] — Kuniwak が本ページの著者 mizchi の formal-methods-playbook.md（リビジョン 2133eced）を Claude Code に渡して試した実験。保証範囲の断りは 3 回とも出たが、根拠の足りない主張は 3 回中 2 回で手順書なしのどの試行より多かった。ツールの置き場の先にある「何を検査したか」の側
 - [[concepts/formal-verification-against-slop]] — Latent Space による形式検証企業 4 社の整理。本ページが実務で使い分ける手法（Lean など）を製品として提供する企業の動き
+- [[concepts/agent-determinism-techniques]] — Lauren（@poteto）の技法の 7 分類の一覧。TLA+ と Z3 を形式手法の分類に挙げる
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

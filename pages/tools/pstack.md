@@ -188,3 +188,4 @@ README は「Cursor にはすでに優れたプランモードがあり pstack �
 - [[concepts/hundred-prs-per-week]] — Imprint の Will Larson が pstack の検証と形式検証の手法を採り入れ、週 100 PR までの 7 番目の打ち手に挙げた記録
 - [[concepts/agent-text-ablation-audit]] — 同じ著者のプロンプト。AGENTS.md やスキルの文章を棚卸しし、強制できる規則を lint とテストへ移して残りを ablation eval で選別する
 - [[concepts/skill-waste-audit-prompt]] — まかねこ（@makaneko_AI）のスキル点検プロンプト。`/no-prose` と同じ週に出た、スキルの指示をスクリプトへ移す手順
+- [[concepts/agent-determinism-techniques]] — 同じ著者が AI Engineer 講演から抜き出した、エージェントの判断を決定論的な検査へ移す技法の 7 分類の一覧

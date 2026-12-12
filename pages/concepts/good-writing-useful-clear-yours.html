@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>good-writing-useful-clear-yours - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>good-writing-useful-clear-yours</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="good-writing-useful-clear-yours.md">Markdownで表示</a></div>
+  <div class="meta">concepts/good-writing-useful-clear-yours · concepts · <span title="2026-12-12">今日</span></div>
+  <article><h1>良い文章は「役に立つ・明快・あなたのもの」（Addy Osmani「Good writing, with or without an agent」）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Addy Osmani（Claude Code チーム）は X 記事で、良い文章の条件を useful・clear・yours の 3 つに置き、モデルの手が届かないのは最後の「あなたのもの」だけだと述べる。語調の変更のような機械的な作業はモデルが 1 分で済ませるが、誰に向けて書くか・何を考えているか・なぜ読むべきかはモデルには決められない。記事は 3 条件ごとの書き方、書き出しから推敲までの進め方、エージェントに下書きを書かせた場合に AI らしさを測るツール Pangram を目安として使う方法を並べる。</p>
+</blockquote>
+<p>プロンプトだけを差し出して書かせた文章は、同じ質問をした他の誰かが受け取る文章とほぼ同じになる。Osmani はこの点を出発点にし、エージェントでどれだけ磨いても、書き手の視点・経験・熱意が無ければ文章は救えないと書く。Osmani は X のプロフィールで Anthropic の Claude Code 所属と名乗っている。</p>
+<p>Osmani 自身の使い方は段階を踏んで変わった。最初は着想出しとアウトライン作りに使い、次に下書きの改善点を指摘させる敵対的な編集者として、また技術レビュー役として使い、モデルが良くなってからは全文の生成も試した。結果は「まあまあ」で、人間が書いたように感じられる全文生成にはまだ距離があると Osmani は見ている。モデルの文章は大きく良くなったが、読み手はいまも特定の語や文の組み立てに AI の型を見つけられる、という評価である。</p>
+<p>この 1 年、モデル・スキル・コンテキスト・プロンプトでエージェントの文章を良くしようとして Osmani が驚いたのは、文章の機械的な部分がいちばん簡単だったことである。「もっとくだけた調子に」「より深い専門家向けに書き直して」「ASD-STE100（Simplified Technical English）で書いて」と頼めば、1 分でまともな版が手に入る。難しいのはモデルにできない部分、つまり自分の経験が実際どうだったか・自分で測った数字・失敗したこと・公の場で擁護する覚悟のある信念である。これらが無ければ、文はよく書けていても意味を持たない、と Osmani は言う。</p>
+<p>それでも Osmani は AI を協力者として常に使っている。用途として挙げるのは、自分の視点が何かを見つけること、調査を集めて統合すること、広い題材を論じられる主張へ絞ること、白紙を前にしないための書き始めの 4 つである。</p>
+<h2>Useful — 思い浮かべられる 1 人に向けて書く</h2>
+<ul>
+<li><strong>読み手を 1 人に絞る</strong>。Osmani が例に挙げるのは、3 年ソフトウェアを書いてきて AI に十分ついていけているか不安な技術者や、自分の文章は人に真剣に読まれる水準に届かないと思っていた頃の自分である。全員に向けて書くと、説明の仕方・語の選び方・書き出し・冗談といった判断がすべて甘くなり、分布の片方の端の読み手を助けながら、もう片方の端の読み手を苛立たせる</li>
+<li><strong>読み手が持っている文脈と、必要な文脈の差を書く</strong>。読み手の頭の中には、正しい知識・古くなって置き換えが要る知識・これから訂正する誤解が同時にある。Osmani によれば、技術文書の初稿がつまずく主な場所はここで、書き手は答えたい問いから出したい答えへ直行し、読み手が既に知っていることを飛ばす</li>
+<li><strong>1 つの主張を、冒頭近くで 1 文で述べる</strong>。それも誰かが反論できる形で述べる。Osmani は題材（subject）と主張（claim）を区別し、題材は知っていることを何でも書かせて話を漂わせ、主張は説得を強いると書く。William Zinsser『On Writing Well』から、ノンフィクションは読者に、読む前には持っていなかった挑発的な考えを 1 つだけ残すべきだ、という趣旨の一節を引いている</li>
+<li><strong>その段落は他人の記事に貼れるか、を確かめる</strong>。Osmani の点検基準は「この段落を、同じ題材を扱う他人の記事へそのまま貼れるか」である。貼れるなら、どれほどよく書けていても埋め草で、残すのは自分の測定・逸話・反論・考えを変えた経緯になる。下書きの全体が埋め草なら、それは文章の問題でなく内容の問題だと Osmani は言う</li>
+<li><strong>短くて良い文章を選ぶ</strong>。埋め草の多くは、核になる洞察より長くする必要があると書き手が決めたか、導入になっていない導入段落や結論になっていない結論段落のような型を真似たことから生まれる</li>
+</ul>
+<h2>Clear — 具体的に、平易に</h2>
+<ul>
+<li><strong>具体的に書く</strong>。Osmani の言い方では「間違っていてもよいが、検証できないのはいけない」。Strunk &amp; White『The Elements of Style』の「一般より個別、曖昧より明確、抽象より具体を選べ」を引く</li>
+<li><strong>「研究によれば」「専門家は同意する」に寄りかからない</strong>。読み手に見えない出典を信用させることになるので、出典を具体的に示すか、自分個人の考えだと伝える</li>
+<li><strong>人を主語にする</strong>。「リリースが遅れた」は起きた出来事で、「移行にかかる時間を見誤ったので私がリリースを遅らせた」は理由と責任を持つ人である。特定の人を名指せないときは you を使い、読み手に直接語りかける</li>
+<li><strong>平易な語を使い、長い文を割る</strong>。簡素な文体は考え抜いた結果で、飾った文章は書き手が言いたいことをまだはっきり掴めていない印であることが多い。George Orwell「Politics and the English Language」の「短い語で足りるところに長い語を使うな」を引く</li>
+<li><strong>凝った比喩と強調語を避ける</strong>。Osmani は「システムの結合組織」「荷重を支える前提」を、簡単に言えることの回りくどい言い方として挙げる。crucial・pivotal・transformative は、何が起きるかを言わずに「これは重要だ」と言うだけの語で、重要さは読み手に判断させる</li>
+<li><strong>無くても成り立つ箇所は削る。ただし留保は全部は消さない</strong>。「おそらく」「私は思う」を全部消すと、誰が書いたのでもない文章に読める。主張への不安から出た留保は削り、本当に確信が無いなら残す</li>
+<li><strong>並んだ 2 つの短文の間に接続語を入れてみる</strong>。例は「ベンチマークは飽和している。モデルは本番でまだ失敗する。」で、流し読みでは論証に見えるが、何が何の原因かは読み取れない。because・although・so を間に入れてみて、関係をでっち上げないと入らないなら関係は無い。この例は although が入り、入れると「ベンチマークは出荷されるものをもう追えていない」という検証できる主張になる</li>
+<li><strong>見かけだけの論証に気づく</strong>。「X ではなく Y だ」、3 つ並べる列挙、一般的すぎる主張は、実際にはしていない論証の見かけを作る。Osmani は、エージェントが書いて人間が編集もしなかった文章で読み手の目に最初に留まるものの 1 つだと書く</li>
+</ul>
+<h2>Yours — 立場をとる</h2>
+<p>読み手が読みたいのは意見、とくによく調べた意見だと Osmani は言う。両論に良い顔をすれば読み手はそれを見抜いて離れる。自分の偏りや、疑い・未解決の問いを明かしてよく、そのうえで最良の反論を探すか、その点を譲る。</p>
+<p>話すように書くことも勧める。書いたものを声に出して読み、同僚に昼食の席で言わない言い方は書かない。短縮形、文頭の but、一人称を使ってよい理由として、Osmani は文章が 2 人の間のやり取りであり、片方を隠せば可能性の半分を捨てることになると説明し、Zinsser の「会話で気楽に言えないことは文章でも言うな」を引く。偽の博識・偽の謙遜・粗野さ・わざとらしさといった演技もしない。</p>
+<h2>書き出しから推敲まで</h2>
+<ul>
+<li><strong>1 文目は 2 文目へ誘うために使う</strong>。うまくいく書き出しは、意外な事実・場面の描写・数字・挑発的な主張・誘導する問いであることが多い。題材の定義や意図の説明は機能しない</li>
+<li><strong>各段落が次の段落を正当化する</strong>。前の問いへの答えか、次の問いの準備になっているかを確かめるには、文章を隠して次の一手を予測できるか試す。構成を見出しだけが動かしているなら、それはエッセイでなくリストである</li>
+<li><strong>考えが完結したところで終える</strong>。悪い結びは、注意点の一覧へ戻って要約するか、気の利いた引用向きの最後の 1 行を探すことから生まれる。良い結びは記事の具体的な 1 点へ戻り、何がまだ意味を持つかを示して止まる。唐突に感じられても、曖昧で陳腐な楽観よりよい</li>
+<li><strong>書き直しは並べ替えで、滑らかにすることではない</strong>。3 段落目を先頭へ移す、初稿でいちばん自慢の箇所を消す、書いた文の中に隠れた本当の文を見つける、が書き直しである。荒いが本物の文を退屈な文へ整えるのは書き直しではない。削っただけの文章は正しいが冷たいので、削ったあとで生気・軽口・情景を戻す。Zinsser の「書き直しこそうまく書くことの本質」を引く</li>
+<li><strong>投稿前に声に出して読む</strong>。重たい段落、息の切れる節、同じ構造が 3 つ続く文は耳が拾う。読んでつまずく文は間違っている</li>
+</ul>
+<h2>紙面に出す手段と Pangram</h2>
+<p>考えから完成稿へ行く道は複数あり、エージェントに書かせるのはその 1 つにすぎない、と Osmani は書く。言いたいことが分かっているなら自分で書くほうがよいことが多く、モデルに下書きを頼んでから AI の型を抜き取るより時間がかからない。Osmani は音声入力も好んで使い、声に出して記事を通しで話すと自分の声と文体が保たれるとして、複数の記事でこの方法を使った。後片づけにはエージェントの助けを借りることもある。</p>
+<p>エージェントに全文の下書きや記事全体を書かせるなら、Pangram に時間を使うことを勧めている。Osmani の説明では、Pangram は文章が全体として人間のものと読まれそうか AI のものと読まれそうかを教えるツールで、完璧ではないがかなり良い。Osmani は好きでも嫌いでもあると言う。高い得点はおろか妥当な得点へ届くまでにも、最初から自分で書くより時間がかかることがあるからである。Osmani が観察した傾向は、独自の視点と個人的な話に得点がつくことで、それらが文章に入っているかの点検として役立っている。誤って判定される例もあり、Osmani は見つけるたびに開発チームへメールで知らせてきた。</p>
+<p>Osmani は Pangram を最終目標でなく目安として扱うよう書く。最終目標は、自分の価値観・自分の話・自分の経験が入った、人間が書いたと感じられる文章である。X の記事の多くの末尾に Pangram の得点を載せているのもそのためで、準備中の本にも使った。本には Pangram を使わなかった版と使った版があり、得点の高い版には個人的な話がずっと多く入っていて、それが最初の版に欠けていたものだった、と Osmani は述べる。</p>
+<p>記事の結びで Osmani は、人間の文章にはまだ大きな価値があり、数段落読んだ読み手に「これは AI が大量に生成した文章だ。なぜこれを読ませるのか」と思わせたくないと書く。モデルは文の組み立てが上手くなり続け、そこには使えばよい。残りは本と同じように「自分をもっと足す」ことで良くなる、その場にいたのは自分だけなのだから、というのが最後の主張である。</p>
+<h2>他ページとのつながり（wiki 側の推論）</h2>
+<p>以下は wiki 側の読みで、Osmani は他の文章指針との関係を書いていない。</p>
+<ul>
+<li><strong>主観が価値の源だという点は <a href="../concepts/kakeru-hito.html">kakeru-hito</a> と一致する</strong>。@Books_Apps は「書ける人」を主観の発信がうまい人と定義し、主観を取り除いた記事を批判していた。Osmani の「他人の記事に貼れる段落は埋め草」は、同じ主張を段落単位の点検基準にしたものと読める</li>
+<li><strong>Osmani が挙げる AI の型は <a href="../tools/no-ai-slop.html">no-ai-slop</a> の検出パターンと重なる</strong>。同スキルの表には二項対立（「X ではなく Y」）・弱い帰属（「専門家は同意する」「研究によれば」）・重要性の誇張が載っている。Osmani はこれらを消す作業でなく、消したあとに何を足すか（測定・逸話・立場）へ紙面を割いている</li>
+<li><strong>ASD-STE100 は「機械的で簡単な部分」の例として出てくる</strong>。<a href="../concepts/asd-ste100-llm-writing.html">asd-ste100-llm-writing</a> は Karpathy がこの制御言語で LLM に説明させる tip を扱う。Osmani の位置づけでは、これは 1 分で済む語調の指定に入り、文章を自分のものにする作業とは別の層にある</li>
+<li><strong><a href="../business/anthropic-candidate-ai-guidance.html">anthropic-candidate-ai-guidance</a> の基準より緩い場面も認めている</strong>。Anthropic の候補者向け指針は「下書きは自分で書き、その後 Claude で磨く」だった。Osmani はエージェントによる全文の下書きも手段の 1 つとして残し、その場合は Pangram と書き直しで自分の話を足すよう求める</li>
+<li><strong>同じ著者の <a href="../concepts/critical-thinking-with-agents.html">critical-thinking-with-agents</a> と対になる</strong>。あちらはエージェントの出力を読む人の姿勢を扱い、本ページは読ませる文章を書く人の姿勢を扱う</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この wiki のページを Osmani の点検基準にかけると、「他のまとめサイトにそのまま貼れる段落」はどれだけあるか。ソースの転記が中心のページで自分のものと言えるのは、位置づけ節と問いだけではないか</li>
+<li>発信用の下書き（note 記事など）を Pangram にかけ、得点が低い箇所に自分の測定や失敗談が欠けているかを確かめる。日本語の文章に Pangram が対応しているかは記事に書かれていないので先に調べる</li>
+<li>「並んだ 2 文の間に接続語を入れてみる」は日本語でも使える点検か。体言止めや短文の連続が多い自分の文章で試す</li>
+<li>音声入力で 1 本通しで話してから整える方法は、自分の声を保つという Osmani の主張どおりに働くか。同じ題材でエージェントの下書きと比べる</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/kakeru-hito.html">kakeru-hito</a> — @Books_Apps の「書ける人」。主観の発信と推敲を文章の力量とする主張で、本ページの yours と一致する</li>
+<li><a href="../tools/no-ai-slop.html">no-ai-slop</a> — AI 文章の定型パターンを検出して除くスキル。Osmani が挙げる AI の型と表の項目が重なる</li>
+<li><a href="../concepts/asd-ste100-llm-writing.html">asd-ste100-llm-writing</a> — Karpathy の ASD-STE100 の tip。Osmani は語調を指定する機械的な指示の例として同じ規格を挙げる</li>
+<li><a href="../business/anthropic-candidate-ai-guidance.html">anthropic-candidate-ai-guidance</a> — Anthropic の候補者向け指針。下書きは自分で書くという基準で、全文生成も手段に残す Osmani より厳しい</li>
+<li><a href="../concepts/critical-thinking-with-agents.html">critical-thinking-with-agents</a> — 同じ著者の X 記事。エージェントの出力を読む人の批判的思考を扱う</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../business/anthropic-candidate-ai-guidance.html">anthropic-candidate-ai-guidance</a></li>
+<li><a href="../concepts/asd-ste100-llm-writing.html">asd-ste100-llm-writing</a></li>
+<li><a href="../concepts/critical-thinking-with-agents.html">critical-thinking-with-agents</a></li>
+<li><a href="../concepts/kakeru-hito.html">kakeru-hito</a></li>
+<li><a href="../tools/no-ai-slop.html">no-ai-slop</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2130198795678015606" rel="noopener" target="_blank">https://x.com/i/web/status/2130198795678015606</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># 良い文章は「役に立つ・明快・あなたのもの」（Addy Osmani「Good writing, with or without an agent」）
+
+&gt; **TL;DR**: Addy Osmani（Claude Code チーム）は X 記事で、良い文章の条件を useful・clear・yours の 3 つに置き、モデルの手が届かないのは最後の「あなたのもの」だけだと述べる。語調の変更のような機械的な作業はモデルが 1 分で済ませるが、誰に向けて書くか・何を考えているか・なぜ読むべきかはモデルには決められない。記事は 3 条件ごとの書き方、書き出しから推敲までの進め方、エージェントに下書きを書かせた場合に AI らしさを測るツール Pangram を目安として使う方法を並べる。
+
+プロンプトだけを差し出して書かせた文章は、同じ質問をした他の誰かが受け取る文章とほぼ同じになる。Osmani はこの点を出発点にし、エージェントでどれだけ磨いても、書き手の視点・経験・熱意が無ければ文章は救えないと書く。Osmani は X のプロフィールで Anthropic の Claude Code 所属と名乗っている。
+
+Osmani 自身の使い方は段階を踏んで変わった。最初は着想出しとアウトライン作りに使い、次に下書きの改善点を指摘させる敵対的な編集者として、また技術レビュー役として使い、モデルが良くなってからは全文の生成も試した。結果は「まあまあ」で、人間が書いたように感じられる全文生成にはまだ距離があると Osmani は見ている。モデルの文章は大きく良くなったが、読み手はいまも特定の語や文の組み立てに AI の型を見つけられる、という評価である。
+
+この 1 年、モデル・スキル・コンテキスト・プロンプトでエージェントの文章を良くしようとして Osmani が驚いたのは、文章の機械的な部分がいちばん簡単だったことである。「もっとくだけた調子に」「より深い専門家向けに書き直して」「ASD-STE100（Simplified Technical English）で書いて」と頼めば、1 分でまともな版が手に入る。難しいのはモデルにできない部分、つまり自分の経験が実際どうだったか・自分で測った数字・失敗したこと・公の場で擁護する覚悟のある信念である。これらが無ければ、文はよく書けていても意味を持たない、と Osmani は言う。
+
+それでも Osmani は AI を協力者として常に使っている。用途として挙げるのは、自分の視点が何かを見つけること、調査を集めて統合すること、広い題材を論じられる主張へ絞ること、白紙を前にしないための書き始めの 4 つである。
+
+## Useful — 思い浮かべられる 1 人に向けて書く
+
+- **読み手を 1 人に絞る**。Osmani が例に挙げるのは、3 年ソフトウェアを書いてきて AI に十分ついていけているか不安な技術者や、自分の文章は人に真剣に読まれる水準に届かないと思っていた頃の自分である。全員に向けて書くと、説明の仕方・語の選び方・書き出し・冗談といった判断がすべて甘くなり、分布の片方の端の読み手を助けながら、もう片方の端の読み手を苛立たせる
+- **読み手が持っている文脈と、必要な文脈の差を書く**。読み手の頭の中には、正しい知識・古くなって置き換えが要る知識・これから訂正する誤解が同時にある。Osmani によれば、技術文書の初稿がつまずく主な場所はここで、書き手は答えたい問いから出したい答えへ直行し、読み手が既に知っていることを飛ばす
+- **1 つの主張を、冒頭近くで 1 文で述べる**。それも誰かが反論できる形で述べる。Osmani は題材（subject）と主張（claim）を区別し、題材は知っていることを何でも書かせて話を漂わせ、主張は説得を強いると書く。William Zinsser『On Writing Well』から、ノンフィクションは読者に、読む前には持っていなかった挑発的な考えを 1 つだけ残すべきだ、という趣旨の一節を引いている
+- **その段落は他人の記事に貼れるか、を確かめる**。Osmani の点検基準は「この段落を、同じ題材を扱う他人の記事へそのまま貼れるか」である。貼れるなら、どれほどよく書けていても埋め草で、残すのは自分の測定・逸話・反論・考えを変えた経緯になる。下書きの全体が埋め草なら、それは文章の問題でなく内容の問題だと Osmani は言う
+- **短くて良い文章を選ぶ**。埋め草の多くは、核になる洞察より長くする必要があると書き手が決めたか、導入になっていない導入段落や結論になっていない結論段落のような型を真似たことから生まれる
+
+## Clear — 具体的に、平易に
+
+- **具体的に書く**。Osmani の言い方では「間違っていてもよいが、検証できないのはいけない」。Strunk &amp; White『The Elements of Style』の「一般より個別、曖昧より明確、抽象より具体を選べ」を引く
+- **「研究によれば」「専門家は同意する」に寄りかからない**。読み手に見えない出典を信用させることになるので、出典を具体的に示すか、自分個人の考えだと伝える
+- **人を主語にする**。「リリースが遅れた」は起きた出来事で、「移行にかかる時間を見誤ったので私がリリースを遅らせた」は理由と責任を持つ人である。特定の人を名指せないときは you を使い、読み手に直接語りかける
+- **平易な語を使い、長い文を割る**。簡素な文体は考え抜いた結果で、飾った文章は書き手が言いたいことをまだはっきり掴めていない印であることが多い。George Orwell「Politics and the English Language」の「短い語で足りるところに長い語を使うな」を引く
+- **凝った比喩と強調語を避ける**。Osmani は「システムの結合組織」「荷重を支える前提」を、簡単に言えることの回りくどい言い方として挙げる。crucial・pivotal・transformative は、何が起きるかを言わずに「これは重要だ」と言うだけの語で、重要さは読み手に判断させる
+- **無くても成り立つ箇所は削る。ただし留保は全部は消さない**。「おそらく」「私は思う」を全部消すと、誰が書いたのでもない文章に読める。主張への不安から出た留保は削り、本当に確信が無いなら残す
+- **並んだ 2 つの短文の間に接続語を入れてみる**。例は「ベンチマークは飽和している。モデルは本番でまだ失敗する。」で、流し読みでは論証に見えるが、何が何の原因かは読み取れない。because・although・so を間に入れてみて、関係をでっち上げないと入らないなら関係は無い。この例は although が入り、入れると「ベンチマークは出荷されるものをもう追えていない」という検証できる主張になる
+- **見かけだけの論証に気づく**。「X ではなく Y だ」、3 つ並べる列挙、一般的すぎる主張は、実際にはしていない論証の見かけを作る。Osmani は、エージェントが書いて人間が編集もしなかった文章で読み手の目に最初に留まるものの 1 つだと書く
+
+## Yours — 立場をとる
+
+読み手が読みたいのは意見、とくによく調べた意見だと Osmani は言う。両論に良い顔をすれば読み手はそれを見抜いて離れる。自分の偏りや、疑い・未解決の問いを明かしてよく、そのうえで最良の反論を探すか、その点を譲る。
+
+話すように書くことも勧める。書いたものを声に出して読み、同僚に昼食の席で言わない言い方は書かない。短縮形、文頭の but、一人称を使ってよい理由として、Osmani は文章が 2 人の間のやり取りであり、片方を隠せば可能性の半分を捨てることになると説明し、Zinsser の「会話で気楽に言えないことは文章でも言うな」を引く。偽の博識・偽の謙遜・粗野さ・わざとらしさといった演技もしない。
+
+## 書き出しから推敲まで
+
+- **1 文目は 2 文目へ誘うために使う**。うまくいく書き出しは、意外な事実・場面の描写・数字・挑発的な主張・誘導する問いであることが多い。題材の定義や意図の説明は機能しない
+- **各段落が次の段落を正当化する**。前の問いへの答えか、次の問いの準備になっているかを確かめるには、文章を隠して次の一手を予測できるか試す。構成を見出しだけが動かしているなら、それはエッセイでなくリストである
+- **考えが完結したところで終える**。悪い結びは、注意点の一覧へ戻って要約するか、気の利いた引用向きの最後の 1 行を探すことから生まれる。良い結びは記事の具体的な 1 点へ戻り、何がまだ意味を持つかを示して止まる。唐突に感じられても、曖昧で陳腐な楽観よりよい
+- **書き直しは並べ替えで、滑らかにすることではない**。3 段落目を先頭へ移す、初稿でいちばん自慢の箇所を消す、書いた文の中に隠れた本当の文を見つける、が書き直しである。荒いが本物の文を退屈な文へ整えるのは書き直しではない。削っただけの文章は正しいが冷たいので、削ったあとで生気・軽口・情景を戻す。Zinsser の「書き直しこそうまく書くことの本質」を引く
+- **投稿前に声に出して読む**。重たい段落、息の切れる節、同じ構造が 3 つ続く文は耳が拾う。読んでつまずく文は間違っている
+
+## 紙面に出す手段と Pangram
+
+考えから完成稿へ行く道は複数あり、エージェントに書かせるのはその 1 つにすぎない、と Osmani は書く。言いたいことが分かっているなら自分で書くほうがよいことが多く、モデルに下書きを頼んでから AI の型を抜き取るより時間がかからない。Osmani は音声入力も好んで使い、声に出して記事を通しで話すと自分の声と文体が保たれるとして、複数の記事でこの方法を使った。後片づけにはエージェントの助けを借りることもある。
+
+エージェントに全文の下書きや記事全体を書かせるなら、Pangram に時間を使うことを勧めている。Osmani の説明では、Pangram は文章が全体として人間のものと読まれそうか AI のものと読まれそうかを教えるツールで、完璧ではないがかなり良い。Osmani は好きでも嫌いでもあると言う。高い得点はおろか妥当な得点へ届くまでにも、最初から自分で書くより時間がかかることがあるからである。Osmani が観察した傾向は、独自の視点と個人的な話に得点がつくことで、それらが文章に入っているかの点検として役立っている。誤って判定される例もあり、Osmani は見つけるたびに開発チームへメールで知らせてきた。
+
+Osmani は Pangram を最終目標でなく目安として扱うよう書く。最終目標は、自分の価値観・自分の話・自分の経験が入った、人間が書いたと感じられる文章である。X の記事の多くの末尾に Pangram の得点を載せているのもそのためで、準備中の本にも使った。本には Pangram を使わなかった版と使った版があり、得点の高い版には個人的な話がずっと多く入っていて、それが最初の版に欠けていたものだった、と Osmani は述べる。
+
+記事の結びで Osmani は、人間の文章にはまだ大きな価値があり、数段落読んだ読み手に「これは AI が大量に生成した文章だ。なぜこれを読ませるのか」と思わせたくないと書く。モデルは文の組み立てが上手くなり続け、そこには使えばよい。残りは本と同じように「自分をもっと足す」ことで良くなる、その場にいたのは自分だけなのだから、というのが最後の主張である。
+
+## 他ページとのつながり（wiki 側の推論）
+
+以下は wiki 側の読みで、Osmani は他の文章指針との関係を書いていない。
+
+- **主観が価値の源だという点は [[concepts/kakeru-hito]] と一致する**。@Books_Apps は「書ける人」を主観の発信がうまい人と定義し、主観を取り除いた記事を批判していた。Osmani の「他人の記事に貼れる段落は埋め草」は、同じ主張を段落単位の点検基準にしたものと読める
+- **Osmani が挙げる AI の型は [[tools/no-ai-slop]] の検出パターンと重なる**。同スキルの表には二項対立（「X ではなく Y」）・弱い帰属（「専門家は同意する」「研究によれば」）・重要性の誇張が載っている。Osmani はこれらを消す作業でなく、消したあとに何を足すか（測定・逸話・立場）へ紙面を割いている
+- **ASD-STE100 は「機械的で簡単な部分」の例として出てくる**。[[concepts/asd-ste100-llm-writing]] は Karpathy がこの制御言語で LLM に説明させる tip を扱う。Osmani の位置づけでは、これは 1 分で済む語調の指定に入り、文章を自分のものにする作業とは別の層にある
+- **[[business/anthropic-candidate-ai-guidance]] の基準より緩い場面も認めている**。Anthropic の候補者向け指針は「下書きは自分で書き、その後 Claude で磨く」だった。Osmani はエージェントによる全文の下書きも手段の 1 つとして残し、その場合は Pangram と書き直しで自分の話を足すよう求める
+- **同じ著者の [[concepts/critical-thinking-with-agents]] と対になる**。あちらはエージェントの出力を読む人の姿勢を扱い、本ページは読ませる文章を書く人の姿勢を扱う
+
+## 問い
+
+- この wiki のページを Osmani の点検基準にかけると、「他のまとめサイトにそのまま貼れる段落」はどれだけあるか。ソースの転記が中心のページで自分のものと言えるのは、位置づけ節と問いだけではないか
+- 発信用の下書き（note 記事など）を Pangram にかけ、得点が低い箇所に自分の測定や失敗談が欠けているかを確かめる。日本語の文章に Pangram が対応しているかは記事に書かれていないので先に調べる
+- 「並んだ 2 文の間に接続語を入れてみる」は日本語でも使える点検か。体言止めや短文の連続が多い自分の文章で試す
+- 音声入力で 1 本通しで話してから整える方法は、自分の声を保つという Osmani の主張どおりに働くか。同じ題材でエージェントの下書きと比べる
+
+## 関連
+
+- [[concepts/kakeru-hito]] — @Books_Apps の「書ける人」。主観の発信と推敲を文章の力量とする主張で、本ページの yours と一致する
+- [[tools/no-ai-slop]] — AI 文章の定型パターンを検出して除くスキル。Osmani が挙げる AI の型と表の項目が重なる
+- [[concepts/asd-ste100-llm-writing]] — Karpathy の ASD-STE100 の tip。Osmani は語調を指定する機械的な指示の例として同じ規格を挙げる
+- [[business/anthropic-candidate-ai-guidance]] — Anthropic の候補者向け指針。下書きは自分で書くという基準で、全文生成も手段に残す Osmani より厳しい
+- [[concepts/critical-thinking-with-agents]] — 同じ著者の X 記事。エージェントの出力を読む人の批判的思考を扱う
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

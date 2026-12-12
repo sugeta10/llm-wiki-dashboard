@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>agent-determinism-techniques - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>agent-determinism-techniques</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="agent-determinism-techniques.md">Markdownで表示</a></div>
+  <div class="meta">concepts/agent-determinism-techniques · concepts · <span title="2026-12-12">今日</span></div>
+  <article><h1>「ソフトウェアファクトリー」の代わりに調べる具体的な技法の一覧（Lauren・@poteto）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Grok Bot チームの Lauren（@poteto）は 2026-12-07 の X 投稿で、「software factory」は意味が拡散して中身のない言葉になったと述べ、代わりにエージェントに調べさせて自分のコードベースへ実装できる技法を 7 分類の一覧にした。分類はコードベースの形・静的解析・テスト・形式手法・ランタイム・フィードバックループ・エージェントの判断で、最初の 6 つはエージェントの判断を決定論的な検査へ移す手段、最後の 1 つは eval で効果を確かめたうえで使う残りの部分である。</p>
+<p>📌 X bookmark: 25,575（2026-12-09 時点）</p>
+</blockquote>
+<p>Lauren は「software factory」という語について、数か月前には役に立ったかもしれないが、いまは意味が広がりすぎて何も指さない言葉になり、早く使われなくなってほしいと書く。代わりに勧めるのは、エージェントとの仕事の結果を実際に良くする技法を個別の名前で語ることである。一覧は本人の AI Engineer 講演から抜き出したもので、網羅的ではないと断っている。投稿末尾のリンク先は、YouTube の AI Engineer チャンネルにある講演「All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI」で、この wiki では <a href="../concepts/organic-architecture.html">organic-architecture</a> に kaito（@cu30rry_）のまとめ経由で収録している。ブックマーク時の本文は冒頭で途切れており、以下は X API から取得した全文にもとづく。</p>
+<p>Lauren が一覧に添えた主張は 4 点ある。</p>
+<ul>
+<li><strong>使い方</strong>: 一覧の各項目は、エージェントに調査と説明を頼める題材である。ソフトウェアエンジニアは自分の技能としてこれらを学び、自分のコードベースに自分で実装できる</li>
+<li><strong>決定論へ移す利点</strong>: 技法の大半はエージェントの判断を決定論へ移すもので、結果が予測しやすくなり、コードベースが自分自身を統治するぶんトークン効率も大きく上がる</li>
+<li><strong>ベンダーに縛られない</strong>: できあがるのは自分が所有するコードなので、特定ベンダーの専有製品に固定されない</li>
+<li><strong>判断が要る部分は eval する</strong>: ルールやスキルの形でエージェントの判断を必要とするものはごく一部で、それらは結果を本当に良くするかを eval で厳密に確かめる必要がある。eval スイートはどのハーネスでも自分で簡単に作れ、エージェントに頼めばよい</li>
+</ul>
+<p>投稿は「最良の『ファクトリー』は、自分のコードで自分が設計して作るものだ」という一文で前半を締める。</p>
+<h2>7 分類の一覧（投稿からの転記）</h2>
+<p>括弧内は Lauren が各分類の見出しに添えた説明である。</p>
+<table>
+<thead>
+<tr>
+<th>分類</th>
+<th>挙げられた技法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Codebase shape（正しいことが楽なことになる形）</td>
+<td>型システム・不正な状態を表現できなくする設計・refinement types／リファクタリング・deep modules・明確なモジュール境界／リポジトリ全体の変更に使う codemod（検索置換でなく構文木を編集するツールで行う）／エージェントが誤ったパターンをコピーできないよう、デッドコードと旧 API を削除する</td>
+</tr>
+<tr>
+<td>2. Static analysis（何も実行する前に問題を捕まえる）</td>
+<td>型検査・カスタム lint ルール・フォーマッタ／アーキテクチャと import 境界の検査・依存ルール／デッドコードと未使用 export の検出</td>
+</tr>
+<tr>
+<td>3. Testing（例に対して振る舞いを確かめる）</td>
+<td>統合テストと end-to-end テスト（単体テストは減らす）／snapshot・expect テストと golden テスト／property-based testing・ファジング／model-based testing・differential testing（2 つの実装を比べる）・contract テスト／mutation testing（テストが実際にバグを捕まえるかを確かめる）</td>
+</tr>
+<tr>
+<td>4. Formal methods（すべての入力について振る舞いを証明する）</td>
+<td>TLA+ によるモデル検査／Lean や Coq のような証明支援系／Z3 のような SMT ソルバ・契約による設計</td>
+</tr>
+<tr>
+<td>5. Runtime（本番で実際に起きることを確かめる）</td>
+<td>ランタイム検証・アサーション・不変条件／決定論的シミュレーションテスト（FoundationDB と Antithesis が行っている）・record and replay／オブザーバビリティとトレーシング・フィーチャーフラグ・カナリアリリース</td>
+</tr>
+<tr>
+<td>6. The feedback loop（上のすべてをエージェントが使えるようにするもの）</td>
+<td>CI ゲート・hermetic で再現可能なビルド・サンドボックス環境／速いテストループ・eval</td>
+</tr>
+<tr>
+<td>7. Agent judgment</td>
+<td>ルール・スキル・プロンプト・コードレビュー。上のどのツールでも決められないことにだけ使う</td>
+</tr>
+</tbody>
+</table>
+<h2>逆ピラミッド・講演版との対応（wiki 側の読み）</h2>
+<p>以下は wiki 側の整理で、Lauren は今回の投稿で過去の層の図との対応を書いていない。</p>
+<ul>
+<li><strong>層の並びは同じ向きで、項目が細かくなった</strong>。<a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a> の X 投稿版は 4 層（コードベース・静的解析・散文・人間レビュー）、講演版は 5 層（検証が独立）だった。今回の 1 と 2 はそのままコードベースと静的解析に対応する。講演版の「verification（formal, empirical）」は、今回の 4（形式手法）と 5（ランタイム）に分かれたと読める</li>
+<li><strong>テストと CI の置き場所が変わった</strong>。講演の画像では tests と ci は静的解析の層に入っていた。今回はテストが独立した 3 番目の分類になり、CI は 6 番目のフィードバックループへ移っている</li>
+<li><strong>フィードバックループは層の図に無かった分類</strong>。「上のすべてをエージェントが使えるようにするもの」という説明から、検査の種類でなく、検査をエージェントが速く繰り返し実行できる環境を指すと考えられる</li>
+<li><strong>散文と人間レビューは 1 つにまとまった</strong>。7 番目は rules・skills・prompts と code review を並べており、4 層版で別だった散文と人間レビューを「エージェントの判断」として 1 分類にしている</li>
+<li><strong>eval の対象は 7 番目</strong>。「ルールやスキルは eval で効果を確かめる」という今回の主張は、エージェント向けの文章を ablation eval で選別する同じ著者のプロンプト（<a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a>）と同じ手続きを指していると考えられる</li>
+</ul>
+<p>用語については、講演を収録した AI Engineer チャンネルの説明文が「信頼できるソフトウェアファクトリー」という言い方をしており、<a href="../concepts/organic-architecture.html">organic-architecture</a> の見出しにもこの語が入っている。Lauren は今回の投稿でも引用符つきで「factories」と書いており、語を使うなら技法の名前とあわせて語るよう求めていると読める。この wiki には Uber の費用の式を扱う <a href="../concepts/software-factory-cost-equation.html">software-factory-cost-equation</a> のように、同じ語を題に持つ別の文脈のページもある。</p>
+<h2>問い</h2>
+<ul>
+<li>この vault で 7 番目（散文）に置いている規則のうち、2 番目（静的解析）へ移せるものはどれか。<code>validate_wiki.py</code> と textlint フックは既に静的解析にあたる。CLAUDE.md の文章スタイルや wiki-ingest の LESSONS.md のうち、機械検査へ移せる行の件数を出す</li>
+<li>一覧のうち自分が説明できない技法（refinement types・mutation testing・決定論的シミュレーションテストなど）を、Lauren の言うとおりエージェントに調べさせて説明させる。どれが個人の小さなリポジトリでも費用に見合うか</li>
+<li>「単体テストは減らす」の根拠は投稿に書かれていない。講演の字幕で理由が述べられているか確かめる（<a href="../concepts/organic-architecture.html">organic-architecture</a> では字幕が未収集）</li>
+<li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a> が整理した形式検証の提供企業の主張と、Lauren が 4 番目に挙げた TLA+・Lean・Z3 は、どの規模のチームから現実的になるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a> — 一覧の抜き出し元になった講演のページ。5 層の逆ピラミッドと、コードベースを整える Organic Architecture を収録</li>
+<li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a> — 同じ著者の 4 層の指針。今回の一覧は各層の中身を技法の名前まで細かくしたもの</li>
+<li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a> — 同じ著者のプロンプト。7 番目に残したルールやスキルを ablation eval で選別する手順</li>
+<li><a href="../tools/pstack.html">pstack</a> — 同じ著者のスキル群。訂正を上位の層で直す <code>/correct</code> などを含む</li>
+<li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a> — Latent Space による形式検証の業界整理。4 番目の分類を扱う企業側の主張</li>
+<li><a href="../concepts/ai-coding-loop-formal.html">ai-coding-loop-formal</a> — mizchi の TLA+／Z3 による仕様検査。4 番目の分類を個人が使った記録</li>
+<li><a href="../concepts/software-factory-cost-equation.html">software-factory-cost-equation</a> — 「ソフトウェアファクトリー」を題に持つ Uber の費用の式。Lauren が拡散したと言う語の別の使われ方</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a></li>
+<li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a></li>
+<li><a href="../concepts/ai-coding-loop-formal.html">ai-coding-loop-formal</a></li>
+<li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a></li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2130046873268334977" rel="noopener" target="_blank">https://x.com/i/web/status/2130046873268334977</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># 「ソフトウェアファクトリー」の代わりに調べる具体的な技法の一覧（Lauren・@poteto）
+
+&gt; **TL;DR**: Grok Bot チームの Lauren（@poteto）は 2026-12-07 の X 投稿で、「software factory」は意味が拡散して中身のない言葉になったと述べ、代わりにエージェントに調べさせて自分のコードベースへ実装できる技法を 7 分類の一覧にした。分類はコードベースの形・静的解析・テスト・形式手法・ランタイム・フィードバックループ・エージェントの判断で、最初の 6 つはエージェントの判断を決定論的な検査へ移す手段、最後の 1 つは eval で効果を確かめたうえで使う残りの部分である。
+
+&gt; 📌 X bookmark: 25,575（2026-12-09 時点）
+
+Lauren は「software factory」という語について、数か月前には役に立ったかもしれないが、いまは意味が広がりすぎて何も指さない言葉になり、早く使われなくなってほしいと書く。代わりに勧めるのは、エージェントとの仕事の結果を実際に良くする技法を個別の名前で語ることである。一覧は本人の AI Engineer 講演から抜き出したもので、網羅的ではないと断っている。投稿末尾のリンク先は、YouTube の AI Engineer チャンネルにある講演「All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI」で、この wiki では [[concepts/organic-architecture]] に kaito（@cu30rry_）のまとめ経由で収録している。ブックマーク時の本文は冒頭で途切れており、以下は X API から取得した全文にもとづく。
+
+Lauren が一覧に添えた主張は 4 点ある。
+
+- **使い方**: 一覧の各項目は、エージェントに調査と説明を頼める題材である。ソフトウェアエンジニアは自分の技能としてこれらを学び、自分のコードベースに自分で実装できる
+- **決定論へ移す利点**: 技法の大半はエージェントの判断を決定論へ移すもので、結果が予測しやすくなり、コードベースが自分自身を統治するぶんトークン効率も大きく上がる
+- **ベンダーに縛られない**: できあがるのは自分が所有するコードなので、特定ベンダーの専有製品に固定されない
+- **判断が要る部分は eval する**: ルールやスキルの形でエージェントの判断を必要とするものはごく一部で、それらは結果を本当に良くするかを eval で厳密に確かめる必要がある。eval スイートはどのハーネスでも自分で簡単に作れ、エージェントに頼めばよい
+
+投稿は「最良の『ファクトリー』は、自分のコードで自分が設計して作るものだ」という一文で前半を締める。
+
+## 7 分類の一覧（投稿からの転記）
+
+括弧内は Lauren が各分類の見出しに添えた説明である。
+
+| 分類 | 挙げられた技法 |
+|---|---|
+| 1. Codebase shape（正しいことが楽なことになる形） | 型システム・不正な状態を表現できなくする設計・refinement types／リファクタリング・deep modules・明確なモジュール境界／リポジトリ全体の変更に使う codemod（検索置換でなく構文木を編集するツールで行う）／エージェントが誤ったパターンをコピーできないよう、デッドコードと旧 API を削除する |
+| 2. Static analysis（何も実行する前に問題を捕まえる） | 型検査・カスタム lint ルール・フォーマッタ／アーキテクチャと import 境界の検査・依存ルール／デッドコードと未使用 export の検出 |
+| 3. Testing（例に対して振る舞いを確かめる） | 統合テストと end-to-end テスト（単体テストは減らす）／snapshot・expect テストと golden テスト／property-based testing・ファジング／model-based testing・differential testing（2 つの実装を比べる）・contract テスト／mutation testing（テストが実際にバグを捕まえるかを確かめる） |
+| 4. Formal methods（すべての入力について振る舞いを証明する） | TLA+ によるモデル検査／Lean や Coq のような証明支援系／Z3 のような SMT ソルバ・契約による設計 |
+| 5. Runtime（本番で実際に起きることを確かめる） | ランタイム検証・アサーション・不変条件／決定論的シミュレーションテスト（FoundationDB と Antithesis が行っている）・record and replay／オブザーバビリティとトレーシング・フィーチャーフラグ・カナリアリリース |
+| 6. The feedback loop（上のすべてをエージェントが使えるようにするもの） | CI ゲート・hermetic で再現可能なビルド・サンドボックス環境／速いテストループ・eval |
+| 7. Agent judgment | ルール・スキル・プロンプト・コードレビュー。上のどのツールでも決められないことにだけ使う |
+
+## 逆ピラミッド・講演版との対応（wiki 側の読み）
+
+以下は wiki 側の整理で、Lauren は今回の投稿で過去の層の図との対応を書いていない。
+
+- **層の並びは同じ向きで、項目が細かくなった**。[[concepts/agent-trust-inverse-pyramid]] の X 投稿版は 4 層（コードベース・静的解析・散文・人間レビュー）、講演版は 5 層（検証が独立）だった。今回の 1 と 2 はそのままコードベースと静的解析に対応する。講演版の「verification（formal, empirical）」は、今回の 4（形式手法）と 5（ランタイム）に分かれたと読める
+- **テストと CI の置き場所が変わった**。講演の画像では tests と ci は静的解析の層に入っていた。今回はテストが独立した 3 番目の分類になり、CI は 6 番目のフィードバックループへ移っている
+- **フィードバックループは層の図に無かった分類**。「上のすべてをエージェントが使えるようにするもの」という説明から、検査の種類でなく、検査をエージェントが速く繰り返し実行できる環境を指すと考えられる
+- **散文と人間レビューは 1 つにまとまった**。7 番目は rules・skills・prompts と code review を並べており、4 層版で別だった散文と人間レビューを「エージェントの判断」として 1 分類にしている
+- **eval の対象は 7 番目**。「ルールやスキルは eval で効果を確かめる」という今回の主張は、エージェント向けの文章を ablation eval で選別する同じ著者のプロンプト（[[concepts/agent-text-ablation-audit]]）と同じ手続きを指していると考えられる
+
+用語については、講演を収録した AI Engineer チャンネルの説明文が「信頼できるソフトウェアファクトリー」という言い方をしており、[[concepts/organic-architecture]] の見出しにもこの語が入っている。Lauren は今回の投稿でも引用符つきで「factories」と書いており、語を使うなら技法の名前とあわせて語るよう求めていると読める。この wiki には Uber の費用の式を扱う [[concepts/software-factory-cost-equation]] のように、同じ語を題に持つ別の文脈のページもある。
+
+## 問い
+
+- この vault で 7 番目（散文）に置いている規則のうち、2 番目（静的解析）へ移せるものはどれか。`validate_wiki.py` と textlint フックは既に静的解析にあたる。CLAUDE.md の文章スタイルや wiki-ingest の LESSONS.md のうち、機械検査へ移せる行の件数を出す
+- 一覧のうち自分が説明できない技法（refinement types・mutation testing・決定論的シミュレーションテストなど）を、Lauren の言うとおりエージェントに調べさせて説明させる。どれが個人の小さなリポジトリでも費用に見合うか
+- 「単体テストは減らす」の根拠は投稿に書かれていない。講演の字幕で理由が述べられているか確かめる（[[concepts/organic-architecture]] では字幕が未収集）
+- [[concepts/formal-verification-against-slop]] が整理した形式検証の提供企業の主張と、Lauren が 4 番目に挙げた TLA+・Lean・Z3 は、どの規模のチームから現実的になるか
+
+## 関連
+
+- [[concepts/organic-architecture]] — 一覧の抜き出し元になった講演のページ。5 層の逆ピラミッドと、コードベースを整える Organic Architecture を収録
+- [[concepts/agent-trust-inverse-pyramid]] — 同じ著者の 4 層の指針。今回の一覧は各層の中身を技法の名前まで細かくしたもの
+- [[concepts/agent-text-ablation-audit]] — 同じ著者のプロンプト。7 番目に残したルールやスキルを ablation eval で選別する手順
+- [[tools/pstack]] — 同じ著者のスキル群。訂正を上位の層で直す `/correct` などを含む
+- [[concepts/formal-verification-against-slop]] — Latent Space による形式検証の業界整理。4 番目の分類を扱う企業側の主張
+- [[concepts/ai-coding-loop-formal]] — mizchi の TLA+／Z3 による仕様検査。4 番目の分類を個人が使った記録
+- [[concepts/software-factory-cost-equation]] — 「ソフトウェアファクトリー」を題に持つ Uber の費用の式。Lauren が拡散したと言う語の別の使われ方
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

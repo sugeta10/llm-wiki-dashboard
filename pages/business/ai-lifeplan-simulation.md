@@ -71,3 +71,4 @@ Kuniwak は手法の成果物として「平均的な世帯がたどりうる1,1
 - [[concepts/ai-ambition-four-types]] — Depth の「生データ」「外部の審判」。本ページの外部の審判はシミュレータ
 - [[concepts/gmail-ai-default-access]] — 銀行明細・税務書類を AI が既定で読む導入への訴訟。同じデータを利用者が選んで渡す本ページとの対比
 - [[concepts/spec-ssot-view-separation]] — 同著者（Kuniwak）の仕様記述技法。人間・AI・ツールの役割分担が同じ形
+- [[business/wealth-day-operating-manual]] — Noah（@antibearthesis）の Wealth Day。給料なしで暮らせる月数と「十分な額」を年 1 回書き直す手順

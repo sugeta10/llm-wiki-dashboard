@@ -66,3 +66,4 @@
 - [[concepts/organic-architecture]] — 同著者の AIE 講演版。verification 層を加えた 5 層と、ソフトウェアファクトリーの前提・Organic Architecture・外側ループ（kaito まとめ経由）
 - [[concepts/hundred-prs-per-week]] — この指針を出した @poteto が引用して評価した Imprint の適用例（検証ファイルを PR の必須条件にする）
 - [[concepts/agent-text-ablation-audit]] — 同じ著者の 2026-12-03 のプロンプト。たまった文章の層をコード・型・lint・テストへ移し、残りを条件を伏せた ablation eval で選別する
+- [[concepts/agent-determinism-techniques]] — 同じ著者による技法の 7 分類の一覧。各層の中身を技法の名前まで細かくし、テストとフィードバックループを独立した分類にしている

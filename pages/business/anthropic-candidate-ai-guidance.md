@@ -71,3 +71,4 @@ Anthropic のページが直接書いているのは応募書類と面接の場�
 - [[papers/2026-kewenig-metacognitive-scaffolds]] — AI が下書きを書く前に目標の明確化を挟むと文章の質が上がった実験。Al Bassam の「考えることは AI にさせない」を測定で扱った研究
 - [[concepts/how-i-work-with-agents]] — 「人間向けの文章をエージェントに書かせるな」という Thorsten Ball のより強い制限
 - [[concepts/kakeru-hito]] — 書ける人の条件。AI の推敲結果を判定できる人が要るという主張
+- [[concepts/good-writing-useful-clear-yours]] — Addy Osmani（Claude Code チーム）の文章指針。エージェントによる全文の下書きも手段に残し、自分の経験を足す書き直しを求める

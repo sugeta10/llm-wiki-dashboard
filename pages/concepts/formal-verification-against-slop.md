@@ -74,3 +74,4 @@ Theorem と Anthropic の記事について、Latent Space は次の点を紹介
 - [[concepts/superintelligence-is-arriving]] — Lean で書かれたリーマン予想の証明主張を前提にした Alexandr Wang の論考と、その報道
 - [[companies/anthropic]] — Theorem と協業して LLM による大規模な形式検証の記事を出した企業
 - [[concepts/etriel-research-swarm]] — AI の成果を Lean の証明検査つきで公開した個人の例（Yuki Obuchi の ETRIEL）。README は査読なしの研究ノートと明記
+- [[concepts/agent-determinism-techniques]] — Lauren（@poteto）の技法の 7 分類の一覧。形式手法（TLA+・Lean や Coq・Z3）を 4 番目の分類に置く

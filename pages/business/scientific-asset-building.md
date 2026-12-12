@@ -44,3 +44,4 @@
 
 - [[tools/autohedge]] — 4つのAIエージェントに投資テーゼ生成・検証・リスク・執行を分業させる自律型ヘッジファンドOSS
 - [[business/ai-lifeplan-simulation]] — 本ページの一般論（入金力・分散・自動化）を自分の家計データで検証する側。AI がシナリオを生成しシミュレータで総当たり計算して感度分析する Kuniwak のワークフロー
+- [[business/wealth-day-operating-manual]] — Noah（@antibearthesis）の年 1 回の作業「Wealth Day」。本ページと同じ前提と順序を 9 ブロックの手順にし、個別株の枠と判断カードを加える

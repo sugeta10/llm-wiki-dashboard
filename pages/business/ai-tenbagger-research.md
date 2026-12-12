@@ -49,3 +49,4 @@ Astra が候補を返した後は人間の仕事だとして、@goldouji は4工
 - [[tools/claude-finance-agents]] — Anthropic 公式の金融サービス向けエージェントテンプレート。Claude を金融分析に使う別の入口
 - [[concepts/decision-layer-model]] — LLM を判断だけに使い計算と実行を別の層に置く設計。Astra の説明と同じ分業の発想
 - [[concepts/ai-pre-judgment-automation]] — AIに任せるのは判断の手前まで、という線引き。「AIは候補を出す。判断は出さない」と同じ立場
+- [[business/wealth-day-operating-manual]] — Noah（@antibearthesis）の Wealth Day。個別株は 7 項目の判断カードを書けたものだけを上限つきで持つという手順

@@ -78,3 +78,4 @@ Grok Bot チームは先月 11,000 の PR をリリースし、開発速度が�
 - [[concepts/automate-me-mode-skill]] — 同じ Lauren の pstack `/automate-me`。利用者の流儀を散文層の `-mode` スキルにするが、「動作を変えない行は削る」で散文層を薄く保つ
 - [[concepts/hundred-prs-per-week]] — 同じ kaito が要約した Will Larson の記事。pstack の考え方と同じ 4 点に集約できるという kaito の読みを収録
 - [[concepts/agent-text-ablation-audit]] — 同じ著者のプロンプト。エージェント向けの文章を棚卸しして 3 分類し、残す分を ablation eval で決める
+- [[concepts/agent-determinism-techniques]] — 同じ著者が本講演から抜き出した技法の 7 分類の一覧。「software factory」という語の代わりに技法の名前で語るよう求める投稿

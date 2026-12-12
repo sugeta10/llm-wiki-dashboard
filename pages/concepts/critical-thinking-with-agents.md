@@ -104,3 +104,4 @@ Osmani が最近検証について多く書いてきたのは、ボトルネッ�
 - [[concepts/coding-agents-as-management]] — 同じ Osmani が、本ページの個人の認知の側に対してマネージャーの実践の側から書いた続編。検証手段を渡す・文脈を渡す・要請と要件を分ける・判断は委任しない・無人走行の5つの問い、の10実践と、人の管理との違い7点
 - [[concepts/agent-era-verification]] — 本ページの「検証の降伏」（緑は 1 つの性質しか伝えない）に対する、同じ Osmani のチーム側の答え。単体テストが通っても機能は壊れうるので E2E を第一に選び、verify スキルで実アプリを動かす
 - [[concepts/vibe-formal-methods]] — Kuniwak の実験で、AI が「成り立つ」と言い切った 200 件の主張の中に、何も試していない前提や有限範囲の検査を全入力の性質として書いたものがあった記録。本ページの「検証の降伏」が形式手法でも起きる実例
+- [[concepts/good-writing-useful-clear-yours]] — 同じ著者の X 記事「Good writing, with or without an agent」。読ませる文章を書く人の条件を useful・clear・yours に置く
