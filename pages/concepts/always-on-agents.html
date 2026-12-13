@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>always-on-agents</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="always-on-agents.md">Markdownで表示</a></div>
-  <div class="meta">concepts/always-on-agents · concepts · <span title="2026-11-18">3週間前</span></div>
+  <div class="meta">concepts/always-on-agents · concepts · <span title="2026-12-13">今日</span></div>
   <article><h1>Always-on エージェントの5つの基本部品（Anthropic 公式ガイド）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: 「常時稼働」に見えるエージェントは実際にはほぼ眠っていて、イベントで短く起き、状態を保存してまた眠る。Anthropic の William Hu はその周辺構造を「イベント受信箱・タイマー・メモリ・権限・送信箱」の5部品に分解し、各部品を別々の永続ストア（通常は DB のテーブル）に置けと述べる。</p>
@@ -111,6 +111,54 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <p>送る量の調整も重要で、多すぎれば騒がしく、少なすぎれば知るべきことを取りこぼす。記事は eval を組んで釣り合いを探すよう勧め、実務上は「静かに始めて、時間をかけて利用者の注意を勝ち取る」方がよいと述べる。@TekonBurns はこれを「午前3時に利用者へ連投しないための待ち行列」と言い換えている。</p>
 <h2>全体のサイクル</h2>
 <p>毎 run は受信箱のイベント（利用者のメッセージ・webhook・タイマー）で始まる。ワーカーがイベントを拾って run を起こし、新規または既存のセッションでエージェントを起こす。エージェントはメモリを読んで出発点を得て、権限の範囲で行動し、学んだことでメモリを更新する。run が終わると送信箱に行を積み、ディスパッチャが利用者に届ける。run はタイマーを設定して後で自分を起こせ、利用者がメッセージに返信すればそれが受信箱のイベントになる。各 run は短いがこのサイクルが止まらないことが、利用者に「常時稼働」と感じさせる、というのが記事の締めである。</p>
+<h2>2026-12-13 時点の改稿で加わった記述</h2>
+<p>記事は 2026-11-17 に取得した版から書き足されていた（同じ URL を 2026-12-13 に取り直し、2 つのキャッシュを文単位で比べて確認）。クリップには公開日も改稿日も含まれないので、いつ書き足されたかは分からない。加わったのは次の 3 点で、5 部品それぞれの説明と実装上の指針に変更は見つからなかった。</p>
+<p><strong>受信箱と送信箱の定義文</strong>。Hu は受信箱の節の先頭に「すべてのイベント源が書き込む永続リストで、1 体のワーカーがイベントを失わず重複もさせずに run を始められるようにするもの」、送信箱の節の先頭に「仕上がった仕事が配達を待つ場所で、利用者は各ステップの逐次表示でなく結果を受け取る」という 1 文を足した。サイクルの節も「短い run と長い眠りの繰り返し」という 1 文で始まる形になった。</p>
+<p><strong>5 部品の対応表</strong>。送信箱の節の後ろに、部品ごとの役割・置き場所・動かすものをまとめた表が入った（以下は記事の表の転記）。</p>
+<table>
+<thead>
+<tr>
+<th>部品</th>
+<th>役割</th>
+<th>置き場所</th>
+<th>動かすもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>イベント受信箱</td>
+<td>run を始められる状態のイベントを保持する</td>
+<td>永続リスト（通常は DB テーブル）</td>
+<td>ワーカーが読む</td>
+</tr>
+<tr>
+<td>タイマー</td>
+<td>フォローアップとスケジュールを期限まで保持する</td>
+<td>受信箱とは別に保存する</td>
+<td>スケジューラが定期的に走査する</td>
+</tr>
+<tr>
+<td>メモリ</td>
+<td>引き直せないものを run をまたいで持ち越す</td>
+<td>永続ストレージ上のファイルのディレクトリ（通常は DB かオブジェクトストア）</td>
+<td>各 run の中でエージェントが使う</td>
+</tr>
+<tr>
+<td>権限</td>
+<td>ツール呼び出しごとに、進める・止める・承認を待つを決める</td>
+<td>資格情報プロキシ・auto mode の分類器・保留ツール呼び出し</td>
+<td>run の中で適用される</td>
+</tr>
+<tr>
+<td>送信箱</td>
+<td>送るメッセージを配達まで保持する</td>
+<td>DB テーブル</td>
+<td>ディスパッチャが届ける</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Claude Managed Agents で組む場合の図</strong>。全体のサイクルの説明に「自前で組む場合（for a custom build）」という限定が付き、その後ろに Managed Agents で組んだ always-on エージェントの図が足された。図は GIF で、キャッシュにあるのは説明文だけである。説明文によると、スケジュール・メモリ・権限・セッションと run は Managed Agents に組み込まれていて、フォローアップ型のタイマー・イベント受信箱・送信箱は利用者が作る部品にあたる。スケジュールされたデプロイは受信箱を通らずにセッションを直接始める、とも書かれている。</p>
+<p>この説明文は、下の「既存ページとの関係」で <a href="../concepts/scheduled-agent-automation.html">scheduled-agent-automation</a> の daily-brief について「受信箱に相当する部品は持たず、起動はスケジュールだけ」と推論していた点と合う（wiki 側の読み。記事は daily-brief を名指ししていない）。<a href="../tools/claude-managed-agents.html">claude-managed-agents</a> を使う場合に自作が残るのは、5 部品のうち受信箱・送信箱と、タイマーの 2 種のうちフォローアップ側だと読める。Pedro G が足した冪等性の記述は、改稿後の本文にも入っていない（2026-12-13 のキャッシュを idempot で検索して 0 件）。</p>
 <h2>実務者の読み：Pedro G の 7 点と冪等性の追加</h2>
 <p>Pedro G（@pggalaviz・昼はソフトウェアエンジニア、夜は自分の製品を作る創業者と自己紹介し、分散システムとバックグラウンドワーカーを約 10 年作ってきたと書く）は、この記事から 7 点を抜き出して投稿した（447 ブクマ・2026-11-17 時点）。7 点はすべて記事の記述に対応する。全トリガーを受信箱かキューに先に入れエージェントを直接呼ばない／1 受信箱に動くワーカーは 1 体（同じ利用者の 2 つの run は作業を重複させるか上書きする）／webhook は速く ack しプロンプトインジェクションのような遅い検査は run の中で／イベントはソースの ID で重複排除／メモリは引き直せないものだけ保存しポインタを置く／資格情報はサンドボックスの外のプロキシに／静かに始める（鳴らしすぎるエージェントはすぐミュートされる）。@TekonBurns の 5 点がタイマーとメモリの dreaming を含めた部品の網羅だったのに対し、Pedro G はタイマーに触れず受信箱の運用規則に重みを置いている（wiki 側の観察）。</p>
 <p>Pedro G が「自分なら足す」と書いたのが<strong>全ツール呼び出しの冪等化</strong>である。ワーカーは run の途中で死んで再試行されるので、「請求書を送る」「商品を購入する」は 2 回走っても安全でなければならない、と述べる。記事は「受信箱を唯一の真実にすれば、ワーカーが途中で死んでも新しいワーカーが同じイベントを拾って再試行できる」と書くが、再試行された run が外部への副作用を二重に起こす問題には触れていない（キャッシュ済みの記事本文を idempotent・twice・retry で検索して確認）。再試行を前提にした設計では、この一点は 5 部品の外側にある抜けと読める。</p>
@@ -126,6 +174,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li>「引き直せないものだけ保存する」原則で見ると、この wiki の auto memory にはポインタで足りる項目がどれだけ入っているか</li>
 <li>送信量の eval は何を正解ラベルにするのか。記事は「静かに始めよ」と言うだけで、評価の作り方は書いていない</li>
 <li>再試行される run の副作用（送信・購入・書き込み）をどう冪等にするか。イベント ID をツール呼び出しの冪等キーに使うのか、送信箱の行で担保するのか。記事は答えておらず Pedro G の指摘だけがある</li>
+<li>Managed Agents で組むとき、自作の受信箱からセッションをどう起こし、保留ツール呼び出しの答えをどう戻すのか。改稿で足された図は GIF で未収録なので、原文の図と Managed Agents のドキュメントで確かめる</li>
 </ul>
 <h2>関連</h2>
 <ul>
@@ -140,8 +189,8 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/claude-code-loop-types.html">claude-code-loop-types</a></li>
 <li><a href="../concepts/managed-agents-security-principles.html">managed-agents-security-principles</a></li>
 <li><a href="../concepts/scheduled-agent-automation.html">scheduled-agent-automation</a></li>
-<li><a href="../concepts/graph-reliability-design.html">graph-reliability-design</a></li>
-<li><a href="../concepts/managed-agents-dreams.html">managed-agents-dreams</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2121328737174388847" rel="noopener" target="_blank">https://x.com/i/web/status/2121328737174388847</a></li>
+<li><a href="../tools/claude-managed-agents.html">claude-managed-agents</a></li>
+<li><a href="../concepts/graph-reliability-design.html">graph-reliability-design</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2121328737174388847" rel="noopener" target="_blank">https://x.com/i/web/status/2121328737174388847</a></li>
 <li><a href="https://claude.com/resources/articles/building-always-on-agents" rel="noopener" target="_blank">https://claude.com/resources/articles/building-always-on-agents</a></li>
 <li><a href="https://x.com/i/web/status/2122367705688793360" rel="noopener" target="_blank">https://x.com/i/web/status/2122367705688793360</a></li></ul></section></article>
 </main>
@@ -245,6 +294,26 @@ run はばらばらに分かれているので、連続性はメモリが担う�
 
 毎 run は受信箱のイベント（利用者のメッセージ・webhook・タイマー）で始まる。ワーカーがイベントを拾って run を起こし、新規または既存のセッションでエージェントを起こす。エージェントはメモリを読んで出発点を得て、権限の範囲で行動し、学んだことでメモリを更新する。run が終わると送信箱に行を積み、ディスパッチャが利用者に届ける。run はタイマーを設定して後で自分を起こせ、利用者がメッセージに返信すればそれが受信箱のイベントになる。各 run は短いがこのサイクルが止まらないことが、利用者に「常時稼働」と感じさせる、というのが記事の締めである。
 
+## 2026-12-13 時点の改稿で加わった記述
+
+記事は 2026-11-17 に取得した版から書き足されていた（同じ URL を 2026-12-13 に取り直し、2 つのキャッシュを文単位で比べて確認）。クリップには公開日も改稿日も含まれないので、いつ書き足されたかは分からない。加わったのは次の 3 点で、5 部品それぞれの説明と実装上の指針に変更は見つからなかった。
+
+**受信箱と送信箱の定義文**。Hu は受信箱の節の先頭に「すべてのイベント源が書き込む永続リストで、1 体のワーカーがイベントを失わず重複もさせずに run を始められるようにするもの」、送信箱の節の先頭に「仕上がった仕事が配達を待つ場所で、利用者は各ステップの逐次表示でなく結果を受け取る」という 1 文を足した。サイクルの節も「短い run と長い眠りの繰り返し」という 1 文で始まる形になった。
+
+**5 部品の対応表**。送信箱の節の後ろに、部品ごとの役割・置き場所・動かすものをまとめた表が入った（以下は記事の表の転記）。
+
+| 部品 | 役割 | 置き場所 | 動かすもの |
+|---|---|---|---|
+| イベント受信箱 | run を始められる状態のイベントを保持する | 永続リスト（通常は DB テーブル） | ワーカーが読む |
+| タイマー | フォローアップとスケジュールを期限まで保持する | 受信箱とは別に保存する | スケジューラが定期的に走査する |
+| メモリ | 引き直せないものを run をまたいで持ち越す | 永続ストレージ上のファイルのディレクトリ（通常は DB かオブジェクトストア） | 各 run の中でエージェントが使う |
+| 権限 | ツール呼び出しごとに、進める・止める・承認を待つを決める | 資格情報プロキシ・auto mode の分類器・保留ツール呼び出し | run の中で適用される |
+| 送信箱 | 送るメッセージを配達まで保持する | DB テーブル | ディスパッチャが届ける |
+
+**Claude Managed Agents で組む場合の図**。全体のサイクルの説明に「自前で組む場合（for a custom build）」という限定が付き、その後ろに Managed Agents で組んだ always-on エージェントの図が足された。図は GIF で、キャッシュにあるのは説明文だけである。説明文によると、スケジュール・メモリ・権限・セッションと run は Managed Agents に組み込まれていて、フォローアップ型のタイマー・イベント受信箱・送信箱は利用者が作る部品にあたる。スケジュールされたデプロイは受信箱を通らずにセッションを直接始める、とも書かれている。
+
+この説明文は、下の「既存ページとの関係」で [[concepts/scheduled-agent-automation]] の daily-brief について「受信箱に相当する部品は持たず、起動はスケジュールだけ」と推論していた点と合う（wiki 側の読み。記事は daily-brief を名指ししていない）。[[tools/claude-managed-agents]] を使う場合に自作が残るのは、5 部品のうち受信箱・送信箱と、タイマーの 2 種のうちフォローアップ側だと読める。Pedro G が足した冪等性の記述は、改稿後の本文にも入っていない（2026-12-13 のキャッシュを idempot で検索して 0 件）。
+
 ## 実務者の読み：Pedro G の 7 点と冪等性の追加
 
 Pedro G（@pggalaviz・昼はソフトウェアエンジニア、夜は自分の製品を作る創業者と自己紹介し、分散システムとバックグラウンドワーカーを約 10 年作ってきたと書く）は、この記事から 7 点を抜き出して投稿した（447 ブクマ・2026-11-17 時点）。7 点はすべて記事の記述に対応する。全トリガーを受信箱かキューに先に入れエージェントを直接呼ばない／1 受信箱に動くワーカーは 1 体（同じ利用者の 2 つの run は作業を重複させるか上書きする）／webhook は速く ack しプロンプトインジェクションのような遅い検査は run の中で／イベントはソースの ID で重複排除／メモリは引き直せないものだけ保存しポインタを置く／資格情報はサンドボックスの外のプロキシに／静かに始める（鳴らしすぎるエージェントはすぐミュートされる）。@TekonBurns の 5 点がタイマーとメモリの dreaming を含めた部品の網羅だったのに対し、Pedro G はタイマーに触れず受信箱の運用規則に重みを置いている（wiki 側の観察）。
@@ -263,6 +332,7 @@ Pedro G が「自分なら足す」と書いたのが**全ツール呼び出し�
 - 「引き直せないものだけ保存する」原則で見ると、この wiki の auto memory にはポインタで足りる項目がどれだけ入っているか
 - 送信量の eval は何を正解ラベルにするのか。記事は「静かに始めよ」と言うだけで、評価の作り方は書いていない
 - 再試行される run の副作用（送信・購入・書き込み）をどう冪等にするか。イベント ID をツール呼び出しの冪等キーに使うのか、送信箱の行で担保するのか。記事は答えておらず Pedro G の指摘だけがある
+- Managed Agents で組むとき、自作の受信箱からセッションをどう起こし、保留ツール呼び出しの答えをどう戻すのか。改稿で足された図は GIF で未収録なので、原文の図と Managed Agents のドキュメントで確かめる
 
 ## 関連
 

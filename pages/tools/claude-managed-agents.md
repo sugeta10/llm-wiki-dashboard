@@ -196,3 +196,4 @@ Dreams のAPI仕様・ライフサイクル・エラー種別の詳細は [[conc
 - [[concepts/claude-code-dynamic-workflows]] — Claude Code 側の同名機能。2026-10-09 に public beta となった Managed Agents の dynamic workflows（リードエージェントが計画を書き、フェーズ実行して統合する）と同型の構造
 - [[tools/ai-newtab]] — Chrome 拡張のバックグラウンドワーカーがサーバーなしで Managed Agents セッションを直接駆動する個人用の実装例（@trq212）
 - [[concepts/managed-agents-security-principles]] — Anthropic 公式が示したエージェントセキュリティ4原則（脳と手の分離・資格情報の外置き・許可ホスト・全記録）。hosted／self-hosted sandbox／self-hosted 全体の3形態に共通する設計思想
+- [[concepts/always-on-agents]] — Anthropic 公式（William Hu）の always-on エージェントの周辺構造の 5 要素。2026-12-13 時点の記事は、Managed Agents に組み込まれているもの（スケジュール・メモリ・権限・セッションと run）と利用者が作るもの（フォローアップ型タイマー・受信箱・送信箱）を図の説明文で分けている

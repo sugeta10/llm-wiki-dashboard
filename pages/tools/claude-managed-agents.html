@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>claude-managed-agents</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="claude-managed-agents.md">Markdownで表示</a></div>
-  <div class="meta">tools/claude-managed-agents · tools · <span title="2026-11-14">4週間前</span></div>
+  <div class="meta">tools/claude-managed-agents · tools · <span title="2026-12-13">今日</span></div>
   <article><h1>Claude Managed Agents</h1>
 <p><a href="../companies/anthropic.html">anthropic</a> が提供するエージェント管理プラットフォーム。長期実行エージェントのメモリ管理・自己改善・マルチエージェント協調を提供する。</p>
 <h2>主要機能</h2>
@@ -283,11 +283,12 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/claude-code-dynamic-workflows.html">claude-code-dynamic-workflows</a> — Claude Code 側の同名機能。2026-10-09 に public beta となった Managed Agents の dynamic workflows（リードエージェントが計画を書き、フェーズ実行して統合する）と同型の構造</li>
 <li><a href="../tools/ai-newtab.html">ai-newtab</a> — Chrome 拡張のバックグラウンドワーカーがサーバーなしで Managed Agents セッションを直接駆動する個人用の実装例（@trq212）</li>
 <li><a href="../concepts/managed-agents-security-principles.html">managed-agents-security-principles</a> — Anthropic 公式が示したエージェントセキュリティ4原則（脳と手の分離・資格情報の外置き・許可ホスト・全記録）。hosted／self-hosted sandbox／self-hosted 全体の3形態に共通する設計思想</li>
+<li><a href="../concepts/always-on-agents.html">always-on-agents</a> — Anthropic 公式（William Hu）の always-on エージェントの周辺構造の 5 要素。2026-12-13 時点の記事は、Managed Agents に組み込まれているもの（スケジュール・メモリ・権限・セッションと run）と利用者が作るもの（フォローアップ型タイマー・受信箱・送信箱）を図の説明文で分けている</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../business/claude-plan-api-credits.html">claude-plan-api-credits</a></li>
 <li><a href="../business/dinii-ask-anything.html">dinii-ask-anything</a></li>
 <li><a href="../concepts/agentic-coding.html">agentic-coding</a></li>
-<li><a href="../concepts/claude-code-dynamic-workflows.html">claude-code-dynamic-workflows</a></li>
-<li><a href="../concepts/loop-engineering.html">loop-engineering</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://claude.com/blog/new-in-claude-managed-agents" rel="noopener" target="_blank">https://claude.com/blog/new-in-claude-managed-agents</a></li>
+<li><a href="../concepts/always-on-agents.html">always-on-agents</a></li>
+<li><a href="../concepts/claude-code-dynamic-workflows.html">claude-code-dynamic-workflows</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://claude.com/blog/new-in-claude-managed-agents" rel="noopener" target="_blank">https://claude.com/blog/new-in-claude-managed-agents</a></li>
 <li><a href="https://note.com/npaka/n/n800e489e1be9?rt=email&amp;amp;sub_rt=daily_report_followee_notes_card_1&amp;amp;position=1" rel="noopener" target="_blank">https://note.com/npaka/n/n800e489e1be9?rt=email&amp;amp;sub_rt=daily_report_followee_notes_card_1&amp;amp;position=1</a></li>
 <li><a href="https://x.com/i/web/status/2056740346529468717" rel="noopener" target="_blank">https://x.com/i/web/status/2056740346529468717</a></li>
 <li><a href="https://platform.claude.com/docs/en/managed-agents/overview" rel="noopener" target="_blank">https://platform.claude.com/docs/en/managed-agents/overview</a></li>
@@ -513,6 +514,7 @@ Dreams のAPI仕様・ライフサイクル・エラー種別の詳細は [[conc
 - [[concepts/claude-code-dynamic-workflows]] — Claude Code 側の同名機能。2026-10-09 に public beta となった Managed Agents の dynamic workflows（リードエージェントが計画を書き、フェーズ実行して統合する）と同型の構造
 - [[tools/ai-newtab]] — Chrome 拡張のバックグラウンドワーカーがサーバーなしで Managed Agents セッションを直接駆動する個人用の実装例（@trq212）
 - [[concepts/managed-agents-security-principles]] — Anthropic 公式が示したエージェントセキュリティ4原則（脳と手の分離・資格情報の外置き・許可ホスト・全記録）。hosted／self-hosted sandbox／self-hosted 全体の3形態に共通する設計思想
+- [[concepts/always-on-agents]] — Anthropic 公式（William Hu）の always-on エージェントの周辺構造の 5 要素。2026-12-13 時点の記事は、Managed Agents に組み込まれているもの（スケジュール・メモリ・権限・セッションと run）と利用者が作るもの（フォローアップ型タイマー・受信箱・送信箱）を図の説明文で分けている
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){
