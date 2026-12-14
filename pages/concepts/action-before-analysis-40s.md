@@ -47,3 +47,4 @@ flowchart LR
 - [[concepts/career-agency-variables]] — もとやまの「今日から自分次第の変数から着手する」論。「すぐできる小さな目標」と同じ着手点の選び方
 - [[concepts/performance-habits-40s]] — @antoshia2n の40代の「引き算」自己管理論。準備を足さない点で共通する40代論
 - [[concepts/kirikuchi-seven-techniques]] — 同じ DIL の川岸宏司による文章の7技法。本ページの数字と回想はその電卓型・再現VTR型に当たる
+- [[concepts/lost-in-20s-build-something]] — Dan Koe の「20代で迷ったら読め」。学ぶより先に作るものを決めるという順序が、本ページの「分析より先に動く」と同じ向きである

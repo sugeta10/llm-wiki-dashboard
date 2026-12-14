@@ -116,3 +116,4 @@ Spirit 象限に関連して Koe は Ken Wilber の **pre-trans fallacy（前／
 - [[concepts/dopamine-detox]] — 挑まないと退屈し快適さと気晴らしへ逃げるという Koe の「罠」の記述を、刺激・報酬系の側から10種のデトックスで扱う実践論
 - [[concepts/one-day-life-reset]] — 同著者 Dan Koe の「人生を1日で立て直す方法」7 メッセージ（もとやま @ysk_motoyama の備忘録経由）。本ページが 3 レベルの出典に挙げた「自我発達の 9 段階」が、そのまま現在地の地図として出てくる
 - [[concepts/one-hour-deep-work]] — 同著者 Dan Koe の「毎朝 1 時間のディープワーク」。本ページの「毎日 1 時間ビジネスの機会を学び練習する」を、1 つのプロジェクトに 1 年続ける習慣として独立に論じた記事
+- [[concepts/lost-in-20s-build-something]] — 同著者 Dan Koe の「20代で迷ったら読め」。勤めから自分の事業へ移る理由を、分化と統合の 4 型（Spectator・Cog・Hermit・Builder）で説明する

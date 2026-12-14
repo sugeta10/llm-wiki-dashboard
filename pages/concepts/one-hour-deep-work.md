@@ -91,3 +91,4 @@ Koe は Eden の創業者で、記事は Eden を 3 回案内する。第 I 節�
 - [[business/human-nature-persuasion]] — 同著者の説得論。本ページの対比の書き方はその技法の実例と読める
 - [[business/high-agency-personal-brand]] — Hussain Ibarra の「雇われようのない人になる」。雇用から自分の仕事へ移る先を個人ブランドとして描く
 - [[concepts/neuroplasticity-repetition]] — alexei（@alexeixbt）の神経可塑性の記事。短く一貫した練習がまれな長時間の練習に勝つという項目が、本ページの毎日 1 時間の根拠の説明にあたる
+- [[concepts/lost-in-20s-build-something]] — 同著者 Dan Koe の約 2 週間後の記事。学ぶより先に作るものを決める理由と、作るものを見つける 9 つの問い。本ページの「1 つのプロジェクト」の選び方にあたる
