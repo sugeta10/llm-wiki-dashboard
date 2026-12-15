@@ -35,3 +35,4 @@ flowchart TD
 - [[concepts/coachability]] — 言い切って間違いを認める率直さは、コーチャビリティが要求する正直さ・謙虚さと表裏の関係
 - [[concepts/career-agency-variables]] — 同著者(@ysk_motoyama)。何をやるか/どうやるか/なぜやるかの3変数でキャリアの自己決定権を論じる別テーマの記事
 - [[concepts/introvert-networking-strategy]] — 同著者(@ysk_motoyama)。反省メモを発信の原材料に変える人脈戦略。書く力を対人関係の武器として使う側の記事
+- [[concepts/shigodeki-moves-mail-chat]] — 同著者(@ysk_motoyama)。メールとチャットの具体的な所作 15 項目。「例の件」「以前の資料」のように、特定する作業を相手に渡す言い方を例文つきで挙げる

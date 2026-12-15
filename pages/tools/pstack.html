@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>pstack</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="pstack.md">Markdownで表示</a></div>
-  <div class="meta">tools/pstack · tools · <span title="2026-12-11">4日前</span></div>
+  <div class="meta">tools/pstack · tools · <span title="2026-12-15">今日</span></div>
   <article><h1>pstack</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: @poteto が Cursor で日々使っているスキル群をプラグインにしたもの。入口の <code>/poteto-mode</code> がタスクを23のプレイブックに振り分け、工程ごとにスキルを呼び、24の原則の索引を常時参照する。狙いは「少なく、高品質に書く」ことと、検証できるコードを前提にした並列化で、計画スキルは意図的に持たない。cursor/plugins リポジトリで公開され、Claude Code からも同じプラグインを導入できる。</p>
@@ -305,6 +305,37 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 </tbody>
 </table>
 <p>PR のガイドは <code>/correct</code> との分担を、<code>/correct</code> は繰り返すエージェントの誤りから出発して修正をコードにする、<code>/no-prose</code> は既存の文書・ルール・スキルを上から監査する、と書く。pstack の利用者 kaito（@cu30rry_）はこの PR を紹介し、作者が前日に投稿したプロンプトと同じ内容なのでプロンプトを貼る必要がなくなったと述べている。手順の中身とプロンプトとの差は <a href="../concepts/agent-text-ablation-audit.html">agent-text-ablation-audit</a> に書いた。PR の説明によると、この時点の pstack はスキル 60・コマンド 36・原則 24・プレイブック 22・エージェント 2 で、プレイブックの数は本ページの見出しにある 23 と違う。差の理由は PR に書かれていない。</p>
+<h3><code>/reframe</code> の追加と <code>/sharpen</code> の説明の書き換え（2026-12-15 取得の README）</h3>
+<p>2026-12-15 に取得した README の一覧には、上の表に無い <code>/reframe</code> の行があり、<code>/sharpen</code> の行は説明が書き換わっている。<code>/reframe</code> のディレクトリの最初のコミットは 2026-11-23（PR #1324）である。次の 2 行は README からの転記である。</p>
+<table>
+<thead>
+<tr>
+<th>スキル</th>
+<th>使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/reframe</code></td>
+<td>作っているものの名前が言えず、エージェントにはっきり頼めないとき。自分のファイルと自分の言葉から出発する。その説明が複数の問題にあてはまりうるなら、候補を 2〜3 個、互いを見分ける兆候つきで並べ、最もありそうなものを選ぶ。次に専門用語を 8〜12 個、作るものをどれだけ変えるかの順に並べ、それぞれを説明のどの部分にあたるかと、リンクを確かめた実在のプロジェクトに結びつける。同じ問題を別の名前で解いた隣の分野 2〜3 個から用語を借り、類推がどこで成り立たなくなるかを述べ、最後に新しい言葉で説明を書き直す。手で打ったときだけ動く</td>
+</tr>
+<tr>
+<td><code>/sharpen</code></td>
+<td>送る前のプロンプトを、大きくでなく深くしたいとき。一流の専門家なら頼まれなくてもやること、出発点にする生の材料、使う手法とツール、結果が正しいことを外から確かめる手段を挙げ、書き直したプロンプトを返す。そのプロンプトは、実験で決められる選択は試作して決めるようエージェントに求め、製品や好みの選択は本人に残す。タスク自体は行わない。手で打ったときだけ動く</td>
+</tr>
+</tbody>
+</table>
+<p>SKILL.md はどちらも 16 行の短い指示文である。<code>/reframe</code> の SKILL.md は、引用したリンクをすべて開いて用語がその意味で使われているかを確かめ、確かめられない引用は削るよう指示している。<code>/sharpen</code> の SKILL.md が書き直しの前に求める 4 点は、その分野の一流の専門家なら頼まれていなくても何をするか、消化済みの資料でなくどの生の材料から始めるか、どの手法とツールを使うか、エージェントでも本人でもない何が結果の正しさを示すか、である。</p>
+<h3>4 つのスキルを順に使う（kaito の使い方）</h3>
+<p>pstack の利用者 kaito（@cu30rry_）は 2026-12-13 の投稿で、「本当に質の高い出力をしたいなら」として次の順を挙げた。</p>
+<ol>
+<li><code>/in-your-own-words</code> で意図・仕様・目的を伝え、エージェントを方向づける</li>
+<li><code>/reframe</code> で専門用語と、近い分野の言葉を持ってくる</li>
+<li><code>/sharpen</code> に <code>/reframe</code> の結果を渡し、専門家の仕事の進め方を定義してプロンプトを磨く</li>
+<li><code>/poteto-mode</code> に <code>/sharpen</code> の結果を渡す</li>
+</ol>
+<p>kaito はこれで「かなり品質の高い仕事を、より少ないやり取りで」進められると述べる。使い分けについても書いている。4 つすべてを毎回やるのでなく、自分になじみのない分野のときにやる。<code>/reframe</code> と <code>/sharpen</code> は技術選定や、<code>/architect</code> に渡す設計の依頼に使える。よく知っている分野や中程度の重さのタスクでは <code>/in-your-own-words</code> だけを毎回使って方向づけをし、文脈がそろっていれば <code>/poteto-mode do it</code> だけで進めるという。</p>
+<p>この順序は kaito の運用である。README と 2 つの SKILL.md には、<code>/reframe</code> の出力を <code>/sharpen</code> に渡すという記述も、<code>/sharpen</code> の出力を <code>/poteto-mode</code> に渡すという記述も無い。ただし <code>/reframe</code> は最後に説明を書き直し、<code>/sharpen</code> は書き直したプロンプトを返してタスク自体は行わないので、前のスキルの出力が次のスキルの入力になる形で 4 つがつながる、と wiki 側では読める。品質とやり取りの回数についての比較は投稿に示されていない。</p>
 <h2>24の原則（README からの転記）</h2>
 <p>1原則1スキルの短いファイル群で、<code>poteto-mode</code> はその索引をインラインに持ち、タスク開始時に読む。独立ファイルがあるのは、他のスキルが原則を名前で参照し、索引から各原則の全文へ辿れるようにするためだと README は書く。</p>
 <table>
@@ -486,7 +517,8 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/automate-me-mode-skill.html">automate-me-mode-skill</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2111227122308300976" rel="noopener" target="_blank">https://x.com/i/web/status/2111227122308300976</a></li>
 <li><a href="https://github.com/cursor/plugins/tree/main/pstack" rel="noopener" target="_blank">https://github.com/cursor/plugins/tree/main/pstack</a></li>
 <li><a href="https://x.com/i/web/status/2128753168138068442" rel="noopener" target="_blank">https://x.com/i/web/status/2128753168138068442</a></li>
-<li><a href="https://github.com/cursor/plugins/pull/1422" rel="noopener" target="_blank">https://github.com/cursor/plugins/pull/1422</a></li></ul></section></article>
+<li><a href="https://github.com/cursor/plugins/pull/1422" rel="noopener" target="_blank">https://github.com/cursor/plugins/pull/1422</a></li>
+<li><a href="https://x.com/i/web/status/2132068262955327934" rel="noopener" target="_blank">https://x.com/i/web/status/2132068262955327934</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -618,6 +650,30 @@ README が示す手順は2つで、`/setup-pstack` で推論予算（reasoning b
 | `/no-prose` | エージェント向け Markdown の肥大を削りたいとき。文書・ルール・スキルを棚卸しし、強制できる主張をコード・型・lint・テストに置き換え、役目を終えた文章を削除し、残った文章のうち条件を伏せた ablation を通らなかったものを捨てる |
 
 PR のガイドは `/correct` との分担を、`/correct` は繰り返すエージェントの誤りから出発して修正をコードにする、`/no-prose` は既存の文書・ルール・スキルを上から監査する、と書く。pstack の利用者 kaito（@cu30rry_）はこの PR を紹介し、作者が前日に投稿したプロンプトと同じ内容なのでプロンプトを貼る必要がなくなったと述べている。手順の中身とプロンプトとの差は [[concepts/agent-text-ablation-audit]] に書いた。PR の説明によると、この時点の pstack はスキル 60・コマンド 36・原則 24・プレイブック 22・エージェント 2 で、プレイブックの数は本ページの見出しにある 23 と違う。差の理由は PR に書かれていない。
+
+### `/reframe` の追加と `/sharpen` の説明の書き換え（2026-12-15 取得の README）
+
+2026-12-15 に取得した README の一覧には、上の表に無い `/reframe` の行があり、`/sharpen` の行は説明が書き換わっている。`/reframe` のディレクトリの最初のコミットは 2026-11-23（PR #1324）である。次の 2 行は README からの転記である。
+
+| スキル | 使いどころ |
+|---|---|
+| `/reframe` | 作っているものの名前が言えず、エージェントにはっきり頼めないとき。自分のファイルと自分の言葉から出発する。その説明が複数の問題にあてはまりうるなら、候補を 2〜3 個、互いを見分ける兆候つきで並べ、最もありそうなものを選ぶ。次に専門用語を 8〜12 個、作るものをどれだけ変えるかの順に並べ、それぞれを説明のどの部分にあたるかと、リンクを確かめた実在のプロジェクトに結びつける。同じ問題を別の名前で解いた隣の分野 2〜3 個から用語を借り、類推がどこで成り立たなくなるかを述べ、最後に新しい言葉で説明を書き直す。手で打ったときだけ動く |
+| `/sharpen` | 送る前のプロンプトを、大きくでなく深くしたいとき。一流の専門家なら頼まれなくてもやること、出発点にする生の材料、使う手法とツール、結果が正しいことを外から確かめる手段を挙げ、書き直したプロンプトを返す。そのプロンプトは、実験で決められる選択は試作して決めるようエージェントに求め、製品や好みの選択は本人に残す。タスク自体は行わない。手で打ったときだけ動く |
+
+SKILL.md はどちらも 16 行の短い指示文である。`/reframe` の SKILL.md は、引用したリンクをすべて開いて用語がその意味で使われているかを確かめ、確かめられない引用は削るよう指示している。`/sharpen` の SKILL.md が書き直しの前に求める 4 点は、その分野の一流の専門家なら頼まれていなくても何をするか、消化済みの資料でなくどの生の材料から始めるか、どの手法とツールを使うか、エージェントでも本人でもない何が結果の正しさを示すか、である。
+
+### 4 つのスキルを順に使う（kaito の使い方）
+
+pstack の利用者 kaito（@cu30rry_）は 2026-12-13 の投稿で、「本当に質の高い出力をしたいなら」として次の順を挙げた。
+
+1. `/in-your-own-words` で意図・仕様・目的を伝え、エージェントを方向づける
+2. `/reframe` で専門用語と、近い分野の言葉を持ってくる
+3. `/sharpen` に `/reframe` の結果を渡し、専門家の仕事の進め方を定義してプロンプトを磨く
+4. `/poteto-mode` に `/sharpen` の結果を渡す
+
+kaito はこれで「かなり品質の高い仕事を、より少ないやり取りで」進められると述べる。使い分けについても書いている。4 つすべてを毎回やるのでなく、自分になじみのない分野のときにやる。`/reframe` と `/sharpen` は技術選定や、`/architect` に渡す設計の依頼に使える。よく知っている分野や中程度の重さのタスクでは `/in-your-own-words` だけを毎回使って方向づけをし、文脈がそろっていれば `/poteto-mode do it` だけで進めるという。
+
+この順序は kaito の運用である。README と 2 つの SKILL.md には、`/reframe` の出力を `/sharpen` に渡すという記述も、`/sharpen` の出力を `/poteto-mode` に渡すという記述も無い。ただし `/reframe` は最後に説明を書き直し、`/sharpen` は書き直したプロンプトを返してタスク自体は行わないので、前のスキルの出力が次のスキルの入力になる形で 4 つがつながる、と wiki 側では読める。品質とやり取りの回数についての比較は投稿に示されていない。
 
 ## 24の原則（README からの転記）
 

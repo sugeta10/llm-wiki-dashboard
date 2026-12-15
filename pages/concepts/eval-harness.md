@@ -112,3 +112,4 @@ flowchart LR
 - [[concepts/agent-era-code-review]] — Claude Code チームのレビュー再設計。インシデントごとに eval を増やす戻り道が本ページの「顧客に届いた失敗を golden に」と同形
 - [[concepts/harness-seven-jobs]] — 「今回の出力でなく失敗の型を直す」原則。本ページは失敗の型ごとに metric を置く形でそれを実装
 - [[concepts/ai-engineer-interview-questions]] — 「変更で何が壊れていないと言えるか」を採用面接の問いにした版。本ページはその答えになる装置
+- [[tools/claude-code-eval-builder]] — `/eval-builder`。固定の試験を過去の PR から作り、コードレビューの規則を変えるたびに流し直す Claude Code の公式コマンド

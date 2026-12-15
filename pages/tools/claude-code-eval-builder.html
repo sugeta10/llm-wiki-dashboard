@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>claude-code-eval-builder - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#58a6ff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>claude-code-eval-builder</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="claude-code-eval-builder.md">Markdownで表示</a></div>
+  <div class="meta">tools/claude-code-eval-builder · tools · <span title="2026-12-15">今日</span></div>
+  <article><h1>/eval-builder（過去の PR から <code>/code-review</code> の試験を作る Claude Code のコマンド）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Anthropic が 2026-12-15 に公開ベータで出した Claude Code のコマンド。自分のリポジトリの Git 履歴から「あとで直すことになったバグを入れた PR」を集めて試験セットにし、<code>/code-review</code> がそのバグを指摘できるかを採点する。見逃したバグには <code>REVIEW.md</code> の規則を足し、もう一度走らせて、その規則で拾えるようになったかを確かめる。Claude Approvals の自作の分類器も同じ形で試せる。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  A[&quot;Git 履歴・インシデント記録&quot;] --&gt; B[&quot;試験セット&lt;br/&gt;バグを入れた PR ＋ 健全な PR&quot;]
+  B --&gt; C[&quot;eval を実行&lt;br/&gt;各 PR を /code-review が 3 回レビュー&quot;]
+  C --&gt; D[&quot;スコア&lt;br/&gt;Recall と Noise&quot;]
+  D --&gt; E[&quot;REVIEW.md に規則を足す&quot;]
+  E --&gt; C
+  D --&gt; F[&quot;残すと決めた規則だけを&lt;br/&gt;既定ブランチへマージ&quot;]</pre>
+<p>コードレビューを AI に任せるとき、チームに広げる前に知りたいのは「うちのコードで起きた種類のバグを、このレビューは拾えるのか」である。Anthropic の開発者向け公式アカウント @ClaudeDevs は、この確認を自分のリポジトリで行う手段として <code>/eval-builder</code> を告知し、「<code>/code-review</code> をチームに展開する前に、自分のコードで試すために使う」と書いた。公式ドキュメントは使いどころを 3 つ挙げる。自分のコードで <code>/code-review</code> を評価したいとき、バグがレビューを通り抜けた原因を調べて <code>REVIEW.md</code> の規則で塞ぎたいとき、ルートの <code>REVIEW.md</code> を変える前にその変更で結果が良くなるかを確かめたいときである。</p>
+<p>以下の手順・条件・数値は、公式ドキュメント（2026-12-15 取得）からの転記である。告知に付いた 15.8 秒の動画の内容は取得していない。</p>
+<h2>初回の流れ（3 段階）</h2>
+<p>リポジトリのルートで Claude Code を開き、<code>/eval-builder</code> と打つ。初回は Claude が次の 3 段階を案内し、2 回目以降は保存済みの試験セットを使い回す。</p>
+<ol>
+<li><strong>過去のバグを探す</strong>: あとで直すことになったバグを入れた PR を Claude が探し、試験セットとして保存する</li>
+<li><strong>レビューを試す</strong>: セット内の各 PR を、マージした時点の状態で <code>/code-review</code> がレビューし、どのバグを拾えたかを見る</li>
+<li><strong>抜けを塞ぐ</strong>: 見逃したバグについて <code>REVIEW.md</code> に規則を足し、もう一度試して規則が役に立ったかを見る</li>
+</ol>
+<h2>試験セットを作る</h2>
+<p>試験セットは <code>/code-review</code> をかける過去の PR の一覧で、あとで直したバグを入れた PR と、既知のバグが無い健全な PR の両方が入る。PR を探すのは Claude で、確かめるのは人である。</p>
+<ul>
+<li>インシデントを記録している場所を Claude に伝えるか、Git 履歴だけを使わせる。Claude はバグを入れた PR を最大 3 件と、それに似た健全な PR を見つける</li>
+<li>各 PR が本当にそのバグを入れたのか、説明が正しいかを人が確かめてから、<code>.claude/code-review/eval/</code> フォルダへ保存させる</li>
+<li>このフォルダをコミットすると、試験セットをチームで共有できる</li>
+</ul>
+<p>規則を試す前には、セットを増やすよう公式ドキュメントは勧める。目安はバグを入れた PR が 20 件以上と、同じ数の健全な PR で、理由は「比べられる程度にスコアが安定するように」である。別のバグを直したあとは <code>/eval-builder</code> をもう一度走らせ、そのバグを入れた PR を足させる。</p>
+<h2>eval を走らせてスコアを読む</h2>
+<p>eval は試験セットの各 PR に <code>/code-review</code> をかけ、既知のバグを報告するかを調べる。Claude が実行を提案したら承認する。設定を変えなければ、各 PR を effort <code>high</code> で 3 回レビューする。</p>
+<p>結果は 2 行で示される。公式ドキュメントが載せている、公開リポジトリでの初回実行の短縮例は次のとおり。</p>
+<pre><code class="language-text">Recall      3 of 4 findings caught
+Noise       4.1 comments per review of a healthy PR, 0.3 of them important
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>何の数か（公式ドキュメント）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recall</td>
+<td>既知のバグのうち <code>/code-review</code> が拾えた数。バグ 1 件が finding 1 件で、1 つの PR に複数あることもある。その PR のレビューの過半数が重要度 important を付けたとき「拾えた」として扱う</td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>健全な PR をレビューしたときに付くコメントの平均数。人が「本物のバグ」とラベルを付けたコメントは数に入れない</td>
+</tr>
+</tbody>
+</table>
+<p>スコアは多数の PR の結果をまとめた値なので、どのバグをなぜ見逃したかは Claude に尋ねる。結果は試験セットの隣に保存され、以前の実行についても尋ねられる。健全な PR に付いた important のコメントを一覧させ、本物のバグだったものにラベルを付けることもできる。<code>REVIEW.md</code> を変えたあとに Noise が下がったら、消えたコメントがどれかを Claude に尋ねるよう公式ドキュメントは書く。消えた中に本物のバグが含まれることがあるためである。</p>
+<p>このスコアは <code>/code-review</code> コマンドのものである。GitHub の PR にコメントする Code Review サービスは独自のレビューを走らせるので結果が違うことがある、と公式ドキュメントは注記している。</p>
+<h2><code>REVIEW.md</code> を調整する手順</h2>
+<p>バグを入れた PR が 20 件に達すると、eval はセットの約 3 分の 1 を最終確認用に取り分ける。この 3 分の 1 については合計スコアだけが見え、規則が「その規則を書く元にしたバグ」以外のバグも拾えるようにするかを判断できる。規則はマージ前に 1 つずつ試す。</p>
+<ol>
+<li>実行どうしを比べられるように、自動更新を止め、モデルと試験セットを同じに保つ</li>
+<li><code>REVIEW.md</code> を変える前に eval を 2 回走らせ、同じ条件の実行でスコアがどれだけ揺れるかを見る</li>
+<li>リポジトリのルートの <code>REVIEW.md</code> に規則を足す。Claude に案を出させてもよい。ファイルが無ければ作る</li>
+<li>eval をもう一度走らせる。Claude はスコアの変化が偶然の幅を超えたか（<code>more than chance</code>）を示し、規則を残すかどうかを勧める</li>
+<li><code>/code-review</code> に規則を守らせるには、<code>REVIEW.md</code> を既定ブランチへマージする。GitHub 上の Code Review サービスも同じファイルを読むので、そちらのレビューも変わりうる</li>
+</ol>
+<h2>Claude Approvals の分類器を試す</h2>
+<p>自作の分類器の答えをマージ前に確かめるには、<code>/eval-builder classifier</code> に分類器の名前を続けて打つ。公式ドキュメントの例は <code>change_risk</code> という分類器である。</p>
+<pre><code class="language-text">/eval-builder classifier change_risk
+</code></pre>
+<p>Claude が過去の PR 選びを手伝い、各 PR に対して分類器が返すべき答えを人が指定する。eval は分類器をそれらに対して走らせ、正解数を示す。条件として、分類器の <code>outputs</code> キーが <code>criteria</code> 型か <code>ordinal</code> 型を使っている必要がある。公式ドキュメントの短縮例は次のとおり。</p>
+<pre><code class="language-text">Right       5 of 6 answers (83%), each by more than half of its case's 3 reviews
+Wrong       pr-2092 (high, expected risk = low)
+</code></pre>
+<p>外れた答えは、作業ツリーにある分類器のファイルを直して eval をやり直す。</p>
+<h2>使う条件と費用</h2>
+<p><code>/eval-builder</code> は公開ベータで、公式ドキュメントは次の条件を挙げる。</p>
+<ul>
+<li>Claude のサブスクリプション。API キーは対象外で、<code>ANTHROPIC_API_KEY</code> を設定している場合は外してから Claude Code を起動する</li>
+<li>Claude Code v2.1.346 以降</li>
+<li>テレメトリを有効のままにすること。<code>DISABLE_TELEMETRY</code> や <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC</code> などの設定はこのコマンドを無効にする</li>
+<li>バグ修正や revert を履歴に含む Git リポジトリの完全なクローン</li>
+<li>コードレビューの eval では、セッションのモデルが Claude Opus 5 以外であること（例として Claude Opus 5.5）。レビューの実行と採点に使う</li>
+<li>ネイティブ Windows でコードレビューの eval を行う場合は Git Bash</li>
+</ul>
+<p>サブスクリプションでも、HIPAA を有効にした組織では使えない。試験セットの作成と eval の実行はどちらも利用枠を消費する。実行のたびに Claude はレビューの回数と費用の上限を示すが、合計はその上限を超えることがある、と公式ドキュメントは書く。分類器の eval も同じく利用枠を消費する。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a> は、Claude Code チームが過去にインシデントを起こした PR を集めて評価セットにし、レビュアーのプロンプト・ツール・モデルを変えるたびに採点し直している、と書いていた。<code>/eval-builder</code> はその社内のやり方を、利用者が自分のリポジトリで再現するためのコマンドにあたると考えられる。ただし公式ドキュメントも告知も、社内の工程との関係には触れていない。</p>
+<p>セットの約 3 分の 1 を合計スコアしか見えない形で取り分ける設計は、<a href="../tools/claude-api-build-eval-hillclimb.html">claude-api-build-eval-hillclimb</a> の hillclimb が問題を train と test に分け、隠した側でも伸びた変更だけを残すのと同じ考え方である。特定のバグに合わせて書いた規則が、そのバグしか拾えない状態を見分けるためのものと読める。</p>
+<p>同ページの個人開発についての問い（過去の revert が少なすぎて評価セットが作れないのではないか）に対して、公式ドキュメントは 20 件という目安を示した。20 件に届かないリポジトリでは、取り分けによる確認が働かず、スコアの揺れも大きいまま規則の良し悪しを決めることになる。</p>
+<p><a href="../tools/claude-code-plugin-eval.html">claude-code-plugin-eval</a> がプラグインやスキルを「あり・なし」で比べるのに対し、こちらは <code>REVIEW.md</code> の規則を「足す前・足した後」で比べる。採点の対象が違うだけで、変更の効果を同じ試験で前後比較するという形は共通している。</p>
+<h2>問い</h2>
+<ul>
+<li>この vault のリポジトリで、あとで直したバグを入れた PR は何件拾えるか。自動同期のコミットが大半なので、<code>scripts/</code> の修正 PR と Issue だけで 20 件に届くかをまず確かめる</li>
+<li>「過半数のレビューが important を付けたら拾えた」という基準は、3 回のうち 2 回で足りる。1 回しかレビューしない普段の運用での見逃し率は、この Recall より悪くなるのではないか</li>
+<li>Noise を下げる規則が本物のバグの指摘も消す、という注意が公式ドキュメントにある。Recall と Noise のどちらを優先して規則を採るかの基準を、試す前に決めておけるか</li>
+<li>eval 1 回がどれだけ利用枠を使うのか（20 件 ＋ 20 件を 3 回ずつで 120 レビュー）。公式ドキュメントに金額や枠の目安は書かれていない</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../tools/claude-code.html">claude-code</a> — 本コマンドが載る CLI 本体</li>
+<li><a href="../tools/claude-ship.html">claude-ship</a> — GitHub 上の Code Review サービスと Claude Approvals。同じ <code>REVIEW.md</code> を読み、分類器の eval の対象になる</li>
+<li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a> — インシデントを起こした PR を評価セットにしてレビュアーを採点する、Claude Code チームの社内工程</li>
+<li><a href="../tools/claude-api-build-eval-hillclimb.html">claude-api-build-eval-hillclimb</a> — 隠した問題でも伸びた変更だけを残す、同じ Claude Code の eval 用コマンド</li>
+<li><a href="../tools/claude-code-plugin-eval.html">claude-code-plugin-eval</a> — プラグインとスキルの効果を「あり・なし」で測る公式コマンド</li>
+<li><a href="../concepts/eval-harness.html">eval-harness</a> — 変更のたびに固定の試験を流して前回と比べる、という eval の一般形</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a></li>
+<li><a href="../concepts/eval-harness.html">eval-harness</a></li>
+<li><a href="../tools/claude-api-build-eval-hillclimb.html">claude-api-build-eval-hillclimb</a></li>
+<li><a href="../tools/claude-code.html">claude-code</a></li>
+<li><a href="../tools/claude-code-plugin-eval.html">claude-code-plugin-eval</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2132635379463537078" rel="noopener" target="_blank">https://x.com/i/web/status/2132635379463537078</a></li>
+<li><a href="https://code.claude.com/docs/en/eval-builder.md" rel="noopener" target="_blank">https://code.claude.com/docs/en/eval-builder.md</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># /eval-builder（過去の PR から `/code-review` の試験を作る Claude Code のコマンド）
+
+&gt; **TL;DR**: Anthropic が 2026-12-15 に公開ベータで出した Claude Code のコマンド。自分のリポジトリの Git 履歴から「あとで直すことになったバグを入れた PR」を集めて試験セットにし、`/code-review` がそのバグを指摘できるかを採点する。見逃したバグには `REVIEW.md` の規則を足し、もう一度走らせて、その規則で拾えるようになったかを確かめる。Claude Approvals の自作の分類器も同じ形で試せる。
+
+```mermaid
+flowchart LR
+  A[&quot;Git 履歴・インシデント記録&quot;] --&gt; B[&quot;試験セット&lt;br/&gt;バグを入れた PR ＋ 健全な PR&quot;]
+  B --&gt; C[&quot;eval を実行&lt;br/&gt;各 PR を /code-review が 3 回レビュー&quot;]
+  C --&gt; D[&quot;スコア&lt;br/&gt;Recall と Noise&quot;]
+  D --&gt; E[&quot;REVIEW.md に規則を足す&quot;]
+  E --&gt; C
+  D --&gt; F[&quot;残すと決めた規則だけを&lt;br/&gt;既定ブランチへマージ&quot;]
+```
+
+コードレビューを AI に任せるとき、チームに広げる前に知りたいのは「うちのコードで起きた種類のバグを、このレビューは拾えるのか」である。Anthropic の開発者向け公式アカウント @ClaudeDevs は、この確認を自分のリポジトリで行う手段として `/eval-builder` を告知し、「`/code-review` をチームに展開する前に、自分のコードで試すために使う」と書いた。公式ドキュメントは使いどころを 3 つ挙げる。自分のコードで `/code-review` を評価したいとき、バグがレビューを通り抜けた原因を調べて `REVIEW.md` の規則で塞ぎたいとき、ルートの `REVIEW.md` を変える前にその変更で結果が良くなるかを確かめたいときである。
+
+以下の手順・条件・数値は、公式ドキュメント（2026-12-15 取得）からの転記である。告知に付いた 15.8 秒の動画の内容は取得していない。
+
+## 初回の流れ（3 段階）
+
+リポジトリのルートで Claude Code を開き、`/eval-builder` と打つ。初回は Claude が次の 3 段階を案内し、2 回目以降は保存済みの試験セットを使い回す。
+
+1. **過去のバグを探す**: あとで直すことになったバグを入れた PR を Claude が探し、試験セットとして保存する
+2. **レビューを試す**: セット内の各 PR を、マージした時点の状態で `/code-review` がレビューし、どのバグを拾えたかを見る
+3. **抜けを塞ぐ**: 見逃したバグについて `REVIEW.md` に規則を足し、もう一度試して規則が役に立ったかを見る
+
+## 試験セットを作る
+
+試験セットは `/code-review` をかける過去の PR の一覧で、あとで直したバグを入れた PR と、既知のバグが無い健全な PR の両方が入る。PR を探すのは Claude で、確かめるのは人である。
+
+- インシデントを記録している場所を Claude に伝えるか、Git 履歴だけを使わせる。Claude はバグを入れた PR を最大 3 件と、それに似た健全な PR を見つける
+- 各 PR が本当にそのバグを入れたのか、説明が正しいかを人が確かめてから、`.claude/code-review/eval/` フォルダへ保存させる
+- このフォルダをコミットすると、試験セットをチームで共有できる
+
+規則を試す前には、セットを増やすよう公式ドキュメントは勧める。目安はバグを入れた PR が 20 件以上と、同じ数の健全な PR で、理由は「比べられる程度にスコアが安定するように」である。別のバグを直したあとは `/eval-builder` をもう一度走らせ、そのバグを入れた PR を足させる。
+
+## eval を走らせてスコアを読む
+
+eval は試験セットの各 PR に `/code-review` をかけ、既知のバグを報告するかを調べる。Claude が実行を提案したら承認する。設定を変えなければ、各 PR を effort `high` で 3 回レビューする。
+
+結果は 2 行で示される。公式ドキュメントが載せている、公開リポジトリでの初回実行の短縮例は次のとおり。
+
+```text
+Recall      3 of 4 findings caught
+Noise       4.1 comments per review of a healthy PR, 0.3 of them important
+```
+
+| 指標 | 何の数か（公式ドキュメント） |
+|---|---|
+| Recall | 既知のバグのうち `/code-review` が拾えた数。バグ 1 件が finding 1 件で、1 つの PR に複数あることもある。その PR のレビューの過半数が重要度 important を付けたとき「拾えた」として扱う |
+| Noise | 健全な PR をレビューしたときに付くコメントの平均数。人が「本物のバグ」とラベルを付けたコメントは数に入れない |
+
+スコアは多数の PR の結果をまとめた値なので、どのバグをなぜ見逃したかは Claude に尋ねる。結果は試験セットの隣に保存され、以前の実行についても尋ねられる。健全な PR に付いた important のコメントを一覧させ、本物のバグだったものにラベルを付けることもできる。`REVIEW.md` を変えたあとに Noise が下がったら、消えたコメントがどれかを Claude に尋ねるよう公式ドキュメントは書く。消えた中に本物のバグが含まれることがあるためである。
+
+このスコアは `/code-review` コマンドのものである。GitHub の PR にコメントする Code Review サービスは独自のレビューを走らせるので結果が違うことがある、と公式ドキュメントは注記している。
+
+## `REVIEW.md` を調整する手順
+
+バグを入れた PR が 20 件に達すると、eval はセットの約 3 分の 1 を最終確認用に取り分ける。この 3 分の 1 については合計スコアだけが見え、規則が「その規則を書く元にしたバグ」以外のバグも拾えるようにするかを判断できる。規則はマージ前に 1 つずつ試す。
+
+1. 実行どうしを比べられるように、自動更新を止め、モデルと試験セットを同じに保つ
+2. `REVIEW.md` を変える前に eval を 2 回走らせ、同じ条件の実行でスコアがどれだけ揺れるかを見る
+3. リポジトリのルートの `REVIEW.md` に規則を足す。Claude に案を出させてもよい。ファイルが無ければ作る
+4. eval をもう一度走らせる。Claude はスコアの変化が偶然の幅を超えたか（`more than chance`）を示し、規則を残すかどうかを勧める
+5. `/code-review` に規則を守らせるには、`REVIEW.md` を既定ブランチへマージする。GitHub 上の Code Review サービスも同じファイルを読むので、そちらのレビューも変わりうる
+
+## Claude Approvals の分類器を試す
+
+自作の分類器の答えをマージ前に確かめるには、`/eval-builder classifier` に分類器の名前を続けて打つ。公式ドキュメントの例は `change_risk` という分類器である。
+
+```text
+/eval-builder classifier change_risk
+```
+
+Claude が過去の PR 選びを手伝い、各 PR に対して分類器が返すべき答えを人が指定する。eval は分類器をそれらに対して走らせ、正解数を示す。条件として、分類器の `outputs` キーが `criteria` 型か `ordinal` 型を使っている必要がある。公式ドキュメントの短縮例は次のとおり。
+
+```text
+Right       5 of 6 answers (83%), each by more than half of its case&#x27;s 3 reviews
+Wrong       pr-2092 (high, expected risk = low)
+```
+
+外れた答えは、作業ツリーにある分類器のファイルを直して eval をやり直す。
+
+## 使う条件と費用
+
+`/eval-builder` は公開ベータで、公式ドキュメントは次の条件を挙げる。
+
+- Claude のサブスクリプション。API キーは対象外で、`ANTHROPIC_API_KEY` を設定している場合は外してから Claude Code を起動する
+- Claude Code v2.1.346 以降
+- テレメトリを有効のままにすること。`DISABLE_TELEMETRY` や `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` などの設定はこのコマンドを無効にする
+- バグ修正や revert を履歴に含む Git リポジトリの完全なクローン
+- コードレビューの eval では、セッションのモデルが Claude Opus 5 以外であること（例として Claude Opus 5.5）。レビューの実行と採点に使う
+- ネイティブ Windows でコードレビューの eval を行う場合は Git Bash
+
+サブスクリプションでも、HIPAA を有効にした組織では使えない。試験セットの作成と eval の実行はどちらも利用枠を消費する。実行のたびに Claude はレビューの回数と費用の上限を示すが、合計はその上限を超えることがある、と公式ドキュメントは書く。分類器の eval も同じく利用枠を消費する。
+
+## 位置づけ（wiki 側の読み）
+
+[[concepts/agent-era-code-review]] は、Claude Code チームが過去にインシデントを起こした PR を集めて評価セットにし、レビュアーのプロンプト・ツール・モデルを変えるたびに採点し直している、と書いていた。`/eval-builder` はその社内のやり方を、利用者が自分のリポジトリで再現するためのコマンドにあたると考えられる。ただし公式ドキュメントも告知も、社内の工程との関係には触れていない。
+
+セットの約 3 分の 1 を合計スコアしか見えない形で取り分ける設計は、[[tools/claude-api-build-eval-hillclimb]] の hillclimb が問題を train と test に分け、隠した側でも伸びた変更だけを残すのと同じ考え方である。特定のバグに合わせて書いた規則が、そのバグしか拾えない状態を見分けるためのものと読める。
+
+同ページの個人開発についての問い（過去の revert が少なすぎて評価セットが作れないのではないか）に対して、公式ドキュメントは 20 件という目安を示した。20 件に届かないリポジトリでは、取り分けによる確認が働かず、スコアの揺れも大きいまま規則の良し悪しを決めることになる。
+
+[[tools/claude-code-plugin-eval]] がプラグインやスキルを「あり・なし」で比べるのに対し、こちらは `REVIEW.md` の規則を「足す前・足した後」で比べる。採点の対象が違うだけで、変更の効果を同じ試験で前後比較するという形は共通している。
+
+## 問い
+
+- この vault のリポジトリで、あとで直したバグを入れた PR は何件拾えるか。自動同期のコミットが大半なので、`scripts/` の修正 PR と Issue だけで 20 件に届くかをまず確かめる
+- 「過半数のレビューが important を付けたら拾えた」という基準は、3 回のうち 2 回で足りる。1 回しかレビューしない普段の運用での見逃し率は、この Recall より悪くなるのではないか
+- Noise を下げる規則が本物のバグの指摘も消す、という注意が公式ドキュメントにある。Recall と Noise のどちらを優先して規則を採るかの基準を、試す前に決めておけるか
+- eval 1 回がどれだけ利用枠を使うのか（20 件 ＋ 20 件を 3 回ずつで 120 レビュー）。公式ドキュメントに金額や枠の目安は書かれていない
+
+## 関連
+
+- [[tools/claude-code]] — 本コマンドが載る CLI 本体
+- [[tools/claude-ship]] — GitHub 上の Code Review サービスと Claude Approvals。同じ `REVIEW.md` を読み、分類器の eval の対象になる
+- [[concepts/agent-era-code-review]] — インシデントを起こした PR を評価セットにしてレビュアーを採点する、Claude Code チームの社内工程
+- [[tools/claude-api-build-eval-hillclimb]] — 隠した問題でも伸びた変更だけを残す、同じ Claude Code の eval 用コマンド
+- [[tools/claude-code-plugin-eval]] — プラグインとスキルの効果を「あり・なし」で測る公式コマンド
+- [[concepts/eval-harness]] — 変更のたびに固定の試験を流して前回と比べる、という eval の一般形
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

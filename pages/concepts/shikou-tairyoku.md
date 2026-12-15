@@ -68,3 +68,4 @@
 - [[concepts/ai-red-teaming]] — AI に敵対ペルソナを演じさせる手法。コツCの AI 版
 - [[concepts/one-day-life-reset]] — 同著者(@ysk_motoyama)。Dan Koe の人生立て直し論を自分の実践で読んだ備忘録
 - [[concepts/neuroplasticity-repetition]] — alexei（@alexeixbt）の神経可塑性の記事。やりたくない課題に負荷をかけ続けると意志力に関わる部位が育つという主張を紹介しており、「鍛えて補える」の説明として読める（元の研究は未確認）
+- [[concepts/shigodeki-moves-mail-chat]] — 同著者(@ysk_motoyama)。メールとチャットの具体的な所作 15 項目。判断を仰ぐときに選択肢・推奨・判断基準まで書く例文がある

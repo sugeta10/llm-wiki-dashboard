@@ -45,3 +45,4 @@
 - [[concepts/review-request-etiquette]] — 同著者(@ysk_motoyama)。資料レビュー依頼の基本動作。「一発でOKがもらえると思うのは自己評価が高すぎる」という本ページと裏表の前提に立つ
 - [[concepts/senior-engineer-death-spiral]] — 実力以上のエンジニアを演じて空回りする現象（@iwashi86 紹介）。自己評価のずれが背伸びとして表れる例として読める
 - [[concepts/shikou-tairyoku]] — 同著者(@ysk_motoyama)。「指摘された箇所だけ直して終わりにする」「面倒くさいで結論を見直さない」を思考体力の不足として描き、「なぜ？・だからなに？」のセルフツッコミと鬼こわかった上司3人の想定問答で鍛える
+- [[concepts/shigodeki-moves-mail-chat]] — 同著者(@ysk_motoyama)。メールとチャットの具体的な所作 15 項目。自分の書き方を点検するときの項目表として使える
