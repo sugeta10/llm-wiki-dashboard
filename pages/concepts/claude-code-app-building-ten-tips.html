@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>claude-code-app-building-ten-tips - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>claude-code-app-building-ten-tips</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="claude-code-app-building-ten-tips.md">Markdownで表示</a></div>
+  <div class="meta">concepts/claude-code-app-building-ten-tips · concepts · <span title="2026-12-16">今日</span></div>
+  <article><h1>Claude Code でアプリを作る 10 のコツ（Addy Osmani）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Addy Osmani（Claude Code チーム）が、スノーボードのブラウザゲーム「Shred The Halls」を Claude Code で作った過程を例に、自分の進め方を 10 項目にまとめた X 記事。大きすぎると思う仕事を丸ごと頼み、Claude が自分でアプリを動かして確かめられる手段を用意し、Claude が詰まったら「何が欠けていたか」を聞いてそれを足す、の 3 点が中心にある。</p>
+</blockquote>
+<pre class="mermaid">flowchart TD
+  A[&quot;大きい仕事を 1 段落で丸ごと頼む&quot;] --&gt; B[&quot;Claude がアプリを自分で動かして確かめる&quot;]
+  B --&gt; C{&quot;人の介入が要ったか&quot;}
+  C --&gt;|&quot;要らない&quot;| G[&quot;並べて動かせるセッションが増える&quot;]
+  C --&gt;|&quot;要った&quot;| D[&quot;Claude に何が欠けていたかを聞く&quot;]
+  D --&gt; E[&quot;欠けていたものを足す&lt;br/&gt;verify スキル・CLAUDE.md・lint・検査&quot;]
+  E --&gt; A</pre>
+<p>題名は「How I use Claude Code to build apps」。Osmani がこの進め方を取る理由は、セッション 1 本あたりに人が口を出す頻度が、同時に動かせる本数を決めるからである。5 分おきに指示が要るセッションは 2〜3 本しか並べられないが、1 日に数回で済むなら数十本を並べられる、と Osmani は書く。そこで Osmani は自分が介入するたびに「Claude に何が欠けていたか」を自問し、次回はそれを先に渡すようにしている。上の図はこの繰り返しを本文から描いたもので、元記事の図ではない。</p>
+<p>例に使われる Shred The Halls は、Claude Code のマスコット Clawd が山を滑り降りるゲームで、ライダー 4 人・モード 3 つ・全長 3 キロのコースを持つ。Osmani がいちばん気に入っているのは、Claude が自分でこのゲームを遊べるようにした点だという。記事を書くにあたり Claude は 36 回の滑走を合計 10 秒ほどで終え、ライダー 4 人のうち 2 人は上矢印キーを押し続けるだけでレースに勝てることを見つけた。Osmani は、以前ならこれは自分で気づいて 2 通目の指示を送っていた内容だと述べる。</p>
+<p>Osmani は、進め方はチーム内でも人ごとに少しずつ違うと断っている。また、記事には実際に使ったプロンプトや設定の例が各所に画像で貼られているが、ブックマークの取得結果には入っていない。以下は本文の文章から読める範囲だけを書く（最初の 1 段落の依頼文・プロジェクト指示の例・ゴールの指定例・TLA+ の依頼文・CLAUDE.md に置くメモの例・定期タスクの例は未収録）。</p>
+<h2>1. 野心的に、丸ごと頼む</h2>
+<p>Osmani は、多くの人が Claude にできることのごく一部しか頼んでいないと書く。モデルが弱かった時期に身についた「仕事を小さく刻む」習慣が残っている、というのが Osmani の見立てである。Shred The Halls でも 50 往復する代わりに、最初に 1 段落の依頼文を書いた。</p>
+<p>その依頼文にはフレームワークや物理エンジンの指定が入っていない。書かれているのは遊んだときの感触で、Osmani は「感触とは小さな判断の集まりだ」と説明する。優先したいことを伝えておけば、大ジャンプの間はゲームが半分ほどの速さになり、カメラが引き、音楽がこもるといった判断を Claude が自分で下せる。Osmani は、同じやり方が 10 年もののコードベースでも使えると書く。</p>
+<p>あわせて Osmani が勧めるのは次の 3 つである。</p>
+<ul>
+<li><strong>録画を頼む</strong>。録画するには Claude がアプリを実際に使うしかない。Shred The Halls の予告編は本物のゲームの物理と描画で撮られており、列車を飛び越える場面は実際に飛び越えないと撮れない</li>
+<li><strong>できると思う以上を頼む</strong>。Osmani は完成後に「ゲームを 5〜10 倍よくしてほしい」と伝えた</li>
+<li><strong>最初の 1 段落が書けないときは、Claude に自分をインタビューさせて答えをまとめさせる</strong>。答えられなかった質問が、作る前に決めておくべきことだと Osmani は言う</li>
+</ul>
+<p>Osmani は注記として、何度も遊びたくなるゲームにはキャラクター・世界・レベルの意図的な設計が要り、それは結果をよくするために先にどれだけ時間をかけるかの問題だと添えている。</p>
+<h2>2. 1 体の Claude と話し、ほかはその Claude に動かさせる</h2>
+<p>込み入ったものを作るときは Claude のプロジェクトに入れる、というのが 2 つ目である。Osmani の説明では、プロジェクトはコーディネーターとの長く続く会話で、コーディネーターは仕事をスレッドへ渡す。スレッドはそれぞれが 1 本の Claude Code セッションで、標準ではクラウドの別々のマシンで動く。コーディネーターは報告を読み、利用者への応答に空きを残す（製品の詳細は <a href="../tools/claude-projects-threads.html">claude-projects-threads</a>）。</p>
+<p>Osmani はこの形だと人が雑に振る舞えると書く。ゲームを数回遊んで気づいた不具合と決めた直し方を 1 通にまとめて送ればよく、あとで別の不具合に気づいたときも、どのスレッドに伝えるかはコーディネーターが決める。Claude がいつ人に割り込むかは、プロジェクトの指示で定義できる。</p>
+<p>プロジェクトはデスクトップ・Web・モバイルで使える。ターミナルでは、1 本のセッションに「あなたはオーケストレーター。各タスクを、それぞれの git worktree で動くバックグラウンドのサブエージェントに渡し、戻ってきたものを確かめて」と頼めば似た動きになると Osmani は書く。</p>
+<h2>3. Claude が使えるようにアプリを作る</h2>
+<p>Osmani が「この記事から 1 つだけ持ち帰るならこれ」と書く項目である。Shred The Halls は、シード付きの乱数、1 ステップずつ進められる時計、ライバルのライダーから流用した自動操縦を持つ。これにより Claude は任意のライダーをコース上の任意の地点に置き、任意のフレームで止められる。描画をせずに遊ぶこともでき、36 回の滑走（スノーボード約 1 時間ぶん）が 10 秒で終わったのはこのためで、ライダーとモードの全組み合わせを試せた。</p>
+<p>一般のアプリについて Osmani が挙げるのは、シード済みのデータベース、テスト用ユーザー、めったに出ない状態へ直接リンクする手段である。次の機能に入る前にこれらを Claude に作らせておけば、以後のセッションすべてが使えると Osmani は書く。確かめる場所として、デスクトップでは Browser ペイン、ターミナルでは <code>/verify</code> が挙がる。</p>
+<p>アプリの起動手順は、<code>verify</code> という名前のスキルにして <code>.claude/skills/</code> に置く。ゲームの場合は起動のしかた・ライダーの選び方・「Santa's Leap」まで飛ばす方法が入る。Osmani によれば Claude はコミット前に verify スキルを使うことを知っている。</p>
+<p>Claude が何かを測れるようになったら、ゴールを渡せる。Osmani の説明では、ゴールを設定すると各ターンの終わりに 2 つ目のモデルが確認し、未達なら Claude を作業へ戻す（コマンドの詳細は <a href="../tools/claude-code-goal.html">claude-code-goal</a>）。この項について Osmani は注意を 3 つ書いている。</p>
+<ul>
+<li>確認するモデルが見られるのは会話だけなので、Claude に証拠を出力させる</li>
+<li>変えてはいけないものを定義する。いちばん簡単な抜け道は「勝てないレース」を作ることだからである</li>
+<li>Claude にテストを触らせない。変更が、自分を判定する検査を書き換えられるなら、その検査は検査として働かないと Osmani は書く</li>
+</ul>
+<h2>4. 判断はアーティファクトでする</h2>
+<p>Osmani は、カメラを Clawd の 3.4 メートル後ろに置くか 7 メートル後ろに置くかは計画書では分からず、実際に滑れば 5 秒ほどで分かると書く。好みの問題が出たらアーティファクトを頼む、というのがこの項である。アーティファクトは Claude がターミナルやデスクトップから非公開リンクに公開するライブのページを指す。作りながら Claude に自動更新させて長く使うものと、その場の判断のために作って捨てるものがある。</p>
+<p>例として Osmani は同僚 Felix Rieseberg のサイト改修を挙げる。Rieseberg は約 25 個のプロトタイプを見て、気に入ったものにさらに 5 つずつ変種を頼み、全体で約 60 スレッドを使い、作業の大半をスマートフォンで行ったという。</p>
+<p>遊んで決めるのは人だと Osmani は念を押す。Claude は「キー 1 つで雪崩から逃げ切れる」とは教えてくれるが、それが簡単すぎるのか、クリスマスの朝の 5 歳児にちょうどよいのかを決めるのは人である。新しいアプリでは、主要画面の UX をクリックして回れるページを頼み、気に入るまで直してから、それをもとに本物を作らせる流れを勧めている。</p>
+<h2>5. サブエージェントに議論させる</h2>
+<p>Osmani は、エージェントの組織図は要らないと書く。仕事の分割は Claude ができ、1 体で足りることも多い。記事のためのプレイテストはサブエージェントなしのセッション 1 本で行われた。複数使うときに考えるのは、それぞれにどれだけ伝えるかだという。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>渡す文脈</th>
+<th>Osmani が挙げる手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>脇の作業</td>
+<td>すべて</td>
+<td>ターミナルの <code>/subtask</code>（会話をすべて知るサブエージェントが結果を返す）、<code>/fork</code>（会話を新しいセッションへ複製する）</td>
+</tr>
+<tr>
+<td>レビュー</td>
+<td>ほぼ何も渡さない</td>
+<td>アプリを渡して壊させる。差分には <code>/code-review</code></td>
+</tr>
+<tr>
+<td>広い範囲の一斉点検</td>
+<td>一部分だけ</td>
+<td>「Use a workflow」と頼むと、Claude がエージェントを動かすスクリプトを書く（Pro では <code>/config</code> で Dynamic workflows を有効にする）</td>
+</tr>
+</tbody>
+</table>
+<p>表は本文の 3 つの段落を並べたものである。レビューの例として、開発の会話を見ていない Claude が、V キーでカメラを Wide に切り替えたあとも一時停止メニューに「Chase camera」と表示される不具合を見つけた。</p>
+<p>レビューには上限を置くよう Osmani は書く。チーム内の PR の 1 つは、作者が止めるまで一晩で 50 回を超えるレビューと修正を繰り返した。3 回まわしてもまだ指摘が出るなら、いったん離れて方針を考え直す、というのが Osmani の目安である。一斉点検の依頼文については、末尾の 2 文を残さないと、もっともらしいバグ報告の確認で午後がつぶれると書かれているが、その 2 文を含む依頼文は取得結果に入っていない。</p>
+<h2>6. 状態機械に TLA+ を当てる</h2>
+<p>特定の順序でイベントが起きたときだけ出るバグがある。TLA+ はシステムの状態を定義すると、モデル検査器がありうる順序をすべて調べる仕組みで、Osmani は「学ぶ時間がない人でも、いまは Claude に書かせられる」と書く。Claude Code を作った Boris Cherny が証明言語 Lean で Claude Agent SDK に同様のことを行い、短いプロンプト数本から不具合修正の PR が 16 本出た、という例も挙がる。</p>
+<p>Shred The Halls では、Claude が滑走の完了からスコア保存までの間に隙間があることに目をつけ、「完了した滑走は必ず記録される」という規則を入れた 18 行のモデルを書いた。検査器はこの規則を 4 ステップで破った。完了後には 3 秒の祝福演出があり、その間に一時停止して Restart を押すとスコアが消える。Claude はブラウザでこれを再現し、496,682 点で勝ったのに自己ベストが 0 になった。修正は 1 行で済んだ。Osmani は、この不具合が 36 回の試験滑走で出なかった理由を「自動操縦は待ちきれなくなることがないから」と説明する。</p>
+<p>使い分けとして Osmani は、順序の問題には TLA+、すべての入力で成り立つ性質の証明には Lean を挙げる（例はコンボ倍率が 10 を超えない、返金額が請求額を超えない）。どちらも検査しているのはコードのモデルなので、モデルのほうが誤っていることがあり、規則を読んで再現手順を求めよ、と Osmani は書く。TLA+ まではやらない場合の代わりとして、「完了した滑走は必ず記録される」のような破れないはずの文を書き、fast-check や Hypothesis で数千の入力を生成して反例を探すプロパティテストを勧めている。</p>
+<h2>7. ノート PC を閉じる</h2>
+<p>予告編は 17 ショット・1,400 フレームを 1 枚ずつ描いたもので、人が見ている必要はない。記事のためのプレイテストはすべてクラウドで走った。クラウドのセッションはノート PC を閉じても続き、どこからでも返信できる。Osmani は、作られたものに反応している間は手元で作業を続け、「完了」の意味が分かった時点で渡す、という切り替え方を書いている。</p>
+<p>手元のマシンも、スリープしない設定にしておけば離れられる。マシンをつないでおくと 1 つのプロジェクトで両方の環境を使え、VPN が要るタスクやタッチ入力をシミュレーターで確かめるタスクは、そのスレッドを自分のマシンで動かすよう頼める。</p>
+<p>離れる前の備えとして Osmani が挙げるのは次のとおりである。</p>
+<ul>
+<li>main ブランチを保護し、auto モードを設定する</li>
+<li>クラウドのプロジェクトのスレッドにはリポジトリの hooks や権限ルールが適用されないので、必須の検査は CI に入れ、共有するシークレットを最小にする</li>
+<li>ローカルのセッションでは、コミットしていない変更の破棄のような取り消せない操作に deny ルールを足す。Claude Code は auto モードの判定より前に deny ルールを確認する</li>
+</ul>
+<h2>8. ローカルのセッションは受信箱のように扱う</h2>
+<p>手元で動かすほうがよい場合もある。GPU のないクラウドのセッションでは Shred The Halls の描画に 1 フレーム 1〜3 秒かかり、スクリーンショットには足りても、雪崩が滑らかに動くかは分からなかったと Osmani は書く。</p>
+<p>ターミナルでは <code>claude agents</code> でバックグラウンドのセッションを一覧でき、そこにタスクを打ち込むと新しいセッションが始まり、変更の前に新しい worktree へ移る。デスクトップアプリでは Claude がほかのローカルセッションを読んでメッセージを送れるので、「どのセッションが自分を待っているか、2 つの変更は衝突しそうか」と 1 本に聞ける。セッションを Option クリック（Windows と Linux では Alt）すると分割表示で開く。</p>
+<p>ローカルの運用について Osmani が挙げる設定は 3 つある。</p>
+<ul>
+<li>開発用の <code>.env</code> を <code>.worktreeinclude</code> に書き、新しい worktree が作成時点でそれを持つようにする</li>
+<li>worktree ごとに別のポートとデータベースを割り当てるよう Claude に頼む。あるセッションが別のセッションの雪崩を確かめてしまうのを防ぐためである</li>
+<li>push していないコミットから新しい worktree を作りたいときは <code>worktree.baseRef</code> を <code>"head"</code> にする。指定しない場合、新しい worktree はリモートの default ブランチから作られる</li>
+</ul>
+<p>信頼しているリポジトリでは、フォアグラウンドのセッションを <code>/ship</code> で終えられる。Claude が PR を作り、レビューし、CI の失敗とコメントに対応して、マージできる状態まで進める。ただし Osmani は、リスクのある変更と、ほかのコードが手本にするパターンは、人が読むか Claude の出した証拠で確かめたいと書いている。</p>
+<h2>9. 圧縮に任せる</h2>
+<p>会話が長くなると Claude は会話を要約に置き換えて作業を続ける。Osmani によれば、現行の 100 万トークンのモデルではこれが標準で 40 万トークン付近で起き、設定は変えずにおくという。</p>
+<p>要約では細部の一部が失われるので、Osmani は「ディスクにあるものだけで新しいセッションが再開できるか」を自問するよう勧める。Osmani はこれを偶然試した。プレイテストをしたセッションはゲームのファイルを全部持っていたが会話は持っておらず、それでも数分で滑れるようになった。</p>
+<p>復元できなかったのは理由である。このゲームは <code>clawdmus</code> という名前でセーブしており、なぜそうなのかを誰も書き残していなかった。題名に合わせて整理すると、全プレイヤーが解放済みのボードを失う。ルートの CLAUDE.md は圧縮のたびに読み直されるので、Osmani はそこにこの種のメモを置くと書く。メモはクラウドへ移るときや週明けにも役立つという。</p>
+<p>会話を散らかさない手段として Osmani が挙げるのは、脇の質問に <code>/btw</code>、寄り道を言い争わずに取り消す <code>/rewind</code>、次にやることを伝える <code>/compact</code>（例は「カービングとカメラの決定は残して、次は予告編」）である。寄り道が長すぎて取り消せないときは、ビルドを捨て、学んだことを Claude に書き出させ、よりよい最初の 1 段落で新しいセッションを始めると Osmani は書く。</p>
+<h2>10. セットアップは Claude に作らせる</h2>
+<p>Claude Code に足りない機能があると感じたら、それを説明して Mod を頼む。Mod はターミナルとデスクトップで動く（仕組みは <a href="../tools/claude-code-mods.html">claude-code-mods</a>）。Osmani は、危険なコマンドを止めて何が変わるかを見せる「Blast Radius」と、コンテキストウィンドウの予報を出す「Token Weather」を Claude に作らせた。</p>
+<p>繰り返しは自動化する、というのが Osmani の方針で、対応は次のように書かれている。</p>
+<ul>
+<li>同じ問題を 2 回直したら lint ルールにする</li>
+<li>バグがすり抜けたら「どの検査が捕まえるべきだったか」を聞き、修正と一緒にその検査を Claude に足させる</li>
+<li>同じプロンプトを何度も送っているなら定期タスクにする</li>
+</ul>
+<p>Osmani は、Claude がすべての修正を正しくできるわけではないと認めている。朝起きてマージしたくない PR があったら、Claude に欠けていたものを定期タスクのプロンプトに足す。新しいモデルが出たら <code>/doctor prompt-audit</code> を実行し、セットアップから消せる古い指示を探す、とも書かれている。</p>
+<h2>今夜試すこと</h2>
+<p>記事の結びで Osmani が勧める手順は短い。先送りしてきた大きいほうのタスクを選び、1 段落の説明を書き、デモ動画を頼んで寝る。朝になったら、送りたくなった 2 通目の指示が何かを見きわめ、それなしで到達するには何が必要だったかを Claude に聞く。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>Osmani は本文で「エージェントにもっと野心的に頼むことは前にも書いた」と述べており、これは <a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a> を指すと考えられる。前の記事が「目標の桁を上げる前に検査を用意する」という方針を述べたのに対し、本記事は 1 つの個人プロジェクトで実際に使ったコマンドと設定の名前を並べた実例集にあたる。<a href="../concepts/agent-era-verification.html">agent-era-verification</a> がチームの検証工程を扱ったのに対し、本記事の 3 つ目の項目は同じ考えを「アプリを Claude が操作できる形に作る」という設計の話として書いている。</p>
+<p>TLA+ の項は <a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> と並べて読むとよい。Kuniwak は、形式手法の知識なしに AI との対話だけで TLA+ や Lean を使うと、利用者が思う保証の範囲と実際の範囲がずれると報告した。Osmani も「検査しているのはコードのモデルで、モデルが誤りうる」と書き、規則を読むことと再現手順を求めることを条件にしている。Osmani の例でブラウザでの再現まで行っているのは、この条件を満たす形だと考えられる。</p>
+<p>圧縮の項で Osmani が書く「ルートの CLAUDE.md は圧縮のたびに読み直される」は、<a href="../concepts/claude-code-compaction-survival.html">claude-code-compaction-survival</a> にある公式の一覧と合う。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-15: Osmani の記述では、100 万トークンのモデルの自動圧縮は標準で 40 万トークン付近で起きる。公式ドキュメントでの値は未確認</li>
+<li>2026-12-15: 描画なしの滑走 36 回が合計約 10 秒、短いプロンプト数本から Lean で Claude Agent SDK の修正 PR が 16 本。どちらも Osmani の記事だけが出典</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この wiki のリポジトリで「Claude が自分で確かめられる手段」にあたるものは何か。ingest の結果やダッシュボードを、Claude が人の目なしで確かめられる状態にできているか</li>
+<li>介入のたびに「Claude に何が欠けていたか」を記録し、スキルや CLAUDE.md へ足す運用を、いまの LESSONS.md の追記と比べると何が違うか</li>
+<li><code>worktree.baseRef</code> を <code>"head"</code> にする設定と <code>.worktreeinclude</code> は、このリポジトリの worktree 運用で起きた「直前のローカルコミットが新しい worktree に載らない」問題をそのまま解消するか</li>
+<li>画像で未収録の依頼文（最初の 1 段落・一斉点検の末尾 2 文・TLA+ の依頼）は、X 記事の原文で何と書かれているか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a> — 同じ著者の記事。目標の桁を上げる前に検査を用意するという方針を述べる</li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a> — 同じ著者による Claude Code チームの検証工程</li>
+<li><a href="../concepts/ai-ambition-four-types.html">ai-ambition-four-types</a> — 本記事に例として出てくる同僚 Felix Rieseberg のエッセイ</li>
+<li><a href="../tools/claude-code-goal.html">claude-code-goal</a> — 完了条件を設定し、達するまで作業を続けさせる <code>/goal</code> コマンド</li>
+<li><a href="../tools/claude-projects-threads.html">claude-projects-threads</a> — コーディネーターがスレッドへ仕事を渡す Claude のプロジェクト</li>
+<li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> — AI との対話だけで TLA+ や Lean を使うときの保証範囲のずれを報告した Kuniwak の記事</li>
+<li><a href="../concepts/claude-code-compaction-survival.html">claude-code-compaction-survival</a> — 圧縮のあとに何が戻るかの公式一覧</li>
+<li><a href="../tools/claude-code-mods.html">claude-code-mods</a> — Claude Code の画面や動作を書き換える Mod の仕組み</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
+<li><a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a></li>
+<li><a href="../concepts/claude-code-compaction-survival.html">claude-code-compaction-survival</a></li>
+<li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a></li>
+<li><a href="../tools/claude-code-mods.html">claude-code-mods</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2132737146096353512" rel="noopener" target="_blank">https://x.com/i/web/status/2132737146096353512</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Claude Code でアプリを作る 10 のコツ（Addy Osmani）
+
+&gt; **TL;DR**: Addy Osmani（Claude Code チーム）が、スノーボードのブラウザゲーム「Shred The Halls」を Claude Code で作った過程を例に、自分の進め方を 10 項目にまとめた X 記事。大きすぎると思う仕事を丸ごと頼み、Claude が自分でアプリを動かして確かめられる手段を用意し、Claude が詰まったら「何が欠けていたか」を聞いてそれを足す、の 3 点が中心にある。
+
+```mermaid
+flowchart TD
+  A[&quot;大きい仕事を 1 段落で丸ごと頼む&quot;] --&gt; B[&quot;Claude がアプリを自分で動かして確かめる&quot;]
+  B --&gt; C{&quot;人の介入が要ったか&quot;}
+  C --&gt;|&quot;要らない&quot;| G[&quot;並べて動かせるセッションが増える&quot;]
+  C --&gt;|&quot;要った&quot;| D[&quot;Claude に何が欠けていたかを聞く&quot;]
+  D --&gt; E[&quot;欠けていたものを足す&lt;br/&gt;verify スキル・CLAUDE.md・lint・検査&quot;]
+  E --&gt; A
+```
+
+題名は「How I use Claude Code to build apps」。Osmani がこの進め方を取る理由は、セッション 1 本あたりに人が口を出す頻度が、同時に動かせる本数を決めるからである。5 分おきに指示が要るセッションは 2〜3 本しか並べられないが、1 日に数回で済むなら数十本を並べられる、と Osmani は書く。そこで Osmani は自分が介入するたびに「Claude に何が欠けていたか」を自問し、次回はそれを先に渡すようにしている。上の図はこの繰り返しを本文から描いたもので、元記事の図ではない。
+
+例に使われる Shred The Halls は、Claude Code のマスコット Clawd が山を滑り降りるゲームで、ライダー 4 人・モード 3 つ・全長 3 キロのコースを持つ。Osmani がいちばん気に入っているのは、Claude が自分でこのゲームを遊べるようにした点だという。記事を書くにあたり Claude は 36 回の滑走を合計 10 秒ほどで終え、ライダー 4 人のうち 2 人は上矢印キーを押し続けるだけでレースに勝てることを見つけた。Osmani は、以前ならこれは自分で気づいて 2 通目の指示を送っていた内容だと述べる。
+
+Osmani は、進め方はチーム内でも人ごとに少しずつ違うと断っている。また、記事には実際に使ったプロンプトや設定の例が各所に画像で貼られているが、ブックマークの取得結果には入っていない。以下は本文の文章から読める範囲だけを書く（最初の 1 段落の依頼文・プロジェクト指示の例・ゴールの指定例・TLA+ の依頼文・CLAUDE.md に置くメモの例・定期タスクの例は未収録）。
+
+## 1. 野心的に、丸ごと頼む
+
+Osmani は、多くの人が Claude にできることのごく一部しか頼んでいないと書く。モデルが弱かった時期に身についた「仕事を小さく刻む」習慣が残っている、というのが Osmani の見立てである。Shred The Halls でも 50 往復する代わりに、最初に 1 段落の依頼文を書いた。
+
+その依頼文にはフレームワークや物理エンジンの指定が入っていない。書かれているのは遊んだときの感触で、Osmani は「感触とは小さな判断の集まりだ」と説明する。優先したいことを伝えておけば、大ジャンプの間はゲームが半分ほどの速さになり、カメラが引き、音楽がこもるといった判断を Claude が自分で下せる。Osmani は、同じやり方が 10 年もののコードベースでも使えると書く。
+
+あわせて Osmani が勧めるのは次の 3 つである。
+
+- **録画を頼む**。録画するには Claude がアプリを実際に使うしかない。Shred The Halls の予告編は本物のゲームの物理と描画で撮られており、列車を飛び越える場面は実際に飛び越えないと撮れない
+- **できると思う以上を頼む**。Osmani は完成後に「ゲームを 5〜10 倍よくしてほしい」と伝えた
+- **最初の 1 段落が書けないときは、Claude に自分をインタビューさせて答えをまとめさせる**。答えられなかった質問が、作る前に決めておくべきことだと Osmani は言う
+
+Osmani は注記として、何度も遊びたくなるゲームにはキャラクター・世界・レベルの意図的な設計が要り、それは結果をよくするために先にどれだけ時間をかけるかの問題だと添えている。
+
+## 2. 1 体の Claude と話し、ほかはその Claude に動かさせる
+
+込み入ったものを作るときは Claude のプロジェクトに入れる、というのが 2 つ目である。Osmani の説明では、プロジェクトはコーディネーターとの長く続く会話で、コーディネーターは仕事をスレッドへ渡す。スレッドはそれぞれが 1 本の Claude Code セッションで、標準ではクラウドの別々のマシンで動く。コーディネーターは報告を読み、利用者への応答に空きを残す（製品の詳細は [[tools/claude-projects-threads]]）。
+
+Osmani はこの形だと人が雑に振る舞えると書く。ゲームを数回遊んで気づいた不具合と決めた直し方を 1 通にまとめて送ればよく、あとで別の不具合に気づいたときも、どのスレッドに伝えるかはコーディネーターが決める。Claude がいつ人に割り込むかは、プロジェクトの指示で定義できる。
+
+プロジェクトはデスクトップ・Web・モバイルで使える。ターミナルでは、1 本のセッションに「あなたはオーケストレーター。各タスクを、それぞれの git worktree で動くバックグラウンドのサブエージェントに渡し、戻ってきたものを確かめて」と頼めば似た動きになると Osmani は書く。
+
+## 3. Claude が使えるようにアプリを作る
+
+Osmani が「この記事から 1 つだけ持ち帰るならこれ」と書く項目である。Shred The Halls は、シード付きの乱数、1 ステップずつ進められる時計、ライバルのライダーから流用した自動操縦を持つ。これにより Claude は任意のライダーをコース上の任意の地点に置き、任意のフレームで止められる。描画をせずに遊ぶこともでき、36 回の滑走（スノーボード約 1 時間ぶん）が 10 秒で終わったのはこのためで、ライダーとモードの全組み合わせを試せた。
+
+一般のアプリについて Osmani が挙げるのは、シード済みのデータベース、テスト用ユーザー、めったに出ない状態へ直接リンクする手段である。次の機能に入る前にこれらを Claude に作らせておけば、以後のセッションすべてが使えると Osmani は書く。確かめる場所として、デスクトップでは Browser ペイン、ターミナルでは `/verify` が挙がる。
+
+アプリの起動手順は、`verify` という名前のスキルにして `.claude/skills/` に置く。ゲームの場合は起動のしかた・ライダーの選び方・「Santa&#x27;s Leap」まで飛ばす方法が入る。Osmani によれば Claude はコミット前に verify スキルを使うことを知っている。
+
+Claude が何かを測れるようになったら、ゴールを渡せる。Osmani の説明では、ゴールを設定すると各ターンの終わりに 2 つ目のモデルが確認し、未達なら Claude を作業へ戻す（コマンドの詳細は [[tools/claude-code-goal]]）。この項について Osmani は注意を 3 つ書いている。
+
+- 確認するモデルが見られるのは会話だけなので、Claude に証拠を出力させる
+- 変えてはいけないものを定義する。いちばん簡単な抜け道は「勝てないレース」を作ることだからである
+- Claude にテストを触らせない。変更が、自分を判定する検査を書き換えられるなら、その検査は検査として働かないと Osmani は書く
+
+## 4. 判断はアーティファクトでする
+
+Osmani は、カメラを Clawd の 3.4 メートル後ろに置くか 7 メートル後ろに置くかは計画書では分からず、実際に滑れば 5 秒ほどで分かると書く。好みの問題が出たらアーティファクトを頼む、というのがこの項である。アーティファクトは Claude がターミナルやデスクトップから非公開リンクに公開するライブのページを指す。作りながら Claude に自動更新させて長く使うものと、その場の判断のために作って捨てるものがある。
+
+例として Osmani は同僚 Felix Rieseberg のサイト改修を挙げる。Rieseberg は約 25 個のプロトタイプを見て、気に入ったものにさらに 5 つずつ変種を頼み、全体で約 60 スレッドを使い、作業の大半をスマートフォンで行ったという。
+
+遊んで決めるのは人だと Osmani は念を押す。Claude は「キー 1 つで雪崩から逃げ切れる」とは教えてくれるが、それが簡単すぎるのか、クリスマスの朝の 5 歳児にちょうどよいのかを決めるのは人である。新しいアプリでは、主要画面の UX をクリックして回れるページを頼み、気に入るまで直してから、それをもとに本物を作らせる流れを勧めている。
+
+## 5. サブエージェントに議論させる
+
+Osmani は、エージェントの組織図は要らないと書く。仕事の分割は Claude ができ、1 体で足りることも多い。記事のためのプレイテストはサブエージェントなしのセッション 1 本で行われた。複数使うときに考えるのは、それぞれにどれだけ伝えるかだという。
+
+| 用途 | 渡す文脈 | Osmani が挙げる手段 |
+|---|---|---|
+| 脇の作業 | すべて | ターミナルの `/subtask`（会話をすべて知るサブエージェントが結果を返す）、`/fork`（会話を新しいセッションへ複製する） |
+| レビュー | ほぼ何も渡さない | アプリを渡して壊させる。差分には `/code-review` |
+| 広い範囲の一斉点検 | 一部分だけ | 「Use a workflow」と頼むと、Claude がエージェントを動かすスクリプトを書く（Pro では `/config` で Dynamic workflows を有効にする） |
+
+表は本文の 3 つの段落を並べたものである。レビューの例として、開発の会話を見ていない Claude が、V キーでカメラを Wide に切り替えたあとも一時停止メニューに「Chase camera」と表示される不具合を見つけた。
+
+レビューには上限を置くよう Osmani は書く。チーム内の PR の 1 つは、作者が止めるまで一晩で 50 回を超えるレビューと修正を繰り返した。3 回まわしてもまだ指摘が出るなら、いったん離れて方針を考え直す、というのが Osmani の目安である。一斉点検の依頼文については、末尾の 2 文を残さないと、もっともらしいバグ報告の確認で午後がつぶれると書かれているが、その 2 文を含む依頼文は取得結果に入っていない。
+
+## 6. 状態機械に TLA+ を当てる
+
+特定の順序でイベントが起きたときだけ出るバグがある。TLA+ はシステムの状態を定義すると、モデル検査器がありうる順序をすべて調べる仕組みで、Osmani は「学ぶ時間がない人でも、いまは Claude に書かせられる」と書く。Claude Code を作った Boris Cherny が証明言語 Lean で Claude Agent SDK に同様のことを行い、短いプロンプト数本から不具合修正の PR が 16 本出た、という例も挙がる。
+
+Shred The Halls では、Claude が滑走の完了からスコア保存までの間に隙間があることに目をつけ、「完了した滑走は必ず記録される」という規則を入れた 18 行のモデルを書いた。検査器はこの規則を 4 ステップで破った。完了後には 3 秒の祝福演出があり、その間に一時停止して Restart を押すとスコアが消える。Claude はブラウザでこれを再現し、496,682 点で勝ったのに自己ベストが 0 になった。修正は 1 行で済んだ。Osmani は、この不具合が 36 回の試験滑走で出なかった理由を「自動操縦は待ちきれなくなることがないから」と説明する。
+
+使い分けとして Osmani は、順序の問題には TLA+、すべての入力で成り立つ性質の証明には Lean を挙げる（例はコンボ倍率が 10 を超えない、返金額が請求額を超えない）。どちらも検査しているのはコードのモデルなので、モデルのほうが誤っていることがあり、規則を読んで再現手順を求めよ、と Osmani は書く。TLA+ まではやらない場合の代わりとして、「完了した滑走は必ず記録される」のような破れないはずの文を書き、fast-check や Hypothesis で数千の入力を生成して反例を探すプロパティテストを勧めている。
+
+## 7. ノート PC を閉じる
+
+予告編は 17 ショット・1,400 フレームを 1 枚ずつ描いたもので、人が見ている必要はない。記事のためのプレイテストはすべてクラウドで走った。クラウドのセッションはノート PC を閉じても続き、どこからでも返信できる。Osmani は、作られたものに反応している間は手元で作業を続け、「完了」の意味が分かった時点で渡す、という切り替え方を書いている。
+
+手元のマシンも、スリープしない設定にしておけば離れられる。マシンをつないでおくと 1 つのプロジェクトで両方の環境を使え、VPN が要るタスクやタッチ入力をシミュレーターで確かめるタスクは、そのスレッドを自分のマシンで動かすよう頼める。
+
+離れる前の備えとして Osmani が挙げるのは次のとおりである。
+
+- main ブランチを保護し、auto モードを設定する
+- クラウドのプロジェクトのスレッドにはリポジトリの hooks や権限ルールが適用されないので、必須の検査は CI に入れ、共有するシークレットを最小にする
+- ローカルのセッションでは、コミットしていない変更の破棄のような取り消せない操作に deny ルールを足す。Claude Code は auto モードの判定より前に deny ルールを確認する
+
+## 8. ローカルのセッションは受信箱のように扱う
+
+手元で動かすほうがよい場合もある。GPU のないクラウドのセッションでは Shred The Halls の描画に 1 フレーム 1〜3 秒かかり、スクリーンショットには足りても、雪崩が滑らかに動くかは分からなかったと Osmani は書く。
+
+ターミナルでは `claude agents` でバックグラウンドのセッションを一覧でき、そこにタスクを打ち込むと新しいセッションが始まり、変更の前に新しい worktree へ移る。デスクトップアプリでは Claude がほかのローカルセッションを読んでメッセージを送れるので、「どのセッションが自分を待っているか、2 つの変更は衝突しそうか」と 1 本に聞ける。セッションを Option クリック（Windows と Linux では Alt）すると分割表示で開く。
+
+ローカルの運用について Osmani が挙げる設定は 3 つある。
+
+- 開発用の `.env` を `.worktreeinclude` に書き、新しい worktree が作成時点でそれを持つようにする
+- worktree ごとに別のポートとデータベースを割り当てるよう Claude に頼む。あるセッションが別のセッションの雪崩を確かめてしまうのを防ぐためである
+- push していないコミットから新しい worktree を作りたいときは `worktree.baseRef` を `&quot;head&quot;` にする。指定しない場合、新しい worktree はリモートの default ブランチから作られる
+
+信頼しているリポジトリでは、フォアグラウンドのセッションを `/ship` で終えられる。Claude が PR を作り、レビューし、CI の失敗とコメントに対応して、マージできる状態まで進める。ただし Osmani は、リスクのある変更と、ほかのコードが手本にするパターンは、人が読むか Claude の出した証拠で確かめたいと書いている。
+
+## 9. 圧縮に任せる
+
+会話が長くなると Claude は会話を要約に置き換えて作業を続ける。Osmani によれば、現行の 100 万トークンのモデルではこれが標準で 40 万トークン付近で起き、設定は変えずにおくという。
+
+要約では細部の一部が失われるので、Osmani は「ディスクにあるものだけで新しいセッションが再開できるか」を自問するよう勧める。Osmani はこれを偶然試した。プレイテストをしたセッションはゲームのファイルを全部持っていたが会話は持っておらず、それでも数分で滑れるようになった。
+
+復元できなかったのは理由である。このゲームは `clawdmus` という名前でセーブしており、なぜそうなのかを誰も書き残していなかった。題名に合わせて整理すると、全プレイヤーが解放済みのボードを失う。ルートの CLAUDE.md は圧縮のたびに読み直されるので、Osmani はそこにこの種のメモを置くと書く。メモはクラウドへ移るときや週明けにも役立つという。
+
+会話を散らかさない手段として Osmani が挙げるのは、脇の質問に `/btw`、寄り道を言い争わずに取り消す `/rewind`、次にやることを伝える `/compact`（例は「カービングとカメラの決定は残して、次は予告編」）である。寄り道が長すぎて取り消せないときは、ビルドを捨て、学んだことを Claude に書き出させ、よりよい最初の 1 段落で新しいセッションを始めると Osmani は書く。
+
+## 10. セットアップは Claude に作らせる
+
+Claude Code に足りない機能があると感じたら、それを説明して Mod を頼む。Mod はターミナルとデスクトップで動く（仕組みは [[tools/claude-code-mods]]）。Osmani は、危険なコマンドを止めて何が変わるかを見せる「Blast Radius」と、コンテキストウィンドウの予報を出す「Token Weather」を Claude に作らせた。
+
+繰り返しは自動化する、というのが Osmani の方針で、対応は次のように書かれている。
+
+- 同じ問題を 2 回直したら lint ルールにする
+- バグがすり抜けたら「どの検査が捕まえるべきだったか」を聞き、修正と一緒にその検査を Claude に足させる
+- 同じプロンプトを何度も送っているなら定期タスクにする
+
+Osmani は、Claude がすべての修正を正しくできるわけではないと認めている。朝起きてマージしたくない PR があったら、Claude に欠けていたものを定期タスクのプロンプトに足す。新しいモデルが出たら `/doctor prompt-audit` を実行し、セットアップから消せる古い指示を探す、とも書かれている。
+
+## 今夜試すこと
+
+記事の結びで Osmani が勧める手順は短い。先送りしてきた大きいほうのタスクを選び、1 段落の説明を書き、デモ動画を頼んで寝る。朝になったら、送りたくなった 2 通目の指示が何かを見きわめ、それなしで到達するには何が必要だったかを Claude に聞く。
+
+## 位置づけ（wiki 側の読み）
+
+Osmani は本文で「エージェントにもっと野心的に頼むことは前にも書いた」と述べており、これは [[concepts/ambition-agent-bottleneck]] を指すと考えられる。前の記事が「目標の桁を上げる前に検査を用意する」という方針を述べたのに対し、本記事は 1 つの個人プロジェクトで実際に使ったコマンドと設定の名前を並べた実例集にあたる。[[concepts/agent-era-verification]] がチームの検証工程を扱ったのに対し、本記事の 3 つ目の項目は同じ考えを「アプリを Claude が操作できる形に作る」という設計の話として書いている。
+
+TLA+ の項は [[concepts/vibe-formal-methods]] と並べて読むとよい。Kuniwak は、形式手法の知識なしに AI との対話だけで TLA+ や Lean を使うと、利用者が思う保証の範囲と実際の範囲がずれると報告した。Osmani も「検査しているのはコードのモデルで、モデルが誤りうる」と書き、規則を読むことと再現手順を求めることを条件にしている。Osmani の例でブラウザでの再現まで行っているのは、この条件を満たす形だと考えられる。
+
+圧縮の項で Osmani が書く「ルートの CLAUDE.md は圧縮のたびに読み直される」は、[[concepts/claude-code-compaction-survival]] にある公式の一覧と合う。
+
+## 観察ログ（未検証）
+
+- 2026-12-15: Osmani の記述では、100 万トークンのモデルの自動圧縮は標準で 40 万トークン付近で起きる。公式ドキュメントでの値は未確認
+- 2026-12-15: 描画なしの滑走 36 回が合計約 10 秒、短いプロンプト数本から Lean で Claude Agent SDK の修正 PR が 16 本。どちらも Osmani の記事だけが出典
+
+## 問い
+
+- この wiki のリポジトリで「Claude が自分で確かめられる手段」にあたるものは何か。ingest の結果やダッシュボードを、Claude が人の目なしで確かめられる状態にできているか
+- 介入のたびに「Claude に何が欠けていたか」を記録し、スキルや CLAUDE.md へ足す運用を、いまの LESSONS.md の追記と比べると何が違うか
+- `worktree.baseRef` を `&quot;head&quot;` にする設定と `.worktreeinclude` は、このリポジトリの worktree 運用で起きた「直前のローカルコミットが新しい worktree に載らない」問題をそのまま解消するか
+- 画像で未収録の依頼文（最初の 1 段落・一斉点検の末尾 2 文・TLA+ の依頼）は、X 記事の原文で何と書かれているか
+
+## 関連
+
+- [[concepts/ambition-agent-bottleneck]] — 同じ著者の記事。目標の桁を上げる前に検査を用意するという方針を述べる
+- [[concepts/agent-era-verification]] — 同じ著者による Claude Code チームの検証工程
+- [[concepts/ai-ambition-four-types]] — 本記事に例として出てくる同僚 Felix Rieseberg のエッセイ
+- [[tools/claude-code-goal]] — 完了条件を設定し、達するまで作業を続けさせる `/goal` コマンド
+- [[tools/claude-projects-threads]] — コーディネーターがスレッドへ仕事を渡す Claude のプロジェクト
+- [[concepts/vibe-formal-methods]] — AI との対話だけで TLA+ や Lean を使うときの保証範囲のずれを報告した Kuniwak の記事
+- [[concepts/claude-code-compaction-survival]] — 圧縮のあとに何が戻るかの公式一覧
+- [[tools/claude-code-mods]] — Claude Code の画面や動作を書き換える Mod の仕組み
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

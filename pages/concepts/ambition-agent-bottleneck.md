@@ -119,3 +119,4 @@ Osmani はリポジトリに `IMPOSSIBLE.md` を置くことを勧める。エ�
 - [[concepts/hundred-prs-per-week]] — 週 100 本超の PR に至るまで 10 のボトルネックを順に解いた Imprint の記録
 - [[concepts/verification-engineering]] — 野心不足のプロンプトと検証エンジニアリングを結ぶ発言のメモ
 - [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。ブリーフ・記憶・スキル・eval を文書にする個人の準備で、本ページの「検査を先に作る」の個人版にあたる
+- [[concepts/claude-code-app-building-ten-tips]] — 同じ著者の実例集。ブラウザゲーム 1 本を例に、大きく頼む・Claude が自分で確かめる手段を作る・欠けていたものを足す、を 10 項目のコマンドと設定で示す

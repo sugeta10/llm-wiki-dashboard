@@ -188,3 +188,4 @@ S1 は段階 1 の終わり（A または A2 と同じ状態）、S3 は最後�
 - [[concepts/verification-engineering]] — Shopify CEO が「TLA+ のモデルを作らせ全ケースを検証させる」指示を勧めたという @iwashi86 のメモ。本ページはその使い方の保証範囲を問う
 - [[concepts/formal-verification-against-slop]] — Latent Space による形式検証企業 4 社（&Truth・Harmonic・Theorem・Axiom Math）の整理。提供企業が「仕様を詰めれば最初から動く」と述べる工程が、本ページの扱う保証範囲のずれの出どころにあたる
 - [[concepts/etriel-research-swarm]] — Yuki Obuchi の研究エージェントの群れ ETRIEL。回路計算量の成果 6 件に Lean 4 の形式化を付けて公開し、README に機械検査の範囲と人間の確認の有無を書いている
+- [[concepts/claude-code-app-building-ten-tips]] — Addy Osmani が Claude に TLA+ の 18 行のモデルを書かせ、スコアが消える順序のバグを見つけた例。モデルが誤りうるので規則を読み再現手順を求めよと添える

@@ -141,3 +141,4 @@ Osmani は公式サンプル 3 本がそれぞれ「コンテキストはどれ�
 - [[tools/turn-inspector]] — 各ターンのコンテキストウィンドウの中身（システムプロンプト・ツール・メモリ等）を表示するコミュニティ製 Mod（@dani_avila7）
 - [[tools/claude-recall]] — プラグイン同梱の Mod が過去セッションの帯・検索結果の木・`/recall` を描く実例。Mod は描くだけで判断せず、必要なデータは Go 側の JSON に足してから使う（babarot）
 - [[tools/addyosmani-agent-skills]] — 公式入門ガイドの書き手 Addy Osmani が Google 在籍時に公開したスキルパック
+- [[concepts/claude-code-app-building-ten-tips]] — Addy Osmani が Claude に作らせた Mod の例（危険なコマンドを止めて変更内容を見せる Blast Radius・コンテキストの予報 Token Weather）

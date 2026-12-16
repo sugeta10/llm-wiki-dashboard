@@ -68,3 +68,4 @@ Anthropic の Claude Code ドキュメント「context window」ページは、�
 - [[concepts/prompt-caching]] — アイドル時に自動で圧縮が走る idle compaction。利用者が指示しなくても本ページの表の挙動が起きる経路
 - [[tools/claude-code]] — 本ページの機構を持つ製品
 - [[tools/projects-core]] — Yuichi Uemura（@u1）の plugin。Claude Projects では compact 後にプロジェクト指示と読み込んだ skill が要約に置き換わると報告し、hook で入れ直している（公式ドキュメントでは未確認）
+- [[concepts/claude-code-app-building-ten-tips]] — Addy Osmani の運用例。圧縮は標準設定に任せ、会話にしか無い「理由」をルートの CLAUDE.md に書いておく
