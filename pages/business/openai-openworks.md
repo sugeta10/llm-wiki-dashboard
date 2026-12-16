@@ -51,3 +51,4 @@ OpenAI の OpenWorks 公式ページの見出しは「アメリカのすべて�
 - [[business/shoukou-kaigisho-ai-koushi]] — 商工会議所の窓口から小規模事業者の支援に入る日本の経路。費用の出し手が公的機関である点が対になる
 - [[business/ai-agency-180-day-plan]] — 中小の事業者へ AI 導入を有償で売るエージェンシーの立ち上げ計画。無償の OpenWorks と対象が重なる
 - [[tools/knowledge-work-plugins]] — Anthropic の業務別公式プラグイン。Small Business 向けを含み、小規模事業者への届け方が製品同梱である点が異なる
+- [[business/ai-gold-rush-picks-and-shovels]] — @DotComParker の X 記事。同じ小規模事業者へ AI 受付や自動化を有償で売る 7 つの選択肢。無償の OpenWorks と対象が重なる

@@ -65,3 +65,4 @@
 - [[business/marketing-engineer]] — マーケティング業務をエージェントのシステムに変える職種の解説（Kosuke）。受託で売る中身の候補
 - [[business/openai-openworks]] — OpenAI が費用を持って小規模事業者を無償で手伝わせるプログラム。有償のエージェンシーと対象が重なる
 - [[business/high-agency-personal-brand]] — Hussain Ibarra が勧める個人ブランド起点のコーチング販売。本ページが批判する「ブランドに頼る助言型の提案」の実例
+- [[business/ai-gold-rush-picks-and-shovels]] — @DotComParker の X 記事。497 ドルの試験導入や月 15 ドルの課金から始める 7 つの選択肢で、本計画より単価が一桁から二桁小さく、デモを見せてから課金する

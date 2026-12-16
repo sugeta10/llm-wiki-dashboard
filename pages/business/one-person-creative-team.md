@@ -110,3 +110,4 @@ Koe は Eden の創業者で、記事はその製品のデータ（「数十億�
 - [[business/addictive-storytelling-five-steps]] — Tuan Le の動画の 5 段階。注意の獲得を短尺動画でどう設計するかの実務
 - [[business/high-agency-personal-brand]] — 本記事でワークショップの共催者として紹介される Hussain Ibarra の記事。個人ブランドを始める動機づけと、コーチング・デジタル商品・コミュニティの 3 種の商品を扱う
 - [[concepts/lost-in-20s-build-something]] — 同著者 Dan Koe の記事。事業を content・brand・product の 3 項で定義し、分化と統合という 2 つの欲求に対応させる
+- [[business/ai-gold-rush-picks-and-shovels]] — @DotComParker の X 記事。7 つの選択肢の 4 番目が月 800〜1,500 ドルで 5〜10 社を担当するコンテンツ代行で、本ページと単価と社数の取り方が逆

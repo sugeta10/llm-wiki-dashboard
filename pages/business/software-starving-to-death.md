@@ -114,3 +114,4 @@ Wilkinson はソフトウェア企業の保有者で、自分の保有資産に�
 - [[concepts/generative-ui]] — チャットの中で画面を生成する技術の整理
 - [[concepts/agi-knowledge-moat]] — AGI 時代の競争優位の源泉
 - [[tools/claude-code]] — 記事が AI コーディング分野の例として挙げる製品
+- [[business/ai-gold-rush-picks-and-shovels]] — @DotComParker の X 記事。大手が相手にしない小さな市場向けのマイクロ SaaS を勧めており、本ページの主張と前提が対立する
