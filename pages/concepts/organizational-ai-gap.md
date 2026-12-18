@@ -110,3 +110,4 @@ Mollick によれば、4 つの象限は最良の形ではどれも、人から�
 - [[concepts/private-agent-board]] — 複数のエージェントを掲示板で調整させる個人規模の構成
 - [[concepts/multiagent-engineering-problems]] — 大規模なエージェント群の未解決問題
 - [[concepts/superintelligence-is-arriving]] — 記事冒頭が触れるリーマン予想の証明の状況
+- [[concepts/ai-10x-acceleration-2027]] — Elad Gil の 2027 年予測集。企業は業務の流れとチームを AI 向けにまだ作り替えていないという同じ観察から、買収して作り替える会社と移行を支援する会社を挙げる
