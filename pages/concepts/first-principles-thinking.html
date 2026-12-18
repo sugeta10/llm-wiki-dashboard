@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>first-principles-thinking - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>first-principles-thinking</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="first-principles-thinking.md">Markdownで表示</a></div>
+  <div class="meta">concepts/first-principles-thinking · concepts · <span title="2026-12-18">今日</span></div>
+  <article><h1>第一原理思考（濱口秀司による BookNote 解説の 17 セクション要約）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: 濱口秀司（@hideshione・business designer）が、BookNote（@BookNoteApp）の画像 8 枚の解説「How to use First Principles Thinking to solve any problem」を 17 セクションに要約した投稿。濱口の 1 行要約は「問題を解く前に、問題を取り調べろ。」で、事実と仮定を分け、目的を問い直してから解決策を組み立てる手順に、この思考法を使わない場面の指定と、紙 1 枚の手順、5 つの質問が付く。</p>
+</blockquote>
+<p>他人の解決策には、その人の事情と思い込みが含まれている。濱口はこの出発点を 3 行にまとめる。「他人の答えを真似ると、他人の前提まで真似ることになる。」「前提を疑えば、解決策が変わる。」「目的を問い直せば、解くべき問題が変わる。」の 3 つである。解決策を考える作業の前に、問題の定義と、その定義が依存している前提を点検する作業を置くのが第一原理思考だ、というのが濱口の読みである。</p>
+<p>濱口は冒頭で、この解説を真面目に実践すると相当な数の仕事が不要になり、これまで解決できなかった問題が解決し始め、「たぶん、会議も消える」と書く。これは濱口の見立てで、裏づける事例や数字は投稿に書かれていない。</p>
+<p>手元にあるのは濱口の日本語の要約である。BookNote の投稿は本文が 1 文で、解説の中身は画像 8 枚に入っており、画像は取り込んでいない。そのため下の表の文言は濱口のもので、BookNote の原文の言い回しや、原文が 17 セクションで構成されているかは確かめていない。</p>
+<h2>17 セクションの一覧</h2>
+<p>番号・見出し・要約は濱口の投稿からの転記である。</p>
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>見出し</th>
+<th>濱口の要約</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>模倣と推論</td>
+<td>他人の解決策には、他人の事情と、他人の思い込みが含まれている</td>
+</tr>
+<tr>
+<td>02</td>
+<td>第一原理とは</td>
+<td>常識も、慣習も、誰かの意見も取り除く。それでも残る事実は何か</td>
+</tr>
+<tr>
+<td>03</td>
+<td>事実と仮定</td>
+<td>長く信じてきたことと、正しいと確認したことを区別する</td>
+</tr>
+<tr>
+<td>04</td>
+<td>「なぜ」を繰り返す</td>
+<td>自分の手で変えられる原因にたどり着くまで、問い続ける</td>
+</tr>
+<tr>
+<td>05</td>
+<td>要素に分解する</td>
+<td>問題を構成要素に分解すると、何が本当に難しいのか、どこに最もコストがかかっているのかが見えてくる</td>
+</tr>
+<tr>
+<td>06</td>
+<td>本当の目的を探す</td>
+<td>解決策を一切口にせず、達成したいことを説明してみる</td>
+</tr>
+<tr>
+<td>07</td>
+<td>制約を疑う</td>
+<td>制約が消滅したあとも、その制約に対応するために生まれたルールは生き残る</td>
+</tr>
+<tr>
+<td>08</td>
+<td>最小限と比較する</td>
+<td>目的を達成するために最低限必要なものを考える。現状との差に、習慣が潜んでいる</td>
+</tr>
+<tr>
+<td>09</td>
+<td>ゼロから再構築する</td>
+<td>確認した事実だけで解決策を組み立てる。他人のやり方を見るのは、そのあとでいい</td>
+</tr>
+<tr>
+<td>10</td>
+<td>簡単な言葉で説明する</td>
+<td>難しい言葉や専門用語は、自分の理解が途切れたところを、実にうまく隠してくれる</td>
+</tr>
+<tr>
+<td>11</td>
+<td>信じる前に試す</td>
+<td>計画が最も依存している仮説を、小さく、安く、検証する</td>
+</tr>
+<tr>
+<td>12</td>
+<td>第一原理思考を使わない</td>
+<td>すべてを疑うことにもコストがかかる。行き詰まった問題や、やり直しのきかない大きな決断にこそ使う</td>
+</tr>
+<tr>
+<td>13</td>
+<td>時間がないという思い込み</td>
+<td>時間が足りないのは、目的を達成するためか。自分が選んだ手段を実行するためか</td>
+</tr>
+<tr>
+<td>14</td>
+<td>必要条件という思い込み</td>
+<td>目的を達成するためのひとつの方法が、いつの間にか、目的を達成するための必須条件にすり替わる</td>
+</tr>
+<tr>
+<td>15</td>
+<td>なぜ、居心地が悪いのか</td>
+<td>誰もが知っていそうなことを質問すると、自分が無知に見える。ところが、聞いてみると、誰も知らなかったりする</td>
+</tr>
+<tr>
+<td>16</td>
+<td>紙１枚で問題を分解する</td>
+<td>下の節に転記</td>
+</tr>
+<tr>
+<td>17</td>
+<td>思い込みを壊す５つの質問</td>
+<td>下の節に転記</td>
+</tr>
+</tbody>
+</table>
+<h2>紙 1 枚の手順と 5 つの質問</h2>
+<p>16 と 17 は、そのまま持ち帰って使える形で書かれている。紙 1 枚の手順は、濱口の要約では次の 4 つである。</p>
+<ol>
+<li>問題を一文で書く</li>
+<li>信じていることをすべて書き出す</li>
+<li>自分で確認していないものを消す</li>
+<li>残った事実だけで、3 つの解決策を考える</li>
+</ol>
+<p>5 つの質問は、ある考えが事実か仮定かを判定するための問いとして並ぶ。</p>
+<ul>
+<li>なぜ、それが正しいとわかるのか？</li>
+<li>その考えは、どこから来たのか？</li>
+<li>自分がそれを信じることで、誰が得をするのか？</li>
+<li>何が起きれば、それが間違いだと証明できるのか？</li>
+<li>もし、それが間違っていたら、自分はどうするか？</li>
+</ul>
+<h2>位置づけ</h2>
+<p>この節は濱口の投稿に書かれていない wiki としての読みである。</p>
+<p>17 セクションは、並び順のまま 5 つのまとまりとして読める。01 から 03 がなぜ必要かと定義、04 から 11 が実行の手順、12 が使わない場面、13 から 15 が実行を妨げる思い込みと心理、16 と 17 が持ち帰る型にあたると考えられる。</p>
+<p>実務で最初に押さえる価値が高いのは 12 だと考えられる。あらゆる前提を点検し直すとコストがかかるので、対象は行き詰まった問題と、やり直しのきかない大きな決断に絞る、という指定である。日常の判断を全部この手順に通す読み方は、濱口の要約とは合わない。</p>
+<p>06 と 14 は、目的と手段を分ける話である。「ひとつの方法が必須条件にすり替わる」という 14 の指摘は、深津貴之が AI への常設指示として書いた「ユーザーの指示は目的達成に最適な手段とは限らない」と同じ区別を、人が自分の判断に対して行うものと読める（<a href="../concepts/instruction-means-review.html">instruction-means-review</a>）。06 の「解決策を口にせず達成したいことを説明する」は、AI への依頼文を書く前の点検としてそのまま使えると考えられる。</p>
+<p>10 は、説明できるかどうかで理解を検査する点でファインマンテクニックと重なる（<a href="../concepts/feynman-technique-ai-era.html">feynman-technique-ai-era</a>）。また、複数の AI に役割を分けて相談する LLM Council には「本当に解くべき問いは何か」に立ち返る First Principles Thinker という役があり、本ページの 06 と 09 にあたる問いを 1 体の AI に担当させた形と読める（<a href="../concepts/llm-council.html">llm-council</a>）。</p>
+<h2>問い</h2>
+<ul>
+<li>BookNote の画像 8 枚の原文は、濱口の 17 セクションとどこまで対応するか。見出しの数と、12 の「使わない場面」の原文の条件を確かめたい</li>
+<li>紙 1 枚の手順を、いま行き詰まっている問題 1 件で試すと、3 の「自分で確認していないもの」は何割消えるか</li>
+<li>「会議も消える」という濱口の見立ては、どの種類の会議で成り立つか。06 を議題の定義に使った会議と使わなかった会議で、決まるまでの回数を比べられるか</li>
+<li>5 つの質問を AI エージェントへのレビュー指示に入れると、前提の誤りの指摘は増えるか。<a href="../tools/pstack.html">pstack</a> の redesign-from-first-principles スキルや <a href="../tools/adversarial-panel.html">adversarial-panel</a> の相互批判と役割が重なるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/instruction-means-review.html">instruction-means-review</a> — 深津貴之の常設プロンプト。指示を「目的のための手段」と置いて再検討させる。本ページの 06・14 を AI への指示に適用した形</li>
+<li><a href="../concepts/feynman-technique-ai-era.html">feynman-technique-ai-era</a> — 何も見ずに説明できるかで理解を確かめる勉強法。本ページの 10 と同じ検査</li>
+<li><a href="../concepts/llm-council.html">llm-council</a> — 複数の AI に思考スタイルを分担させる意思決定支援。First Principles Thinker 役が本ページの問いを担う</li>
+<li><a href="../tools/pstack.html">pstack</a> — Lauren のスキル群。redesign-from-first-principles スキルを含む</li>
+<li><a href="../tools/adversarial-panel.html">adversarial-panel</a> — 複数モデルに相互批判させて前提の誤りを見つけるスキル</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/feynman-technique-ai-era.html">feynman-technique-ai-era</a></li>
+<li><a href="../concepts/instruction-means-review.html">instruction-means-review</a></li>
+<li><a href="../concepts/llm-council.html">llm-council</a></li>
+<li><a href="../tools/adversarial-panel.html">adversarial-panel</a></li>
+<li><a href="../tools/pstack.html">pstack</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2133505024592642225" rel="noopener" target="_blank">https://x.com/i/web/status/2133505024592642225</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># 第一原理思考（濱口秀司による BookNote 解説の 17 セクション要約）
+
+&gt; **TL;DR**: 濱口秀司（@hideshione・business designer）が、BookNote（@BookNoteApp）の画像 8 枚の解説「How to use First Principles Thinking to solve any problem」を 17 セクションに要約した投稿。濱口の 1 行要約は「問題を解く前に、問題を取り調べろ。」で、事実と仮定を分け、目的を問い直してから解決策を組み立てる手順に、この思考法を使わない場面の指定と、紙 1 枚の手順、5 つの質問が付く。
+
+他人の解決策には、その人の事情と思い込みが含まれている。濱口はこの出発点を 3 行にまとめる。「他人の答えを真似ると、他人の前提まで真似ることになる。」「前提を疑えば、解決策が変わる。」「目的を問い直せば、解くべき問題が変わる。」の 3 つである。解決策を考える作業の前に、問題の定義と、その定義が依存している前提を点検する作業を置くのが第一原理思考だ、というのが濱口の読みである。
+
+濱口は冒頭で、この解説を真面目に実践すると相当な数の仕事が不要になり、これまで解決できなかった問題が解決し始め、「たぶん、会議も消える」と書く。これは濱口の見立てで、裏づける事例や数字は投稿に書かれていない。
+
+手元にあるのは濱口の日本語の要約である。BookNote の投稿は本文が 1 文で、解説の中身は画像 8 枚に入っており、画像は取り込んでいない。そのため下の表の文言は濱口のもので、BookNote の原文の言い回しや、原文が 17 セクションで構成されているかは確かめていない。
+
+## 17 セクションの一覧
+
+番号・見出し・要約は濱口の投稿からの転記である。
+
+| 番号 | 見出し | 濱口の要約 |
+|---|---|---|
+| 01 | 模倣と推論 | 他人の解決策には、他人の事情と、他人の思い込みが含まれている |
+| 02 | 第一原理とは | 常識も、慣習も、誰かの意見も取り除く。それでも残る事実は何か |
+| 03 | 事実と仮定 | 長く信じてきたことと、正しいと確認したことを区別する |
+| 04 | 「なぜ」を繰り返す | 自分の手で変えられる原因にたどり着くまで、問い続ける |
+| 05 | 要素に分解する | 問題を構成要素に分解すると、何が本当に難しいのか、どこに最もコストがかかっているのかが見えてくる |
+| 06 | 本当の目的を探す | 解決策を一切口にせず、達成したいことを説明してみる |
+| 07 | 制約を疑う | 制約が消滅したあとも、その制約に対応するために生まれたルールは生き残る |
+| 08 | 最小限と比較する | 目的を達成するために最低限必要なものを考える。現状との差に、習慣が潜んでいる |
+| 09 | ゼロから再構築する | 確認した事実だけで解決策を組み立てる。他人のやり方を見るのは、そのあとでいい |
+| 10 | 簡単な言葉で説明する | 難しい言葉や専門用語は、自分の理解が途切れたところを、実にうまく隠してくれる |
+| 11 | 信じる前に試す | 計画が最も依存している仮説を、小さく、安く、検証する |
+| 12 | 第一原理思考を使わない | すべてを疑うことにもコストがかかる。行き詰まった問題や、やり直しのきかない大きな決断にこそ使う |
+| 13 | 時間がないという思い込み | 時間が足りないのは、目的を達成するためか。自分が選んだ手段を実行するためか |
+| 14 | 必要条件という思い込み | 目的を達成するためのひとつの方法が、いつの間にか、目的を達成するための必須条件にすり替わる |
+| 15 | なぜ、居心地が悪いのか | 誰もが知っていそうなことを質問すると、自分が無知に見える。ところが、聞いてみると、誰も知らなかったりする |
+| 16 | 紙１枚で問題を分解する | 下の節に転記 |
+| 17 | 思い込みを壊す５つの質問 | 下の節に転記 |
+
+## 紙 1 枚の手順と 5 つの質問
+
+16 と 17 は、そのまま持ち帰って使える形で書かれている。紙 1 枚の手順は、濱口の要約では次の 4 つである。
+
+1. 問題を一文で書く
+2. 信じていることをすべて書き出す
+3. 自分で確認していないものを消す
+4. 残った事実だけで、3 つの解決策を考える
+
+5 つの質問は、ある考えが事実か仮定かを判定するための問いとして並ぶ。
+
+- なぜ、それが正しいとわかるのか？
+- その考えは、どこから来たのか？
+- 自分がそれを信じることで、誰が得をするのか？
+- 何が起きれば、それが間違いだと証明できるのか？
+- もし、それが間違っていたら、自分はどうするか？
+
+## 位置づけ
+
+この節は濱口の投稿に書かれていない wiki としての読みである。
+
+17 セクションは、並び順のまま 5 つのまとまりとして読める。01 から 03 がなぜ必要かと定義、04 から 11 が実行の手順、12 が使わない場面、13 から 15 が実行を妨げる思い込みと心理、16 と 17 が持ち帰る型にあたると考えられる。
+
+実務で最初に押さえる価値が高いのは 12 だと考えられる。あらゆる前提を点検し直すとコストがかかるので、対象は行き詰まった問題と、やり直しのきかない大きな決断に絞る、という指定である。日常の判断を全部この手順に通す読み方は、濱口の要約とは合わない。
+
+06 と 14 は、目的と手段を分ける話である。「ひとつの方法が必須条件にすり替わる」という 14 の指摘は、深津貴之が AI への常設指示として書いた「ユーザーの指示は目的達成に最適な手段とは限らない」と同じ区別を、人が自分の判断に対して行うものと読める（[[concepts/instruction-means-review]]）。06 の「解決策を口にせず達成したいことを説明する」は、AI への依頼文を書く前の点検としてそのまま使えると考えられる。
+
+10 は、説明できるかどうかで理解を検査する点でファインマンテクニックと重なる（[[concepts/feynman-technique-ai-era]]）。また、複数の AI に役割を分けて相談する LLM Council には「本当に解くべき問いは何か」に立ち返る First Principles Thinker という役があり、本ページの 06 と 09 にあたる問いを 1 体の AI に担当させた形と読める（[[concepts/llm-council]]）。
+
+## 問い
+
+- BookNote の画像 8 枚の原文は、濱口の 17 セクションとどこまで対応するか。見出しの数と、12 の「使わない場面」の原文の条件を確かめたい
+- 紙 1 枚の手順を、いま行き詰まっている問題 1 件で試すと、3 の「自分で確認していないもの」は何割消えるか
+- 「会議も消える」という濱口の見立ては、どの種類の会議で成り立つか。06 を議題の定義に使った会議と使わなかった会議で、決まるまでの回数を比べられるか
+- 5 つの質問を AI エージェントへのレビュー指示に入れると、前提の誤りの指摘は増えるか。[[tools/pstack]] の redesign-from-first-principles スキルや [[tools/adversarial-panel]] の相互批判と役割が重なるか
+
+## 関連
+
+- [[concepts/instruction-means-review]] — 深津貴之の常設プロンプト。指示を「目的のための手段」と置いて再検討させる。本ページの 06・14 を AI への指示に適用した形
+- [[concepts/feynman-technique-ai-era]] — 何も見ずに説明できるかで理解を確かめる勉強法。本ページの 10 と同じ検査
+- [[concepts/llm-council]] — 複数の AI に思考スタイルを分担させる意思決定支援。First Principles Thinker 役が本ページの問いを担う
+- [[tools/pstack]] — Lauren のスキル群。redesign-from-first-principles スキルを含む
+- [[tools/adversarial-panel]] — 複数モデルに相互批判させて前提の誤りを見つけるスキル
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

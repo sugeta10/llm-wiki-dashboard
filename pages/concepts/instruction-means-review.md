@@ -39,3 +39,4 @@ Anthropic公式ガイドを@Charlie_no_siteが整理した[[concepts/fable-5-1-p
 - [[concepts/instruction-patch-lifecycle]] — 指示は期限付きパッチ。常設プロンプトを増やす前後の運用側
 - [[concepts/goal-restatement-prompt]] — 目的の把握そのものをAIに言い直させて確かめる1文プロンプト（@poteto）。本ルールの前段に置ける
 - [[people/fladdict]] — 著者
+- [[concepts/first-principles-thinking]] — 濱口秀司による第一原理思考の 17 セクション要約。「ひとつの方法が必須条件にすり替わる」という指摘は、本ページの前提（指示は手段のひとつ）を人が自分の判断に当てる形

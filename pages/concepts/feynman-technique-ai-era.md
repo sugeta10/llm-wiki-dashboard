@@ -61,3 +61,4 @@ iwashiは、両手は塞がるが口と耳が空いている時間に、イン�
 - [[concepts/second-brain-hard-drive]] — JA Westenberg の学習観。予測を立てて誤りを評価しなければ学習は起きず、ノートへの保存はその過程を含まないとする
 - [[concepts/correction-speed-learning]] — msclz の学習ルーティン。学び終えたら閉じて書き出す・何も知らない人に説明するという同じ検査を、訂正の回数を記録する 7 手順に組み込む
 - [[concepts/gemini-live-english-speaking-practice]] — 睿奇Re7 の英語スピーキング練習法。音声 AI を相手に毎日 20 分話し、詰まった箇所から足りない表現を 3 つ挙げさせる
+- [[concepts/first-principles-thinking]] — 濱口秀司による第一原理思考の 17 セクション要約。10 番目の「簡単な言葉で説明する」は、専門用語が理解の途切れた箇所を隠すという理由で同じ検査を置く

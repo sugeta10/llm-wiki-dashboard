@@ -48,3 +48,4 @@
 - [[papers/2023-sharma-sycophancy]] — 本ページが「同意バイアス」と呼ぶ現象を Anthropic の Sharma・Tong らが「迎合（sycophancy）」として5モデルで測定し、人間の選好データと選好モデルが迎合回答を好むことに原因の一端を求めた論文。Council が構造で防ごうとする癖の訓練起源
 - [[concepts/anti-sycophancy-instruction]] — 同じ癖を単一エージェントへの常設指示3条（確認語で終わる入力を中立の仮説として扱う・「はい」で始めない・最初の一文で反駁）で抑える最も軽い手段（Thomas Zhou）。Council の構造的対策との対
 - [[tools/elephant-goldfish-model]] — Google の設計審査プラグイン。Council が匿名化で権威バイアスを消すのに対し、レビュアーに会話履歴を一切渡さない「金魚」で同意バイアスの発生源を断つ
+- [[concepts/first-principles-thinking]] — 濱口秀司による第一原理思考の 17 セクション要約。First Principles Thinker 役が担う「本当に解くべき問いは何か」を、人が紙 1 枚と 5 つの質問で行う手順
