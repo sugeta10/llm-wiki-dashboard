@@ -119,3 +119,4 @@ Wrong       pr-2092 (high, expected risk = low)
 - [[tools/claude-api-build-eval-hillclimb]] — 隠した問題でも伸びた変更だけを残す、同じ Claude Code の eval 用コマンド
 - [[tools/claude-code-plugin-eval]] — プラグインとスキルの効果を「あり・なし」で測る公式コマンド
 - [[concepts/eval-harness]] — 変更のたびに固定の試験を流して前回と比べる、という eval の一般形
+- [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。試験を作ったあとに見直すべき 6 つの場面と、判定役を人のラベルに合わせ直す手順

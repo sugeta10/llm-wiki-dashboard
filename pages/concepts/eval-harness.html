@@ -179,11 +179,12 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/harness-seven-jobs.html">harness-seven-jobs</a> — 「今回の出力でなく失敗の型を直す」原則。本ページは失敗の型ごとに metric を置く形でそれを実装</li>
 <li><a href="../concepts/ai-engineer-interview-questions.html">ai-engineer-interview-questions</a> — 「変更で何が壊れていないと言えるか」を採用面接の問いにした版。本ページはその答えになる装置</li>
 <li><a href="../tools/claude-code-eval-builder.html">claude-code-eval-builder</a> — <code>/eval-builder</code>。固定の試験を過去の PR から作り、コードレビューの規則を変えるたびに流し直す Claude Code の公式コマンド</li>
-</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/eval-loop.html">eval-loop</a></li>
+<li><a href="../concepts/eval-factory-evals-upkeep.html">eval-factory-evals-upkeep</a> — Arize の fuad の記事。試験を足したあとの入れ替え・分割・引退まで含めた eval の保守と、それを提案の形で引き受ける Eval Factory</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/eval-factory-evals-upkeep.html">eval-factory-evals-upkeep</a></li>
+<li><a href="../concepts/eval-loop.html">eval-loop</a></li>
 <li><a href="../concepts/harness-engineering.html">harness-engineering</a></li>
 <li><a href="../tools/claude-api-build-eval-hillclimb.html">claude-api-build-eval-hillclimb</a></li>
-<li><a href="../tools/claude-code-eval-builder.html">claude-code-eval-builder</a></li>
-<li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2115089591824744957" rel="noopener" target="_blank">https://x.com/i/web/status/2115089591824744957</a></li></ul></section></article>
+<li><a href="../tools/claude-code-eval-builder.html">claude-code-eval-builder</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2115089591824744957" rel="noopener" target="_blank">https://x.com/i/web/status/2115089591824744957</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -319,6 +320,7 @@ flowchart LR
 - [[concepts/harness-seven-jobs]] — 「今回の出力でなく失敗の型を直す」原則。本ページは失敗の型ごとに metric を置く形でそれを実装
 - [[concepts/ai-engineer-interview-questions]] — 「変更で何が壊れていないと言えるか」を採用面接の問いにした版。本ページはその答えになる装置
 - [[tools/claude-code-eval-builder]] — `/eval-builder`。固定の試験を過去の PR から作り、コードレビューの規則を変えるたびに流し直す Claude Code の公式コマンド
+- [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。試験を足したあとの入れ替え・分割・引退まで含めた eval の保守と、それを提案の形で引き受ける Eval Factory
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

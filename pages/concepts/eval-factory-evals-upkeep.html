@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eval-factory-evals-upkeep - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>eval-factory-evals-upkeep</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="eval-factory-evals-upkeep.md">Markdownで表示</a></div>
+  <div class="meta">concepts/eval-factory-evals-upkeep · concepts · <span title="2026-12-19">今日</span></div>
+  <article><h1>eval は作ったあとの保守が本題（Arize の Eval Factory）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Arize のプロダクト担当 fuad（@tofuadmiral）の X 記事「How to keep your evals evolving with your product; the eval factory」。eval について書かれたものの大半は最初の定義を扱うが、利用者が Arize に持ち込む質問は「製品が変わるなかで eval をどう変えていくか」だとし、eval を見直すべき 6 つの場面と、保守の作業を引き受けて提案だけを人に渡す管理型エージェント Eval Factory を紹介する。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  T[&quot;トレースを読む&quot;] --&gt; F[&quot;失敗を見つける&quot;]
+  F --&gt; C[&quot;capability eval&lt;br/&gt;合格率が低い・登る目標&quot;]
+  C --&gt; R[&quot;regression eval&lt;br/&gt;ほぼ毎回通る&quot;]
+  R --&gt; M[&quot;保守&lt;br/&gt;足す・直す・合わせる・引退&quot;]
+  M --&gt; T</pre>
+<p>fuad は投稿で、eval を自動化しようとしている人は論点を外している、と書く。自動化するのは保守の手間のほうで、中心には人の判断を置く、というのが主張である。記事の「私たち」は Arize を指し、同社は数千のチームが変更のテストと本番トラフィックの両方で eval を走らせるのを手伝ってきたと述べている。</p>
+<p>fuad によると、Anthropic の eval の手引き「Demystifying evals for AI agents」も、ロードマップの最後に eval スイートを長期に健全に保つ手順を置いている（この手引きは手元に無く、記述は確かめていない）。記事には図が何枚か挟まれているが、ブックマークの取得結果には入っていない。上の図は本文の説明から起こしたもので、「保守」から「トレースを読む」へ戻る矢印は wiki 側で足した。</p>
+<h2>いつ eval を書き始めるか</h2>
+<p>eval に熱心な人の多くは製品を作り始めたらすぐ eval を始めるよう勧める、と fuad は書いたうえで、Arize が見てきた実態を率直に述べる。初期は手作業の確認と直感でかなり進める。自社のオブザーバビリティ用エージェント Alyx でもそうだったという。用途が慎重さを要する場合に、期待する振る舞いを早めに書き下ろすチームはある。ただし、リリース前に細かく特定した eval へ投資したチームは、実際の利用が増えるにつれてその多くを入れ替えることになる、と fuad は観察している。</p>
+<p>eval スイートを作り始めるのは、繰り返しの利用が生まれ、変更（新しいモデルの採用や機能の追加）を確かめるのが難しくなった頃である。eval が無いチームは変更のたびにテストへ多くの時間を使い、eval があるチームは回帰テストを追加の手間なく得る、と fuad は対比する。</p>
+<h2>eval のライフサイクル</h2>
+<p>多くのチームはトレース（会話記録）を読むところから eval を書き始める。失敗を観察し、それを eval として書き下ろす。記事は eval を 2 種類に分ける。</p>
+<ul>
+<li><strong>capability eval</strong>: エージェントがまだうまくできないことを対象にする。合格率が低い状態から始まり、登る目標になる</li>
+<li><strong>regression eval</strong>: エージェントがすでに安定してできることを対象にする。変更で何も損なわれていないことを確かめるために本番やテストで走らせ、ほぼ毎回通るはずのもの</li>
+</ul>
+<p>観察された失敗が次に作る capability eval になり、合格率が上がりきった eval は回帰テストの一式に加わる、という流れである。</p>
+<h2>eval を見直すべき 6 つの場面</h2>
+<p>このライフサイクルで最も語られていないのが継続的な保守で、eval は製品と同じ頻度で変わらなければならない、と fuad は書く。挙げられる場面は次の 6 つで、網羅を意図した一覧ではないと断っている。</p>
+<ol>
+<li><strong>製品に新しい機能が加わった</strong>。期待する振る舞いが変わるので eval も更新が要る。Alyx にはフィルター生成を広く見る eval が 1 つあったが、フィルターの種類が増えると出荷前に確かめたい場面を拾いきれなくなった。検索が失敗する理由は多様で、eval が落ちても誰かが原因を掘る必要があったため、下位の分類ごとの eval に広げたという</li>
+<li><strong>利用者が新しい使い方を始めた</strong>。想定していなかった使い方が、退行させたくないほど重要になることがある</li>
+<li><strong>既存の eval が新しい人のフィードバックと合わない</strong>。失敗を拾えなかった（偽陰性）か、失敗でないものを失敗とした（偽陽性）場合である</li>
+<li><strong>既存の eval が飽和した</strong>。3 か月分のトレースで同じ結果しか出していない eval は、まだ要るかを議論する価値がある。役目を終えた eval も、走らせるたびにモデル呼び出し 1 回分の費用がかかる</li>
+<li><strong>新しい失敗が現れた</strong>。利用者の苦情はすべて eval にすべきだ、と fuad は書く。誰かが苦情に気づき、eval を書き、つなぎ込む必要がある</li>
+<li><strong>eval の設計を更新する必要がある</strong>。同じ結果を、判定用のモデルやコードの評価器で出せることがある。設計を定期的に確かめると、費用が下がり eval の定義も明確になる</li>
+</ol>
+<h2>Eval Factory がすること</h2>
+<p>Eval Factory は、Arize の製品 Arize AX の中で動く管理型エージェントで、チームが eval を長期に保守するのを助ける目的で作られた、と fuad は説明する。働きは 4 つある。</p>
+<p><strong>足りない eval を足す</strong>。エージェントがしていることと eval が見ている範囲の差を探す。記事の例は、エージェントが頻繁にツールを呼んでいるのに、正しいツールを選んだかを確かめる eval が無い場合である。Eval Factory は評価器を提案し、人が確認して承認すると評価器を作って新しいトレースで走らせ始める。</p>
+<p><strong>既存の eval を直す</strong>。記事は 3 種類の直しを挙げる。</p>
+<ul>
+<li>入力の誤り。hallucination という eval が空の変数を読んでいて、判定役が空白を採点している。正しい変数の対応づけを提案する</li>
+<li>コードでできる仕事を LLM の判定役がしている。json_valid はコードの eval にしたほうが安く、月におよそ 41 ドルの節約になる</li>
+<li>スコアが有用な信号を持たない eval（記事はこの項目に説明を付けていない。画像が未収録の可能性がある）</li>
+</ul>
+<p><strong>LLM の判定役をチームのラベルに合わせる</strong>。選んだ判定役ごとに、直近 30 日にその判定役が採点したスパンから 30 件を抜き出し、データセットとラベル付けのキューを提案する。チームがスパンにラベルを付けると、判定役がラベルと一致した割合を出し、判定役のプロンプトの編集を 2 回まで試して、最も良い版を固定の候補として示す。人が固定すると、その判定役を使うタスクが更新される。一致率の標準の目標は 75% である。</p>
+<p><strong>費用に見合わなくなった eval を引退させる</strong>。たとえば 1 か月のあいだ毎回通っている eval を見直しの候補として知らせる。重要な退行をまだ防いでいるか、走らせる頻度を下げるか、引退させるかは人が決める。</p>
+<p>4 つのどれでも、Eval Factory が出すのは提案で、承認・ラベル付け・固定・引退の判断は人がする形になっている。投稿の「保守を自動化し、人の判断を中心に置く」はこの分担を指すと考えられる。</p>
+<h2>既存ページとの関係</h2>
+<p>以下は wiki 側の読みで、fuad が他の資料に触れているのは Anthropic の手引きだけである。</p>
+<p>失敗を見つけるたびに試験へ足すという向きは、<a href="../concepts/eval-harness.html">eval-harness</a> の「顧客に届いた失敗を golden に追加する」戻り道と同じである。あちらが試験を足す側だけを書くのに対し、fuad の記事は、足したあとの入れ替え・分割・引退まで含めて 1 つの作業として扱っている。</p>
+<p>役目を終えた eval を引退させるという考え方は、<a href="../concepts/uber-skill-evals.html">uber-skill-evals</a> で Uber がスキルに対して行うアブレーションと引退に近い。Uber が引退させるのはスキル（指示）で、fuad が引退させるのは eval（検査）という違いがある。</p>
+<p>トレースを読むところから始めるという出発点は、<a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a> で Greg Isenberg が「テストを書く前に直近 30 回の実行を読む」と書いた手順と重なる。<a href="../tools/claude-code-eval-builder.html">claude-code-eval-builder</a> は Git 履歴から試験を作る公式コマンドで、試験を作る工程を扱う。作ったあとの保守は、読んだ範囲のドキュメントには書かれていなかった。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-18: fuad の記述では、Arize は数千のチームが数億回の eval を走らせるのを手伝ってきた。json_valid をコードの eval にした場合の節約額は月およそ 41 ドル、判定役とラベルの一致率の標準の目標は 75%。いずれも Arize 自身の申告と製品の設定値で、第三者の検証は見ていない</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>この vault で eval にあたるもの（textlint フック、validate_wiki.py、Weekly の品質ゲート）のうち、数か月のあいだ同じ結果しか出していない検査はどれか。走らせる費用に見合っているか</li>
+<li>一致率 75% という目標は、判定役を出荷の関門に使うのに足りるか。この vault では別モデルによる再採点を誤検知の多さで外した経緯があり、30 件のラベルで合わせ直す手順ならその問題を避けられるか</li>
+<li>「利用者の苦情はすべて eval にする」を自分の作業に当てると、修正指示を LESSONS.md に文章で書く現在のやり方のうち、検査へ移せるものは何か</li>
+<li>Anthropic の「Demystifying evals for AI agents」は保守の手順として何を挙げているか。fuad の 6 つの場面と見比べる</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/eval-harness.html">eval-harness</a> — 変更のたびに固定の試験を流して前回と比べる回帰装置。顧客に届いた失敗を試験に足す戻り道を持つ</li>
+<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a> — Uber のスキル運用。アブレーションで働きを確かめ、不要になったスキルを引退させる</li>
+<li><a href="../tools/claude-code-eval-builder.html">claude-code-eval-builder</a> — 過去の PR からコードレビューの試験を作る Claude Code の公式コマンド</li>
+<li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a> — Greg Isenberg の手引き。eval を書く前に直近 30 回の実行を読む</li>
+<li><a href="../concepts/eval-loop.html">eval-loop</a> — 生成→基準採点→閾値未満を出荷前に止める品質ゲートの考え方</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a></li>
+<li><a href="../concepts/eval-harness.html">eval-harness</a></li>
+<li><a href="../concepts/eval-loop.html">eval-loop</a></li>
+<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a></li>
+<li><a href="../tools/claude-code-eval-builder.html">claude-code-eval-builder</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2134039399688220883" rel="noopener" target="_blank">https://x.com/i/web/status/2134039399688220883</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># eval は作ったあとの保守が本題（Arize の Eval Factory）
+
+&gt; **TL;DR**: Arize のプロダクト担当 fuad（@tofuadmiral）の X 記事「How to keep your evals evolving with your product; the eval factory」。eval について書かれたものの大半は最初の定義を扱うが、利用者が Arize に持ち込む質問は「製品が変わるなかで eval をどう変えていくか」だとし、eval を見直すべき 6 つの場面と、保守の作業を引き受けて提案だけを人に渡す管理型エージェント Eval Factory を紹介する。
+
+```mermaid
+flowchart LR
+  T[&quot;トレースを読む&quot;] --&gt; F[&quot;失敗を見つける&quot;]
+  F --&gt; C[&quot;capability eval&lt;br/&gt;合格率が低い・登る目標&quot;]
+  C --&gt; R[&quot;regression eval&lt;br/&gt;ほぼ毎回通る&quot;]
+  R --&gt; M[&quot;保守&lt;br/&gt;足す・直す・合わせる・引退&quot;]
+  M --&gt; T
+```
+
+fuad は投稿で、eval を自動化しようとしている人は論点を外している、と書く。自動化するのは保守の手間のほうで、中心には人の判断を置く、というのが主張である。記事の「私たち」は Arize を指し、同社は数千のチームが変更のテストと本番トラフィックの両方で eval を走らせるのを手伝ってきたと述べている。
+
+fuad によると、Anthropic の eval の手引き「Demystifying evals for AI agents」も、ロードマップの最後に eval スイートを長期に健全に保つ手順を置いている（この手引きは手元に無く、記述は確かめていない）。記事には図が何枚か挟まれているが、ブックマークの取得結果には入っていない。上の図は本文の説明から起こしたもので、「保守」から「トレースを読む」へ戻る矢印は wiki 側で足した。
+
+## いつ eval を書き始めるか
+
+eval に熱心な人の多くは製品を作り始めたらすぐ eval を始めるよう勧める、と fuad は書いたうえで、Arize が見てきた実態を率直に述べる。初期は手作業の確認と直感でかなり進める。自社のオブザーバビリティ用エージェント Alyx でもそうだったという。用途が慎重さを要する場合に、期待する振る舞いを早めに書き下ろすチームはある。ただし、リリース前に細かく特定した eval へ投資したチームは、実際の利用が増えるにつれてその多くを入れ替えることになる、と fuad は観察している。
+
+eval スイートを作り始めるのは、繰り返しの利用が生まれ、変更（新しいモデルの採用や機能の追加）を確かめるのが難しくなった頃である。eval が無いチームは変更のたびにテストへ多くの時間を使い、eval があるチームは回帰テストを追加の手間なく得る、と fuad は対比する。
+
+## eval のライフサイクル
+
+多くのチームはトレース（会話記録）を読むところから eval を書き始める。失敗を観察し、それを eval として書き下ろす。記事は eval を 2 種類に分ける。
+
+- **capability eval**: エージェントがまだうまくできないことを対象にする。合格率が低い状態から始まり、登る目標になる
+- **regression eval**: エージェントがすでに安定してできることを対象にする。変更で何も損なわれていないことを確かめるために本番やテストで走らせ、ほぼ毎回通るはずのもの
+
+観察された失敗が次に作る capability eval になり、合格率が上がりきった eval は回帰テストの一式に加わる、という流れである。
+
+## eval を見直すべき 6 つの場面
+
+このライフサイクルで最も語られていないのが継続的な保守で、eval は製品と同じ頻度で変わらなければならない、と fuad は書く。挙げられる場面は次の 6 つで、網羅を意図した一覧ではないと断っている。
+
+1. **製品に新しい機能が加わった**。期待する振る舞いが変わるので eval も更新が要る。Alyx にはフィルター生成を広く見る eval が 1 つあったが、フィルターの種類が増えると出荷前に確かめたい場面を拾いきれなくなった。検索が失敗する理由は多様で、eval が落ちても誰かが原因を掘る必要があったため、下位の分類ごとの eval に広げたという
+2. **利用者が新しい使い方を始めた**。想定していなかった使い方が、退行させたくないほど重要になることがある
+3. **既存の eval が新しい人のフィードバックと合わない**。失敗を拾えなかった（偽陰性）か、失敗でないものを失敗とした（偽陽性）場合である
+4. **既存の eval が飽和した**。3 か月分のトレースで同じ結果しか出していない eval は、まだ要るかを議論する価値がある。役目を終えた eval も、走らせるたびにモデル呼び出し 1 回分の費用がかかる
+5. **新しい失敗が現れた**。利用者の苦情はすべて eval にすべきだ、と fuad は書く。誰かが苦情に気づき、eval を書き、つなぎ込む必要がある
+6. **eval の設計を更新する必要がある**。同じ結果を、判定用のモデルやコードの評価器で出せることがある。設計を定期的に確かめると、費用が下がり eval の定義も明確になる
+
+## Eval Factory がすること
+
+Eval Factory は、Arize の製品 Arize AX の中で動く管理型エージェントで、チームが eval を長期に保守するのを助ける目的で作られた、と fuad は説明する。働きは 4 つある。
+
+**足りない eval を足す**。エージェントがしていることと eval が見ている範囲の差を探す。記事の例は、エージェントが頻繁にツールを呼んでいるのに、正しいツールを選んだかを確かめる eval が無い場合である。Eval Factory は評価器を提案し、人が確認して承認すると評価器を作って新しいトレースで走らせ始める。
+
+**既存の eval を直す**。記事は 3 種類の直しを挙げる。
+
+- 入力の誤り。hallucination という eval が空の変数を読んでいて、判定役が空白を採点している。正しい変数の対応づけを提案する
+- コードでできる仕事を LLM の判定役がしている。json_valid はコードの eval にしたほうが安く、月におよそ 41 ドルの節約になる
+- スコアが有用な信号を持たない eval（記事はこの項目に説明を付けていない。画像が未収録の可能性がある）
+
+**LLM の判定役をチームのラベルに合わせる**。選んだ判定役ごとに、直近 30 日にその判定役が採点したスパンから 30 件を抜き出し、データセットとラベル付けのキューを提案する。チームがスパンにラベルを付けると、判定役がラベルと一致した割合を出し、判定役のプロンプトの編集を 2 回まで試して、最も良い版を固定の候補として示す。人が固定すると、その判定役を使うタスクが更新される。一致率の標準の目標は 75% である。
+
+**費用に見合わなくなった eval を引退させる**。たとえば 1 か月のあいだ毎回通っている eval を見直しの候補として知らせる。重要な退行をまだ防いでいるか、走らせる頻度を下げるか、引退させるかは人が決める。
+
+4 つのどれでも、Eval Factory が出すのは提案で、承認・ラベル付け・固定・引退の判断は人がする形になっている。投稿の「保守を自動化し、人の判断を中心に置く」はこの分担を指すと考えられる。
+
+## 既存ページとの関係
+
+以下は wiki 側の読みで、fuad が他の資料に触れているのは Anthropic の手引きだけである。
+
+失敗を見つけるたびに試験へ足すという向きは、[[concepts/eval-harness]] の「顧客に届いた失敗を golden に追加する」戻り道と同じである。あちらが試験を足す側だけを書くのに対し、fuad の記事は、足したあとの入れ替え・分割・引退まで含めて 1 つの作業として扱っている。
+
+役目を終えた eval を引退させるという考え方は、[[concepts/uber-skill-evals]] で Uber がスキルに対して行うアブレーションと引退に近い。Uber が引退させるのはスキル（指示）で、fuad が引退させるのは eval（検査）という違いがある。
+
+トレースを読むところから始めるという出発点は、[[concepts/dangerously-good-with-agents]] で Greg Isenberg が「テストを書く前に直近 30 回の実行を読む」と書いた手順と重なる。[[tools/claude-code-eval-builder]] は Git 履歴から試験を作る公式コマンドで、試験を作る工程を扱う。作ったあとの保守は、読んだ範囲のドキュメントには書かれていなかった。
+
+## 観察ログ（未検証）
+
+- 2026-12-18: fuad の記述では、Arize は数千のチームが数億回の eval を走らせるのを手伝ってきた。json_valid をコードの eval にした場合の節約額は月およそ 41 ドル、判定役とラベルの一致率の標準の目標は 75%。いずれも Arize 自身の申告と製品の設定値で、第三者の検証は見ていない
+
+## 問い
+
+- この vault で eval にあたるもの（textlint フック、validate_wiki.py、Weekly の品質ゲート）のうち、数か月のあいだ同じ結果しか出していない検査はどれか。走らせる費用に見合っているか
+- 一致率 75% という目標は、判定役を出荷の関門に使うのに足りるか。この vault では別モデルによる再採点を誤検知の多さで外した経緯があり、30 件のラベルで合わせ直す手順ならその問題を避けられるか
+- 「利用者の苦情はすべて eval にする」を自分の作業に当てると、修正指示を LESSONS.md に文章で書く現在のやり方のうち、検査へ移せるものは何か
+- Anthropic の「Demystifying evals for AI agents」は保守の手順として何を挙げているか。fuad の 6 つの場面と見比べる
+
+## 関連
+
+- [[concepts/eval-harness]] — 変更のたびに固定の試験を流して前回と比べる回帰装置。顧客に届いた失敗を試験に足す戻り道を持つ
+- [[concepts/uber-skill-evals]] — Uber のスキル運用。アブレーションで働きを確かめ、不要になったスキルを引退させる
+- [[tools/claude-code-eval-builder]] — 過去の PR からコードレビューの試験を作る Claude Code の公式コマンド
+- [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。eval を書く前に直近 30 回の実行を読む
+- [[concepts/eval-loop]] — 生成→基準採点→閾値未満を出荷前に止める品質ゲートの考え方
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

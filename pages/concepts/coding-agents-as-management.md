@@ -175,3 +175,4 @@ Andy Grove の『High Output Management』はこれを task-relevant maturity �
 - [[tools/claude-ship]] — 同じ Osmani が紹介した Claude Ship。本ページの「追認でなくレビュー」を、承認の要否をポリシーファイルに書く形で組織に持ち込む機能
 - [[concepts/ambition-agent-bottleneck]] — 同じ著者の記事。「作らないことを決める」を製品計画の単位に置き、やめる日と指標を先に決める手順を示す
 - [[concepts/testing-for-coding-agents]] — 同じ著者の記事。1 番目の項目「検証手段を渡す」を、テストの種類とフックの置き方まで具体的に書く
+- [[concepts/digital-agency-ai-driven-dev-guidebook]] — デジタル庁の AI駆動開発実践ガイドブック。設定ファイルは保証ではないので禁止は権限とフックで止める、同じ修正方針で 2 回失敗したら止める、という同じ向きの決まりを持つ

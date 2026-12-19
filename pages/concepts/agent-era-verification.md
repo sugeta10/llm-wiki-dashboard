@@ -112,3 +112,4 @@ Osmani 自身は [[concepts/coding-agents-as-management]] で、良いエンジ�
 - [[concepts/ambition-agent-bottleneck]] — 同じ著者の記事。検証が無いまま目標の桁を上げるとレビューで行き詰まるとし、revert 率が上がったら 1 つ戻って検査を作れと書く
 - [[concepts/claude-code-app-building-ten-tips]] — 同じ著者が個人プロジェクトで使った進め方 10 項目。シード付き乱数・進められる時計・自動操縦でアプリを Claude が操作できる形にし、verify スキルとゴールで確かめさせる
 - [[concepts/testing-for-coding-agents]] — 同じ著者の記事。テストの種類を単体・統合・E2E・プロパティ・TLA+ に広げ、検査の 5 条件と Claude Code に E2E スイートを作らせる 7 手順を書く
+- [[concepts/digital-agency-ai-driven-dev-guidebook]] — デジタル庁の AI駆動開発実践ガイドブック。完了を検証で定義し、AI の出力を成果ではなく検証対象として扱う原則を政府調達の文書として書く

@@ -137,3 +137,4 @@ papercut はグループ化・トリアージ・根本原因分析・修正・�
 - [[concepts/organizational-ai-gap]] — Ethan Mollick の組織と AI の 4 象限。共有スキルの象限で、Uber の成果が社内の文書とデータへの経路を与えるスキルから出たと引く
 - [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。1 つのスキルに約 20 件のケースと PASS／FAIL の審判で eval を作る個人版
 - [[concepts/agent-text-ablation-audit]] — Lauren（@poteto）のプロンプト。指示とスキルを全部・ドメインだけ・最小限の 3 条件で比べ、基準に届かない文章を削除する 1 リポジトリ版のアブレーション
+- [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。引退させる対象がスキルでなく eval で、1 か月毎回通っている eval を見直しの候補にする

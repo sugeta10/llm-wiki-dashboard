@@ -184,3 +184,4 @@ IPA は 2026 年の要求工学国際会議（RE 2026）とソフトウェア工
 - [[concepts/ai-requirements-definition]] — @qumaiu の「整理は AI、決断は人間」論。本書はその決断を組織能力と台帳に落とす公的な体系
 - [[concepts/spec-driven-development]] — 要件・仕様・契約の区別と実装直前の仕様駆動。本書はその上流（要望→要求→要件）と運用後の循環
 - [[concepts/spec-ssot-view-separation]] — 仕様本体を SSoT にし機械検証を人間レビューの前に置く Kuniwak の技法。本書の正本・Machine Understandable・軽量な形式手法と同じ配分
+- [[concepts/digital-agency-ai-driven-dev-guidebook]] — デジタル庁の AI駆動開発実践ガイドブック（DS-930）。作る工程で AI にどう任せるかを扱う公的な参考文書

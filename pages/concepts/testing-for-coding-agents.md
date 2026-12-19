@@ -156,3 +156,4 @@ CLAUDE.md を「飛ばされうる指示」、フックを「自動で実行さ�
 - [[concepts/vibe-formal-methods]] — AI との対話だけで TLA+ や Lean を使うときの保証範囲のずれを報告した Kuniwak の記事
 - [[concepts/claude-code-app-building-ten-tips]] — 同じ著者が TLA+ の 18 行のモデルで順序のバグを見つけた例を含む 10 項目
 - [[concepts/coding-agents-as-management]] — 同じ著者の記事。検証手段を渡すことを 1 番目に置き、要請と要件を分ける
+- [[concepts/digital-agency-ai-driven-dev-guidebook]] — デジタル庁の AI駆動開発実践ガイドブック。テストの期待結果は要求と仕様から人間が定め、「テストが通った」だけを完了としないと定める

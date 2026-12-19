@@ -160,3 +160,4 @@ Isenberg は、全体をエージェントと 1 手順ずつ作るための 8 �
 - [[concepts/grok-bot-team-guide]] — Grok Bot チームの Lauren による Bot 設計と運用の 7 項目
 - [[concepts/claude-code-orchestration]] — subagent・agent teams・worktree の使い分け
 - [[concepts/ambition-agent-bottleneck]] — Addy Osmani の記事。目標の桁を上げる前に検査を用意する、製品チームの単位の話
+- [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。トレースを読んで失敗を eval にするところから始め、その後の保守を主題にする
