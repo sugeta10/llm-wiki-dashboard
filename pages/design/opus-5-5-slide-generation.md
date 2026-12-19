@@ -54,3 +54,5 @@
 - [[design/slide-md]] — デザインシステムとレイアウトのテンプレを Markdown で固定してバラつきを抑える体系。太田の v2 と同じ考え方
 - [[concepts/effort-level-selection]] — effort は検証量を変えるつまみという整理と Opus 5.5 での実験。太田の「max は費用2.1倍で差は小さい」はスライド生成での1例
 - [[concepts/instruction-patch-lifecycle]] — 指示はモデルの不足を補うパッチで期限がある、という見方。型を捨てた判断はその実例と考えられる
+- [[concepts/management-memory-structuring]] — 同じ太田による、1on1 の記録を評価までつなぐ Claude Code の仕組み
+- [[design/deloitte-351-slides-seven-patterns]] — うちたがデロイトの納品スライド 351 枚を 7 つの型に分類した記事。「型に埋めている」という観察で、型を捨てた本ページと対になる

@@ -73,3 +73,4 @@ flowchart LR
 - [[concepts/linguistic-hedging]] — 同著者(@ysk_motoyama)。「〜な感じ」で定義責任を相手に丸投げする話で、「確認してください」が観点を丸投げする構図と同型
 - [[concepts/shikou-tairyoku]] — 同著者(@ysk_motoyama)。「赤入れを大量に食らってからが始まり」と、指摘箇所だけ直さず結論を納期まで疑い続ける思考体力。本ページの「5回の赤入れ」を受け止める側の心構え
 - [[concepts/shigodeki-moves-mail-chat]] — 同著者(@ysk_motoyama)。本ページの「確認の観点」「共有権限」「閲覧環境」をメールとチャット全般に広げた 15 項目。日程調整・件名・催促・スレッドの要約などの例文つき
+- [[design/deloitte-351-slides-seven-patterns]] — うちたによるデロイトの納品スライドの分類。行ごとに論理が完結する表は「この行の現状認識は違う」と指して議論でき、レビューを受けやすい資料の形の例

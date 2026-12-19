@@ -50,3 +50,4 @@ AIとの会話と思考を毎回自分の手元のストアに要約・構造化
 - [[papers/2026-peng-llm-memory-faulty]] — 教訓への繰り返し圧縮で記憶が劣化する研究。毎会話の要約工程が抱えるリスク
 - [[concepts/llm-wiki]] — Markdown と git を知識の器にする設計。@zapabob_ouj の Obsidian 日記＋git 保存と同じ基盤
 - [[concepts/llm-wiki-v2]] — 確信度減衰・4層メモリ・型付きグラフ・自動フックを持つ知識ベースの青写真。@d5dx が @_mumumu のポストへの返信で本記事をリンクし、本ページの構成と結びつけた
+- [[concepts/management-memory-structuring]] — 太田賢一が「自分の記憶の外部化」と対比して書いた、部下ごとに記憶を分けるマネジメント用の設計。記憶の対象が自分でなく他者

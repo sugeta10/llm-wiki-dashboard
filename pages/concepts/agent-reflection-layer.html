@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>agent-reflection-layer</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="agent-reflection-layer.md">Markdownで表示</a></div>
-  <div class="meta">concepts/agent-reflection-layer · concepts · <span title="2026-06-22">6ヶ月前</span></div>
+  <div class="meta">concepts/agent-reflection-layer · concepts · <span title="2026-06-22">6ヶ月前</span><span class="stale-badge">⚠ 180日以上前の情報</span></div>
   <article><h1>省察の層（メタ認知でエージェントに「振り返り」を実装する）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: タスクを実行する自分と、それを観察する自分を<strong>構造として分ける</strong>設計。重要な判断を確信度つきでログ化し（モニタリング）、週次でその共通点をパターンに昇格させ次の判断前に参照させる（制御）。記憶＝水平の層、スキーマ＝世界の層に対し、メタ認知は「垂直の層」。</p>
@@ -73,11 +73,12 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/loop-engineering.html">loop-engineering</a> — 観察→調整の学習ループをエージェント運用工学として一般化した上位概念</li>
 <li><a href="../concepts/semantic-generation-skill.html">semantic-generation-skill</a> — 「書く前に構造化させる」という同じ設計思想を、判断ログでなく独自語の定義に適用したもの（@u1）</li>
 <li><a href="../concepts/correction-routing.html">correction-routing</a> — 判断→レビュー→昇格の同型ループを、個人の省察でなくチームの訂正ルーティング（6分類の書き戻し先）として実装する構築法（@VibeMarketer_）</li>
+<li><a href="../concepts/management-memory-structuring.html">management-memory-structuring</a> — 同著者(@kenichiota0711)が連載より前に書いた、1on1 の発言をメンバー別・記憶の種類別に溜めて評価までつなぐ仕組み。「発言がつながったら判断パターンに昇格させる」自分の思考ログが出てくる</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/claude-md-rules.html">claude-md-rules</a></li>
 <li><a href="../concepts/correction-routing.html">correction-routing</a></li>
+<li><a href="../concepts/management-memory-structuring.html">management-memory-structuring</a></li>
 <li><a href="../concepts/self-refining-skills.html">self-refining-skills</a></li>
-<li><a href="../concepts/semantic-generation-skill.html">semantic-generation-skill</a></li>
-<li><a href="../concepts/structuring-ability.html">structuring-ability</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2068634208583782788" rel="noopener" target="_blank">https://x.com/i/web/status/2068634208583782788</a></li></ul></section></article>
+<li><a href="../concepts/semantic-generation-skill.html">semantic-generation-skill</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2068634208583782788" rel="noopener" target="_blank">https://x.com/i/web/status/2068634208583782788</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -149,6 +150,7 @@ flowchart TD
 - [[concepts/loop-engineering]] — 観察→調整の学習ループをエージェント運用工学として一般化した上位概念
 - [[concepts/semantic-generation-skill]] — 「書く前に構造化させる」という同じ設計思想を、判断ログでなく独自語の定義に適用したもの（@u1）
 - [[concepts/correction-routing]] — 判断→レビュー→昇格の同型ループを、個人の省察でなくチームの訂正ルーティング（6分類の書き戻し先）として実装する構築法（@VibeMarketer_）
+- [[concepts/management-memory-structuring]] — 同著者(@kenichiota0711)が連載より前に書いた、1on1 の発言をメンバー別・記憶の種類別に溜めて評価までつなぐ仕組み。「発言がつながったら判断パターンに昇格させる」自分の思考ログが出てくる
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

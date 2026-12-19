@@ -52,3 +52,4 @@
 - [[business/stock-gata-fukugyo]] — 「投稿を止めても収益が残る」ストック型副業を記事で作る設計。LINE 誘導つき自己申告という記事の形も共通
 - [[business/ai-income-retirement-strategy]] — AI で自分が動かなくても積み上がる収益を作る戦略。本ページはその1手段
 - [[business/kaigai-note-fukugyo]] — 日本の常識を英語で売る有料記事の副業手順。本人申告の売上・プロンプト未収録・LINE 誘導という記事の形が本ページと同じ（かめふく @xpurojekuto）
+- [[business/youtube-outlier-study-2026]] — 1of10 の Richard による 2026 年のアウトライアー動画調査。History が総合首位・20 分超で長さの不利が消える・AI 量産の物語ジャンルは割合が低下、という本ページの前提に関わる結果を含む

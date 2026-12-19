@@ -94,3 +94,4 @@ Le の記事は動画の作り方を文章で説明し、中島はその文章�
 - [[concepts/kirikuchi-seven-techniques]] — 川岸宏司の文章 7 技法。同じ問題を文の単位で扱う
 - [[business/one-person-creative-team]] — Dan Koe の「注意の獲得が全事業の成否を決める」という前提。Le の記事はその注意の取り方の動画版
 - [[business/high-agency-personal-brand]] — Hussain Ibarra の個人ブランド論。短尺で注目を集め長尺で信頼を作るという役割分担のうち、短尺の作り方が本ページにあたる
+- [[business/youtube-outlier-study-2026]] — 1of10 の Richard がアウトライアー動画 105,509 本の題・サムネイル・長さを調べた結果。本ページが動画の中身、あちらがクリックされる前の包装を扱う

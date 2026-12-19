@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>management-memory-structuring - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>management-memory-structuring</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="management-memory-structuring.md">Markdownで表示</a></div>
+  <div class="meta">concepts/management-memory-structuring · concepts · <span title="2026-12-20">今日</span></div>
+  <article><h1>マネジメントの記憶を構造化する（1on1 を評価までつなぐ Claude Code の仕組み）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: タイミーの Design Manager 太田賢一（@kenichiota0711）が X 記事で報告した仕組み。メンバーごとに記憶を分け、1on1 の発言ログ・評価制度と OKR・進め方の手順を種類別のファイルに置き、Claude Code に発言を目標へ紐づけさせて、週次の 1on1 から月次の進捗確認、半期の評価へと記録を積み上げる。最終判断は必ず人間が行うと太田は書いている。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  A[&quot;週次 1on1 の発言&quot;] --&gt; B[&quot;OKR・期待役割と照合してタグ付け&quot;]
+  B --&gt; C[&quot;メンバー別のログに追記&quot;]
+  C --&gt; D[&quot;月次: 当月4回分を集約しマイルストーンと照合&quot;]
+  D --&gt; E[&quot;本人と Mgr の Good/More のズレを可視化&quot;]
+  E --&gt; F[&quot;半期: 数ヶ月分のログと擦り合わせ結果&quot;]
+  F --&gt; G[&quot;評価の最終判断は人間&quot;]</pre>
+<p>記事には図が数枚あるが、手元のソースには本文だけが収録されている。上の図は本文の記述から wiki 側で起こした。</p>
+<h2>解く課題：行動と目的の接続を照合する負荷</h2>
+<p>太田によれば、1on1 で受ける「何をやったか」の報告は目的ではない。その行動が目的に接続しているという筋道を本人が自分の言葉で語るべきで、接続の設計と評価定義との照合はマネージャーの役割になる。ただし「この発言はどの OKR に紐づくか」「この課題は期待役割のどの観点に関わるか」を 5〜10 名分こなす負荷は大きい。太田は、評価期間にだけ AI を部分的に使うのではなく、日々の 1on1 や月次の目標進捗での発話・思考・行動がすべて評価面談につながる設計を求めた。</p>
+<p>仕組みの特徴として太田が挙げるのは次の 3 点である。</p>
+<ul>
+<li>日々の 1on1 の中で「行動と目標の接続」をその場で蓄積する</li>
+<li>評価時期に「思い出す必要がない状態」をつくる</li>
+<li>本人とマネージャーの認識のズレを発見し、擦り合わせ続ける</li>
+</ul>
+<h2>他者起点の記憶設計：メンバーごとに分ける</h2>
+<p>太田は、AI 活用の多くが「自分の記憶を外部化する」設計だと整理する。自分の思考パターン・判断の癖・好みを AI に覚えさせ、自分の理解者にする使い方である。これに対してマネジメントの主体は他者（メンバー）にある。メンバーごとに文脈・等級・目標が違い、期待値の設定も伴走の方法も分ける必要があるので、2 人の記憶を同じ場所に入れると分析精度が落ちる、というのが太田の見立てだ。そこでメンバーごとに記憶を分離する設計を選んだという。</p>
+<h2>記憶を 3 種類に分ける</h2>
+<p>太田は、はたけの note 記事を参考に、記憶をエピソード記憶・意味記憶・手続き記憶に分解し、それがマネジメント支援の仕組みにそのまま対応したと書く。下の表は記事の記述の転記である。</p>
+<table>
+<thead>
+<tr>
+<th>記憶の種類</th>
+<th>置くもの</th>
+<th>太田の説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>エピソード記憶</td>
+<td>1on1 で出てきた発言・成果・課題のログ</td>
+<td>「いつ・誰が・何をした」を時系列で蓄積する</td>
+</tr>
+<tr>
+<td>意味記憶</td>
+<td>評価制度のラダー定義、組織のロードマップ、メンバーの OKR と期待役割</td>
+<td>「こういう場合はこう判断する」という照合先</td>
+</tr>
+<tr>
+<td>手続き記憶</td>
+<td>1on1 の進め方の型、チェックインの準備手順、評価文の下書きプロセス</td>
+<td>「毎回こうやる」というワークフロー</td>
+</tr>
+</tbody>
+</table>
+<p>太田は、この 3 つを同じファイルに入れず種類ごとに分離するだけで AI の検索精度が上がると述べる。参考元の note 記事は題が「認知科学でAI秘書の記憶を再設計したら別人になった話【プロンプト付き】」、著者は Ubie のプロダクトデザイナーと名乗るはたけ、公開日は 2026-04-10 である（note のメタデータで確認、本文は読んでいない）。</p>
+<h2>週次→月次→半期のデータ照合</h2>
+<p>仕組みの中核は、週次の 1on1 が月次の進捗確認と半期の評価に積み上がる設計だと太田は書く。</p>
+<ol>
+<li>週次：Claude Code が 1on1 の発言を OKR・期待役割と照合し、「この発言はどの目標に紐づくか」をタグ付けしてログに追記する</li>
+<li>月次：当月 4 回分の 1on1 ログを集約し、マイルストーンと照合して進捗を判定する。本人とマネージャー双方の Good/More にある「ズレ」を可視化し、この差分の擦り合わせを太田は核と呼ぶ</li>
+<li>半期：評価時期には数ヶ月分のログと擦り合わせ結果が構造化された状態になっている</li>
+</ol>
+<p>太田は、あらゆる最終判断は必ず人間が行うことに重心を置いたと明記している。</p>
+<h2>他者起点から自分起点への拡張</h2>
+<p>太田によれば、マネジメント業務を進めると他者の文脈だけでなく自分自身の思考も深まる。そこで複数プロジェクトを横断する場所に「自分の思考ログ」を置き、各業務での個々の発言を拾って蓄積する。発言どうしがつながったとき判断パターンとして昇格させ、プロジェクトをまたいで参照できる知見にする。施策ごとにフォルダを持つマルチレポ構造にして、拡張しやすくしたとも書いている。太田はこの仕組みを他の管理職にも共有できる構造として設計したという。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>以下は wiki 側の整理で、太田の記述ではない。</p>
+<ul>
+<li>太田が「AI 活用の多く」と呼ぶ自分の記憶の外部化は、本 wiki では <a href="../concepts/self-owned-ai-memory.html">self-owned-ai-memory</a> や <a href="../concepts/philosophy-external-memory.html">philosophy-external-memory</a> が扱っている。本ページは記憶の対象を自分から部下へ移した例として読める</li>
+<li>3 種類の記憶は <a href="../concepts/llm-wiki-v2.html">llm-wiki-v2</a> の 4 層メモリにも同じ名前で出てくる。あちらは下の層を圧縮して上の層を作る関係として書かれ、太田は種類ごとにファイルを分ける置き場所の区別として使っている</li>
+<li>「発言がつながったら判断パターンに昇格させる」は、同じ太田が後に書いた <a href="../concepts/agent-reflection-layer.html">agent-reflection-layer</a> の、判断ログの共通点をパターンへ昇格させる設計と同じ考え方だと考えられる</li>
+<li><a href="../concepts/agent-memory-layer.html">agent-memory-layer</a> は複数のエージェントに単一のメモリ層を共有させる設計で、メンバーごとに記憶を分ける太田の設計と逆に見える。ただし前者はエージェント間の共有、後者は記憶の対象者ごとの分離を論じており、軸が違うので両立すると考えられる</li>
+</ul>
+<p>記事に書かれているのは設計の考え方までである。フォルダ構成の実物、Claude Code への指示文、効果を測った数字は記事に載っていない。メンバーの発言を記録することへの本人の同意や、人事情報の扱いにも記事は触れていない（ソース本文を「同意」「個人情報」で検索して 0 件）。</p>
+<h2>問い</h2>
+<ul>
+<li>部下の 1on1 発言を AI に読ませる運用で、本人への説明と記録の保管場所をどう決めるか。記事が触れていない部分で、導入の前に決める必要がある</li>
+<li>発言と OKR の紐づけを Claude Code に任せたとき、誤った紐づけはどの段階で誰が直すのか。月次の擦り合わせがその点検を兼ねているのか</li>
+<li>自分の 1on1 メモで、発言ログ・評価基準・進め方の手順が同じファイルに入っていないか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/agent-reflection-layer.html">agent-reflection-layer</a> — 同じ太田による連載の省察の回。判断ログをパターンへ昇格させる設計で、本ページの「自分の思考ログ」の後続にあたる</li>
+<li><a href="../concepts/self-owned-ai-memory.html">self-owned-ai-memory</a> — 自分の会話と思考を手元に溜める個人設計。太田が対比に置く「自分の記憶の外部化」の例</li>
+<li><a href="../concepts/llm-wiki-v2.html">llm-wiki-v2</a> — エピソード記憶・意味記憶・手続き記憶を含む 4 層メモリを持つ知識ベースの設計</li>
+<li><a href="../concepts/agent-memory-layer.html">agent-memory-layer</a> — 全エージェントの下に単一のメモリ層を敷く設計。対象者ごとに分ける本ページとは軸が違う</li>
+<li><a href="../concepts/team-leader-transition.html">team-leader-transition</a> — 新任リーダーの最初の 3 ヶ月の転換論。評価の軸をチームの成果へ移す話で、本ページはその評価の材料を日々溜める仕組み</li>
+<li><a href="../concepts/structuring-ability.html">structuring-ability</a> — 同じ太田の構造化力論</li>
+<li><a href="../design/opus-5-5-slide-generation.html">opus-5-5-slide-generation</a> — 同じ太田によるスライド自動生成の報告</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-reflection-layer.html">agent-reflection-layer</a></li>
+<li><a href="../concepts/llm-wiki-v2.html">llm-wiki-v2</a></li>
+<li><a href="../concepts/self-owned-ai-memory.html">self-owned-ai-memory</a></li>
+<li><a href="../concepts/team-leader-transition.html">team-leader-transition</a></li>
+<li><a href="../design/opus-5-5-slide-generation.html">opus-5-5-slide-generation</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2043643311039426670" rel="noopener" target="_blank">https://x.com/i/web/status/2043643311039426670</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># マネジメントの記憶を構造化する（1on1 を評価までつなぐ Claude Code の仕組み）
+
+&gt; **TL;DR**: タイミーの Design Manager 太田賢一（@kenichiota0711）が X 記事で報告した仕組み。メンバーごとに記憶を分け、1on1 の発言ログ・評価制度と OKR・進め方の手順を種類別のファイルに置き、Claude Code に発言を目標へ紐づけさせて、週次の 1on1 から月次の進捗確認、半期の評価へと記録を積み上げる。最終判断は必ず人間が行うと太田は書いている。
+
+```mermaid
+flowchart LR
+  A[&quot;週次 1on1 の発言&quot;] --&gt; B[&quot;OKR・期待役割と照合してタグ付け&quot;]
+  B --&gt; C[&quot;メンバー別のログに追記&quot;]
+  C --&gt; D[&quot;月次: 当月4回分を集約しマイルストーンと照合&quot;]
+  D --&gt; E[&quot;本人と Mgr の Good/More のズレを可視化&quot;]
+  E --&gt; F[&quot;半期: 数ヶ月分のログと擦り合わせ結果&quot;]
+  F --&gt; G[&quot;評価の最終判断は人間&quot;]
+```
+
+記事には図が数枚あるが、手元のソースには本文だけが収録されている。上の図は本文の記述から wiki 側で起こした。
+
+## 解く課題：行動と目的の接続を照合する負荷
+
+太田によれば、1on1 で受ける「何をやったか」の報告は目的ではない。その行動が目的に接続しているという筋道を本人が自分の言葉で語るべきで、接続の設計と評価定義との照合はマネージャーの役割になる。ただし「この発言はどの OKR に紐づくか」「この課題は期待役割のどの観点に関わるか」を 5〜10 名分こなす負荷は大きい。太田は、評価期間にだけ AI を部分的に使うのではなく、日々の 1on1 や月次の目標進捗での発話・思考・行動がすべて評価面談につながる設計を求めた。
+
+仕組みの特徴として太田が挙げるのは次の 3 点である。
+
+- 日々の 1on1 の中で「行動と目標の接続」をその場で蓄積する
+- 評価時期に「思い出す必要がない状態」をつくる
+- 本人とマネージャーの認識のズレを発見し、擦り合わせ続ける
+
+## 他者起点の記憶設計：メンバーごとに分ける
+
+太田は、AI 活用の多くが「自分の記憶を外部化する」設計だと整理する。自分の思考パターン・判断の癖・好みを AI に覚えさせ、自分の理解者にする使い方である。これに対してマネジメントの主体は他者（メンバー）にある。メンバーごとに文脈・等級・目標が違い、期待値の設定も伴走の方法も分ける必要があるので、2 人の記憶を同じ場所に入れると分析精度が落ちる、というのが太田の見立てだ。そこでメンバーごとに記憶を分離する設計を選んだという。
+
+## 記憶を 3 種類に分ける
+
+太田は、はたけの note 記事を参考に、記憶をエピソード記憶・意味記憶・手続き記憶に分解し、それがマネジメント支援の仕組みにそのまま対応したと書く。下の表は記事の記述の転記である。
+
+| 記憶の種類 | 置くもの | 太田の説明 |
+|---|---|---|
+| エピソード記憶 | 1on1 で出てきた発言・成果・課題のログ | 「いつ・誰が・何をした」を時系列で蓄積する |
+| 意味記憶 | 評価制度のラダー定義、組織のロードマップ、メンバーの OKR と期待役割 | 「こういう場合はこう判断する」という照合先 |
+| 手続き記憶 | 1on1 の進め方の型、チェックインの準備手順、評価文の下書きプロセス | 「毎回こうやる」というワークフロー |
+
+太田は、この 3 つを同じファイルに入れず種類ごとに分離するだけで AI の検索精度が上がると述べる。参考元の note 記事は題が「認知科学でAI秘書の記憶を再設計したら別人になった話【プロンプト付き】」、著者は Ubie のプロダクトデザイナーと名乗るはたけ、公開日は 2026-04-10 である（note のメタデータで確認、本文は読んでいない）。
+
+## 週次→月次→半期のデータ照合
+
+仕組みの中核は、週次の 1on1 が月次の進捗確認と半期の評価に積み上がる設計だと太田は書く。
+
+1. 週次：Claude Code が 1on1 の発言を OKR・期待役割と照合し、「この発言はどの目標に紐づくか」をタグ付けしてログに追記する
+2. 月次：当月 4 回分の 1on1 ログを集約し、マイルストーンと照合して進捗を判定する。本人とマネージャー双方の Good/More にある「ズレ」を可視化し、この差分の擦り合わせを太田は核と呼ぶ
+3. 半期：評価時期には数ヶ月分のログと擦り合わせ結果が構造化された状態になっている
+
+太田は、あらゆる最終判断は必ず人間が行うことに重心を置いたと明記している。
+
+## 他者起点から自分起点への拡張
+
+太田によれば、マネジメント業務を進めると他者の文脈だけでなく自分自身の思考も深まる。そこで複数プロジェクトを横断する場所に「自分の思考ログ」を置き、各業務での個々の発言を拾って蓄積する。発言どうしがつながったとき判断パターンとして昇格させ、プロジェクトをまたいで参照できる知見にする。施策ごとにフォルダを持つマルチレポ構造にして、拡張しやすくしたとも書いている。太田はこの仕組みを他の管理職にも共有できる構造として設計したという。
+
+## 位置づけ（wiki 側の読み）
+
+以下は wiki 側の整理で、太田の記述ではない。
+
+- 太田が「AI 活用の多く」と呼ぶ自分の記憶の外部化は、本 wiki では [[concepts/self-owned-ai-memory]] や [[concepts/philosophy-external-memory]] が扱っている。本ページは記憶の対象を自分から部下へ移した例として読める
+- 3 種類の記憶は [[concepts/llm-wiki-v2]] の 4 層メモリにも同じ名前で出てくる。あちらは下の層を圧縮して上の層を作る関係として書かれ、太田は種類ごとにファイルを分ける置き場所の区別として使っている
+- 「発言がつながったら判断パターンに昇格させる」は、同じ太田が後に書いた [[concepts/agent-reflection-layer]] の、判断ログの共通点をパターンへ昇格させる設計と同じ考え方だと考えられる
+- [[concepts/agent-memory-layer]] は複数のエージェントに単一のメモリ層を共有させる設計で、メンバーごとに記憶を分ける太田の設計と逆に見える。ただし前者はエージェント間の共有、後者は記憶の対象者ごとの分離を論じており、軸が違うので両立すると考えられる
+
+記事に書かれているのは設計の考え方までである。フォルダ構成の実物、Claude Code への指示文、効果を測った数字は記事に載っていない。メンバーの発言を記録することへの本人の同意や、人事情報の扱いにも記事は触れていない（ソース本文を「同意」「個人情報」で検索して 0 件）。
+
+## 問い
+
+- 部下の 1on1 発言を AI に読ませる運用で、本人への説明と記録の保管場所をどう決めるか。記事が触れていない部分で、導入の前に決める必要がある
+- 発言と OKR の紐づけを Claude Code に任せたとき、誤った紐づけはどの段階で誰が直すのか。月次の擦り合わせがその点検を兼ねているのか
+- 自分の 1on1 メモで、発言ログ・評価基準・進め方の手順が同じファイルに入っていないか
+
+## 関連
+
+- [[concepts/agent-reflection-layer]] — 同じ太田による連載の省察の回。判断ログをパターンへ昇格させる設計で、本ページの「自分の思考ログ」の後続にあたる
+- [[concepts/self-owned-ai-memory]] — 自分の会話と思考を手元に溜める個人設計。太田が対比に置く「自分の記憶の外部化」の例
+- [[concepts/llm-wiki-v2]] — エピソード記憶・意味記憶・手続き記憶を含む 4 層メモリを持つ知識ベースの設計
+- [[concepts/agent-memory-layer]] — 全エージェントの下に単一のメモリ層を敷く設計。対象者ごとに分ける本ページとは軸が違う
+- [[concepts/team-leader-transition]] — 新任リーダーの最初の 3 ヶ月の転換論。評価の軸をチームの成果へ移す話で、本ページはその評価の材料を日々溜める仕組み
+- [[concepts/structuring-ability]] — 同じ太田の構造化力論
+- [[design/opus-5-5-slide-generation]] — 同じ太田によるスライド自動生成の報告
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

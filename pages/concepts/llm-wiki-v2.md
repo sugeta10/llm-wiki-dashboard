@@ -94,3 +94,4 @@ KiKi@AIx個人開発は、すべての機能が必要になるのはナレッジ
 - [[concepts/knowledge-graph-llm]] — 型付きエンティティと関係で LLM を補強する側の入門
 - [[concepts/context-graph-retrieval]] — RAG からコンテキストグラフへ移り k-hop 走査で「経路」を返す設計。v2 の型付きグラフ走査と方向が同じ
 - [[papers/2026-peng-llm-memory-faulty]] — 継続的なメモリ更新でエージェントの記憶が劣化するという研究。v2 の統合・減衰の副作用を検証する視点
+- [[concepts/management-memory-structuring]] — エピソード記憶・意味記憶・手続き記憶の 3 分類を、1on1 ログ・評価制度と OKR・進め方の手順というファイルの置き分けに使ったマネジメントの事例（太田賢一）

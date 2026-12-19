@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>opus-5-5-slide-generation</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="opus-5-5-slide-generation.md">Markdownで表示</a></div>
-  <div class="meta">design/opus-5-5-slide-generation · design · <span title="2026-12-06">1週間前</span></div>
+  <div class="meta">design/opus-5-5-slide-generation · design · <span title="2026-12-06">2週間前</span></div>
   <article><h1>Opus 5.5 のスライド自動生成｜型に中身を入れるのをやめ、中身に合わせて型を生成する</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: タイミーの Design Manager 太田賢一（@kenichiota0711）が、数十の型から選んで流し込む旧方式をやめ、原稿と色、それに「Google Slides に反映できる指定」の一覧だけを <a href="../models/claude-opus-5-5.html">claude-opus-5-5</a> に渡して、見出し・図・余白・文字サイズまで全レイアウトを任せる仕組みに作り替えた報告。HTML で組んだものをブラウザの計算結果ごと Google Slides に写し、15ページ・284ブロックすべてが同じ行数に収まったという。</p>
@@ -72,11 +72,13 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../design/slide-md.html">slide-md</a> — デザインシステムとレイアウトのテンプレを Markdown で固定してバラつきを抑える体系。太田の v2 と同じ考え方</li>
 <li><a href="../concepts/effort-level-selection.html">effort-level-selection</a> — effort は検証量を変えるつまみという整理と Opus 5.5 での実験。太田の「max は費用2.1倍で差は小さい」はスライド生成での1例</li>
 <li><a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a> — 指示はモデルの不足を補うパッチで期限がある、という見方。型を捨てた判断はその実例と考えられる</li>
+<li><a href="../concepts/management-memory-structuring.html">management-memory-structuring</a> — 同じ太田による、1on1 の記録を評価までつなぐ Claude Code の仕組み</li>
+<li><a href="../design/deloitte-351-slides-seven-patterns.html">deloitte-351-slides-seven-patterns</a> — うちたがデロイトの納品スライド 351 枚を 7 つの型に分類した記事。「型に埋めている」という観察で、型を捨てた本ページと対になる</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/effort-level-selection.html">effort-level-selection</a></li>
 <li><a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a></li>
+<li><a href="../concepts/management-memory-structuring.html">management-memory-structuring</a></li>
 <li><a href="../design/consulting-pptx-skill.html">consulting-pptx-skill</a></li>
-<li><a href="../design/slide-md.html">slide-md</a></li>
-<li><a href="../models/claude-opus-5-5.html">claude-opus-5-5</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2106186879431540970" rel="noopener" target="_blank">https://x.com/i/web/status/2106186879431540970</a></li></ul></section></article>
+<li><a href="../design/deloitte-351-slides-seven-patterns.html">deloitte-351-slides-seven-patterns</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2106186879431540970" rel="noopener" target="_blank">https://x.com/i/web/status/2106186879431540970</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -153,6 +155,8 @@ document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
 - [[design/slide-md]] — デザインシステムとレイアウトのテンプレを Markdown で固定してバラつきを抑える体系。太田の v2 と同じ考え方
 - [[concepts/effort-level-selection]] — effort は検証量を変えるつまみという整理と Opus 5.5 での実験。太田の「max は費用2.1倍で差は小さい」はスライド生成での1例
 - [[concepts/instruction-patch-lifecycle]] — 指示はモデルの不足を補うパッチで期限がある、という見方。型を捨てた判断はその実例と考えられる
+- [[concepts/management-memory-structuring]] — 同じ太田による、1on1 の記録を評価までつなぐ Claude Code の仕組み
+- [[design/deloitte-351-slides-seven-patterns]] — うちたがデロイトの納品スライド 351 枚を 7 つの型に分類した記事。「型に埋めている」という観察で、型を捨てた本ページと対になる
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

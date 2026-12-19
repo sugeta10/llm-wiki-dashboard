@@ -81,3 +81,4 @@ Claude Code のスキルフォルダに clone し、`pipeline/` で `npm run set
 - [[concepts/ai-review-bottleneck]] — 人間の「読んで直す工程」をボトルネックと見て流入を絞る発想。carnot-tech 版が加えた別エージェントのフレッシュアイ・レビューはその手前で指摘を拾う工程
 - [[concepts/writing-norms-adoption]] — AIっぽさの型と日本語ライティング規範（@tetumemo）。同梱の AI臭ワードリストと比較できる
 - [[design/opus-5-5-slide-generation]] — 型を捨て、原稿・色・出力先で反映できる指定の一覧だけを渡して全レイアウトを Opus 5.5 に任せる方式（太田賢一）。レイアウトを AI に描かせない本スキルと対になる
+- [[design/deloitte-351-slides-seven-patterns]] — うちたによるデロイトの納品スライド 351 枚の分類（7 つの型と全ページ共通の 5 点骨格）。主張をタイトルでなくリード帯とヘッドメッセージに書く骨格で、本スキルの規約と置き場所が違う
