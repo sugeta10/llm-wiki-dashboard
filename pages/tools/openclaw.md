@@ -76,3 +76,4 @@ Discordチャンネルに1行送信するだけで：
 - [[tools/codexbar]] — 同じ @steipete 製。Codex/Claude Code の使用制限残量をメニューバー常駐で表示
 - [[tools/oh-my-openagent]] — メンテナAI Jobdori が OpenClaw の heavily customized fork 上で動作（Sisyphus Labs の運用基盤）
 - [[tools/openai-dots]] — @usedhonda が OpenClaw の経験から「Dots でエージェントに触れる人が増えた」と言及した製品
+- [[concepts/home-mac-mini-smartphone-delegation]] — まとが家の Mac mini で OpenClaw と Claude Code を 24 時間待たせ、スマホの Discord から図解や記事を頼む使い方

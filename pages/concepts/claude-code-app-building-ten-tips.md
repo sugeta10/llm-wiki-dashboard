@@ -166,3 +166,4 @@ TLA+ の項は [[concepts/vibe-formal-methods]] と並べて読むとよい。Ku
 - [[concepts/vibe-formal-methods]] — AI との対話だけで TLA+ や Lean を使うときの保証範囲のずれを報告した Kuniwak の記事
 - [[concepts/claude-code-compaction-survival]] — 圧縮のあとに何が戻るかの公式一覧
 - [[tools/claude-code-mods]] — Claude Code の画面や動作を書き換える Mod の仕組み
+- [[concepts/testing-for-coding-agents]] — 同じ著者の記事。検査が満たすべき 5 条件と、テストの種類ごとにエージェントが何をごまかせるかを書く

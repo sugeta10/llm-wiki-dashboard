@@ -174,3 +174,4 @@ Andy Grove の『High Output Management』はこれを task-relevant maturity �
 - [[concepts/automate-me-mode-skill]] — 本ページの「2 回直したら CLAUDE.md かスキルへ」と同じ閾値 2 で、会話記録から利用者自身の流儀を `-mode` スキルにする pstack `/automate-me`
 - [[tools/claude-ship]] — 同じ Osmani が紹介した Claude Ship。本ページの「追認でなくレビュー」を、承認の要否をポリシーファイルに書く形で組織に持ち込む機能
 - [[concepts/ambition-agent-bottleneck]] — 同じ著者の記事。「作らないことを決める」を製品計画の単位に置き、やめる日と指標を先に決める手順を示す
+- [[concepts/testing-for-coding-agents]] — 同じ著者の記事。1 番目の項目「検証手段を渡す」を、テストの種類とフックの置き方まで具体的に書く

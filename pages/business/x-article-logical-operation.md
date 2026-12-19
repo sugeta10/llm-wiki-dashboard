@@ -119,3 +119,4 @@ X API で取得したプロフィールによると、@smark_x の表示名は�
 - [[concepts/exclusion-first-prompting]] — 高橋の記事。型7「持ち帰れる現物」の例に挙がる言い換え12組の元
 - [[concepts/x-algorithm-phoenix]] — X のランキング改変。高橋が「アルゴリズムを理由に始めない」と書く背景
 - [[business/addictive-storytelling-five-steps]] — Tuan Le の動画の 5 段階。流行済みの形式を借りる「format steal」は、型を先に決める本ページの設計の動画版
+- [[business/personal-brand-from-zero-playbook]] — Benjamin Chan の X 記事。伸びた投稿を普段の 3 倍の表示で拾い、書き直しと再投稿で繰り返す運用を勧める

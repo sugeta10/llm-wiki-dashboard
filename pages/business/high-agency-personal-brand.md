@@ -117,3 +117,4 @@ Ibarra の記事は、Dan Koe の一連の記事と同じ語彙（てこ・主�
 - [[concepts/career-agency-variables]] — もとやまの 3 つの決定権。従業員のまま主体性を上げる道を示す
 - [[concepts/recursive-self-improvement]] — METR の指標の中身と倍増周期の記録。Ibarra の引用と照らす先
 - [[concepts/correction-speed-learning]] — msclz の「訂正される速さで学ぶ」。短尺で試して反応を見る流れと同じ学習観
+- [[business/personal-brand-from-zero-playbook]] — Benjamin Chan の X 記事。売る物には触れず、投稿の作り方（1 つの主題・証拠・切り口と形式・外れ値の再利用）を手順にする

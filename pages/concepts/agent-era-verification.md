@@ -111,3 +111,4 @@ Osmani 自身は [[concepts/coding-agents-as-management]] で、良いエンジ�
 - [[concepts/formal-verification-against-slop]] — テストや自己レビューでは「見つけ終わったか」が分からないという cvc5 共同開発者 Clark Barrett の指摘と、形式検証を提供する 4 社の整理
 - [[concepts/ambition-agent-bottleneck]] — 同じ著者の記事。検証が無いまま目標の桁を上げるとレビューで行き詰まるとし、revert 率が上がったら 1 つ戻って検査を作れと書く
 - [[concepts/claude-code-app-building-ten-tips]] — 同じ著者が個人プロジェクトで使った進め方 10 項目。シード付き乱数・進められる時計・自動操縦でアプリを Claude が操作できる形にし、verify スキルとゴールで確かめさせる
+- [[concepts/testing-for-coding-agents]] — 同じ著者の記事。テストの種類を単体・統合・E2E・プロパティ・TLA+ に広げ、検査の 5 条件と Claude Code に E2E スイートを作らせる 7 手順を書く

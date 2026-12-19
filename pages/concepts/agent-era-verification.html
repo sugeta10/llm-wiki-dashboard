@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>agent-era-verification</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="agent-era-verification.md">Markdownで表示</a></div>
-  <div class="meta">concepts/agent-era-verification · concepts · <span title="2026-12-13">5日前</span></div>
+  <div class="meta">concepts/agent-era-verification · concepts · <span title="2026-12-13">6日前</span></div>
   <article><h1>エージェント時代の検証（Claude Code チームの検証ループ・Addy Osmani）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: コードの約 90% を Claude が書く Claude Code チームは、エージェントに自分の仕事を証拠で検証させる「検証ループ」を、委任を増やすための基本部品と位置づける。投資すべきテストは E2E・プロパティ・差分の 3 種で、チームの工程は、verify スキルで実アプリを動かす・3 巡直らなければ人を呼ぶ・検査はコードオーナーが書く・39 項目の信頼性チェックリストを差分で発火させる・レビュアーは 1 体で複数巡・変更が自分を判定する検査に触れられないようにする・新しいゲートは observe モードから・検証器自体を revert 率と評価セットで採点する・見逃しをルールにして定期的に剪定する、で構成されると Addy Osmani（Claude Code チーム）が X 記事で書く。</p>
@@ -122,6 +122,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a> — テストや自己レビューでは「見つけ終わったか」が分からないという cvc5 共同開発者 Clark Barrett の指摘と、形式検証を提供する 4 社の整理</li>
 <li><a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a> — 同じ著者の記事。検証が無いまま目標の桁を上げるとレビューで行き詰まるとし、revert 率が上がったら 1 つ戻って検査を作れと書く</li>
 <li><a href="../concepts/claude-code-app-building-ten-tips.html">claude-code-app-building-ten-tips</a> — 同じ著者が個人プロジェクトで使った進め方 10 項目。シード付き乱数・進められる時計・自動操縦でアプリを Claude が操作できる形にし、verify スキルとゴールで確かめさせる</li>
+<li><a href="../concepts/testing-for-coding-agents.html">testing-for-coding-agents</a> — 同じ著者の記事。テストの種類を単体・統合・E2E・プロパティ・TLA+ に広げ、検査の 5 条件と Claude Code に E2E スイートを作らせる 7 手順を書く</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a></li>
 <li><a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a></li>
 <li><a href="../concepts/claude-code-app-building-ten-tips.html">claude-code-app-building-ten-tips</a></li>
@@ -262,6 +263,7 @@ Osmani 自身は [[concepts/coding-agents-as-management]] で、良いエンジ�
 - [[concepts/formal-verification-against-slop]] — テストや自己レビューでは「見つけ終わったか」が分からないという cvc5 共同開発者 Clark Barrett の指摘と、形式検証を提供する 4 社の整理
 - [[concepts/ambition-agent-bottleneck]] — 同じ著者の記事。検証が無いまま目標の桁を上げるとレビューで行き詰まるとし、revert 率が上がったら 1 つ戻って検査を作れと書く
 - [[concepts/claude-code-app-building-ten-tips]] — 同じ著者が個人プロジェクトで使った進め方 10 項目。シード付き乱数・進められる時計・自動操縦でアプリを Claude が操作できる形にし、verify スキルとゴールで確かめさせる
+- [[concepts/testing-for-coding-agents]] — 同じ著者の記事。テストの種類を単体・統合・E2E・プロパティ・TLA+ に広げ、検査の 5 条件と Claude Code に E2E スイートを作らせる 7 手順を書く
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

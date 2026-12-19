@@ -25,3 +25,4 @@
 - [[tools/x-research-skills]] — 同じ Grok を、ランキング側でなく検索側から使う構成。Claude Code / Codex の X リサーチを xAI API に委譲する（@HayattiQ）
 - [[concepts/x-ops-subagent-company]] — 直近24時間に伸びた投稿の構造を先に調べさせる Claude Code サブエージェント構成の X 運用（@giver_itora26）
 - [[business/x-article-logical-operation]] — 「アルゴリズムを理由に始めない」と書く高橋雅人（@smark_x）の X 記事運用論。人が手を止めて読む理由からタイトルと冒頭を組み立てる8つの型
+- [[business/personal-brand-from-zero-playbook]] — Benjamin Chan の X 記事。リンクのコピーは「いいね」の約 40 倍の重みを持つと書く個人ブランドの手順書（数字の出典は記事に無い）

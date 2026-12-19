@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>home-mac-mini-smartphone-delegation - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>home-mac-mini-smartphone-delegation</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="home-mac-mini-smartphone-delegation.md">Markdownで表示</a></div>
+  <div class="meta">concepts/home-mac-mini-smartphone-delegation · concepts · <span title="2026-12-19">今日</span></div>
+  <article><h1>家に Mac mini を置き、スマホから指示する作業環境（まと）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: デザイナーのまと（@MatoToushi）が、子育て中の人は高い MacBook を 1 台買うより、家に Mac mini を 24 時間つけたままにして OpenClaw と Claude Code を待たせ、送迎の待ち時間にスマホから指示と確認だけをするほうがよい、と自分の構成と値段つきで書いた X 投稿。以前の「AI をやるなら MacBook を買おう」という自分の勧めを撤回している。</p>
+</blockquote>
+<p>まとが構成を変えた理由は、パソコンに向かえる時間が増えないことにある。まとは、平日は子どもが学校へ行く 08:30 のあと 09:00 から家で作業し、15:30 に子どもが帰ると習い事の送迎に出る、と自分の 1 日を書く。夫は平日の帰りが遅く、送り迎えは基本的にまとが担い、土日は野球の送迎がある。パソコンに向かえるのは平日の 6 時間半だけで、そのかわり移動と短い待ち時間はとても多いという。ここからまとは、主婦が AI で仕事を進めるとは「時間を作ること」ではなく「すき間を使えるようにすること」だと述べる。</p>
+<p>まとは X のプロフィールで、デザイナーの AI 活用術を発信しており、CG デザイナー歴は 20 年、AI を使って 1 人で年商 5,000 万円を超えると名乗っている。年商は本人の申告である。投稿に付いた動画と、末尾で「置いておきます」と書かれた図解は取得していない。全文は X API で取得した。</p>
+<h2>ノート 1 台では叶わなかった理由</h2>
+<p>まとは、14 インチの MacBook Pro（M4 Pro・整備済製品）を買い、「よいノートが 1 台あればどこでも仕事ができる」と考えていた。実際には、子どもを迎えに行く車の中で開くことはなく、野球の待ち時間にグラウンドの横で広げることもできず、家の机の上でしか使わなかったという。まとが挙げる理由は 3 つである。</p>
+<ul>
+<li>子どもがいる時間はパソコンの前に座れない</li>
+<li>送迎の車や待ち時間にパソコンを開けない</li>
+<li>フタを閉じると AI の作業も止まる</li>
+</ul>
+<p>3 つ目について、まとは次の連鎖を書く。送迎に出るたびに作業が途切れ、帰ってから最初から説明し直すことになり、だんだん AI に任せるのが面倒になる。これが毎日続くとつらい、というのがまとの実感である。</p>
+<h2>構成と値段</h2>
+<p>まとが書く構成と値段を、投稿の表記のまま並べる。</p>
+<table>
+<thead>
+<tr>
+<th>置き場所</th>
+<th>機器</th>
+<th>まとが書く値段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>家</td>
+<td>Mac mini（M4・整備済製品）</td>
+<td>175,800 円</td>
+</tr>
+<tr>
+<td>手元</td>
+<td>中古の MacBook Air</td>
+<td>74,050 円</td>
+</tr>
+<tr>
+<td>手元</td>
+<td>ふだんのスマホ</td>
+<td>記載なし</td>
+</tr>
+</tbody>
+</table>
+<p>Mac mini は家で 24 時間つけたままにする。中で OpenClaw（オープンソースのエージェント基盤）と Claude Code が待っていて、記事・画像・動画を作る、とまとは書く。指示の経路は 3 つ挙がっている。</p>
+<ul>
+<li><strong>Discord</strong>。スマホの Discord から「この図解作って」と送る。できた画像は Discord に届く</li>
+<li><strong>Claude のスマホアプリ</strong>。まとは「Nox で始めた作業の続きは Claude のスマホアプリからも指示できる」と書く。Nox が何を指すかは投稿に説明が無く、確かめていない</li>
+<li><strong>Tailscale</strong>。外から Mac mini の画面やファイルを開きたいときにつなぐ。家でも野球のグラウンドでも同じ Mac mini に届く</li>
+</ul>
+<p>使い方の例としてまとが並べるのは、送迎の待ち時間に「記事の下書き作って」と送る、習い事が終わるころには図解ができている、スマホで見て「ここ直して」と返す、夜に家のモニターで仕上げだけをする、の 4 つである。まとは自分の仕事を「すき間時間にスマホで指示と確認をするだけ」と書き、この切り替えで子どもがいる時間にも仕事が進むようになったと述べる。</p>
+<p>まとめとしてまとが挙げるのは、予算は家に置く Mac mini にかける、手元は軽い MacBook Air でよく中古でも足りる、スマホから指示できる経路を作っておく、の 3 点である。</p>
+<h2>値段の記述について（wiki 側の計算）</h2>
+<p>Mac mini と MacBook Air の合計を、まとは 249,850 円と書く。175,800 円と 74,050 円を足すと 249,850 円で、投稿の数字と合う。</p>
+<p>MacBook Pro の値段は、投稿の冒頭では 398,800 円、本文の途中では 338,800 円と書かれている。まとは合計が「MacBook Pro 1 台より約 9 万円安い」と書いており、338,800 円との差は 88,950 円、398,800 円との差は 148,950 円なので、「約 9 万円」と合うのは 338,800 円のほうである。どちらが実際の購入額かは投稿からは分からない。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>家に常時動く Mac を 1 台置き、外からはメッセージで仕事を渡すという形は、<a href="../concepts/grok-bot-local-mac-codex-routing.html">grok-bot-local-mac-codex-routing</a> の kazuki hayakawa の構成と同じである。あちらはクラウドの Bot を経由して自宅の MacBook の Codex へ仕事を渡すエンジニアの構成で、worktree の切り方や承認の設定まで書かれている。まとの投稿は、同じ形を「ノートを持ち歩いても開けない生活」という買い物の判断として書いており、権限や承認の設定には触れていない。</p>
+<p>スマホから自分のパソコンの Claude Code を動かす公式の経路は <a href="../tools/claude-code-remote-control.html">claude-code-remote-control</a> にある。まとの言う「Claude のスマホアプリからの指示」がこの機能を指すのかどうかは、投稿からは分からない。Tailscale でスマホから自宅のマシンへつなぐ構成は <a href="../tools/herdr.html">herdr</a> のページにも出てくる。</p>
+<p>まとの主張の中心は機器の選び方よりも、まとまった時間が取れない人は「座って作業する」前提を外し、指示と確認だけを細切れの時間に置く、という仕事の分け方にあると考えられる。その前提になるのは、指示を受けたあと人が見ていない間もエージェントが作業を続けられることで、まとはそれをフタの無い据え置き機で満たしている。</p>
+<h2>問い</h2>
+<ul>
+<li>自分の 1 週間で、パソコンは開けないがスマホは見られる時間はどれだけあるか。その時間に出せる指示と、戻ってから確かめる作業を分けられるか</li>
+<li>家の Mac を 24 時間つけたままにして外から指示を受ける構成で、エージェントに渡す権限と承認はどう設定するのがよいか。<a href="../concepts/grok-bot-local-mac-codex-routing.html">grok-bot-local-mac-codex-routing</a> にある公式の推奨と比べて、まとの構成はどこまで許しているか</li>
+<li>「Nox」は何の名前か。取得していない図解と動画に、構成の詳細が示されているか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/grok-bot-local-mac-codex-routing.html">grok-bot-local-mac-codex-routing</a> — 自宅の常駐 MacBook にクラウドの Bot から仕事を渡す kazuki hayakawa の構成。承認の設定まで書く</li>
+<li><a href="../tools/claude-code-remote-control.html">claude-code-remote-control</a> — パソコン上の Claude Code にスマホから接続して操作する公式機能</li>
+<li><a href="../tools/openclaw.html">openclaw</a> — まとが Mac mini の中で待たせているオープンソースのエージェント基盤</li>
+<li><a href="../tools/herdr.html">herdr</a> — 複数マシンのエージェントを Tailscale 経由でスマホから操作する構成</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/grok-bot-local-mac-codex-routing.html">grok-bot-local-mac-codex-routing</a></li>
+<li><a href="../tools/claude-code-remote-control.html">claude-code-remote-control</a></li>
+<li><a href="../tools/herdr.html">herdr</a></li>
+<li><a href="../tools/openclaw.html">openclaw</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2133788811394261268" rel="noopener" target="_blank">https://x.com/i/web/status/2133788811394261268</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># 家に Mac mini を置き、スマホから指示する作業環境（まと）
+
+&gt; **TL;DR**: デザイナーのまと（@MatoToushi）が、子育て中の人は高い MacBook を 1 台買うより、家に Mac mini を 24 時間つけたままにして OpenClaw と Claude Code を待たせ、送迎の待ち時間にスマホから指示と確認だけをするほうがよい、と自分の構成と値段つきで書いた X 投稿。以前の「AI をやるなら MacBook を買おう」という自分の勧めを撤回している。
+
+まとが構成を変えた理由は、パソコンに向かえる時間が増えないことにある。まとは、平日は子どもが学校へ行く 08:30 のあと 09:00 から家で作業し、15:30 に子どもが帰ると習い事の送迎に出る、と自分の 1 日を書く。夫は平日の帰りが遅く、送り迎えは基本的にまとが担い、土日は野球の送迎がある。パソコンに向かえるのは平日の 6 時間半だけで、そのかわり移動と短い待ち時間はとても多いという。ここからまとは、主婦が AI で仕事を進めるとは「時間を作ること」ではなく「すき間を使えるようにすること」だと述べる。
+
+まとは X のプロフィールで、デザイナーの AI 活用術を発信しており、CG デザイナー歴は 20 年、AI を使って 1 人で年商 5,000 万円を超えると名乗っている。年商は本人の申告である。投稿に付いた動画と、末尾で「置いておきます」と書かれた図解は取得していない。全文は X API で取得した。
+
+## ノート 1 台では叶わなかった理由
+
+まとは、14 インチの MacBook Pro（M4 Pro・整備済製品）を買い、「よいノートが 1 台あればどこでも仕事ができる」と考えていた。実際には、子どもを迎えに行く車の中で開くことはなく、野球の待ち時間にグラウンドの横で広げることもできず、家の机の上でしか使わなかったという。まとが挙げる理由は 3 つである。
+
+- 子どもがいる時間はパソコンの前に座れない
+- 送迎の車や待ち時間にパソコンを開けない
+- フタを閉じると AI の作業も止まる
+
+3 つ目について、まとは次の連鎖を書く。送迎に出るたびに作業が途切れ、帰ってから最初から説明し直すことになり、だんだん AI に任せるのが面倒になる。これが毎日続くとつらい、というのがまとの実感である。
+
+## 構成と値段
+
+まとが書く構成と値段を、投稿の表記のまま並べる。
+
+| 置き場所 | 機器 | まとが書く値段 |
+|---|---|---|
+| 家 | Mac mini（M4・整備済製品） | 175,800 円 |
+| 手元 | 中古の MacBook Air | 74,050 円 |
+| 手元 | ふだんのスマホ | 記載なし |
+
+Mac mini は家で 24 時間つけたままにする。中で OpenClaw（オープンソースのエージェント基盤）と Claude Code が待っていて、記事・画像・動画を作る、とまとは書く。指示の経路は 3 つ挙がっている。
+
+- **Discord**。スマホの Discord から「この図解作って」と送る。できた画像は Discord に届く
+- **Claude のスマホアプリ**。まとは「Nox で始めた作業の続きは Claude のスマホアプリからも指示できる」と書く。Nox が何を指すかは投稿に説明が無く、確かめていない
+- **Tailscale**。外から Mac mini の画面やファイルを開きたいときにつなぐ。家でも野球のグラウンドでも同じ Mac mini に届く
+
+使い方の例としてまとが並べるのは、送迎の待ち時間に「記事の下書き作って」と送る、習い事が終わるころには図解ができている、スマホで見て「ここ直して」と返す、夜に家のモニターで仕上げだけをする、の 4 つである。まとは自分の仕事を「すき間時間にスマホで指示と確認をするだけ」と書き、この切り替えで子どもがいる時間にも仕事が進むようになったと述べる。
+
+まとめとしてまとが挙げるのは、予算は家に置く Mac mini にかける、手元は軽い MacBook Air でよく中古でも足りる、スマホから指示できる経路を作っておく、の 3 点である。
+
+## 値段の記述について（wiki 側の計算）
+
+Mac mini と MacBook Air の合計を、まとは 249,850 円と書く。175,800 円と 74,050 円を足すと 249,850 円で、投稿の数字と合う。
+
+MacBook Pro の値段は、投稿の冒頭では 398,800 円、本文の途中では 338,800 円と書かれている。まとは合計が「MacBook Pro 1 台より約 9 万円安い」と書いており、338,800 円との差は 88,950 円、398,800 円との差は 148,950 円なので、「約 9 万円」と合うのは 338,800 円のほうである。どちらが実際の購入額かは投稿からは分からない。
+
+## 位置づけ（wiki 側の読み）
+
+家に常時動く Mac を 1 台置き、外からはメッセージで仕事を渡すという形は、[[concepts/grok-bot-local-mac-codex-routing]] の kazuki hayakawa の構成と同じである。あちらはクラウドの Bot を経由して自宅の MacBook の Codex へ仕事を渡すエンジニアの構成で、worktree の切り方や承認の設定まで書かれている。まとの投稿は、同じ形を「ノートを持ち歩いても開けない生活」という買い物の判断として書いており、権限や承認の設定には触れていない。
+
+スマホから自分のパソコンの Claude Code を動かす公式の経路は [[tools/claude-code-remote-control]] にある。まとの言う「Claude のスマホアプリからの指示」がこの機能を指すのかどうかは、投稿からは分からない。Tailscale でスマホから自宅のマシンへつなぐ構成は [[tools/herdr]] のページにも出てくる。
+
+まとの主張の中心は機器の選び方よりも、まとまった時間が取れない人は「座って作業する」前提を外し、指示と確認だけを細切れの時間に置く、という仕事の分け方にあると考えられる。その前提になるのは、指示を受けたあと人が見ていない間もエージェントが作業を続けられることで、まとはそれをフタの無い据え置き機で満たしている。
+
+## 問い
+
+- 自分の 1 週間で、パソコンは開けないがスマホは見られる時間はどれだけあるか。その時間に出せる指示と、戻ってから確かめる作業を分けられるか
+- 家の Mac を 24 時間つけたままにして外から指示を受ける構成で、エージェントに渡す権限と承認はどう設定するのがよいか。[[concepts/grok-bot-local-mac-codex-routing]] にある公式の推奨と比べて、まとの構成はどこまで許しているか
+- 「Nox」は何の名前か。取得していない図解と動画に、構成の詳細が示されているか
+
+## 関連
+
+- [[concepts/grok-bot-local-mac-codex-routing]] — 自宅の常駐 MacBook にクラウドの Bot から仕事を渡す kazuki hayakawa の構成。承認の設定まで書く
+- [[tools/claude-code-remote-control]] — パソコン上の Claude Code にスマホから接続して操作する公式機能
+- [[tools/openclaw]] — まとが Mac mini の中で待たせているオープンソースのエージェント基盤
+- [[tools/herdr]] — 複数マシンのエージェントを Tailscale 経由でスマホから操作する構成
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>
