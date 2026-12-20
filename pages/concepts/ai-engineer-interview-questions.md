@@ -65,3 +65,4 @@ Q9 が「どのモデルで増えたか」を明示的に否定している点�
 - [[concepts/prompt-caching]] — 第2弾Q2が経験を問うキャッシング機構の技術詳細（TTL・価格倍率・ブレークポイント設計）
 - [[concepts/models-as-insider-risks]] — 責任分離・暴走停止を「モデルを内部脅威として扱う」原則群にまとめた Satya Nadella の論
 - [[business/anthropic-candidate-ai-guidance]] — Anthropic が候補者に示す AI 利用の指針。持ち帰り課題とライブ面接は許可がない限り AI なし、書類の推敲と面接準備は推奨
+- [[concepts/ai-engineer-interview-30-concepts]] — Suraj Sharma の学習項目 30 個と shane wei の中国語版。候補者が学ぶ範囲の一覧で、本ページの質問と論点が重なる

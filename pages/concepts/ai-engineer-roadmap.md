@@ -83,3 +83,4 @@
 - [[concepts/prompt-engineering]]
 - [[concepts/llm-wiki]]
 - [[tools/claude-code]]
+- [[concepts/ai-engineer-interview-30-concepts]] — 面接に向けた学習項目 30 個の一覧。ハーネスの項目とモデル・提供基盤の項目がおよそ半々に並ぶ

@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>testing-for-coding-agents</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="testing-for-coding-agents.md">Markdownで表示</a></div>
-  <div class="meta">concepts/testing-for-coding-agents · concepts · <span title="2026-12-19">1日前</span></div>
+  <div class="meta">concepts/testing-for-coding-agents · concepts · <span title="2026-12-20">今日</span></div>
   <article><h1>コーディングエージェントのためのテスト（Addy Osmani）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: Addy Osmani（Claude Code チーム）の X 記事「Testing for coding agents」。エージェントの成果を上げるいちばんの手段は、自分の仕事を確かめる検査を渡すことだとし、検査が満たすべき 5 条件、単体・統合・E2E・プロパティベースの各テストと TLA+ がそれぞれ何を捕まえるか、Claude Code に E2E スイートを作らせる 7 手順を示す。結論は「テストスイートの質が、エージェントへ安全に任せられる量を決める」。</p>
@@ -119,6 +119,34 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><strong>テストを保護するフック</strong>は、Claude が使う編集ツールにしか掛からない。<code>sed</code> のようなシェルコマンドでテストファイルを書き換えることは依然としてできる。そこで CI でテストスイートを走らせ、E2E のフォルダに触れるプルリクエストには人のレビューを必須にする</li>
 <li><strong>テストを実行するフック</strong>は、Claude がターンを終えるたびにテストコマンドを走らせる。E2E スイート全体が毎回走らせるには遅いなら、最も重要な流れを数本だけ走らせ、残りは CI に回す</li>
 </ul>
+<h2>E2E の手順を verify スキルに入れる（2026-12-19 の投稿）</h2>
+<p>記事の翌日、Osmani は短い投稿で E2E テストと Claude Code のスキルを結びつけた。Osmani によれば、Claude Code はアプリを起動し、利用者と同じようにジャーニーをクリックして通れる。その手順を「verify」というスキルに入れておけば、コードがコミットされる前に手順が守られるよう Claude が確かめられる、と Osmani は書く。続けて 3 つのコマンドを挙げる。<code>/run</code> はアプリを起動して操作し、<code>/verify</code> は検証のループを回し、<code>/run-skill-generator</code> はアプリのビルドと起動のしかたを Claude に教える。</p>
+<p>投稿に添えられた画像は、Claude Code の公式ドキュメントの skills ページにある節「Run and verify your app」の冒頭と同じ文面である。公式ドキュメントはこの 3 つを同梱スキルとし、動いているアプリに対して変更を確かめるためのものだと説明する（表は公式ドキュメントからの転記）。</p>
+<table>
+<thead>
+<tr>
+<th>スキル</th>
+<th>公式ドキュメントの説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/run</code></td>
+<td>アプリを起動して操作し、変更が動くところを見る</td>
+</tr>
+<tr>
+<td><code>/verify</code></td>
+<td>アプリをビルドして実行し、コードの変更がするべきことをしていると確かめる。テストや型検査で代用しない</td>
+</tr>
+<tr>
+<td><code>/run-skill-generator</code></td>
+<td><code>/run</code> と <code>/verify</code> に、プロジェクトのビルドと起動のしかたを教える</td>
+</tr>
+</tbody>
+</table>
+<p>公式ドキュメントによれば、<code>/run</code> と <code>/verify</code> は準備なしで使え、起動のしかたをプロジェクトの種類（CLI・サーバー・TUI・ブラウザで操作するもの）と README・<code>package.json</code>・<code>Makefile</code> から推測する。データベース、env ファイル、グラフィカルなセッション、複数の手順からなるビルドのように標準の起動を超えるものが要るプロジェクトでは、この推測が当てにならなくなる。<code>/run-skill-generator</code> はその手順を記録する。まっさらな環境からアプリを動かし、うまくいったインストールのコマンド・環境変数・起動スクリプトを、プロジェクトごとのスキルとして <code>.claude/skills/run-&lt;name&gt;/</code> にコミットする。以後は <code>/run</code> と <code>/verify</code> とリポジトリ内のほかのエージェントが、記録された手順に従う。実行するのはプロジェクトごとに 1 回で、ビルドや起動の手順が変わったらもう一度実行する。<code>/verify</code> も、記録された手順が無いままアプリを動かしたときは、うまくいった手順をリポジトリのルートの <code>.claude/skills/verify/SKILL.md</code> に書く。モノレポでは触れたパッケージのディレクトリに書く。ルートに記録されたスキルは同梱の <code>/verify</code> に置き換わる。</p>
+<p>「コミットされる前に守られる」という Osmani の一文にあたる仕組みは、同じページの次の節「Run your checks before each commit」に書かれているものだと考えられる。投稿自体はどの仕組みかを書いていない。公式ドキュメントによれば、セッションの開始時に <code>verify</code> か <code>simplify</code> という名前のスキルがあると、Claude Code のコミットの指示が、各コミットの直前にそれを実行するよう Claude に伝える。ドキュメントやテストだけの変更は除かれる。Claude Code v2.1.286 以降が必要で、条件は 3 つある。スキル（または同名の <code>.claude/commands/</code> のファイル）が enterprise・personal・project のいずれかの場所から読み込まれること、Claude がそのスキルを呼び出せること、<code>includeGitInstructions</code> を無効にしていないことである。同梱スキル、プラグインのスキル、claude.ai アカウントのスキルは対象に入らない。</p>
+<p>この仕組みは、上の節の区別で言えばフックでなく指示にあたる、と読める。コミットの前に実行せよと Claude に伝えるもので、実行されなければコミットを止めるとは公式ドキュメントに書かれていない。<a href="../concepts/agent-era-verification.html">agent-era-verification</a> にある Claude Code チームの commit gate は、セッションに <code>/code-review</code> か <code>/verify</code> が無いコミットをブロックする別の仕組みである。また公式ドキュメントは <code>/verify</code> を「テストや型検査で代用しない」確認としており、Playwright などで書いた E2E スイートを走らせることとは別のものとして書いている。Osmani の投稿は E2E テストの話から verify スキルへ続くが、書いた E2E スイートを verify スキルの手順にどう組み込むかは、投稿にも画像にも無い。</p>
 <h2>テストスイートが任せられる範囲を決める</h2>
 <p>Osmani は「優れたエンジニアリングとは、変更できるようにテストを書くことだ」と書く。人のチームは、テストスイートの弱さを直感で埋められる。日付処理のコードに触ると請求のコードが動かなくなることや、リリース前に特定のページを手で確かめる必要があることを、誰かが覚えている。エージェントはほとんどそれができず、リポジトリと受け取ったプロンプトから働くしかない。だから誰かの頭の中にしか無い規則は、事実上存在しないのと同じだ、というのが Osmani の主張である。</p>
 <p>そこで Osmani は、「テストしておくべきだったのにしていなかったもの」に気づくたびにテストケースへ変えることを勧める。説明するのは一度で済み、以後はエージェントも新しいチームメンバーも常に知っている事実になる。</p>
@@ -139,6 +167,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li>「誰かの頭の中にしか無い規則」にあたるものを、このリポジトリで 1 つ挙げてテストケースに変えるなら何か。LESSONS.md に文章で書いている規則のうち、テストへ移せるものはどれか</li>
 <li>テストを保護するフックが編集ツールにしか掛からないという制約は、このリポジトリの既存のフックにも当てはまるか。シェル経由の書き換えを CI 側で止める必要はあるか</li>
 <li>取得結果に入っていない図とフックのスクリプトは、X 記事の原文で何が示されているか</li>
+<li>このリポジトリで <code>/run-skill-generator</code> を一度実行すると、ダッシュボードや公開サイトのビルドの手順はどこまで記録されるか。project の場所に <code>verify</code> スキルを置いたとき、コミットの直前の実行は <code>scripts/tests/</code> と何を走らせる形にするのがよいか</li>
 </ul>
 <h2>関連</h2>
 <ul>
@@ -149,11 +178,14 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/claude-code-app-building-ten-tips.html">claude-code-app-building-ten-tips</a> — 同じ著者が TLA+ の 18 行のモデルで順序のバグを見つけた例を含む 10 項目</li>
 <li><a href="../concepts/coding-agents-as-management.html">coding-agents-as-management</a> — 同じ著者の記事。検証手段を渡すことを 1 番目に置き、要請と要件を分ける</li>
 <li><a href="../concepts/digital-agency-ai-driven-dev-guidebook.html">digital-agency-ai-driven-dev-guidebook</a> — デジタル庁の AI駆動開発実践ガイドブック。テストの期待結果は要求と仕様から人間が定め、「テストが通った」だけを完了としないと定める</li>
-</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
+<li><a href="../business/one-person-ios-app-agent-fleet.html">one-person-ios-app-agent-fleet</a> — Greg Isenberg の iOS アプリ事業の手引き。客の不満 1 つに Maestro のテストを 1 本書き、作ったモデルとは別のモデルに試させる</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../business/one-person-ios-app-agent-fleet.html">one-person-ios-app-agent-fleet</a></li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
 <li><a href="../concepts/claude-code-app-building-ten-tips.html">claude-code-app-building-ten-tips</a></li>
 <li><a href="../concepts/coding-agents-as-management.html">coding-agents-as-management</a></li>
-<li><a href="../concepts/digital-agency-ai-driven-dev-guidebook.html">digital-agency-ai-driven-dev-guidebook</a></li>
-<li><a href="../concepts/e2e-testing-theory.html">e2e-testing-theory</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2133821323004760171" rel="noopener" target="_blank">https://x.com/i/web/status/2133821323004760171</a></li></ul></section></article>
+<li><a href="../concepts/digital-agency-ai-driven-dev-guidebook.html">digital-agency-ai-driven-dev-guidebook</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2133821323004760171" rel="noopener" target="_blank">https://x.com/i/web/status/2133821323004760171</a></li>
+<li><a href="https://x.com/i/web/status/2134195032739754184" rel="noopener" target="_blank">https://x.com/i/web/status/2134195032739754184</a></li>
+<li><a href="https://code.claude.com/docs/en/skills.md" rel="noopener" target="_blank">https://code.claude.com/docs/en/skills.md</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -293,6 +325,24 @@ Osmani は TLA+ について次の留保を書く。
 - **テストを保護するフック**は、Claude が使う編集ツールにしか掛からない。`sed` のようなシェルコマンドでテストファイルを書き換えることは依然としてできる。そこで CI でテストスイートを走らせ、E2E のフォルダに触れるプルリクエストには人のレビューを必須にする
 - **テストを実行するフック**は、Claude がターンを終えるたびにテストコマンドを走らせる。E2E スイート全体が毎回走らせるには遅いなら、最も重要な流れを数本だけ走らせ、残りは CI に回す
 
+## E2E の手順を verify スキルに入れる（2026-12-19 の投稿）
+
+記事の翌日、Osmani は短い投稿で E2E テストと Claude Code のスキルを結びつけた。Osmani によれば、Claude Code はアプリを起動し、利用者と同じようにジャーニーをクリックして通れる。その手順を「verify」というスキルに入れておけば、コードがコミットされる前に手順が守られるよう Claude が確かめられる、と Osmani は書く。続けて 3 つのコマンドを挙げる。`/run` はアプリを起動して操作し、`/verify` は検証のループを回し、`/run-skill-generator` はアプリのビルドと起動のしかたを Claude に教える。
+
+投稿に添えられた画像は、Claude Code の公式ドキュメントの skills ページにある節「Run and verify your app」の冒頭と同じ文面である。公式ドキュメントはこの 3 つを同梱スキルとし、動いているアプリに対して変更を確かめるためのものだと説明する（表は公式ドキュメントからの転記）。
+
+| スキル | 公式ドキュメントの説明 |
+|---|---|
+| `/run` | アプリを起動して操作し、変更が動くところを見る |
+| `/verify` | アプリをビルドして実行し、コードの変更がするべきことをしていると確かめる。テストや型検査で代用しない |
+| `/run-skill-generator` | `/run` と `/verify` に、プロジェクトのビルドと起動のしかたを教える |
+
+公式ドキュメントによれば、`/run` と `/verify` は準備なしで使え、起動のしかたをプロジェクトの種類（CLI・サーバー・TUI・ブラウザで操作するもの）と README・`package.json`・`Makefile` から推測する。データベース、env ファイル、グラフィカルなセッション、複数の手順からなるビルドのように標準の起動を超えるものが要るプロジェクトでは、この推測が当てにならなくなる。`/run-skill-generator` はその手順を記録する。まっさらな環境からアプリを動かし、うまくいったインストールのコマンド・環境変数・起動スクリプトを、プロジェクトごとのスキルとして `.claude/skills/run-&lt;name&gt;/` にコミットする。以後は `/run` と `/verify` とリポジトリ内のほかのエージェントが、記録された手順に従う。実行するのはプロジェクトごとに 1 回で、ビルドや起動の手順が変わったらもう一度実行する。`/verify` も、記録された手順が無いままアプリを動かしたときは、うまくいった手順をリポジトリのルートの `.claude/skills/verify/SKILL.md` に書く。モノレポでは触れたパッケージのディレクトリに書く。ルートに記録されたスキルは同梱の `/verify` に置き換わる。
+
+「コミットされる前に守られる」という Osmani の一文にあたる仕組みは、同じページの次の節「Run your checks before each commit」に書かれているものだと考えられる。投稿自体はどの仕組みかを書いていない。公式ドキュメントによれば、セッションの開始時に `verify` か `simplify` という名前のスキルがあると、Claude Code のコミットの指示が、各コミットの直前にそれを実行するよう Claude に伝える。ドキュメントやテストだけの変更は除かれる。Claude Code v2.1.286 以降が必要で、条件は 3 つある。スキル（または同名の `.claude/commands/` のファイル）が enterprise・personal・project のいずれかの場所から読み込まれること、Claude がそのスキルを呼び出せること、`includeGitInstructions` を無効にしていないことである。同梱スキル、プラグインのスキル、claude.ai アカウントのスキルは対象に入らない。
+
+この仕組みは、上の節の区別で言えばフックでなく指示にあたる、と読める。コミットの前に実行せよと Claude に伝えるもので、実行されなければコミットを止めるとは公式ドキュメントに書かれていない。[[concepts/agent-era-verification]] にある Claude Code チームの commit gate は、セッションに `/code-review` か `/verify` が無いコミットをブロックする別の仕組みである。また公式ドキュメントは `/verify` を「テストや型検査で代用しない」確認としており、Playwright などで書いた E2E スイートを走らせることとは別のものとして書いている。Osmani の投稿は E2E テストの話から verify スキルへ続くが、書いた E2E スイートを verify スキルの手順にどう組み込むかは、投稿にも画像にも無い。
+
 ## テストスイートが任せられる範囲を決める
 
 Osmani は「優れたエンジニアリングとは、変更できるようにテストを書くことだ」と書く。人のチームは、テストスイートの弱さを直感で埋められる。日付処理のコードに触ると請求のコードが動かなくなることや、リリース前に特定のページを手で確かめる必要があることを、誰かが覚えている。エージェントはほとんどそれができず、リポジトリと受け取ったプロンプトから働くしかない。だから誰かの頭の中にしか無い規則は、事実上存在しないのと同じだ、というのが Osmani の主張である。
@@ -323,6 +373,8 @@ CLAUDE.md を「飛ばされうる指示」、フックを「自動で実行さ�
 - 「誰かの頭の中にしか無い規則」にあたるものを、このリポジトリで 1 つ挙げてテストケースに変えるなら何か。LESSONS.md に文章で書いている規則のうち、テストへ移せるものはどれか
 - テストを保護するフックが編集ツールにしか掛からないという制約は、このリポジトリの既存のフックにも当てはまるか。シェル経由の書き換えを CI 側で止める必要はあるか
 - 取得結果に入っていない図とフックのスクリプトは、X 記事の原文で何が示されているか
+- このリポジトリで `/run-skill-generator` を一度実行すると、ダッシュボードや公開サイトのビルドの手順はどこまで記録されるか。project の場所に `verify` スキルを置いたとき、コミットの直前の実行は `scripts/tests/` と何を走らせる形にするのがよいか
+
 
 ## 関連
 
@@ -333,6 +385,7 @@ CLAUDE.md を「飛ばされうる指示」、フックを「自動で実行さ�
 - [[concepts/claude-code-app-building-ten-tips]] — 同じ著者が TLA+ の 18 行のモデルで順序のバグを見つけた例を含む 10 項目
 - [[concepts/coding-agents-as-management]] — 同じ著者の記事。検証手段を渡すことを 1 番目に置き、要請と要件を分ける
 - [[concepts/digital-agency-ai-driven-dev-guidebook]] — デジタル庁の AI駆動開発実践ガイドブック。テストの期待結果は要求と仕様から人間が定め、「テストが通った」だけを完了としないと定める
+- [[business/one-person-ios-app-agent-fleet]] — Greg Isenberg の iOS アプリ事業の手引き。客の不満 1 つに Maestro のテストを 1 本書き、作ったモデルとは別のモデルに試させる
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

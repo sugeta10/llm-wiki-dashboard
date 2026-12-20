@@ -161,3 +161,4 @@ Isenberg は、全体をエージェントと 1 手順ずつ作るための 8 �
 - [[concepts/claude-code-orchestration]] — subagent・agent teams・worktree の使い分け
 - [[concepts/ambition-agent-bottleneck]] — Addy Osmani の記事。目標の桁を上げる前に検査を用意する、製品チームの単位の話
 - [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。トレースを読んで失敗を eval にするところから始め、その後の保守を主題にする
+- [[business/one-person-ios-app-agent-fleet]] — 同じ著者が、この準備を iOS アプリ事業に当てはめた手引き。客の不満をまとめた 1 つのファイルから 6 体のエージェントを動かす

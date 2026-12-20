@@ -88,3 +88,4 @@ Sokolovsky 本人は公開ポスト（2026-10-30）で「自分のアンスロ�
 - [[design/design-md]] — 参照仕様を常駐させて凡庸さを避ける別解
 - [[tools/ui-ux-pro-max]] — 構造化データベースから設計システムを生成する対照アプローチ
 - [[tools/impeccable]] — 同じ anti-slop 系の対照。工程を 24 の動詞に分けて対象と組で呼ばせ、兆候検出は LLM を使わない 62 ルールの検出器を hook・CI・ブラウザで回す（Paul Bakaus・Apache 2.0）
+- [[business/one-person-ios-app-agent-fleet]] — Greg Isenberg の iOS アプリ事業の手引き。AI で作った見た目への対策の 1 つとして Unslop を挙げ、プラグインとして入れるコマンドを示す
