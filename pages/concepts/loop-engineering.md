@@ -116,7 +116,7 @@ Geoffrey Huntley が命名。エージェントが完了すべきでないタイ
 - 2026-06-21 @rsensui: 「文脈は多いほど良い」への反証として ETH Zurich / LogicStar.ai（arXiv:2602.11988）を引用——AGENTS.md を肥大化させるとリポジトリ文脈なしより成功率が下がり推論コストが20%超増、人間が丁寧に書いた指示書でも約+4%止まりと主張（二次引用・未検証。[[papers/2026-li-skillsbench]] / [[concepts/claude-code-instruction-methods]] と同方向）
 - 2026-06-30 HuaShu「Orange Book」（Osmani 枠組みの論文スタイル再構成・[[concepts/loop-anatomy]] の出典）: 発火点の @steipete ポストは800万ビュー到達と記載。「Claude Code の約90%は自身が書いた」等の流布数値は二次まとめでラフな参考に留めよと HuaShu 自身が注記
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-春: Claude Code および Codex CLI がいずれも `/goal` コマンドを公式実装（[[tools/claude-code-goal]] 参照）。Haiku 評価器による検証済み停止条件付き自律実行
 

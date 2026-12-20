@@ -74,7 +74,7 @@ flowchart LR
 
 本Wikiが取り込んだのは@keitaro_aigcによる紹介ポストで、デジタル庁のTechブログ本文とリポジトリは未読である。データ基盤・情報源・スキルの各層をどう作っているかは未確認のため、上記以外の設計内容は本ページでは扱わない。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-16: Anthropicのデータサイエンス・データエンジニアリングチーム（Chen Chang, Clement Peng, Justin Leder, Johanne Jiao, Josh Cherry）が社内実績とベストプラクティスを公開。業務分析クエリの95%をClaudeで自動化し、総合精度~95%を達成している
 

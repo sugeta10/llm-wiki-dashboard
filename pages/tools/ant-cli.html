@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <article><h1>ant CLI（Claude Platform CLI）</h1>
 <p><strong>ant CLI</strong> は <a href="../companies/anthropic.html">anthropic</a> が提供する Claude Platform の公式コマンドラインツール。Claude Platform の<strong>全 API エンドポイントをターミナルから実行可能</strong>にし、Messages API の呼び出しや <a href="../tools/claude-managed-agents.html">claude-managed-agents</a> の起動を端末から直接行い、結果をそのままシェルにパイプできる。</p>
 <p>API を curl で叩く代わりに専用 CLI を被せる利点は、JSON を手書きせず<strong>型付きフラグやパイプした YAML からリクエストボディを組める</strong>こと、<code>@path</code> 参照でファイル内容を文字列フィールドに埋め込めること、<code>--transform</code>（GJSON path）でレスポンスから必要なフィールドだけ抽出できること（jq 等の別ツール不要）、List 系エンドポイントが自動ページネーションすることにある。X Developer Platform に対する <a href="../tools/xurl.html">xurl</a> と同じ「公式API専用CLI」の位置づけで、コーディングエージェント（<a href="../tools/claude-code.html">claude-code</a>）が <code>claude-api</code> スキル経由で ant CLI をネイティブに理解するため、エージェントに API 操作を任せやすい。</p>
-<h2>検証済み事実</h2>
+<h2>当事者の発表</h2>
 <ul>
 <li>2026-06-02: Anthropic 公式（@ClaudeDevs）が ant CLI を発表。Claude Platform の全 API エンドポイントをターミナルから実行可能、Messages API 呼び出し・Claude Managed Agents の起動・結果のシェルへのパイプに対応。Claude Code が <code>claude-api</code> スキルを使うことで ant CLI を理解する、と告知</li>
 <li>2026-06-05（公式ドキュメント）: コマンド体系は <code>ant &lt;resource&gt;[:&lt;subresource&gt;] &lt;action&gt; [flags]</code>（例 <code>ant messages create</code>、<code>ant models list</code>）。ネストリソースはコロン区切り</li>
@@ -87,7 +87,7 @@ document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
 
 API を curl で叩く代わりに専用 CLI を被せる利点は、JSON を手書きせず**型付きフラグやパイプした YAML からリクエストボディを組める**こと、`@path` 参照でファイル内容を文字列フィールドに埋め込めること、`--transform`（GJSON path）でレスポンスから必要なフィールドだけ抽出できること（jq 等の別ツール不要）、List 系エンドポイントが自動ページネーションすることにある。X Developer Platform に対する [[tools/xurl]] と同じ「公式API専用CLI」の位置づけで、コーディングエージェント（[[tools/claude-code]]）が `claude-api` スキル経由で ant CLI をネイティブに理解するため、エージェントに API 操作を任せやすい。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-02: Anthropic 公式（@ClaudeDevs）が ant CLI を発表。Claude Platform の全 API エンドポイントをターミナルから実行可能、Messages API 呼び出し・Claude Managed Agents の起動・結果のシェルへのパイプに対応。Claude Code が `claude-api` スキルを使うことで ant CLI を理解する、と告知
 - 2026-06-05（公式ドキュメント）: コマンド体系は `ant &lt;resource&gt;[:&lt;subresource&gt;] &lt;action&gt; [flags]`（例 `ant messages create`、`ant models list`）。ネストリソースはコロン区切り

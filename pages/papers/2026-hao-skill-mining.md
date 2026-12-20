@@ -15,7 +15,7 @@ flowchart LR
 
 パイプラインは3段。**Phase1**は隣接アクションのL2距離が閾値θを超えた点を変化点（スキル境界）とみなす（各アクションは10種one-hot＋座標＋時刻＋テキスト長＋スクロール量の15次元）。**Phase2**は各セグメントを平均・分散で要約し（長さ不変の bag-of-actions、ただし順序は捨てる）、対角ガウス間の2-Wasserstein/Bures距離で凝集型クラスタリング、さらにクラスタ割当を擬似ラベルにした教師ありコントラスト学習で埋め込みを精緻化。**Phase3**は採掘したスキル名で組んだプロンプトから Qwen3-8B を GRPO で学習し、次スキル系列の予測を評価する。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-XX: 採掘クラスタは**源データ（IW=InteraSkill Workflows、2,000本の合成エンタープライズ軌跡）上では可読**。k=8で8クラスタ中5つが正解スキルに対し純度0.95以上（document_edit=click/format/save、data_transfer=click/copy/paste、organize_files=click/right-click 等、明瞭なアクション特徴を持つ）。コントラスト精緻化後はKMeansでNMI=0.862・純度0.837まで上がる。
 - **しかし転移しない**。GRPO学習後の Qwen3-8B は IW skill-step精度を 18.5%→20.5% とわずかに上げるだけで、BrowseComp+ は 43.5%→43.3%（ほぼ不変）、WebArena は 55.8%→44.2%（**悪化**）。exact sequence match は0%。

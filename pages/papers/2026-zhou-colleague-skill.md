@@ -31,7 +31,7 @@ writer はメタデータをスキーマ v3 に正規化し、次を出力する
 
 公人プリセットは公開ソース蒸留の拡張で、一次資料（本人の著作・長尺インタビュー・記録された決定）を短い要約やコンテンツファームより優先し、字幕DL・文字起こし・整形・リサーチノート統合・品質チェック（メンタルモデル網羅・限界・表現パターン・内的緊張・出典URL・著作権安全）を備える。証拠が薄い箇所は汎用ペルソナ文で埋めず、確信度を下げて記録する。relationship プリセットは削除・修正・ローカル所有・非公開デフォルトを一級の成果物要件に引き上げ、ガバナンス面を前面に出す。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-29: arXiv 2605.31264 公開（cs.AI、Tianyi Zhou・Dongrui Liu・Leitao Yuan・Jing Shao・Xia Hu、所属 Shanghai Artificial Intelligence Laboratory）。GitHub: `titanwings/colleague-skill`。
 - 実装スペック（論文記載）：スキーマ v3。出力成果物は `SKILL.md` / `work.md` / `persona.md` / `work_skill.md` / `persona_skill.md` / `manifest.json` / `meta.json`。振る舞い修正レコード形式は `{scene, wrong, correct}`。対応ホストは Claude Code・OpenClaw・Codex・Hermes。プリセットは colleague / celebrity / relationship の3種。

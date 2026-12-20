@@ -43,7 +43,7 @@ crabbox ssh --id blue-lobster
 crabbox stop blue-lobster
 ```
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-28: CLIはGoバイナリ。ブローカーはCloudflare Worker + 単一Durable Object（公式サイト記載）
 - 2026-05-28: `brew install openclaw/tap/crabbox` でインストール可能（公式）

@@ -21,7 +21,7 @@ OpenMontageの設計思想は「コードのオーケストレーターを置か
 
 品質はエンジニアリングとして強制される。プロバイダー選定は7次元（タスク適合・出力品質・制御・信頼性・コスト効率・レイテンシ・継続性）でスコアリングして監査可能な決定ログに残し、レンダー前のバリデーションでスライドショー化（静止画が大半の「動くPowerPoint」）を弾き、レンダー後はffprobe・フレーム抽出・音声レベル解析による自己レビューが通った場合のみ動画を提示する。予算もestimate→reserve→reconcileで管理され、デフォルト上限$10・1アクション$0.50超で承認を挟む。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-28（公式README）: 12本の制作パイプライン（Animated Explainer / Cinematic / Documentary Montage / Clip Factory / Talking Head / Localization & Dub 等）を備え、動画生成14・画像生成10・TTS 4プロバイダーを横断する。ライセンスはGNU AGPLv3
 - 2026-06-28（公式README）: 全パイプライン共通フローは `research -> proposal -> script -> scene_plan -> assets -> edit -> compose`。各ステージにディレクター・スキル（Markdown）が紐づく

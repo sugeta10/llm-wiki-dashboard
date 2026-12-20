@@ -45,7 +45,7 @@ flowchart LR
 4. **意味の保存** — 元の目的からドリフトしてはならない
 5. **PRレビュー** — 全変更は人間レビューを経由し、直接コミットしない
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-18: NousResearch が `NousResearch/hermes-agent-self-evolution` を公開。MIT ライセンス、© 2026 Nous Research
 - GPU 訓練不要。テキストの変異・結果評価・最良変種の選抜をすべて API 呼び出しで実施し、1回の最適化コストは約 $2〜10

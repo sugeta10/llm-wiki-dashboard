@@ -4,7 +4,7 @@
 
 Googleの消費者向けAI戦略は、個別プロダクト課金ではなく**単一サブスクリプションで全AI製品の利用枠をまとめて配る**バンドル方式に集約されている。同じ製品（Gemini、NotebookLM、画像/動画/音楽生成、エージェント）を、ストレージ容量と「利用上限の倍率」で Plus < Pro < Ultra(5x/20x) と段階化する。AIの差別化を「どのモデルが使えるか」だけでなく「**どれだけ使えるか（rate limit）**」の軸でも価格設計している点が特徴で、ヘビーユーザーほど上位プランに引き上げる構造になっている。Geminiは [[companies/apple]] の次世代Apple Intelligenceにも技術提供されており、自社配布と他社OSへの基盤供給の両面を持つ。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-09: Google Oneは無料15GB／Basic 100GB／Standard 200GBのストレージ階層に加え、AI統合プラン **Google AI Plus（400GB）/ Pro（5TB）/ Ultra（20TB〜30TB）** を提供。
 - 2026-06-09: Gemini利用上限は Plus=2x、Pro=4x、Ultra=Proの5x／20x。Proプラン以上で「Proモデル」へのアクセス、Ultraで Deep Think へのアクセス。

@@ -47,7 +47,7 @@ Thariqは、システムプロンプト・CLAUDE.md・スキル・参照資料�
 
 Anthropicはこの簡略化を自動化する`claude doctor`コマンドをリリースし、システムプロンプト・スキル・CLAUDE.mdを自動で適正サイズへ調整する支援をするとThariqは紹介する。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-07-24: Anthropic Claude CodeチームのThariq（@trq212）が、Claude Opus 5・Fable 5世代でシステムプロンプトの80%以上を削減し、コーディング評価に測定可能な劣化がなかったと公表。
 

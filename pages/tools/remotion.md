@@ -6,7 +6,7 @@ GUI の動画編集ソフトと違い、構成がコード（＝中間記法）�
 
 同種の「コード/マークアップから決定論的に動画を生成」する系統に [[tools/hyperframes]]（HeyGen製OSS、HTML+data-*属性でMP4生成）がある。[[business/youtube-shorts-jidouka-marketing]] のような動画量産マーケのレンダリング層として、Remotion・HeyGen・Video-use 等の Skills が使われる。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-05（公式サイト）: 標準ワークフローは3段階——(1) **Remotion Studio** で再利用可能なコンポジション（テンプレート）を設計、(2) text/images/colors/timing/layouts を **props** として外部公開しアプリ・ジェネレータ・自動化から制御（parameterized rendering）、(3) **Player** で対話プレビュー後、ローカル/サーバ/サーバーレス/ブラウザ内でレンダリング
 - ライセンスは用途別の2系統。**Remotion for Automators**（動画生成ツール・prompt-to-video アプリ等を作る用途）は $0.01/render・月額最低 $100（10,000 renders で $100）。**Remotion for Creators**（自分用に少量制作）は $25/月・シート。4人以上の企業向けに Company License あり

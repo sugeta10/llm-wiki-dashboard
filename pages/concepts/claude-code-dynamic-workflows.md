@@ -62,7 +62,7 @@
 - **トークン予算**を明示できる（「use 10k tokens」でキャップ設定）
 - workflow menuで「s」を押すと保存でき、`~/.claude/workflows` に置くかスキルで配布できる。スキルで配布する場合はJSファイルをスキルフォルダに入れSKILL.mdで参照する。「verbatim実行するスクリプト」でなく「テンプレート」として扱うようClaudeに促すと柔軟になる
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-02: Anthropic Claude Codeチームの Thariq Shihipar・Sid Bidasaria が公式記事で、dynamic workflowsがリリース済みであり、上記6パターン・3失敗モード・ユースケースを公式に解説した（Claude Blogにも掲載）
 - 2026-06-02: BunのZig→Rust書き換えがworkflowを用いて実行されたと公式記事が明言

@@ -14,7 +14,7 @@
 - 2026-05-20: モデル変遷: Opus 4.7 → Opus 4.6（Fast mode 目的）→ Sonnet 4.6（コスト削減・日常タスクは十分）。重い推論が必要なときは `/model` でその場だけ Opus に切り替え
 - 2026-05-20: Git を使わず USB/ZIP 手動コピー設計の場合、`.sh` は BOM なし UTF-8+LF、`.ps1` は BOM 付き UTF-8+CRLF、`.py` は BOM なし UTF-8+LF と明示しないと片方の OS で動かないスクリプトが量産される
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-20: Claude Code の `settings.json` は `~/.claude/settings.json`（グローバル）とプロジェクトルートの `.claude/settings.json`（プロジェクト）の2階層で管理できる
 - 2026-05-20: `.mcp.json` は Claude Code がプロジェクトルートから読み込む仕様。Vault 内に移動すると接続が壊れる

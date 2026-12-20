@@ -42,7 +42,7 @@ AIエージェントがLLMへ送るデータを**送信前に圧縮**してト�
 
 `headroom learn` は失敗セッションをマイニングし、修正を `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` に書き戻す機能。これは [[concepts/self-refining-skills]] と同じ「失敗から学習ルールを蓄積する」発想を、ツール側で自動化したもの。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-02: 公式READMEが提示する**自己公表ベンチマーク**（独立検証ではない）。実エージェント負荷での削減率: Code search 17,765→1,408トークン（92%）、SRE incident debugging 65,694→5,118（92%）、GitHub issue triage 54,174→14,761（73%）、Codebase exploration 78,502→41,254（47%）
 - 2026-06-02: 精度保持ベンチ（N=100）: GSM8K 0.870→0.870（±0.000）、TruthfulQA 0.530→0.560（+0.030）、SQuAD v2 97%（19%圧縮時）、BFCL 97%（32%圧縮時）

@@ -20,7 +20,7 @@
 
 `/ce-code-review` をはじめ複数スキルが [[concepts/multi-agent-patterns]] を活用する。目的の面では [[concepts/spec-driven-development]] と重なり、仕様→計画→実行→レビュー→知識化のループを自動的に積み上げていく設計といえる。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-27: コアループは `/ce-brainstorm` → `/ce-plan` → `/ce-work` → `/ce-code-review` → `/ce-compound`（公式README）
 - 2026-05-27: 上流スキル `/ce-strategy` がSTRATEGY.mdとして問題・アプローチ・ペルソナ・メトリクス・トラックを記録。後続スキルがこれを参照することで戦略が各作業に流れ込む（公式README）

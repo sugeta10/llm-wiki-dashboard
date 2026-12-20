@@ -6,7 +6,7 @@ Pawel Huryn が公開するプロダクトマネジメント向けの Claude Cod
 
 これは「企業の最初のAI戦略はスキルライブラリ」（[[business/skill-library-strategy]]）の思想を PM 職能で体現したもの: アクセスではなく**判断の言語化**をスキルとして資産化し、誰でも再利用できる形に落とす。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-05: 作者 Pawel Huryn が v2.0 を告知。**9 plugins / 68 skills / 42 commands**、Free・MIT ライセンス。OSS リポジトリは GitHub **12K stars**（作者の自己公表値）
 - 2026-06-10 (公式リポジトリREADME): 9プラグインの内訳は pm-product-discovery（13skills/5cmd）・pm-product-strategy（12/5）・pm-execution（16/11）・pm-market-research（7/3）・pm-data-analytics（3/3）・pm-go-to-market（6/3）・pm-marketing-growth（5/2）・pm-toolkit（4/5）・pm-ai-shipping（2/5）。**Codex CLI はClaude Codeと同じmarketplaceファイルを直接読むためネイティブ導入可**（ただし`/slash`コマンドはClaude Code専用、Codexではプレーン言語で記述）。Gemini CLI/OpenCode/Cursor/Kiro は `SKILL.md` をコピーすればスキルのみ利用可

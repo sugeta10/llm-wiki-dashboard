@@ -16,7 +16,7 @@ LLMエージェントは、過去の経験を毎回フルに保持する代わ�
 - 2026-05-16: 継続的に統合されたメモリは「壊れやすい（fragile）」傾向があり、期待に反して悪化しうる、という著者の主張
 - 2026-05-16: 関連コメント（@dylan_works_）: 「LLMエージェントが経験を繰り返しテキストの"教訓"に書き直すと、メモリが良くなるのではなく悪くなる」
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-16: 論文タイトル「Useful Memories Become Faulty When Continuously Updated by LLMs」（著者: Hao Peng (@haopeng_uiuc) et al., UIUC）
 

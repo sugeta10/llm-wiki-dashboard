@@ -4,7 +4,7 @@
 
 API を curl で叩く代わりに専用 CLI を被せる利点は、JSON を手書きせず**型付きフラグやパイプした YAML からリクエストボディを組める**こと、`@path` 参照でファイル内容を文字列フィールドに埋め込めること、`--transform`（GJSON path）でレスポンスから必要なフィールドだけ抽出できること（jq 等の別ツール不要）、List 系エンドポイントが自動ページネーションすることにある。X Developer Platform に対する [[tools/xurl]] と同じ「公式API専用CLI」の位置づけで、コーディングエージェント（[[tools/claude-code]]）が `claude-api` スキル経由で ant CLI をネイティブに理解するため、エージェントに API 操作を任せやすい。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-02: Anthropic 公式（@ClaudeDevs）が ant CLI を発表。Claude Platform の全 API エンドポイントをターミナルから実行可能、Messages API 呼び出し・Claude Managed Agents の起動・結果のシェルへのパイプに対応。Claude Code が `claude-api` スキルを使うことで ant CLI を理解する、と告知
 - 2026-06-05（公式ドキュメント）: コマンド体系は `ant <resource>[:<subresource>] <action> [flags]`（例 `ant messages create`、`ant models list`）。ネストリソースはコロン区切り

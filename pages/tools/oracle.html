@@ -44,7 +44,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   C --&gt; A
   A --&gt; S[&quot;セッション保存・再生・followup&quot;]</pre>
 <p>工程ごとにモデルを使い分ける <a href="../concepts/llm-model-selection-strategy.html">llm-model-selection-strategy</a>（上流＝大きいモデル／下流＝小さいモデルのサンドイッチ戦略）を、エージェントのワークフローに差し込む実装にあたる。日常の実装は手元のモデルで回し、「重い判断」だけ最上位モデルに投げる発想。複数モデルへ同時に問うパネルは、役割分担と匿名レビューで盲点を炙り出す <a href="../concepts/llm-council.html">llm-council</a> を機械的な土台として支える（oracle はモデルを並べて回答を集約するところまでを担い、役割設計・匿名化はプロンプト側の設計に委ねる）。</p>
-<h2>検証済み事実</h2>
+<h2>当事者の発表</h2>
 <ul>
 <li>2026-06-23: 既定モデルは <strong>GPT-5.5 Pro</strong>。対応モデルは GPT-5.x 系（5.5 / 5.4 / 5.2 / 5.1 と各 Pro、5.1 Codex 等）・Gemini 3.1 Pro / 3.5 Flash / 3.1 Flash-Lite・<a href="../models/gpt-5-5.html">Claude Sonnet 4.6</a> ではなく Claude Sonnet 4.6 / Opus 4.1、加えて OpenRouter の任意 ID。<code>--models</code> で複数を並べ1回の実行で同時に問える（README）</li>
 <li>2026-06-23: 2エンジン構成。<strong>API</strong>（最も信頼できる経路。<code>OPENAI_API_KEY</code> / <code>GEMINI_API_KEY</code> / <code>ANTHROPIC_API_KEY</code> を環境変数で要求）と <strong>browser</strong>（API キー不要で Chrome の ChatGPT を自動操作、experimental。macOS で安定、Linux/Windows も対応）。自動化が塞がれた場合は <code>--render</code> / <code>--copy</code> で組み立てたバンドルを手動ペーストできる（README）</li>
@@ -115,7 +115,7 @@ flowchart LR
 
 工程ごとにモデルを使い分ける [[concepts/llm-model-selection-strategy]]（上流＝大きいモデル／下流＝小さいモデルのサンドイッチ戦略）を、エージェントのワークフローに差し込む実装にあたる。日常の実装は手元のモデルで回し、「重い判断」だけ最上位モデルに投げる発想。複数モデルへ同時に問うパネルは、役割分担と匿名レビューで盲点を炙り出す [[concepts/llm-council]] を機械的な土台として支える（oracle はモデルを並べて回答を集約するところまでを担い、役割設計・匿名化はプロンプト側の設計に委ねる）。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-23: 既定モデルは **GPT-5.5 Pro**。対応モデルは GPT-5.x 系（5.5 / 5.4 / 5.2 / 5.1 と各 Pro、5.1 Codex 等）・Gemini 3.1 Pro / 3.5 Flash / 3.1 Flash-Lite・[[models/gpt-5-5|Claude Sonnet 4.6]] ではなく Claude Sonnet 4.6 / Opus 4.1、加えて OpenRouter の任意 ID。`--models` で複数を並べ1回の実行で同時に問える（README）
 - 2026-06-23: 2エンジン構成。**API**（最も信頼できる経路。`OPENAI_API_KEY` / `GEMINI_API_KEY` / `ANTHROPIC_API_KEY` を環境変数で要求）と **browser**（API キー不要で Chrome の ChatGPT を自動操作、experimental。macOS で安定、Linux/Windows も対応）。自動化が塞がれた場合は `--render` / `--copy` で組み立てたバンドルを手動ペーストできる（README）

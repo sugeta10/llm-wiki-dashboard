@@ -64,7 +64,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><strong>Cross-agent memory</strong> — Claude/Codex/Gemini 間で共有するメモリストア（出所付き・自動重複排除）</li>
 </ul>
 <p><code>headroom learn</code> は失敗セッションをマイニングし、修正を <code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>GEMINI.md</code> に書き戻す機能。これは <a href="../concepts/self-refining-skills.html">self-refining-skills</a> と同じ「失敗から学習ルールを蓄積する」発想を、ツール側で自動化したもの。</p>
-<h2>検証済み事実</h2>
+<h2>当事者の発表</h2>
 <ul>
 <li>2026-06-02: 公式READMEが提示する<strong>自己公表ベンチマーク</strong>（独立検証ではない）。実エージェント負荷での削減率: Code search 17,765→1,408トークン（92%）、SRE incident debugging 65,694→5,118（92%）、GitHub issue triage 54,174→14,761（73%）、Codebase exploration 78,502→41,254（47%）</li>
 <li>2026-06-02: 精度保持ベンチ（N=100）: GSM8K 0.870→0.870（±0.000）、TruthfulQA 0.530→0.560（+0.030）、SQuAD v2 97%（19%圧縮時）、BFCL 97%（32%圧縮時）</li>
@@ -153,7 +153,7 @@ AIエージェントがLLMへ送るデータを**送信前に圧縮**してト�
 
 `headroom learn` は失敗セッションをマイニングし、修正を `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` に書き戻す機能。これは [[concepts/self-refining-skills]] と同じ「失敗から学習ルールを蓄積する」発想を、ツール側で自動化したもの。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-02: 公式READMEが提示する**自己公表ベンチマーク**（独立検証ではない）。実エージェント負荷での削減率: Code search 17,765→1,408トークン（92%）、SRE incident debugging 65,694→5,118（92%）、GitHub issue triage 54,174→14,761（73%）、Codebase exploration 78,502→41,254（47%）
 - 2026-06-02: 精度保持ベンチ（N=100）: GSM8K 0.870→0.870（±0.000）、TruthfulQA 0.530→0.560（+0.030）、SQuAD v2 97%（19%圧縮時）、BFCL 97%（32%圧縮時）

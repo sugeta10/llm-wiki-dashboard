@@ -4,7 +4,7 @@ AIコーディングエージェント（[[tools/claude-code]]・[[tools/cursor]
 
 関連: [[tools/claude-code]] / [[tools/cursor]] / [[tools/openai-codex]] / [[tools/hermes-agent]]
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-24: **平均コスト35%削減・トークン57%削減・速度46%向上・ツール呼び出し71%削減**（7つのOSSリポジトリ・Claude Opus 4.7ヘッドレスで4回実行中央値）
 - 2026-05-24: ベンチマーク対象: VS Code（TS・約1万ファイル）・Excalidraw・Django・Tokio・OkHttp・Gin・Alamofire の7コードベース

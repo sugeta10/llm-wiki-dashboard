@@ -31,7 +31,7 @@ autoreview --reviewers codex,claude --model codex=gpt-5.1 --thinking codex=high 
 - ネストされたレビュー・別のエンジン呼び出しは禁止（ヘルパー内部で行う）
 - アクション可能な指摘がゼロで exit 0 が出たら停止する。追加の確認レビューは不要
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-28: デフォルトエンジンは Codex（環境変数 `AUTOREVIEW_ENGINE` で切替可能）
 - 2026-05-28: `--reviewers codex,claude` または `--panel` で複数エンジンレビューパネルを実行できる

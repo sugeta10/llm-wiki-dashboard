@@ -13,7 +13,7 @@
 - 2026-05-26: monitor モードでは SQLite をリアルタイム購読し、メッセージが届いた瞬間に会話に割り込む。これにより2台のエージェントが人間の介入なしでマルバツゲームを完走した
 - 2026-05-26: 設計上の最大の課題はClaude Code（Monitor/SessionStart hookあり）とCodex（これらなし）の機能差を吸収すること
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-26: 受信モードは手動取得・hook（Turn終了タイミング）・monitor（SQLiteブロッキング読み取り）の3方式。Codexのデフォルトはhook、Claude CodeのデフォルトはmonitorまたはbothモードまたはSQLite WALモード（マルチリーダー+1ライター）
 

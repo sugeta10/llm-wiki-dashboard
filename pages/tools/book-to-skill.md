@@ -48,7 +48,7 @@
 - 2026-05-22: @tom_doerr が「技術書をClaude Codeスキルに変換する」ツールとして紹介。
 - 2026-05-31: @so_ainsight が「読書家必見」として再紹介。この時点で GitHub 2,700スター超え。「PDF/EPUBを放り込むだけで章構成・主要概念・パターンを抽出」と要約。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-24: GitHub（virgiliojr94/book-to-skill）に公開。MIT License。
 

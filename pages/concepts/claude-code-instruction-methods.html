@@ -119,7 +119,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 </tr>
 </tbody>
 </table>
-<h2>検証済み事実</h2>
+<h2>当事者の発表</h2>
 <ul>
 <li>2026-06-20: 公式ブログ「Steering Claude Code」（claude.com/blog）が、振る舞い制御の手段を <strong>CLAUDE.md・rules・skills・subagents・hooks・output styles・append-system-prompt の7つ</strong>と整理。各手段は①コンテキストへのロード時点 ②圧縮（compaction）後の生存 ③権威の強さ で性質が決まる。</li>
 <li><strong>CLAUDE.md（root）はメモ化</strong>：セッション開始で読まれキャッシュされ、圧縮時にキャッシュ破棄→再読込で復元する。サブディレクトリのCLAUDE.mdはそのディレクトリ配下を読むまでロードされず、path-scopedルールと同じ圧縮挙動（触り直すまで消える）。Anthropic推奨は<strong>CLAUDE.mdを200行未満に保ち、オーナーを置きコードのようにレビュー</strong>する。</li>
@@ -224,7 +224,7 @@ mindmap
 | **Output styles**（`.claude/output-styles/`） | 開始時、システムプロンプトへ注入 | 圧縮されない | 高 | 役割の大変更（コード assistant→汎用 assistant） |
 | **append-system-prompt** | 開始時、CLIフラグで該当起動のみ | 圧縮されない | 中 | トーン・応答長・整形の好み |
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-20: 公式ブログ「Steering Claude Code」（claude.com/blog）が、振る舞い制御の手段を **CLAUDE.md・rules・skills・subagents・hooks・output styles・append-system-prompt の7つ**と整理。各手段は①コンテキストへのロード時点 ②圧縮（compaction）後の生存 ③権威の強さ で性質が決まる。
 - **CLAUDE.md（root）はメモ化**：セッション開始で読まれキャッシュされ、圧縮時にキャッシュ破棄→再読込で復元する。サブディレクトリのCLAUDE.mdはそのディレクトリ配下を読むまでロードされず、path-scopedルールと同じ圧縮挙動（触り直すまで消える）。Anthropic推奨は**CLAUDE.mdを200行未満に保ち、オーナーを置きコードのようにレビュー**する。

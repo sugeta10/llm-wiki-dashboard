@@ -50,7 +50,7 @@ session = client.beta.sessions.create(
 )
 ```
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-23: Anthropic公式ドキュメント（platform.claude.com）に記載された正式仕様
 - 2026-05-23: ライフサイクル5状態 — `pending`（キュー済み）→ `running`（処理中）→ `completed` / `failed` / `canceled`

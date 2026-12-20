@@ -17,7 +17,7 @@
 
 Boris Cherny（Claude Code 作者）は、Opus 4.8 が長時間の自律作業ベンチマークで最優秀という報告が増えていると発信し、自律実行の tips として auto mode で権限確認を省くことと [[concepts/claude-code-dynamic-workflows]] でのオーケストレーション活用を挙げる。長時間自律の評価軸としては、1Bトークン予算でコーディングエージェントの継続動作を測る SWE-Marathon（@rishi_desai2 引用。Slack をゼロからビルド／JAX コードベースを PyTorch へ書き換え／C コンパイラを Rust で実装等のタスクを含む）が登場している。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-30: Anthropic公式が示したOpus 4.8の3機能：Effort Control、Fast Mode（約2.5倍速度）、[[concepts/claude-code-dynamic-workflows]]（最大1,000並列エージェント）
 - 2026-05-29（CodeRabbitベンチマーク）: 評価対象は軽微・小規模・大規模の複雑度階層からサンプリングした100件のオープンソースPR

@@ -71,7 +71,7 @@ tunnel-client run --profile local-stdio
 
 - 2026-05-29: エンタープライズ展開における意義：「社内MCPサーバーを外に晒さずにChatGPT/Codexと繋げる」ことで、セキュリティ部門が「絶対ダメ」と言い続けてきたAI連携の障壁を解消する発表として受け止められている（@tetumemo 解説）
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-05-28: `tunnel-client` はOpenAI公式リリース（`openai/tunnel-client`）として公開（公式APIドキュメント記載）。
 - 2026-05-28: デフォルト接続先 `api.openai.com:443`、制御プレーンmTLS設定時は `mtls.api.openai.com:443`（`/v1/tunnel/*` パス）。

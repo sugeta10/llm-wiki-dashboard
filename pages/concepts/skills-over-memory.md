@@ -37,7 +37,7 @@ flowchart TD
 - 2026-06-27: 著者は自分の68個のプロジェクトCLAUDE.mdのうち48個が `@AGENTS.md` の1行だけだと述べ、あるポストが「AGENTS.md を持つリポは6万件、Claude Code/Codex/Cursor/Aider/Devin/Copilot/Gemini CLI/Windsurf/Amazon Q が読む」と数えたと引用（未確認）。
 - 2026-06-28: 同記事のTL;DR告知ポスト（@mvanhorn）。「主流の助言は『より大きなメモリシステムを作れ』だが、自分は逆を行った」という記事の主旨を要約するのみで新情報なし。
 
-## 検証済み事実
+## 当事者の発表
 
 - 2026-06-27: Anthropic のメモリ文書が「各 CLAUDE.md を200行未満に保て。長いファイルはより多くのコンテキストを消費し遵守を下げる」と推奨していること、Claude Code が `@` 行による import（`@AGENTS.md`）と `ln -s AGENTS.md CLAUDE.md` のシンボリックリンクの双方を認めることは、いずれも公式ドキュメントに基づく記述として article 内で引用されている。
 - 2026-06-27: auto-memory のトグルは Claude Code のターミナルで `/memory` を実行して切り替える（アプリ内設定では切れない）と明記。
