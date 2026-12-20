@@ -114,3 +114,4 @@ flowchart LR
 - [[concepts/ai-engineer-interview-questions]] — 「変更で何が壊れていないと言えるか」を採用面接の問いにした版。本ページはその答えになる装置
 - [[tools/claude-code-eval-builder]] — `/eval-builder`。固定の試験を過去の PR から作り、コードレビューの規則を変えるたびに流し直す Claude Code の公式コマンド
 - [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。試験を足したあとの入れ替え・分割・引退まで含めた eval の保守と、それを提案の形で引き受ける Eval Factory
+- [[concepts/agent-eval-techniques-fifteen]] — Akshay Pachaar の eval 技法 15 個の一覧と Opik の紹介記事。pass@k と pass^k の違い、デバッグした失敗をそのつど回帰テストにする仕組み

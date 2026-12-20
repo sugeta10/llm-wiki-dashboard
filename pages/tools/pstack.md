@@ -213,3 +213,4 @@ README は「Cursor にはすでに優れたプランモードがあり pstack �
 - [[concepts/agent-text-ablation-audit]] — 同じ著者のプロンプト。AGENTS.md やスキルの文章を棚卸しし、強制できる規則を lint とテストへ移して残りを ablation eval で選別する
 - [[concepts/skill-waste-audit-prompt]] — まかねこ（@makaneko_AI）のスキル点検プロンプト。`/no-prose` と同じ週に出た、スキルの指示をスクリプトへ移す手順
 - [[concepts/agent-determinism-techniques]] — 同じ著者が AI Engineer 講演から抜き出した、エージェントの判断を決定論的な検査へ移す技法の 7 分類の一覧
+- [[concepts/engineer-positioning-reading-list]] — kaito（@cu30rry_）が「エンジニアは何を学ぶべきか」に pstack と答え、学ぶ 6 項目と必読書を挙げた 2 本の投稿

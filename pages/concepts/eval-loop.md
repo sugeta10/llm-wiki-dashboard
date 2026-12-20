@@ -91,3 +91,4 @@ eval loopは3か所で走り、それぞれ捕捉する失敗が違う：
 - [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。直近 30 回の実行を読むところから始め、PASS／FAIL の質問と別モデルの審判でスキルの eval を作る手順
 - [[business/two-frontiers-of-intelligence]] — Satya Nadella の「eval は事業の成果を測るべき」という主張と、成果から始めて eval を書きモデルを選び直し続ける 5 手順
 - [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。capability eval と regression eval の区別と、飽和した eval を引退させる判断
+- [[concepts/agent-eval-techniques-fifteen]] — Akshay Pachaar の投稿。「エージェントに自分の仕事を評価させない」として、別のモデルの審判を新しいコンテキストで走らせる規則

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>engineer-positioning-reading-list - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>engineer-positioning-reading-list</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="engineer-positioning-reading-list.md">Markdownで表示</a></div>
+  <div class="meta">concepts/engineer-positioning-reading-list · concepts · <span title="2026-12-20">今日</span></div>
+  <article><h1>次世代のエンジニアへの助言：ポジショニングと必読書（kaito）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: ソフトウェアエンジニアでテックリードの kaito（@cu30rry_）が、「次の世代のエンジニアに必読書・進む道・助言はあるか」という質問に返した投稿。キャリアは「ポジショニング」を意識し、組織の中でほかの人と比べて何に秀でているかという比較優位から足りないスキルを見つけること、その前に自分の価値観と才能を考えることを勧め、10 項目の必読書と番外編 1 冊を挙げる。エンジニアリングの本は少ないと本人が断っている。</p>
+</blockquote>
+<p>この投稿は 2 つの質問への連続した返答の 2 本目にあたる。最初の質問は y_qecea（@y_qecea）の「Python も JavaScript も知らない前提で、ソフトウェアエンジニアとしてずっと通用するために何の基礎を学ぶべきか」で、kaito は「pstack だ」と答えた。y_qecea はその返答をもとに AI と学習計画を作ったうえで、本職のエンジニアから必読書や具体的な道筋を聞きたいと重ねて尋ね、本ページの投稿はそれへの返答である。ブックマークの取得結果は冒頭の 2 段落で途切れていたため、2 本とも全文を X API で取り直した。</p>
+<h2>ポジショニングと比較優位</h2>
+<p>kaito は、キャリアの進め方は個人の目的によると断ったうえで、「ポジショニング」を意識するとよいと書く。多くの人は組織で働くので比較優位という考え方が重要になる、というのが理由である。比較優位は、組織の中でほかの人と比べたとき自分が何に秀でているかを考えることを指す。</p>
+<p>kaito 自身もこれをよく考えており、考えることで足りないスキルをパズルのピースを埋めるように見つけられるという。全然足りないと痛感することのほうが多い、とも添えている。</p>
+<p>そのうえで、次の世代のエンジニアやこれから目指す人には、まず自分の価値観と才能について考えることを勧める。いまからエンジニアを目指すのは厳しい道のりだが、その中で人生のコンパスになるのが価値観と、いま持っている才能だ、と kaito は書く。</p>
+<h2>必読書（投稿からの転記）</h2>
+<p>kaito は冒頭で、自分の場合は特殊で、エンジニアリングに関する本をそれほど読んできていないと断っている。番号は投稿のもので、7 番と 9 番には 2 冊ずつ入っているため、10 項目で 12 冊、番外編を足して 13 冊になる（冊数の合計は wiki 側で出した）。著者名は投稿に無いので書いていない。</p>
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>本</th>
+<th>kaito の説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>リーダブルコード</td>
+<td>エージェント時代でも通用するコードの書き方が学べる</td>
+</tr>
+<tr>
+<td>2</td>
+<td>No Rules</td>
+<td>NETFLIX の文化について学べる。特に「コンテキストによるマネジメント」はエージェント時代に必須の知識</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Long Game</td>
+<td>自分にとっての北極星を定めること、長期思考の重要性が学べる</td>
+</tr>
+<tr>
+<td>4</td>
+<td>最高の体調</td>
+<td>成果を出す・時間あたりの効率よく働く・学習するなど、何をするにも健康が欠かせない</td>
+</tr>
+<tr>
+<td>5</td>
+<td>WHITE SPACE</td>
+<td>空白時間の重要性が学べる。脳は何もしていないときに最も活動する</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Think Again</td>
+<td>再考することの重要性が理解でき、学習の意欲も上げてくれる</td>
+</tr>
+<tr>
+<td>7</td>
+<td>内向型人間の時代・Insight</td>
+<td>kaito 自身がかなり内向的で、自分を知り、特徴や価値観をどう活かすかを学べる。Insight は万人に勧められる</td>
+</tr>
+<tr>
+<td>8</td>
+<td>奪われた集中力</td>
+<td>よいアウトプットにはよいインプットが要る。集中力は現代で最も価値のある資産の 1 つ</td>
+</tr>
+<tr>
+<td>9</td>
+<td>才能の科学・失敗の科学</td>
+<td>いちばん成功した人はいちばん失敗した人である。失敗を言い合える組織がなぜ強いか、才能は集中的で圧倒的な時間の投下から芽生えることが分かる</td>
+</tr>
+<tr>
+<td>10</td>
+<td>【Cursor pstack】AIエージェントに開発を任せる環境をつくる ―月2,500件のPRを支えた開発基盤とは？</td>
+<td>自画自賛で申し訳ないが、エンジニアリングの本質的な思考が得られる</td>
+</tr>
+<tr>
+<td>番外編</td>
+<td>忙しい人に読んでもらえる文章術</td>
+<td>理解しやすい文章だけでなく、人を動かせる文章の書き方が学べる。人を動かせるということは、エージェントをうまく動かせるプロンプトを書けるということでもある</td>
+</tr>
+</tbody>
+</table>
+<p>9 番には「才能は開花させるもの、センスは磨くもの」という一文が添えられている。10 番は Zenn で公開されている本で、ページの記載では 2026-06-18 公開・無料である（題と説明と公開日だけを確かめ、本文は読んでいない）。</p>
+<h2>前の投稿：何を学ぶべきか</h2>
+<p>1 本目の投稿で kaito は、pstack の考え方はエンジニアリングの思考法が基盤になっているので、それを学べばよいと答え、6 つを挙げた。</p>
+<ol>
+<li>BDD と Contract</li>
+<li>決定論的・実証的であることがなぜ重要か</li>
+<li>ランタイム検証・形式検証</li>
+<li>逆ピラミッド型の制約</li>
+<li>コードベースがどうあるべきか</li>
+<li>文章力（伝える力、忙しい人にも理解させる力）</li>
+</ol>
+<p>これらはエージェントと働くときだけでなく、人間のエンジニアや新人と仕事をするうえでも重要な考え方とスキルだ、と kaito は書く。</p>
+<p>より新しく、かつ古びにくいものとしては、ハーネスの下の層にあたる言語とフレームワークを学ぶことを勧める。理由は 2 つ挙げられている。pstack のような低い層のハーネスがエージェントに多くの作業をさせるか大量のトークンを投じて実現していたことを、言語のコンパイラなどの仕組みが行うようになること。そしてそのほうが強制力が強く、トークンの効率がよいことである。トークンは貴重な資源の 1 つで、すべてをエージェントに任せるのはいまも悪いやり方とされている、と kaito は添える。</p>
+<p>学び方について、kaito は記述の方法よりも次の 5 点を見ているという。</p>
+<ol>
+<li>思想・哲学・コンセプト</li>
+<li>それをどんな技術で体現・解決しているか</li>
+<li>言語・技術ごとの性質（例として Rust と Go の違い）</li>
+<li>エージェントにとって何が、どこが向いているか</li>
+<li>どんな用途に向いているか</li>
+</ol>
+<p>新しい技術の多くは既知のものの組み合わせで新しさを出しているので、「あんな技術があったな」「ここで使えるのでは」と思い出せるフックとして覚えておくことが重要だ、というのが kaito の締めである。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>以下は wiki 側の読みである。</p>
+<p>1 本目の 6 項目のうち 4 つは、<a href="../tools/pstack.html">pstack</a> と、pstack の作者 Lauren（@poteto）の投稿を扱った既存ページの主題にあたる。逆ピラミッド型の制約は <a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a>、決定論への移し替えとランタイム検証・形式検証は <a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a>、コードベースのあり方は <a href="../concepts/organic-architecture.html">organic-architecture</a> にあたると考えられる。kaito の 2 本の投稿は、それらを「初学者が何から学ぶか」という問いに並べ直したものと読める。</p>
+<p>「言語のコンパイラが行うようになる」という見通しは、<a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a> の上の層（コードベースと静的解析）に労力を寄せる考え方を、学習の順序に当てはめたものと考えられる。</p>
+<p>キャリアの助言としては、<a href="../concepts/career-advice-ai-age.html">career-advice-ai-age</a> の Phil Chen が「何が希少か」という市場全体の見立てから入るのに対し、kaito は「組織の中のほかの人と比べて」という身近な比較から入る。<a href="../concepts/action-space.html">action-space</a> の上野山勝也が環境の選び方を問うのに対し、kaito は価値観と才能という本人の内側から始めるよう勧めている。必読書の半分以上が健康・集中力・内向性・再考といった本人の状態を扱う本であることも、この順序と合っている。</p>
+<h2>問い</h2>
+<ul>
+<li>自分が属する組織で、ほかの人と比べて秀でているものは何か。エージェントが書く量が増えたあとも残るのはどれか</li>
+<li>No Rules の「コンテキストによるマネジメント」は、エージェントへの指示の書き方のどこに当たるか。規則で縛る書き方と文脈を渡す書き方を、手元の指示ファイルで見比べる</li>
+<li>Zenn の本（10 番）は pstack の全項目を解説するとある。<a href="../tools/pstack.html">pstack</a> の転記と食い違う箇所や、README に無い説明があるか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../tools/pstack.html">pstack</a> — kaito が「何を学ぶべきか」への答えに挙げたスキル群。10 番の本の主題</li>
+<li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a> — 1 本目の投稿の「逆ピラミッド型の制約」にあたる、pstack の作者 Lauren の投稿</li>
+<li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a> — エージェントの判断を決定論へ移す技法の 7 分類。「決定論的・実証的」「ランタイム検証・形式検証」にあたる</li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a> — Lauren の講演を kaito がまとめた投稿。「コードベースがどうあるべきか」にあたる</li>
+<li><a href="../concepts/career-advice-ai-age.html">career-advice-ai-age</a> — Phil Chen のキャリア戦略 6 指針。希少な資源から入る市場の見立て</li>
+<li><a href="../concepts/action-space.html">action-space</a> — 上野山勝也の「アクション空間」。キャリアを環境の選び方として問う</li>
+<li><a href="../tools/grok-bot-essential-bots.html">grok-bot-essential-bots</a> — 同じ著者が選んだ Grok Bot の Bot 10 体</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a></li>
+<li><a href="../concepts/career-advice-ai-age.html">career-advice-ai-age</a></li>
+<li><a href="../tools/pstack.html">pstack</a></li>
+<li><a href="../concepts/action-space.html">action-space</a></li>
+<li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2134235040016187739" rel="noopener" target="_blank">https://x.com/i/web/status/2134235040016187739</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># 次世代のエンジニアへの助言：ポジショニングと必読書（kaito）
+
+&gt; **TL;DR**: ソフトウェアエンジニアでテックリードの kaito（@cu30rry_）が、「次の世代のエンジニアに必読書・進む道・助言はあるか」という質問に返した投稿。キャリアは「ポジショニング」を意識し、組織の中でほかの人と比べて何に秀でているかという比較優位から足りないスキルを見つけること、その前に自分の価値観と才能を考えることを勧め、10 項目の必読書と番外編 1 冊を挙げる。エンジニアリングの本は少ないと本人が断っている。
+
+この投稿は 2 つの質問への連続した返答の 2 本目にあたる。最初の質問は y_qecea（@y_qecea）の「Python も JavaScript も知らない前提で、ソフトウェアエンジニアとしてずっと通用するために何の基礎を学ぶべきか」で、kaito は「pstack だ」と答えた。y_qecea はその返答をもとに AI と学習計画を作ったうえで、本職のエンジニアから必読書や具体的な道筋を聞きたいと重ねて尋ね、本ページの投稿はそれへの返答である。ブックマークの取得結果は冒頭の 2 段落で途切れていたため、2 本とも全文を X API で取り直した。
+
+## ポジショニングと比較優位
+
+kaito は、キャリアの進め方は個人の目的によると断ったうえで、「ポジショニング」を意識するとよいと書く。多くの人は組織で働くので比較優位という考え方が重要になる、というのが理由である。比較優位は、組織の中でほかの人と比べたとき自分が何に秀でているかを考えることを指す。
+
+kaito 自身もこれをよく考えており、考えることで足りないスキルをパズルのピースを埋めるように見つけられるという。全然足りないと痛感することのほうが多い、とも添えている。
+
+そのうえで、次の世代のエンジニアやこれから目指す人には、まず自分の価値観と才能について考えることを勧める。いまからエンジニアを目指すのは厳しい道のりだが、その中で人生のコンパスになるのが価値観と、いま持っている才能だ、と kaito は書く。
+
+## 必読書（投稿からの転記）
+
+kaito は冒頭で、自分の場合は特殊で、エンジニアリングに関する本をそれほど読んできていないと断っている。番号は投稿のもので、7 番と 9 番には 2 冊ずつ入っているため、10 項目で 12 冊、番外編を足して 13 冊になる（冊数の合計は wiki 側で出した）。著者名は投稿に無いので書いていない。
+
+| 番号 | 本 | kaito の説明 |
+|---|---|---|
+| 1 | リーダブルコード | エージェント時代でも通用するコードの書き方が学べる |
+| 2 | No Rules | NETFLIX の文化について学べる。特に「コンテキストによるマネジメント」はエージェント時代に必須の知識 |
+| 3 | Long Game | 自分にとっての北極星を定めること、長期思考の重要性が学べる |
+| 4 | 最高の体調 | 成果を出す・時間あたりの効率よく働く・学習するなど、何をするにも健康が欠かせない |
+| 5 | WHITE SPACE | 空白時間の重要性が学べる。脳は何もしていないときに最も活動する |
+| 6 | Think Again | 再考することの重要性が理解でき、学習の意欲も上げてくれる |
+| 7 | 内向型人間の時代・Insight | kaito 自身がかなり内向的で、自分を知り、特徴や価値観をどう活かすかを学べる。Insight は万人に勧められる |
+| 8 | 奪われた集中力 | よいアウトプットにはよいインプットが要る。集中力は現代で最も価値のある資産の 1 つ |
+| 9 | 才能の科学・失敗の科学 | いちばん成功した人はいちばん失敗した人である。失敗を言い合える組織がなぜ強いか、才能は集中的で圧倒的な時間の投下から芽生えることが分かる |
+| 10 | 【Cursor pstack】AIエージェントに開発を任せる環境をつくる ―月2,500件のPRを支えた開発基盤とは？ | 自画自賛で申し訳ないが、エンジニアリングの本質的な思考が得られる |
+| 番外編 | 忙しい人に読んでもらえる文章術 | 理解しやすい文章だけでなく、人を動かせる文章の書き方が学べる。人を動かせるということは、エージェントをうまく動かせるプロンプトを書けるということでもある |
+
+9 番には「才能は開花させるもの、センスは磨くもの」という一文が添えられている。10 番は Zenn で公開されている本で、ページの記載では 2026-06-18 公開・無料である（題と説明と公開日だけを確かめ、本文は読んでいない）。
+
+## 前の投稿：何を学ぶべきか
+
+1 本目の投稿で kaito は、pstack の考え方はエンジニアリングの思考法が基盤になっているので、それを学べばよいと答え、6 つを挙げた。
+
+1. BDD と Contract
+2. 決定論的・実証的であることがなぜ重要か
+3. ランタイム検証・形式検証
+4. 逆ピラミッド型の制約
+5. コードベースがどうあるべきか
+6. 文章力（伝える力、忙しい人にも理解させる力）
+
+これらはエージェントと働くときだけでなく、人間のエンジニアや新人と仕事をするうえでも重要な考え方とスキルだ、と kaito は書く。
+
+より新しく、かつ古びにくいものとしては、ハーネスの下の層にあたる言語とフレームワークを学ぶことを勧める。理由は 2 つ挙げられている。pstack のような低い層のハーネスがエージェントに多くの作業をさせるか大量のトークンを投じて実現していたことを、言語のコンパイラなどの仕組みが行うようになること。そしてそのほうが強制力が強く、トークンの効率がよいことである。トークンは貴重な資源の 1 つで、すべてをエージェントに任せるのはいまも悪いやり方とされている、と kaito は添える。
+
+学び方について、kaito は記述の方法よりも次の 5 点を見ているという。
+
+1. 思想・哲学・コンセプト
+2. それをどんな技術で体現・解決しているか
+3. 言語・技術ごとの性質（例として Rust と Go の違い）
+4. エージェントにとって何が、どこが向いているか
+5. どんな用途に向いているか
+
+新しい技術の多くは既知のものの組み合わせで新しさを出しているので、「あんな技術があったな」「ここで使えるのでは」と思い出せるフックとして覚えておくことが重要だ、というのが kaito の締めである。
+
+## 位置づけ（wiki 側の読み）
+
+以下は wiki 側の読みである。
+
+1 本目の 6 項目のうち 4 つは、[[tools/pstack]] と、pstack の作者 Lauren（@poteto）の投稿を扱った既存ページの主題にあたる。逆ピラミッド型の制約は [[concepts/agent-trust-inverse-pyramid]]、決定論への移し替えとランタイム検証・形式検証は [[concepts/agent-determinism-techniques]]、コードベースのあり方は [[concepts/organic-architecture]] にあたると考えられる。kaito の 2 本の投稿は、それらを「初学者が何から学ぶか」という問いに並べ直したものと読める。
+
+「言語のコンパイラが行うようになる」という見通しは、[[concepts/agent-trust-inverse-pyramid]] の上の層（コードベースと静的解析）に労力を寄せる考え方を、学習の順序に当てはめたものと考えられる。
+
+キャリアの助言としては、[[concepts/career-advice-ai-age]] の Phil Chen が「何が希少か」という市場全体の見立てから入るのに対し、kaito は「組織の中のほかの人と比べて」という身近な比較から入る。[[concepts/action-space]] の上野山勝也が環境の選び方を問うのに対し、kaito は価値観と才能という本人の内側から始めるよう勧めている。必読書の半分以上が健康・集中力・内向性・再考といった本人の状態を扱う本であることも、この順序と合っている。
+
+## 問い
+
+- 自分が属する組織で、ほかの人と比べて秀でているものは何か。エージェントが書く量が増えたあとも残るのはどれか
+- No Rules の「コンテキストによるマネジメント」は、エージェントへの指示の書き方のどこに当たるか。規則で縛る書き方と文脈を渡す書き方を、手元の指示ファイルで見比べる
+- Zenn の本（10 番）は pstack の全項目を解説するとある。[[tools/pstack]] の転記と食い違う箇所や、README に無い説明があるか
+
+## 関連
+
+- [[tools/pstack]] — kaito が「何を学ぶべきか」への答えに挙げたスキル群。10 番の本の主題
+- [[concepts/agent-trust-inverse-pyramid]] — 1 本目の投稿の「逆ピラミッド型の制約」にあたる、pstack の作者 Lauren の投稿
+- [[concepts/agent-determinism-techniques]] — エージェントの判断を決定論へ移す技法の 7 分類。「決定論的・実証的」「ランタイム検証・形式検証」にあたる
+- [[concepts/organic-architecture]] — Lauren の講演を kaito がまとめた投稿。「コードベースがどうあるべきか」にあたる
+- [[concepts/career-advice-ai-age]] — Phil Chen のキャリア戦略 6 指針。希少な資源から入る市場の見立て
+- [[concepts/action-space]] — 上野山勝也の「アクション空間」。キャリアを環境の選び方として問う
+- [[tools/grok-bot-essential-bots]] — 同じ著者が選んだ Grok Bot の Bot 10 体
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

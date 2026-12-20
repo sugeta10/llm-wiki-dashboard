@@ -67,3 +67,4 @@
 - [[concepts/hundred-prs-per-week]] — この指針を出した @poteto が引用して評価した Imprint の適用例（検証ファイルを PR の必須条件にする）
 - [[concepts/agent-text-ablation-audit]] — 同じ著者の 2026-12-03 のプロンプト。たまった文章の層をコード・型・lint・テストへ移し、残りを条件を伏せた ablation eval で選別する
 - [[concepts/agent-determinism-techniques]] — 同じ著者による技法の 7 分類の一覧。各層の中身を技法の名前まで細かくし、テストとフィードバックループを独立した分類にしている
+- [[concepts/engineer-positioning-reading-list]] — kaito（@cu30rry_）が初学者に学ぶよう勧める 6 項目の 1 つに「逆ピラミッド型の制約」を挙げた投稿

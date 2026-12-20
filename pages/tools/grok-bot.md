@@ -99,3 +99,4 @@ flowchart LR
 - [[concepts/automate-me-mode-skill]] — Carnage（@0xCarnagee）が pstack `/automate-me` を Grok Bot 用の 1 本プロンプトに移植したもの。会話記録を掘って利用者の流儀を `/workspace/modes/<名前>-mode.md` に書き、各 Bot の指示に「従え」の 1 行を足す
 - [[concepts/goal-process-automation]] — Grok Bot チームの Lauren（@poteto）の X 記事「Automate Anything with Grok Bot」。ゴールとプロセスを分け、暗黙の判断を実例で教え、レビューや業務ログを Bot 自身に読ませ、ルーチンで起動する自動化の作法。本ページの開発チーム運用に対し、非エンジニアの業務を自動化する側の考え方
 - [[business/ai-gold-rush-picks-and-shovels]] — @DotComParker の X 記事。小規模事業者へ AI のサービスを売る 7 つの選択肢それぞれに Grok Bot 用のプロンプトを付けている
+- [[concepts/grok-bot-company-loop-seven-steps]] — Ling（@savvy_luvvvv）の投稿。総管 Bot と新聞・コンテンツ・顧客対応・財務・成長の Bot で 1 人の事業を回す 7 手順と依頼文

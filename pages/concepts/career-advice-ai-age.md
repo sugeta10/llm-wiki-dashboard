@@ -34,3 +34,4 @@ Phil Chen（@philhchen）は、自身のスタートアップ・Helm AI・Scale 
 - [[concepts/action-space]] — 同型の主張を日本側から（上野山勝也の「地頭の腑分け・知的な運動神経・アクション空間」をJames Rineyが展開）
 - [[business/high-income-skills-testosterone]] — 学歴・経歴なしで年収を上げる4スキルの告知（@badassceo・記事本体は未収集）
 - [[concepts/ai-ambition-four-types]] — 問題選びでなく、選んだ問題に対するAIの使い方の野心をSpeed/Altitude/Depth/Rangeに分けたFelix Riesebergのチュートリアル
+- [[concepts/engineer-positioning-reading-list]] — kaito（@cu30rry_）の助言。組織の中での比較優位から足りないスキルを見つけ、価値観と才能を先に考える。必読書 10 項目つき
