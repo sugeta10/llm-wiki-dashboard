@@ -78,5 +78,6 @@ flowchart LR
 - [[concepts/llm-wiki-v2]] — エピソード記憶・意味記憶・手続き記憶を含む 4 層メモリを持つ知識ベースの設計
 - [[concepts/agent-memory-layer]] — 全エージェントの下に単一のメモリ層を敷く設計。対象者ごとに分ける本ページとは軸が違う
 - [[concepts/team-leader-transition]] — 新任リーダーの最初の 3 ヶ月の転換論。評価の軸をチームの成果へ移す話で、本ページはその評価の材料を日々溜める仕組み
+- [[concepts/management-technique-map-evem]] — EVeM の長村禎庸のマネジメント技術 12 回の目次。長村が最低要件と呼ぶ目標設定と評価は、本ページの仕組みが材料を溜める先の業務
 - [[concepts/structuring-ability]] — 同じ太田の構造化力論
 - [[design/opus-5-5-slide-generation]] — 同じ太田によるスライド自動生成の報告

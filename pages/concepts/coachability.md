@@ -36,6 +36,7 @@
 - [[concepts/output-first-learning]]（素直に学ぶ人が取る具体的学習法）
 - [[concepts/mental-conditioning]]（恐れを扱うメンタルコンディショニング）
 - [[concepts/team-leader-transition]]（フィードバックを"与える"側・心理的安全性を率直さの設計として使う新任リーダー論）
+- [[concepts/management-technique-map-evem]]（EVeM の長村禎庸のマネジメント技術 12 回の目次。第 9 回がコーチングをマネジメントに使う話）
 - [[concepts/linguistic-hedging]]（言い切って外れた責任を引き受ける率直さと、コーチャビリティが要求する正直さの表裏関係）
 - [[concepts/review-request-etiquette]]（指摘を受け取れることを相手から見える形にする実装：指摘のまとめ・今後のアクション・お礼の3点セット）
 - [[concepts/correction-speed-learning]]（msclz の学習ルーティン。誤りを告げる「正直な審判」を 1 人決める手順は、指摘を受け取れることを前提にしている）

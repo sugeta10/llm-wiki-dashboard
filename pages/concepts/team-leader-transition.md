@@ -38,3 +38,4 @@ flowchart LR
 - [[concepts/senior-engineer-death-spiral]] — 転職・昇進を機に実力以上を演じて空回りする現象（@iwashi86 紹介）。役割が変わった直後に崩れる、エンジニア版の同系統の問題
 - [[concepts/job-scope-boundary-symptom]] — 吉羽龍太郎（アトラクタ）の「『自分の仕事はここまで』は原因でなく症状」論。本ページのリーダー側の処方（目的を語る・委譲・失敗を責めない）を、メンバー側の症状から評価制度・学習性無力感・決定者の曖昧さという構造に逆算した側
 - [[concepts/management-memory-structuring]] — 太田賢一が 1on1 の発言を OKR・期待役割に紐づけて月次・半期の評価まで積み上げる仕組み。評価の材料を日々溜める実装例
+- [[concepts/management-technique-map-evem]] — EVeM の長村禎庸がマネジメントを訓練できる業務の技術として 12 回に分けた番組の目次。長村は委譲を気持ちでなく技術の問題だと述べる
