@@ -88,3 +88,4 @@ Team・Enterprise に広がってもプロジェクトは個人単位で、組�
 - [[concepts/organizational-ai-gap]] — Ethan Mollick の組織と AI の 4 象限。プロジェクトが 1 人の利用者に属し共有できない点は、彼の言うシングルプレイヤーの例と読める
 - [[tools/projects-core]] — Yuichi Uemura（@u1）の plugin。プロジェクト指示を設定リポジトリの AGENTS.md から毎時反映し、skill を marketplace で配り、compact の直後に指示と skill を入れ直す
 - [[concepts/claude-code-app-building-ten-tips]] — Addy Osmani がゲーム制作でプロジェクトを使った実例。気づいた不具合を 1 通にまとめて送り、スレッドへの振り分けはコーディネーターに任せる
+- [[concepts/boris-cherny-claude-code-workflow-2026]] — Boris Cherny が仕事の 95% をプロジェクトで進めると書いたスレッド。製品ごとのプロジェクトと一時的なプロジェクトを併用する

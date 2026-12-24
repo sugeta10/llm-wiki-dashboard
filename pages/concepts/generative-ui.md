@@ -81,3 +81,4 @@ Wada はさらに、3パターンに加え「**Dynamic**」を4番目のアプ�
 - [[concepts/agentic-data-analytics]] — デジタル庁が行政データのMCP分析でMCP AppsによるチャットUI表示を試作した事例。Open-endedパターンを公共データの分析インターフェースに適用した実装
 - [[tools/openai-mcp-extensions]] — MCP Apps の上にチャット欄外の入口を足す ChatGPT 専用拡張
 - [[business/software-starving-to-death]] — Andrew Wilkinson の SaaS 終焉論。チャットの中で画面を組み立てる機能を、ソフトウェアがその場で生成される将来の前触れとして挙げる
+- [[concepts/web-and-generative-ai-2026]] — Web GDE の @yoichiro による整理。MCP Apps を LINE ミニアプリと同じ「ホストの中で他社の Web アプリを動かす」構造として位置づける

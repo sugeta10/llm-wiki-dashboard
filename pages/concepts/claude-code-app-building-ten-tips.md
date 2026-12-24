@@ -167,3 +167,4 @@ TLA+ の項は [[concepts/vibe-formal-methods]] と並べて読むとよい。Ku
 - [[concepts/claude-code-compaction-survival]] — 圧縮のあとに何が戻るかの公式一覧
 - [[tools/claude-code-mods]] — Claude Code の画面や動作を書き換える Mod の仕組み
 - [[concepts/testing-for-coding-agents]] — 同じ著者の記事。検査が満たすべき 5 条件と、テストの種類ごとにエージェントが何をごまかせるかを書く
+- [[concepts/boris-cherny-claude-code-workflow-2026]] — Claude Code を作った Boris Cherny が 8 日後に出した 12 項目。verify スキル・プロジェクト・クラウド実行が共通し、auto mode・脅威モデルの文書・レビューの自動化が加わる

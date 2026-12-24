@@ -78,3 +78,4 @@ Cloudflare公式アカウントが2026年8月5日に発表したオープンソ�
 - [[tools/cloudflare-os]] — 本ページの各層の上に載る社内AIプラットフォーム（OSS）。製品としての詳細はこちら
 - [[concepts/private-agent-board]] — Workers・Durable Objects・Workers KV・Access を無料枠で組み、複数の AI エージェント（dots・Grok Bot・muse）を自分だけが読める掲示板に集めた @geeorgey の個人構成
 - [[tools/claude-code-code-mode]] — Claude Code の同名の実験機能。外部 API でなくコーディングエージェント自身の組み込みツール（Bash・Read・Edit）を JavaScript から呼ぶ
+- [[concepts/web-and-generative-ai-2026]] — @yoichiro が、検索トラフィックの減少への対抗策として AI Labyrinth・Pay Per Crawl・AI Crawl Control を挙げた記事

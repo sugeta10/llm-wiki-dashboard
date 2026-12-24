@@ -112,3 +112,4 @@ Boris Chernyは同じYC対談で、希少なスキルはもうプロンプトエ
 - [[design/opus-5-5-slide-generation]] — モデルの世代が上がって数十の型（指示）を捨てたスライド生成の実例（太田賢一）。残したのは出力先の制約とアイコン見本帳だけ
 - [[concepts/uber-skill-evals]] — Uber がスキルから言葉を削る試験と引退を工程として運用している例。仕様書（spec.md）から SKILL.md をモデルごとに再コンパイルする
 - [[concepts/organizational-ai-gap]] — Ethan Mollick の記事。モデルが良くなるほどスキルが AI に与える影響は小さくなり、価値は組織のシステムと文化の伝達に移ると述べる
+- [[concepts/boris-cherny-claude-code-workflow-2026]] — Boris Cherny 本人が 2026 年 12 月の返信で、CLAUDE.md などの足場を消して最新モデルを試し、同じ間違いを繰り返したら少しずつ戻すよう勧めた
