@@ -122,3 +122,4 @@ Windows は PowerShell のスクリプト、Go 環境は `go install github.com/
 - [[concepts/cel-anime-layered-video]] — 音声に Gemini TTS と ElevenLabs を使い、レイヤーを Opus 5.5 のコードで重ねるセルアニメ方式のアニメ風動画（中崎工房）
 - [[tools/gemini-demolab]] — Gemini チームのスキル集。deep-research スキルは手元のエージェントに並列調査の手順を持たせるもので、本 CLI の `agent run` で Google の Deep Research を呼ぶ経路と対になる
 - [[tools/gemini-notebook-api]] — 同じ Google の Gemini Notebook（旧 NotebookLM）公式 API と MCP サーバー。エージェントからノートブック作成と資料追加を実行する
+- [[tools/google-70-tips-2026]] — Google 公式の「使い方 70 選」。31 番が Gemini Docs MCP と Agent Skills で、Google 自身の評価の数字（合格率 96.3%・正答あたりのトークン 63% 減）を載せる。32 番は Gemini API の file slicing controls

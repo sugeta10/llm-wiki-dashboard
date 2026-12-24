@@ -42,3 +42,4 @@ Googleの消費者向けAI戦略は、個別プロダクト課金ではなく**�
 - [[tools/gemini-api-cli]] — Google 公式の `gemini-api` CLI（オープンソース・ベータ）。コーディングエージェントがシェルから Gemini のメディア生成・ファイル分析・文字起こし・マネージドエージェント委任を呼ぶ。生成物はディスクへ、標準出力にはパスだけ
 - [[tools/google-colab]] — Colab のランタイム作成・コード実行・削除を REST API と Google ホストの MCP エンドポイントとして公開（2026-11-17）。Pro / Pro+ の契約ティアが API 経由の H100・TPU v6e の利用可否にそのまま効く
 - [[business/google-ai-pro]] — Google AI Pro の同梱特典を単体価格に置き直した @studio_yebisu の試算（月額 2,900 円に対し本人概算で月 24,410 円分）と、公式ページとの照合結果
+- [[tools/google-70-tips-2026]] — Google 公式アカウント @NewsFromGoogle による「2026 年に役立った使い方とプロンプト 70 選」（2026-12-23）。同梱製品として本ページに載る Antigravity・Project Genie・AI Mode などの使い方が 1 項目ずつ並ぶ

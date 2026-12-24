@@ -98,3 +98,4 @@ Re7 は、以前の練習は話題がすぐに尽きたが、Gemini Live がカ�
 - [[models/gpt-live-1-1]] — OpenAI のフルデュプレックス音声モデル。Re7 が 2 か月の練習に使った ChatGPT の音声と同じ系列の名前を持つ API 側のモデル
 - [[tools/google-ai-studio]] — Re7 が System Instructions を書く場所として挙げる Google の開発者向け画面
 - [[concepts/output-first-learning]] — 出力を前提に学ぶ方法。話すことを先に置く点が共通
+- [[tools/google-70-tips-2026]] — Google 公式の「使い方 70 選」。12・13 番が Gemini Live で、カメラで見せたものを文書にまとめる使い方と、受信トレイを声で整理する使い方が載る

@@ -110,3 +110,4 @@ MCP 経由のアップロードは 4 MiB まで、REST の `UploadSource` は 20
 - [[tools/gemini-api-cli]] — 同じ Google の、コーディングエージェントがシェルから呼ぶ公式 CLI。エージェントから Google の機能を呼ぶ公式経路のもう 1 本
 - [[concepts/second-brain-hard-drive]] — 溜めること自体を批判する JA Westenberg の記事。自動収集の設計で読むべき反対意見
 - [[companies/google]] — プラン（Free / Plus / Pro / Ultra）の構成
+- [[tools/google-70-tips-2026]] — Google 公式の「使い方 70 選」。21・22 番が Gemini Notebook のアプリ側の機能（モバイルの録音・スライド・動画概要）
