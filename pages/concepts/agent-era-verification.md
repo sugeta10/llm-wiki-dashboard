@@ -114,3 +114,4 @@ Osmani 自身は [[concepts/coding-agents-as-management]] で、良いエンジ�
 - [[concepts/testing-for-coding-agents]] — 同じ著者の記事。テストの種類を単体・統合・E2E・プロパティ・TLA+ に広げ、検査の 5 条件と Claude Code に E2E スイートを作らせる 7 手順を書く
 - [[concepts/digital-agency-ai-driven-dev-guidebook]] — デジタル庁の AI駆動開発実践ガイドブック。完了を検証で定義し、AI の出力を成果ではなく検証対象として扱う原則を政府調達の文書として書く
 - [[concepts/boris-cherny-claude-code-workflow-2026]] — Boris Cherny が「1 年前から変わらない唯一の助言」として verify スキルを挙げたスレッド。CLI 用の verify スキルの実物（3 手順）が載る
+- [[concepts/claude-code-bigger-work-twelve-tips]] — 同じ著者の 12 項目。起動とテストの方法をスキルに書かせることを 1 番目に置き、2 体目の Claude による反証と Stop フックを加える

@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>boris-cherny-claude-code-workflow-2026</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="boris-cherny-claude-code-workflow-2026.md">Markdownで表示</a></div>
-  <div class="meta">concepts/boris-cherny-claude-code-workflow-2026 · concepts · <span title="2026-12-24">2日前</span></div>
+  <div class="meta">concepts/boris-cherny-claude-code-workflow-2026 · concepts · <span title="2026-12-26">今日</span></div>
   <article><h1>Boris Cherny の Claude Code の使い方（2026 年 12 月版）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: Claude Code を作った Boris Cherny（Anthropic）が、1 年前から変わった自分の使い方を 12 項目のスレッドにまとめた。仕事の 95% をプロジェクトに大きな単位で渡してクラウドで動かし、権限の確認は auto mode に任せ、Claude が自分で確かめる手段を verify スキルとして置く。1 年前から変わらない助言は「Claude に確かめる手段を渡す」の 1 つだけだと Cherny は書く。</p>
@@ -99,6 +99,11 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <p>どちらの例も、測れる数値の目標と、続ける条件を 1 文に入れている（この整理は wiki 側の読み）。</p>
 <h2>11. 説明用の動画とアーティファクトを頼む</h2>
 <p>新しいコードベースで作業するときや、Claude に込み入ったシステムを作らせるとき、Cherny は対話できるアーティファクトと動画でコードの全体像をつかむ。ホワイトボードの前で誰かとペアで作業している感覚だと Cherny は書き、追加で質問して、トレードオフ・主要な判断・中心のシステムを説明させる。これらのアーティファクトはコードレビューに添えたり、同僚と技術設計を議論するときに共有したりもする。</p>
+<p>翌日（2026-12-24）、Anthropic の Alex Albert（プロフィールは「Research @AnthropicAI」）がこの投稿を引用し、Opus 5.6 が作る説明動画をずっと良くするとして、プロンプトに足す一文を示した。</p>
+<blockquote>
+<p>Assume the viewer has no context and will only watch the video quickly once. Stick to 2-3 ideas and explain them like you're talking to a friend. Save any punchy lines for a few big moments.</p>
+</blockquote>
+<p>訳すと「見る人は文脈を何も持たず、動画を一度だけ手早く見ると想定して。考えは 2〜3 個に絞り、友人に話すように説明して。印象の強い言い回しは、少数の大事な場面のために取っておいて」となる。Albert はこの一文が、見る人についての心の理論（相手が何を知っていて何を知らないかの推定）を Claude が持つ助けになると書く。投稿に、足す前後の動画の比較は付いていない。</p>
 <h2>12. 難しすぎると思うことを頼む</h2>
 <p>最後の項目を Cherny は「人がいちばん間違えている」と書く。多くの人は使い始めたころと同じやり方で LLM を使っているが、Claude は新しいモデルが出るたび、つまり数か月ごとに賢くなっている。Opus 5.6 に頼める仕事は、Opus 4 にできた小さなタスクとはまったく違うという。</p>
 <p>Cherny が勧めるのは、次に依頼するとき、頼みたいことのさらに大きな版を頼むことである。</p>
@@ -133,6 +138,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><code>docs/PRODUCT.md</code>・<code>docs/DESIGN.md</code>・<code>docs/SECURITY.md</code> にあたる文書をこのリポジトリに置くなら、何を書くと Claude の判断が変わるか。脅威モデルが無いために保守的すぎる判断をしている場面はあるか</li>
 <li>週次の保守（リンク切れ・index の未登録・古い観察ログの整理）をルーティンに任せるとき、「毎週やって」まで含めた 1 文の依頼にできるか</li>
 <li>仕事の 95% をプロジェクトで進めるやり方は、個人のリポジトリと定額プランの使用量でも成り立つか</li>
+<li>Alex Albert の一文を足した説明動画と足さない説明動画を同じコードで作らせると、どこが変わるか。このリポジトリの解説動画（Remotion）の依頼にも使えるか</li>
 </ul>
 <h2>関連</h2>
 <ul>
@@ -146,11 +152,13 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../tools/claude-duet.html">claude-duet</a> — Cherny がコード以外の仕事に使うと答えたアプリ</li>
 <li><a href="../tools/claude-code-mcp-stack.html">claude-code-mcp-stack</a> — Cherny の以前の 3 原則を MCP サーバーの構成で実装した整理。7 番目の項目と対応する</li>
 <li><a href="../concepts/product-role-archetypes.html">product-role-archetypes</a> — Cherny の別の発信（5 つのアーキタイプ）</li>
+<li><a href="../concepts/claude-code-bigger-work-twelve-tips.html">claude-code-bigger-work-twelve-tips</a> — Addy Osmani が 3 日後に出した 12 項目。auto mode の規則の置き場所・Stop フック・定期タスクの依頼文を具体的に書き、Cherny の雑務の PR 数（388 件中 180 件がマージ）を挙げる</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a></li>
 <li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
 <li><a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a></li>
 <li><a href="../concepts/claude-code-app-building-ten-tips.html">claude-code-app-building-ten-tips</a></li>
-<li><a href="../concepts/instruction-patch-lifecycle.html">instruction-patch-lifecycle</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2135821781680509089" rel="noopener" target="_blank">https://x.com/i/web/status/2135821781680509089</a></li></ul></section></article>
+<li><a href="../concepts/claude-code-bigger-work-twelve-tips.html">claude-code-bigger-work-twelve-tips</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2135821781680509089" rel="noopener" target="_blank">https://x.com/i/web/status/2135821781680509089</a></li>
+<li><a href="https://x.com/i/web/status/2136114693060313461" rel="noopener" target="_blank">https://x.com/i/web/status/2136114693060313461</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -279,6 +287,12 @@ Cherny は Opus 4.8 以降、Claude が最適化に優れていると感じて�
 
 新しいコードベースで作業するときや、Claude に込み入ったシステムを作らせるとき、Cherny は対話できるアーティファクトと動画でコードの全体像をつかむ。ホワイトボードの前で誰かとペアで作業している感覚だと Cherny は書き、追加で質問して、トレードオフ・主要な判断・中心のシステムを説明させる。これらのアーティファクトはコードレビューに添えたり、同僚と技術設計を議論するときに共有したりもする。
 
+翌日（2026-12-24）、Anthropic の Alex Albert（プロフィールは「Research @AnthropicAI」）がこの投稿を引用し、Opus 5.6 が作る説明動画をずっと良くするとして、プロンプトに足す一文を示した。
+
+&gt; Assume the viewer has no context and will only watch the video quickly once. Stick to 2-3 ideas and explain them like you&#x27;re talking to a friend. Save any punchy lines for a few big moments.
+
+訳すと「見る人は文脈を何も持たず、動画を一度だけ手早く見ると想定して。考えは 2〜3 個に絞り、友人に話すように説明して。印象の強い言い回しは、少数の大事な場面のために取っておいて」となる。Albert はこの一文が、見る人についての心の理論（相手が何を知っていて何を知らないかの推定）を Claude が持つ助けになると書く。投稿に、足す前後の動画の比較は付いていない。
+
 ## 12. 難しすぎると思うことを頼む
 
 最後の項目を Cherny は「人がいちばん間違えている」と書く。多くの人は使い始めたころと同じやり方で LLM を使っているが、Claude は新しいモデルが出るたび、つまり数か月ごとに賢くなっている。Opus 5.6 に頼める仕事は、Opus 4 にできた小さなタスクとはまったく違うという。
@@ -321,6 +335,7 @@ Cherny が勧めるのは、次に依頼するとき、頼みたいことのさ�
 - `docs/PRODUCT.md`・`docs/DESIGN.md`・`docs/SECURITY.md` にあたる文書をこのリポジトリに置くなら、何を書くと Claude の判断が変わるか。脅威モデルが無いために保守的すぎる判断をしている場面はあるか
 - 週次の保守（リンク切れ・index の未登録・古い観察ログの整理）をルーティンに任せるとき、「毎週やって」まで含めた 1 文の依頼にできるか
 - 仕事の 95% をプロジェクトで進めるやり方は、個人のリポジトリと定額プランの使用量でも成り立つか
+- Alex Albert の一文を足した説明動画と足さない説明動画を同じコードで作らせると、どこが変わるか。このリポジトリの解説動画（Remotion）の依頼にも使えるか
 
 ## 関連
 
@@ -334,6 +349,7 @@ Cherny が勧めるのは、次に依頼するとき、頼みたいことのさ�
 - [[tools/claude-duet]] — Cherny がコード以外の仕事に使うと答えたアプリ
 - [[tools/claude-code-mcp-stack]] — Cherny の以前の 3 原則を MCP サーバーの構成で実装した整理。7 番目の項目と対応する
 - [[concepts/product-role-archetypes]] — Cherny の別の発信（5 つのアーキタイプ）
+- [[concepts/claude-code-bigger-work-twelve-tips]] — Addy Osmani が 3 日後に出した 12 項目。auto mode の規則の置き場所・Stop フック・定期タスクの依頼文を具体的に書き、Cherny の雑務の PR 数（388 件中 180 件がマージ）を挙げる
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

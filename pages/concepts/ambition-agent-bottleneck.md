@@ -121,3 +121,4 @@ Osmani はリポジトリに `IMPOSSIBLE.md` を置くことを勧める。エ�
 - [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。ブリーフ・記憶・スキル・eval を文書にする個人の準備で、本ページの「検査を先に作る」の個人版にあたる
 - [[concepts/claude-code-app-building-ten-tips]] — 同じ著者の実例集。ブラウザゲーム 1 本を例に、大きく頼む・Claude が自分で確かめる手段を作る・欠けていたものを足す、を 10 項目のコマンドと設定で示す
 - [[concepts/boris-cherny-claude-code-workflow-2026]] — Boris Cherny の 12 項目。最後の項目が「難しすぎると思うことを頼む」で、本ページと同じ主張
+- [[concepts/claude-code-bigger-work-twelve-tips]] — 同じ著者の 12 項目。直近の依頼を 1 段階だけ上げるという始め方と、依頼文の例を示す

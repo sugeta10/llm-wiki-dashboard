@@ -113,3 +113,4 @@ Boris Chernyは同じYC対談で、希少なスキルはもうプロンプトエ
 - [[concepts/uber-skill-evals]] — Uber がスキルから言葉を削る試験と引退を工程として運用している例。仕様書（spec.md）から SKILL.md をモデルごとに再コンパイルする
 - [[concepts/organizational-ai-gap]] — Ethan Mollick の記事。モデルが良くなるほどスキルが AI に与える影響は小さくなり、価値は組織のシステムと文化の伝達に移ると述べる
 - [[concepts/boris-cherny-claude-code-workflow-2026]] — Boris Cherny 本人が 2026 年 12 月の返信で、CLAUDE.md などの足場を消して最新モデルを試し、同じ間違いを繰り返したら少しずつ戻すよう勧めた
+- [[concepts/claude-code-bigger-work-twelve-tips]] — Addy Osmani の 12 項目。2 回直したことは CLAUDE.md のルールにし、モデルの切り替え時に `/doctor prompt-audit` で整理する

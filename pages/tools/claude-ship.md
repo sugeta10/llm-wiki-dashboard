@@ -155,3 +155,4 @@ Osmani が [[concepts/agent-era-verification]] で書いた「レビューの設
 - [[concepts/agent-era-verification]] — 同じ Addy Osmani による検証工程の記事。レビュアーの巡回上限や `REVIEW.md` の扱いなど Code Review の運用の背景
 - [[concepts/coding-agents-as-management]] — 仕事は委任し判断は委任しないという Osmani の管理論。承認をポリシーへ移すときに人に残る判断の整理
 - [[tools/claude-code-eval-builder]] — `/eval-builder`。過去にバグを入れた PR で `/code-review` を採点し、`REVIEW.md` の規則と Claude Approvals の自作の分類器をマージ前に試すコマンド
+- [[concepts/claude-code-bigger-work-twelve-tips]] — Addy Osmani の 12 項目。`/ship` の前に `git status` を見ること、クラウドでは Auto-fix を使うことを書く

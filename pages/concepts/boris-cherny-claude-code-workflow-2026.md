@@ -106,6 +106,12 @@ Cherny は Opus 4.8 以降、Claude が最適化に優れていると感じて�
 
 新しいコードベースで作業するときや、Claude に込み入ったシステムを作らせるとき、Cherny は対話できるアーティファクトと動画でコードの全体像をつかむ。ホワイトボードの前で誰かとペアで作業している感覚だと Cherny は書き、追加で質問して、トレードオフ・主要な判断・中心のシステムを説明させる。これらのアーティファクトはコードレビューに添えたり、同僚と技術設計を議論するときに共有したりもする。
 
+翌日（2026-12-24）、Anthropic の Alex Albert（プロフィールは「Research @AnthropicAI」）がこの投稿を引用し、Opus 5.6 が作る説明動画をずっと良くするとして、プロンプトに足す一文を示した。
+
+> Assume the viewer has no context and will only watch the video quickly once. Stick to 2-3 ideas and explain them like you're talking to a friend. Save any punchy lines for a few big moments.
+
+訳すと「見る人は文脈を何も持たず、動画を一度だけ手早く見ると想定して。考えは 2〜3 個に絞り、友人に話すように説明して。印象の強い言い回しは、少数の大事な場面のために取っておいて」となる。Albert はこの一文が、見る人についての心の理論（相手が何を知っていて何を知らないかの推定）を Claude が持つ助けになると書く。投稿に、足す前後の動画の比較は付いていない。
+
 ## 12. 難しすぎると思うことを頼む
 
 最後の項目を Cherny は「人がいちばん間違えている」と書く。多くの人は使い始めたころと同じやり方で LLM を使っているが、Claude は新しいモデルが出るたび、つまり数か月ごとに賢くなっている。Opus 5.6 に頼める仕事は、Opus 4 にできた小さなタスクとはまったく違うという。
@@ -148,6 +154,7 @@ Cherny が勧めるのは、次に依頼するとき、頼みたいことのさ�
 - `docs/PRODUCT.md`・`docs/DESIGN.md`・`docs/SECURITY.md` にあたる文書をこのリポジトリに置くなら、何を書くと Claude の判断が変わるか。脅威モデルが無いために保守的すぎる判断をしている場面はあるか
 - 週次の保守（リンク切れ・index の未登録・古い観察ログの整理）をルーティンに任せるとき、「毎週やって」まで含めた 1 文の依頼にできるか
 - 仕事の 95% をプロジェクトで進めるやり方は、個人のリポジトリと定額プランの使用量でも成り立つか
+- Alex Albert の一文を足した説明動画と足さない説明動画を同じコードで作らせると、どこが変わるか。このリポジトリの解説動画（Remotion）の依頼にも使えるか
 
 ## 関連
 
@@ -161,3 +168,4 @@ Cherny が勧めるのは、次に依頼するとき、頼みたいことのさ�
 - [[tools/claude-duet]] — Cherny がコード以外の仕事に使うと答えたアプリ
 - [[tools/claude-code-mcp-stack]] — Cherny の以前の 3 原則を MCP サーバーの構成で実装した整理。7 番目の項目と対応する
 - [[concepts/product-role-archetypes]] — Cherny の別の発信（5 つのアーキタイプ）
+- [[concepts/claude-code-bigger-work-twelve-tips]] — Addy Osmani が 3 日後に出した 12 項目。auto mode の規則の置き場所・Stop フック・定期タスクの依頼文を具体的に書き、Cherny の雑務の PR 数（388 件中 180 件がマージ）を挙げる

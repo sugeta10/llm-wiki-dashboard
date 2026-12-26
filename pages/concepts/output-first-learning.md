@@ -35,3 +35,4 @@
 - [[concepts/second-brain-hard-drive]] — JA Westenberg の「第二の脳はただのハードディスク」。保存では学ばず、書いて間違え直すところでしか学ばない理由を、予測と誤りの評価で説明する
 - [[concepts/correction-speed-learning]] — msclz の学習ルーティン。出力するだけでなく、誤りを告げる相手からその日のうちに訂正を受けることを条件にする
 - [[concepts/gemini-live-english-speaking-practice]] — 音声 AI に毎日 20 分話し、直すのは 3 文だけにして直後に言い直す英語の練習法（睿奇Re7）
+- [[concepts/learning-anything-with-ai-agents]] — Greg Isenberg の手引き。初日に本番の課題を解き、間違えた箇所だけを教材にする

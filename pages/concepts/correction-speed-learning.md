@@ -103,3 +103,4 @@ msclz は研究や用語を 1 つも引かず、逸話と自分の格闘技の�
 - [[concepts/output-first-learning]] — 他者に読まれる前提で出力する学習法。msclz は出力に加えて誤りを告げる相手を条件にする
 - [[concepts/coachability]] — 指摘を受け取れる人だけがコーチングで伸びる。審判を選ぶ手順 1 と組になる
 - [[business/human-nature-persuasion]] — Dan Koe の「知識は現実で試す」。買い手の反応を審判にする転売の例と同じ学習観
+- [[concepts/learning-anything-with-ai-agents]] — Greg Isenberg の手引き。訂正の大半をエージェントに任せ、実在の判断を結果の直前で止めて出題させる
