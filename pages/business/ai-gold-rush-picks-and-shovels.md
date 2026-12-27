@@ -194,3 +194,4 @@ I want to make money in the AI gold rush by selling AI services or products to b
 - [[business/software-starving-to-death]] — ソフトウェアの利益率が消えるという Andrew Wilkinson の主張。本ページの 3 番目（マイクロ SaaS）の前提への反論にあたる
 - [[business/one-person-creative-team]] — Dan Koe の一人クリエイティブチーム。本ページの 4 番目（コンテンツ代行）と同じ職務を少数の顧客で深く受け持つ形
 - [[tools/grok-bot]] — 記事のプロンプト 8 本が宛先にしている製品
+- [[business/ai-money-2027-ten-ways]] — 10 日後の Codard の 10 の商売。AI 電話受付・小型ツールの数字とプロンプトの条件が本ページと同じで、切り抜き・UGC 広告・商品写真・ニュースレター・チューターが加わる

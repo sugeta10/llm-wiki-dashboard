@@ -83,3 +83,4 @@ Richard は末尾で、内容は中身を見ずに選んだ 105,509 本だけに
 - [[business/addictive-storytelling-five-steps]] — Tuan Le の 5 段階。Le が動画の中身で視聴者を止める方法を扱うのに対し、本ページはクリックされる前の題とサムネイルを扱う
 - [[business/sleep-video-ai-fukugyo]] — 歴史の長尺動画を AI で作る副業手順。ジャンルと長さの結果を当てて読める
 - [[business/youtube-shorts-jidouka-marketing]] — YouTube Shorts の自動運用。Richard は Shorts がスマートフォンの視聴時間を取ったことを長尺有利の理由に挙げる
+- [[business/ai-money-2027-ten-ways]] — Codard の 10 の商売。顔出しなしの YouTube と切り抜き動画を、最初の売上までの日数と月収の目安つきで並べる

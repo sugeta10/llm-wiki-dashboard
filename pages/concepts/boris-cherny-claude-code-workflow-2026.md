@@ -169,3 +169,4 @@ Cherny が勧めるのは、次に依頼するとき、頼みたいことのさ�
 - [[tools/claude-code-mcp-stack]] — Cherny の以前の 3 原則を MCP サーバーの構成で実装した整理。7 番目の項目と対応する
 - [[concepts/product-role-archetypes]] — Cherny の別の発信（5 つのアーキタイプ）
 - [[concepts/claude-code-bigger-work-twelve-tips]] — Addy Osmani が 3 日後に出した 12 項目。auto mode の規則の置き場所・Stop フック・定期タスクの依頼文を具体的に書き、Cherny の雑務の PR 数（388 件中 180 件がマージ）を挙げる
+- [[concepts/past-regressions-to-ci-guardrails]] — 12 番目の項目を引用した Vivian Cromwell への返信で Cherny が書いたプロンプト。過去のバグと回帰を防げたはずの CI チェックを作らせ、Claude Code のコードベースでは一晩で 30〜40% くらいに届いたという

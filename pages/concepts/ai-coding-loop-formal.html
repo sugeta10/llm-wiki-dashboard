@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>ai-coding-loop-formal</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="ai-coding-loop-formal.md">Markdownで表示</a></div>
-  <div class="meta">concepts/ai-coding-loop-formal · concepts · <span title="2026-10-06">2ヶ月前</span></div>
+  <div class="meta">concepts/ai-coding-loop-formal · concepts · <span title="2026-12-27">今日</span></div>
   <article><h1>AIコーディングのループ設計と形式手法（mizchi の棚卸し）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: 人間の仕事を「モデル評価・ループ構築・評価指標づくり・CIの優先度づけ」に移し、数値化できる指標と /goal でループを回し、仕様の正しさは TLA+/Z3 などの形式手法で検査する、という mizchi の 2026年10月時点の実務まとめ。</p>
@@ -139,6 +139,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> — Kuniwak が本ページの著者 mizchi の formal-methods-playbook.md（リビジョン 2133eced）を Claude Code に渡して試した実験。保証範囲の断りは 3 回とも出たが、根拠の足りない主張は 3 回中 2 回で手順書なしのどの試行より多かった。ツールの置き場の先にある「何を検査したか」の側</li>
 <li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a> — Latent Space による形式検証企業 4 社の整理。本ページが実務で使い分ける手法（Lean など）を製品として提供する企業の動き</li>
 <li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a> — Lauren（@poteto）の技法の 7 分類の一覧。TLA+ と Z3 を形式手法の分類に挙げる</li>
+<li><a href="../concepts/spare-quota-ten-prompts-theo-usedhonda.html">spare-quota-ten-prompts-theo-usedhonda</a> — usedhonda と Theo のプロンプト 10 選。09 がミューテーションテストを 1 か所ずつ試し、検出・見逃し・挙動が同じ変更を分けて集計させる</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a></li>
 <li><a href="../concepts/agent-trust-inverse-pyramid.html">agent-trust-inverse-pyramid</a></li>
 <li><a href="../concepts/agents-md-canonical.html">agents-md-canonical</a></li>
@@ -272,6 +273,7 @@ mizchi は形式手法を「実装しようとしている仕様がそもそも�
 - [[concepts/vibe-formal-methods]] — Kuniwak が本ページの著者 mizchi の formal-methods-playbook.md（リビジョン 2133eced）を Claude Code に渡して試した実験。保証範囲の断りは 3 回とも出たが、根拠の足りない主張は 3 回中 2 回で手順書なしのどの試行より多かった。ツールの置き場の先にある「何を検査したか」の側
 - [[concepts/formal-verification-against-slop]] — Latent Space による形式検証企業 4 社の整理。本ページが実務で使い分ける手法（Lean など）を製品として提供する企業の動き
 - [[concepts/agent-determinism-techniques]] — Lauren（@poteto）の技法の 7 分類の一覧。TLA+ と Z3 を形式手法の分類に挙げる
+- [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — usedhonda と Theo のプロンプト 10 選。09 がミューテーションテストを 1 か所ずつ試し、検出・見逃し・挙動が同じ変更を分けて集計させる
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

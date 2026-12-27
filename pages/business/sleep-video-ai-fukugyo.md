@@ -53,3 +53,4 @@
 - [[business/ai-income-retirement-strategy]] — AI で自分が動かなくても積み上がる収益を作る戦略。本ページはその1手段
 - [[business/kaigai-note-fukugyo]] — 日本の常識を英語で売る有料記事の副業手順。本人申告の売上・プロンプト未収録・LINE 誘導という記事の形が本ページと同じ（かめふく @xpurojekuto）
 - [[business/youtube-outlier-study-2026]] — 1of10 の Richard による 2026 年のアウトライアー動画調査。History が総合首位・20 分超で長さの不利が消える・AI 量産の物語ジャンルは割合が低下、という本ページの前提に関わる結果を含む
+- [[business/ai-money-2027-ten-ways]] — Codard の 10 の商売。2 番目が顔出しなしの YouTube で、テンプレートの量産は収益化を止められるとし、2027 年 2 月からの収益化条件の変更を挙げる（公式の発表は未確認）

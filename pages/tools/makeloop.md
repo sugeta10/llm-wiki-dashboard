@@ -47,3 +47,4 @@ flowchart TD
 - [[concepts/eval-loop]] — 生成→採点→閾値未満を止める品質ゲート。makeloop の「薄い変更を落とし prune する」採用評価の一般形
 - [[concepts/skill-self-improving-loop]] — 会話履歴→Issue→PR の自己改善ループ。makeloop の「外部知見を拾って自身に反映」と同じ外側ループ
 - [[tools/loop-library]] — 再利用可能なループの公開カタログ。makeloop が生成する骨格の事例集にあたる
+- [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — 同じ usedhonda が T3 Code の Theo のスレッドを日本語にまとめた、余った利用枠で流すプロンプト 10 選

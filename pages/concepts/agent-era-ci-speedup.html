@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>agent-era-ci-speedup</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="agent-era-ci-speedup.md">Markdownで表示</a></div>
-  <div class="meta">concepts/agent-era-ci-speedup · concepts · <span title="2026-11-01">1ヶ月前</span></div>
+  <div class="meta">concepts/agent-era-ci-speedup · concepts · <span title="2026-12-27">今日</span></div>
   <article><h1>エージェント時代の CI 高速化（Boardy の 40 分→2 分）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: コードを書く速さが 10 倍になっても CI が同じなら待つのは CI になる、として Boardy の head of engineering の owen（@owengretzinger）が CI を製品として扱い、ランナー移行・Oxlint・型検査器の乗り換え・シャード・isolate: false・セットアップ監査・全並列・affected 限定・pre-push hook の 9 手で PR の CI 待ちを最長 40 分から 2 分にした手順書。「この記事をエージェントに渡して同じことをさせろ」と書く。</p>
@@ -86,6 +86,8 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/small-change-auto-approval.html">small-change-auto-approval</a> — 「次のボトルネックは自分がマージを押すこと」への Imprint の答え</li>
 <li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a> — 同じ問題への Claude Code チームの答え。必須 CI を多層レビューの 1 層として位置づける</li>
 <li><a href="../concepts/hundred-prs-per-week.html">hundred-prs-per-week</a> — デプロイの整備から承認・検証・采配まで、詰まりが移る順を 10 個並べた Imprint の記録</li>
+<li><a href="../concepts/spare-quota-ten-prompts-theo-usedhonda.html">spare-quota-ten-prompts-theo-usedhonda</a> — 余った利用枠で流すプロンプト 10 選。10 番目が CI の成功した回も含む 3 か月分の集計で、待ち時間とマシンの実行時間を分けて試算させる</li>
+<li><a href="../concepts/past-regressions-to-ci-guardrails.html">past-regressions-to-ci-guardrails</a> — Boris Cherny のプロンプト。過去のバグと回帰を防げたはずの CI チェックを型と lint を優先して作らせる。チェックを増やす向きの依頼</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a></li>
 <li><a href="../concepts/ai-native-engineering-org.html">ai-native-engineering-org</a></li>
 <li><a href="../concepts/claude-code-instruction-methods.html">claude-code-instruction-methods</a></li>
@@ -177,6 +179,8 @@ CI の請求は月 230 ドルから 4,300 ドルになったが、エージェ�
 - [[concepts/small-change-auto-approval]] — 「次のボトルネックは自分がマージを押すこと」への Imprint の答え
 - [[concepts/agent-era-code-review]] — 同じ問題への Claude Code チームの答え。必須 CI を多層レビューの 1 層として位置づける
 - [[concepts/hundred-prs-per-week]] — デプロイの整備から承認・検証・采配まで、詰まりが移る順を 10 個並べた Imprint の記録
+- [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — 余った利用枠で流すプロンプト 10 選。10 番目が CI の成功した回も含む 3 か月分の集計で、待ち時間とマシンの実行時間を分けて試算させる
+- [[concepts/past-regressions-to-ci-guardrails]] — Boris Cherny のプロンプト。過去のバグと回帰を防げたはずの CI チェックを型と lint を優先して作らせる。チェックを増やす向きの依頼
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

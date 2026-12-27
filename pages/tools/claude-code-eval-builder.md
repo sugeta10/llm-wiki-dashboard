@@ -120,3 +120,5 @@ Wrong       pr-2092 (high, expected risk = low)
 - [[tools/claude-code-plugin-eval]] — プラグインとスキルの効果を「あり・なし」で測る公式コマンド
 - [[concepts/eval-harness]] — 変更のたびに固定の試験を流して前回と比べる、という eval の一般形
 - [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。試験を作ったあとに見直すべき 6 つの場面と、判定役を人のラベルに合わせ直す手順
+- [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — usedhonda と Theo のプロンプト 10 選。02 が、Git 履歴でなく会話とレビューの履歴から失敗を集めて採点問題にする
+- [[concepts/past-regressions-to-ci-guardrails]] — Boris Cherny のプロンプト。過去のバグをレビューの試験でなく CI のチェックに変える

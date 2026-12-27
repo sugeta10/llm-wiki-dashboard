@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>boris-cherny-claude-code-workflow-2026</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="boris-cherny-claude-code-workflow-2026.md">Markdownで表示</a></div>
-  <div class="meta">concepts/boris-cherny-claude-code-workflow-2026 · concepts · <span title="2026-12-26">1日前</span></div>
+  <div class="meta">concepts/boris-cherny-claude-code-workflow-2026 · concepts · <span title="2026-12-27">今日</span></div>
   <article><h1>Boris Cherny の Claude Code の使い方（2026 年 12 月版）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: Claude Code を作った Boris Cherny（Anthropic）が、1 年前から変わった自分の使い方を 12 項目のスレッドにまとめた。仕事の 95% をプロジェクトに大きな単位で渡してクラウドで動かし、権限の確認は auto mode に任せ、Claude が自分で確かめる手段を verify スキルとして置く。1 年前から変わらない助言は「Claude に確かめる手段を渡す」の 1 つだけだと Cherny は書く。</p>
@@ -153,6 +153,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../tools/claude-code-mcp-stack.html">claude-code-mcp-stack</a> — Cherny の以前の 3 原則を MCP サーバーの構成で実装した整理。7 番目の項目と対応する</li>
 <li><a href="../concepts/product-role-archetypes.html">product-role-archetypes</a> — Cherny の別の発信（5 つのアーキタイプ）</li>
 <li><a href="../concepts/claude-code-bigger-work-twelve-tips.html">claude-code-bigger-work-twelve-tips</a> — Addy Osmani が 3 日後に出した 12 項目。auto mode の規則の置き場所・Stop フック・定期タスクの依頼文を具体的に書き、Cherny の雑務の PR 数（388 件中 180 件がマージ）を挙げる</li>
+<li><a href="../concepts/past-regressions-to-ci-guardrails.html">past-regressions-to-ci-guardrails</a> — 12 番目の項目を引用した Vivian Cromwell への返信で Cherny が書いたプロンプト。過去のバグと回帰を防げたはずの CI チェックを作らせ、Claude Code のコードベースでは一晩で 30〜40% くらいに届いたという</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a></li>
 <li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
 <li><a href="../concepts/ambition-agent-bottleneck.html">ambition-agent-bottleneck</a></li>
@@ -350,6 +351,7 @@ Cherny が勧めるのは、次に依頼するとき、頼みたいことのさ�
 - [[tools/claude-code-mcp-stack]] — Cherny の以前の 3 原則を MCP サーバーの構成で実装した整理。7 番目の項目と対応する
 - [[concepts/product-role-archetypes]] — Cherny の別の発信（5 つのアーキタイプ）
 - [[concepts/claude-code-bigger-work-twelve-tips]] — Addy Osmani が 3 日後に出した 12 項目。auto mode の規則の置き場所・Stop フック・定期タスクの依頼文を具体的に書き、Cherny の雑務の PR 数（388 件中 180 件がマージ）を挙げる
+- [[concepts/past-regressions-to-ci-guardrails]] — 12 番目の項目を引用した Vivian Cromwell への返信で Cherny が書いたプロンプト。過去のバグと回帰を防げたはずの CI チェックを作らせ、Claude Code のコードベースでは一晩で 30〜40% くらいに届いたという
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

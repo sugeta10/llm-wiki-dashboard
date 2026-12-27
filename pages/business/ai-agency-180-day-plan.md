@@ -66,3 +66,4 @@
 - [[business/openai-openworks]] — OpenAI が費用を持って小規模事業者を無償で手伝わせるプログラム。有償のエージェンシーと対象が重なる
 - [[business/high-agency-personal-brand]] — Hussain Ibarra が勧める個人ブランド起点のコーチング販売。本ページが批判する「ブランドに頼る助言型の提案」の実例
 - [[business/ai-gold-rush-picks-and-shovels]] — @DotComParker の X 記事。497 ドルの試験導入や月 15 ドルの課金から始める 7 つの選択肢で、本計画より単価が一桁から二桁小さく、デモを見せてから課金する
+- [[business/ai-money-2027-ten-ways]] — Codard の 10 の商売。10 番目の業務エージェントは初期費用 1,000〜3,000 ドル・月 500〜1,500 ドルで、本ページより単価が一桁小さい

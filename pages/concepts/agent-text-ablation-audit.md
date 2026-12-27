@@ -90,3 +90,5 @@ Lauren はこのプロンプトを投稿した約 5 時間後（2026-12-04 01:57
 - [[concepts/skill-waste-audit-prompt]] — まかねこ（@makaneko_AI）のスキル点検プロンプト。指示を削除・スクリプト化・短縮・基準の 4 つに分け、移す先は処理を実行するスクリプト。試験は求めず「結果を変えない」を制約に書く
 - [[concepts/agent-determinism-techniques]] — 同じ著者による技法の 7 分類の一覧。ルールやスキルは 7 番目の「エージェントの判断」に置かれ、eval で効果を確かめる対象とされる
 - [[concepts/digital-agency-ai-driven-dev-guidebook]] — デジタル庁の AI駆動開発実践ガイドブック。設定ファイルの各行を「この記載を削除したら AI が誤るか」で確かめ、200 行未満に絞るよう求める
+- [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — usedhonda と Theo のプロンプト 10 選。06 が、資料を全文・要約・目次から必要箇所だけの 3 通りで渡し、合格までの総トークン数で比べる
+- [[concepts/past-regressions-to-ci-guardrails]] — Boris Cherny のプロンプト。文章でなく過去のバグから出発し、型と lint 規則の CI チェックへ置き換える

@@ -64,3 +64,5 @@ CI の請求は月 230 ドルから 4,300 ドルになったが、エージェ�
 - [[concepts/small-change-auto-approval]] — 「次のボトルネックは自分がマージを押すこと」への Imprint の答え
 - [[concepts/agent-era-code-review]] — 同じ問題への Claude Code チームの答え。必須 CI を多層レビューの 1 層として位置づける
 - [[concepts/hundred-prs-per-week]] — デプロイの整備から承認・検証・采配まで、詰まりが移る順を 10 個並べた Imprint の記録
+- [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — 余った利用枠で流すプロンプト 10 選。10 番目が CI の成功した回も含む 3 か月分の集計で、待ち時間とマシンの実行時間を分けて試算させる
+- [[concepts/past-regressions-to-ci-guardrails]] — Boris Cherny のプロンプト。過去のバグと回帰を防げたはずの CI チェックを型と lint を優先して作らせる。チェックを増やす向きの依頼

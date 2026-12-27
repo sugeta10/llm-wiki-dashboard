@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>eval-factory-evals-upkeep</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="eval-factory-evals-upkeep.md">Markdownで表示</a></div>
-  <div class="meta">concepts/eval-factory-evals-upkeep · concepts · <span title="2026-12-19">1週間前</span></div>
+  <div class="meta">concepts/eval-factory-evals-upkeep · concepts · <span title="2026-12-27">今日</span></div>
   <article><h1>eval は作ったあとの保守が本題（Arize の Eval Factory）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: Arize のプロダクト担当 fuad（@tofuadmiral）の X 記事「How to keep your evals evolving with your product; the eval factory」。eval について書かれたものの大半は最初の定義を扱うが、利用者が Arize に持ち込む質問は「製品が変わるなかで eval をどう変えていくか」だとし、eval を見直すべき 6 つの場面と、保守の作業を引き受けて提案だけを人に渡す管理型エージェント Eval Factory を紹介する。</p>
@@ -98,11 +98,12 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a> — Greg Isenberg の手引き。eval を書く前に直近 30 回の実行を読む</li>
 <li><a href="../concepts/eval-loop.html">eval-loop</a> — 生成→基準採点→閾値未満を出荷前に止める品質ゲートの考え方</li>
 <li><a href="../concepts/agent-eval-techniques-fifteen.html">agent-eval-techniques-fifteen</a> — Akshay Pachaar の eval 技法 15 個の一覧。Capability vs Regression Evals と Judge Calibration を名前で挙げ、図に例を 1 つずつ描く</li>
+<li><a href="../concepts/spare-quota-ten-prompts-theo-usedhonda.html">spare-quota-ten-prompts-theo-usedhonda</a> — usedhonda と Theo のプロンプト 10 選。02 が、会話とレビューの履歴から繰り返す失敗を集めて回帰テストと再評価用の課題を作る</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-eval-techniques-fifteen.html">agent-eval-techniques-fifteen</a></li>
 <li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a></li>
 <li><a href="../concepts/eval-harness.html">eval-harness</a></li>
 <li><a href="../concepts/eval-loop.html">eval-loop</a></li>
-<li><a href="../concepts/uber-skill-evals.html">uber-skill-evals</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2134039399688220883" rel="noopener" target="_blank">https://x.com/i/web/status/2134039399688220883</a></li></ul></section></article>
+<li><a href="../concepts/spare-quota-ten-prompts-theo-usedhonda.html">spare-quota-ten-prompts-theo-usedhonda</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2134039399688220883" rel="noopener" target="_blank">https://x.com/i/web/status/2134039399688220883</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -213,6 +214,7 @@ Eval Factory は、Arize の製品 Arize AX の中で動く管理型エージェ
 - [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。eval を書く前に直近 30 回の実行を読む
 - [[concepts/eval-loop]] — 生成→基準採点→閾値未満を出荷前に止める品質ゲートの考え方
 - [[concepts/agent-eval-techniques-fifteen]] — Akshay Pachaar の eval 技法 15 個の一覧。Capability vs Regression Evals と Judge Calibration を名前で挙げ、図に例を 1 つずつ描く
+- [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — usedhonda と Theo のプロンプト 10 選。02 が、会話とレビューの履歴から繰り返す失敗を集めて回帰テストと再評価用の課題を作る
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

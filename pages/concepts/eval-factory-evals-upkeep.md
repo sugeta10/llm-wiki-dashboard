@@ -88,3 +88,4 @@ Eval Factory は、Arize の製品 Arize AX の中で動く管理型エージェ
 - [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。eval を書く前に直近 30 回の実行を読む
 - [[concepts/eval-loop]] — 生成→基準採点→閾値未満を出荷前に止める品質ゲートの考え方
 - [[concepts/agent-eval-techniques-fifteen]] — Akshay Pachaar の eval 技法 15 個の一覧。Capability vs Regression Evals と Judge Calibration を名前で挙げ、図に例を 1 つずつ描く
+- [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — usedhonda と Theo のプロンプト 10 選。02 が、会話とレビューの履歴から繰り返す失敗を集めて回帰テストと再評価用の課題を作る
