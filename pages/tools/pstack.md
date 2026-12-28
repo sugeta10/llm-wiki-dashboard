@@ -214,3 +214,4 @@ README は「Cursor にはすでに優れたプランモードがあり pstack �
 - [[concepts/skill-waste-audit-prompt]] — まかねこ（@makaneko_AI）のスキル点検プロンプト。`/no-prose` と同じ週に出た、スキルの指示をスクリプトへ移す手順
 - [[concepts/agent-determinism-techniques]] — 同じ著者が AI Engineer 講演から抜き出した、エージェントの判断を決定論的な検査へ移す技法の 7 分類の一覧
 - [[concepts/engineer-positioning-reading-list]] — kaito（@cu30rry_）が「エンジニアは何を学ぶべきか」に pstack と答え、学ぶ 6 項目と必読書を挙げた 2 本の投稿
+- [[concepts/principles-goals-research-three-skills]] — 作者が新しいプロジェクトで使う 3 スキル（`/design-principles`・`/project-goals`・`/empirical-research`）。pstack は引退するのかという質問に作者は「もっと縮む」と返信した（3 スキルは 2026-12-29 時点の pstack の 60 件に無い）

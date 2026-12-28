@@ -121,3 +121,5 @@ RSI について Gil は、数学で定理の「弱い形」「強い形」と�
 - [[concepts/organizational-ai-gap]] — Ethan Mollick の 4 象限。組織が AI の能力を取り込めていないという同じ観察に、解き方の分類で答える記事
 - [[concepts/superintelligence-is-arriving]] — Alexandr Wang の論考。数学での成果を出発点にする点は同じで、結論の向きが違う
 - [[concepts/golden-age-for-the-living]] — Satya Nadella の X 記事。発明から効果までの遅れという同じ観察を、先行者の優位でなく縮めるべきものとして書く
+- [[concepts/self-evolving-company]] — 福島良典の 2027 年予測。エージェントの群れ・サイバー・Hugging Face のインシデントという同じ題材を、自己改善を内蔵したプロダクトと会社の作り方から書く
+- [[business/year-end-outlook-reading-list-2027]] — 池田伸太郎がまとめた 2027 年見通しの資料 31 本。金融機関とシンクタンクから見た同じ年の前提

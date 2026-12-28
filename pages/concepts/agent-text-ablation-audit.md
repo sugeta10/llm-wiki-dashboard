@@ -92,3 +92,4 @@ Lauren はこのプロンプトを投稿した約 5 時間後（2026-12-04 01:57
 - [[concepts/digital-agency-ai-driven-dev-guidebook]] — デジタル庁の AI駆動開発実践ガイドブック。設定ファイルの各行を「この記載を削除したら AI が誤るか」で確かめ、200 行未満に絞るよう求める
 - [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — usedhonda と Theo のプロンプト 10 選。06 が、資料を全文・要約・目次から必要箇所だけの 3 通りで渡し、合格までの総トークン数で比べる
 - [[concepts/past-regressions-to-ci-guardrails]] — Boris Cherny のプロンプト。文章でなく過去のバグから出発し、型と lint 規則の CI チェックへ置き換える
+- [[concepts/principles-goals-research-three-skills]] — 同じ Lauren の 3 スキル。原則とゴールを eval してから判断を任せるという条件が、このプロンプトの選別と同じ向き

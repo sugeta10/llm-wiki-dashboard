@@ -47,3 +47,5 @@
 - [[concepts/ai-engineer-interview-questions]] — 「どのモデルで増えたかではなく、どの機能・顧客・処理段階で増えたか」を特定できるかを問う面接質問（Q9）。可視化の粒度を候補者の診断軸にした例
 - [[concepts/agent-command-wrappers]] — 定型操作をスクリプトに固定してターン数を削る削減レバー（gh実測でコスト24%減）。可視化の次に打つ具体策の1つ
 - [[concepts/software-factory-cost-equation]] — Uber自身によるコスト方程式分解×レバー実装の全社実例。観察ログの「4ヶ月で予算枯渇」への当事者側の回答（利用7倍とセッション単価52%減を両立）
+- [[concepts/self-evolving-company]] — 同じ福島良典の 2027 年予測。計算資源を価値に変えて再投資するループそのものが競争優位になるという、可視化と配分の一歩先の主張
+- [[business/year-end-outlook-reading-list-2027]] — 池田伸太郎がまとめた 2027 年見通しの資料 31 本。Apollo のデータセンター見通しなど、計算資源への投資を資金の出し手から見た資料を含む

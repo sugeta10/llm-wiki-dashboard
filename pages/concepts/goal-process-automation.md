@@ -96,3 +96,4 @@ Bot が仕事を回し始めたら、改善のためのフィードバックを�
 - [[concepts/ai-dedicated-smartphone]] — 「送っていい」が無ければ送信が動かない LINE 運用。同じく承認線を固定する側の実例
 - [[concepts/claude-code-task-delegation]] — 「毎回うまく指示する」から環境設計への転換。本ページは製品チームがその転換を教材にしたもの
 - [[tools/pstack]] — 同著者の Cursor スキル群。復唱の `/in-your-own-words` を含む
+- [[concepts/principles-goals-research-three-skills]] — 同じ Lauren の 3 スキル。`/project-goals` はゴールに加えて成功の測り方をサブシステムごとに求める

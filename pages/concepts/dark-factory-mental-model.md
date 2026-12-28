@@ -120,3 +120,4 @@ ito が冒頭で要約する Lauren Tan の主張は、[[concepts/agent-determin
 - [[concepts/organic-architecture]] — 同じ Lauren の講演。ソフトウェアファクトリーを信頼性の問題として扱う 5 層の逆ピラミッド
 - [[concepts/claude-code-loop-types]] — Claude Code チームのループの 4 類型。時間で起動する型と自分で仕事を探す型を含む
 - [[concepts/ai-secretary-gateway]] — AI 秘書を仕事の窓口に限り、人が決めることを分けて渡す設計
+- [[concepts/self-evolving-company]] — 福島良典の 2027 年予測。人が 1 回目だけ加わり、あとはファクトリーが直すという形を会社とプロダクトの規模で書く

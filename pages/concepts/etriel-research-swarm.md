@@ -63,3 +63,4 @@ Lean の検査が通ることが保証するのは、Lean で書かれた言明�
 - [[concepts/superintelligence-is-arriving]] — Lean で書かれたリーマン予想の証明主張を前提にした Alexandr Wang の論考
 - [[papers/2026-sonyai-hakken]] — Sony AI の研究者らによる科学的事実の予測システム「Hakken」。AI による発見の主張のもう 1 つの例
 - [[concepts/multiagent-engineering-problems]] — 多数のエージェントを持続的に動かすときの工学的な課題
+- [[concepts/self-evolving-company]] — 福島良典の 2027 年予測。エージェントの群れを事前学習・推論に続くスケーリング則と位置づけ、OpenAI と Anthropic の事例を挙げる
