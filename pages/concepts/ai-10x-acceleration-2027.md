@@ -120,3 +120,4 @@ RSI について Gil は、数学で定理の「弱い形」「強い形」と�
 - [[concepts/recursive-self-improvement]] — Anthropic Institute が観測値で追った再帰的自己改善の論考。Gil の「弱い形の RSI」が指す現状の記録
 - [[concepts/organizational-ai-gap]] — Ethan Mollick の 4 象限。組織が AI の能力を取り込めていないという同じ観察に、解き方の分類で答える記事
 - [[concepts/superintelligence-is-arriving]] — Alexandr Wang の論考。数学での成果を出発点にする点は同じで、結論の向きが違う
+- [[concepts/golden-age-for-the-living]] — Satya Nadella の X 記事。発明から効果までの遅れという同じ観察を、先行者の優位でなく縮めるべきものとして書く

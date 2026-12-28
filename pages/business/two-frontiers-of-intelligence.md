@@ -73,3 +73,4 @@ Nadella は 6 月の [[business/frontier-ecosystem]] で、汎用モデルを差
 - [[concepts/decision-layer-model]] — 生成するモデルと次を決めるモデルを分ける設計。本ページの判断エンジンと同じ種類のモデルと考えられる
 - [[concepts/small-llm-fine-tuning]] — 小型 LLM のファインチューニングの手順。Unilever の例が取った「フロンティアモデルで基準を作ってから小さなモデルを調整する」の実務側
 - [[concepts/eval-loop]] — 生成→基準で採点→閾値未満を止める品質の関門。本ページの 5 手順の 2 番目と 5 番目にあたる
+- [[concepts/golden-age-for-the-living]] — 同じ Nadella の 12 月下旬の記事。2 つのフロンティアを再び挙げ、知能を使って作る側の進み方が恩恵の広がりを決めると、ルネサンスの印刷の普及に重ねて述べる
