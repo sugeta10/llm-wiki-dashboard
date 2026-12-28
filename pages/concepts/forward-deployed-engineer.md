@@ -86,3 +86,4 @@ Palantirについては、オントロジー（顧客の業務世界モデル）
 - [[business/marketing-engineer]] — FDE と同じ進め方をグロース領域で行う職種という Kosuke（@kosuke_agos）の整理。Greg Isenberg の「新しいタイプの FDE」を引用
 - [[business/openai-openworks]] — OpenAI が地域の AI 専門家に資金を出して小規模事業者へ送るプログラム。現場に入る人の費用を提供元が持つ形
 - [[business/marketing-engineer-15-skills]] — 派生職種マーケティングエンジニアが作る対象を Kosuke が 15 項目にした一覧
+- [[concepts/fde-evals-first-skill]] — Wonderful の FDE である Nico の X 記事。FDE の仕事を「理解する・証明する・出荷する」に分け、証明の手段として eval の用語・採点役 3 種・エラー分析・30 日の学習計画をまとめる

@@ -57,3 +57,4 @@ Lauren が一覧に添えた主張は 4 点ある。
 - [[concepts/formal-verification-against-slop]] — Latent Space による形式検証の業界整理。4 番目の分類を扱う企業側の主張
 - [[concepts/ai-coding-loop-formal]] — mizchi の TLA+／Z3 による仕様検査。4 番目の分類を個人が使った記録
 - [[concepts/software-factory-cost-equation]] — 「ソフトウェアファクトリー」を題に持つ Uber の費用の式。Lauren が拡散したと言う語の別の使われ方
+- [[concepts/dark-factory-mental-model]] — Zenn の ito の記事。仕事の違いを 4 つの設定項目に書き出し、ハートビートと収集・整理・遂行のエンジンで自走させる構想と自作アプリの実装例

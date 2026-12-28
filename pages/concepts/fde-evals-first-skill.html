@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fde-evals-first-skill - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>fde-evals-first-skill</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="fde-evals-first-skill.md">Markdownで表示</a></div>
+  <div class="meta">concepts/fde-evals-first-skill · concepts · <span title="2026-12-28">今日</span></div>
+  <article><h1>FDE が最初に身につける技能は eval（Nico「Forward Deployed Engineering 101」第 1 回）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Wonderful の FDE である Nico（@Nicolo_Tognoni）の X 記事「Forward Deployed Engineering 101: Why Every FDE Must Master Evals」。FDE の仕事を「理解する・証明する・出荷する」の 3 つに分け、顧客の「どうして動くと分かるのか」に証拠で答える手段が eval だとして、用語・採点役の 3 種・エラー分析の手順・LLM 審判の作り方・30 日の学習計画をまとめる。中身の大半は Anthropic の手引きと Hamel Husain・Shreya Shankar の講座にもとづく学習ガイドの要約だと Nico 自身が断っている。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  A[&quot;現実的で多様な入力で&lt;br/&gt;エージェントを走らせる&quot;] --&gt; B[&quot;トレースを約 100 件読み&lt;br/&gt;気づきをメモする&quot;]
+  B --&gt; C[&quot;メモを少数の&lt;br/&gt;失敗の型にまとめる&quot;]
+  C --&gt; D[&quot;型ごとに頻度を集計する&quot;]
+  D --&gt; E[&quot;頻度と重大さで順位をつける&quot;]
+  E --&gt; F[&quot;上位の型から eval を作る&quot;]</pre>
+<p>顧客は遅かれ早かれ「どうして動くと分かるのか」と尋ねる。Nico は、デモはこれに感触で答え、eval は証拠で答えると書き、FDE にとってその差は「火曜日には良さそうに見えた」と「社員の前に出せる」の差だとする。大企業ではこの差がさらに大きいというのが Nico の見立てで、理由は、ロジックを決めれば出力が決まるシステムに慣れた組織では、エージェントの目に見える誤りが実際より大きく受け取られるからである。稼働前に走らせた eval が、最初から信頼を得る手段になる。</p>
+<p>Nico は冒頭で、記事の中心は 2 つの資料だと書く。Anthropic の「Demystifying evals for AI agents」と、Hamel Husain と Shreya Shankar の講座にもとづく「AI Evals study guide」（GitHub の ombharatiya/ai-system-design-guide にある文書）で、そこへ企業にエージェントを入れる仕事で重要になる点を足したという。このページの「Anthropic は〜」「学習ガイドは〜」は Nico の要約の転記で、2 つの資料そのものは読んでいない。記事には他の人の投稿が 4 件埋め込まれているが、ブックマークの取得結果には入っておらず、Nico が直前に書いた 1 文の紹介だけを転記した。上の図は「エラー分析の手順」の節を本文から起こしたものである。</p>
+<h2>なぜ企業は FDE を必要とするか</h2>
+<p>Nico の説明では、強いモデルはほぼ誰でも使えるようになったので、2 社の差はモデルを持っているかでなく、うまく働かせているかに移った。チームの実際の働き方を学び、事業を動かしている既存のシステムにエージェントをつなぎ、仕事を確実にこなすようにする最後の工程を担う人が FDE だという。</p>
+<p>需要の根拠として Nico が挙げるのは 2 つある。Lenny Rachitsky（@lennysan）が FDE を技術職で最も伸びている役割と呼んでいること、そして Gregor Ojstersek が OpenAI の FDE 部門の責任者 Colin Jarvis に行ったインタビューで、チームが 2 人から約 140 人に増えたと報じていることである。</p>
+<p>呼び名は Palantir で始まった。Nico は @chadwahl の「forward deployed engineering は名詞でなく動詞」という言い方を引き、肩書きでなく問題の近くで行う行為だと説明する。</p>
+<h2>仕事の 3 つの部分</h2>
+<ol>
+<li><strong>理解する（Understand）</strong>: チームの隣に座り、仕事の実際の進み方を地図にし、エージェントが役に立つ場所を見つける。エージェントを使うべきでない場所も決める</li>
+<li><strong>証明する（Prove）</strong>: エージェントが動くことを、感触でなく証拠で顧客に示す。eval はここに属する</li>
+<li><strong>出荷する（Ship）</strong>: 顧客の環境の中の小さなワークフロー 1 つから始め、動かしてから増やす。信頼が増すのに合わせて自律の範囲を一歩ずつ広げる</li>
+</ol>
+<p>Nico は、多くの人は 1 つ目と 3 つ目の学習に時間を使うが、案件の成否が分かれることが多いのは 2 つ目だと書く。</p>
+<h2>eval が仕事の中心にある理由</h2>
+<p>Nico は同じインタビューから、成果を上げる FDE は仕事の見返りを証明し、可能なら新しいモデルで解決策が良くなり続けるかを見る eval を作る、という点を引く。Colin Jarvis の準備中の人への助言は、実用的なベンチマークを 1 つ選び、どこで失敗するかを見つけて改善することだという。</p>
+<p>Nico の要約によると、Anthropic は eval が無い状態を次のように書いている。チームは苦情を待ち、手で再現し、直し、ほかに不具合が出ていないことを願う受け身の循環に入る。eval があれば、問題と挙動の変化が利用者の目に入る前に見える。</p>
+<p>Nico はさらに 2 つの効果を挙げる。より強いモデルが出たとき、eval を持つチームは数日で強みを確かめてプロンプトを調整し移行できるが、持たないチームは数週間を試験に使う。もう 1 つは会話が生まれることで、テストを書くには成功の意味を言葉にする必要があり、同じ仕様を読んだ 2 人が例外的な場面で違う挙動を思い描いていたことが初日に分かる。FDE の場合、その相手は顧客であることが多い。</p>
+<h2>用語（Anthropic の用語として Nico が転記）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>入力と成功基準が定義された 1 つのテスト</td>
+</tr>
+<tr>
+<td>Trial</td>
+<td>タスクへの 1 回の試行。出力は揺れるので複数回走らせる</td>
+</tr>
+<tr>
+<td>Grader</td>
+<td>エージェントのしたことの一部を採点するロジック。1 つのタスクに複数置ける</td>
+</tr>
+<tr>
+<td>Transcript</td>
+<td>試行の全記録。出力・ツール呼び出し・推論を含む</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>試行のあとの環境の最終状態</td>
+</tr>
+<tr>
+<td>Harness</td>
+<td>eval を走らせ、すべてを記録し、結果を集める基盤</td>
+</tr>
+<tr>
+<td>Suite</td>
+<td>1 つの能力を測るタスクの集まり（返金・解約・エスカレーションなど）</td>
+</tr>
+</tbody>
+</table>
+<p>Nico が覚えるべきだとするのは Transcript と Outcome の違いである。エージェントは会話の最後に「フライトを予約しました」と言える。Outcome は、予約がデータベースに実際にあるかどうかである。採点するのは常に Outcome のほうだと Nico は書く。</p>
+<h2>採点役の 3 種</h2>
+<p>Nico によると、Anthropic は採点役を 3 種に分け、良い eval はたいてい混ぜて使う。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>中身</th>
+<th>長所</th>
+<th>短所・使いどころ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コード</td>
+<td>文字列の照合、テスト、静的解析、最終状態の確認、呼ばれたツールの確認</td>
+<td>速い・安い・客観的・デバッグしやすい</td>
+<td>想定していなかった正しい答えに出会うと誤って不合格にする</td>
+</tr>
+<tr>
+<td>モデル</td>
+<td>LLM がルーブリックに照らして採点する</td>
+<td>柔軟で、自由な形の出力を扱える</td>
+<td>決定的でなく、人に合わせた較正が要る</td>
+</tr>
+<tr>
+<td>人</td>
+<td>専門家が確認する</td>
+<td>基準になる採点</td>
+<td>遅く高い。モデルの採点役の較正と抜き取り確認に使う</td>
+</tr>
+</tbody>
+</table>
+<p>使い分けについて Nico は学習ガイドの規則を引く。if と else で書けるならコードを使い、判断が要るなら LLM を使う。</p>
+<h2>事業の成果から始める</h2>
+<p>Nico は、最良の eval は事業が実際に気にしていることから始まると書く。いまその仕事をしている人に「すばらしい結果とは何か」を尋ねて書き留め、数件について繰り返すと、良いの意味が分かり、エージェントをその基準で測れる。</p>
+<p>Nico が Anthropic の実務上の助言として並べるのは次の 6 つである。</p>
+<ul>
+<li>早く小さく始める。実際の失敗から取った単純なタスク 20〜50 件で十分な出発点になる</li>
+<li>すでに手で確認していること、バグ管理の記録、サポートの待ち行列から始め、実際の失敗をタスクにする</li>
+<li>タスクを明確に書く。分野の専門家 2 人が別々に同じ判定に達すること。解けることを示す参照解を付ける</li>
+<li>偏らせない。挙動が起きるべき場合と起きるべきでない場合の両方を試す</li>
+<li>エージェントがたどった道でなく、作り出したものを採点する。エージェントは想定外の正しい道を見つけることが多い</li>
+<li>部分点を与える。問題を見つけ顧客を確認したが返金に失敗したエージェントは、すぐ失敗したものより良い</li>
+</ul>
+<p>Nico が FDE 向けに気に入っているとするのは、顧客と製品に最も近い人が成功を定義するのに最も適しているので、その人たちにタスクを書いてもらう、という Anthropic の考え方である。</p>
+<h2>エラー分析の手順</h2>
+<p>Nico によると、学習ガイドはエラー分析を最も重要な工程と呼ぶ。審判やダッシュボードを作る前に、エージェントが実際に何をしているかを見る。</p>
+<ol>
+<li>現実的で多様な入力でエージェントを走らせる</li>
+<li>トレースを約 100 件読み、何がうまくいかなかったかを手早くメモする</li>
+<li>メモを少数の失敗の型にまとめる</li>
+<li>それぞれが起きる頻度を集計する</li>
+<li>頻度と重大さで順位をつける</li>
+<li>新しいトレースから新しい種類の誤りが出なくなったら止める</li>
+</ol>
+<p>順位のついた一覧が、どの eval を作るかを決める。Nico は、この一覧が顧客に見せられる具体物にもなると付け加える。</p>
+<h2>LLM を審判に使うときの作り方</h2>
+<p>判断が要る失敗の型には LLM の審判が役立つ。Nico が学習ガイドにもとづいて挙げる作り方は 4 点である。</p>
+<ul>
+<li>1〜5 の段階評価でなく合否にする。確かめやすく、説明しやすい</li>
+<li>実例に自分でラベルを付け、train・dev・test に分ける。学習ガイドの案は 15%・40%・45%</li>
+<li>審判のプロンプトは自分の実例から書き、繰り返し直す</li>
+<li>審判を 1 つでなく 2 つの数字で測る</li>
+</ul>
+<p>Nico は、省かれやすいのは最後の点だと書く。失敗がまれなら、常に合格と答える審判でも正答率 90% に見えるのに、何も捕まえない。良い仕事を正しく通す割合と、悪い仕事を正しく捕まえる割合を別々に見る。学習ガイドの例では、最初の審判は実際の失敗の 22.2% しか捕まえず、プロンプトを直すまで続いたという。</p>
+<p>Nico は Anthropic の助言を 2 つ足す。モデルの採点役は人の専門家に合わせて較正すること、そして審判に「Unknown」のような逃げ道を与えると、作り上げた判定を避けやすいことである。</p>
+<h2>2 種類のスイートと pass^k</h2>
+<p>Nico によると、Anthropic はスイートを 2 種類に分ける。<strong>capability eval</strong> はエージェントが何をうまくできるかを問い、チームが登る目標になるよう低い合格率から始める。<strong>regression eval</strong> は以前できていたことをまだすべて扱えるかを問い、100% 近くにあるはずで、下がれば何かが損なわれている。プロンプト・ツール・モデルのどれかが変わるたび、リリース前に毎回走らせる。capability eval がほとんどの回で通るようになったら、regression のスイートへ移せる。</p>
+<p>エージェントは決定的でないので 1 回の実行からは少ししか分からない。Nico が Anthropic の案として書く数字は 2 つある。</p>
+<ul>
+<li><strong>pass@k</strong>: k 回の試行のうち少なくとも 1 回が正しい確率</li>
+<li><strong>pass^k</strong>: k 回の試行がすべて成功する確率</li>
+</ul>
+<p>1 回あたりの成功率が 75% のとき、3 回続けて通る確率は約 42% だと Nico は書く（0.75 の 3 乗は 0.42 で、記事の数字と合う）。同じ条件で pass@3 を wiki 側で計算すると約 98% になり、2 つの数字の開きが分かる。実際の顧客を相手にするエージェントでは、たいてい pass^k のほうが重要な数字だというのが Nico の主張である。</p>
+<h2>eval も間違う</h2>
+<p>eval の質はタスクと採点役の質で決まる。Nico は Anthropic が共有した例を引く。あるモデルが CORE-Bench で 42% だったが、研究者が硬直した採点、不明確なタスク、再現できないタスクを見つけ、修正後は同じモデルが 95% になった。エージェントに問題は無く、eval のほうに欠陥があった。</p>
+<p>Nico はほかに 2 人の主張を挙げる。Eugene Yan（@eugeneyan）は公開 eval 12 個を調べ、8 個で採点役が正しい仕事を不合格にした証拠を見つけたという（「Lessons from 12 Evals」）。Hamel Husain の助言は、公開ベンチマークで判断せず自分の eval を使い、ベンチマークを見るならデータを読むことである。</p>
+<p>Nico の結論はトランスクリプトを読むことである。タスクが失敗したとき、エージェントが誤ったのか、採点役が良い答えを退けたのかはトランスクリプトで分かる。学習ガイドは、採点役と参照解をエージェントの手の届かない場所に置き、近道を見つけられないようにすることも求めているという。</p>
+<h2>30 日の学習計画</h2>
+<p>学習ガイドの末尾にある道筋を、Nico は自分ならこう使うとして週ごとに書く。</p>
+<table>
+<thead>
+<tr>
+<th>週</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>トレースの記録を整え、小さなエージェントでエラー分析をする。トレースを約 100 件読み、失敗の型を書き出す</td>
+</tr>
+<tr>
+<td>2</td>
+<td>見つかった最大の問題に対し、コードによる中心的な eval を 2〜3 個作る</td>
+</tr>
+<tr>
+<td>3</td>
+<td>LLM の審判を作り、train・dev・test の分割で検証する。2 つの数字を両方確かめる</td>
+</tr>
+<tr>
+<td>4</td>
+<td>複数ターンの会話、安全性の確認、自動で走るスイートへ進む。そのあと毎週少しずつ保守する</td>
+</tr>
+</tbody>
+</table>
+<p>Nico は並行して、作ったものを技術者でない人に説明する練習を勧める。エージェントが何をうまくやり、どこで失敗し、何を最初に直すかを話す。伝えることは仕事の半分で、明確な eval の報告はその練習に最も向いていると書く。</p>
+<p>記事の末尾は Wonderful の採用の案内で、第 2 回が続くと予告されている。</p>
+<h2>既存ページとの関係</h2>
+<p>以下は wiki 側の読みである。</p>
+<p><a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a> は FDE を収益モデル・組織の分業・批判の観点で整理し、必要な能力として業務モデリングを挙げる。Nico の 3 つの部分でいえば「理解する」にあたる能力で、eval の記述はあのページに無い。Nico の記事は「証明する」を独立した技能として足す位置にあると考えられる。<a href="../tools/claude-fde-path.html">claude-fde-path</a> は Anthropic がパートナー向けに並べた FDE の学習パスで、あちらが 11 コースの教材地図なのに対し、こちらは 1 つの技能に絞った 30 日の計画である。</p>
+<p>capability eval と regression eval の区別、合格率が上がった eval を regression へ移す流れは、<a href="../concepts/eval-factory-evals-upkeep.html">eval-factory-evals-upkeep</a> で Arize の fuad が書いた eval のライフサイクルと同じである。fuad の記事は作ったあとの入れ替えと引退を扱い、Nico の記事は最初の 1 か月でどう作るかを扱う。あのページは Anthropic の手引きを「手元に無い」としていたが、Nico の要約によって用語 7 つと採点役 3 種の中身が二次情報として読めるようになった。</p>
+<p><a href="../concepts/agent-eval-techniques-fifteen.html">agent-eval-techniques-fifteen</a> は pass@k と pass^k を名前と図の例だけで載せ、定義は著者のものでないと断っていた。Nico の記事は 2 つの定義を文で書いており、あのページの図の読み取りと矛盾しない。「トレースを読んでから eval を作る」は <a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a> の Greg Isenberg の手順とも重なるが、読む件数は Isenberg が直近 30 回、Nico が約 100 件と違う。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-07: Nico の記述では、OpenAI の FDE チームは 2 人から約 140 人に増えた（Gregor Ojstersek によるインタビューが出典とされ、元記事は読んでいない）。CORE-Bench の 42%→95% と、Eugene Yan の「12 個中 8 個」も Nico 経由の数字で、一次資料では確かめていない</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>Anthropic の「Demystifying evals for AI agents」と学習ガイドの原文を取り込み、Nico の要約に入っていない部分（保守の手順、採点役の較正の具体的なやり方）を確かめる</li>
+<li>この vault の ingest で「約 100 件読んで失敗の型を集計する」にあたる作業をするなら、LESSONS.md の事例を型に分けて頻度を出すのが近い。上位の型のうち、コードの採点役（if と else で書ける検査）に移せるものはどれか</li>
+<li>審判を「良いものを通す割合」と「悪いものを捕まえる割合」の 2 つで測る方法は、この vault で別モデルの再採点を誤検知の多さで外した経緯に当てはめると、外す前に何を測っておくべきだったことになるか</li>
+<li>第 2 回は「理解する」と「出荷する」のどちらを扱うか。出たら取り込んで 3 つの部分をそろえる</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a> — FDE という職種の整理。収益モデル・組織の分業・批判を扱い、必要な能力として業務モデリングを挙げる</li>
+<li><a href="../concepts/eval-factory-evals-upkeep.html">eval-factory-evals-upkeep</a> — Arize の fuad の記事。capability eval と regression eval のライフサイクルと、作ったあとの保守</li>
+<li><a href="../concepts/agent-eval-techniques-fifteen.html">agent-eval-techniques-fifteen</a> — Akshay Pachaar の eval 技法 15 個の一覧。pass@k と pass^k を図の例で載せる</li>
+<li><a href="../tools/claude-fde-path.html">claude-fde-path</a> — Anthropic のパートナー向け FDE 学習パス（11 コース）</li>
+<li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a> — Greg Isenberg の手引き。eval を書く前に直近 30 回の実行を読む</li>
+<li><a href="../concepts/eval-harness.html">eval-harness</a> — 固定の質問を各 3 回流して前回と比べる回帰装置</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-eval-techniques-fifteen.html">agent-eval-techniques-fifteen</a></li>
+<li><a href="../concepts/eval-factory-evals-upkeep.html">eval-factory-evals-upkeep</a></li>
+<li><a href="../concepts/forward-deployed-engineer.html">forward-deployed-engineer</a></li>
+<li><a href="../tools/claude-fde-path.html">claude-fde-path</a></li>
+<li><a href="../concepts/dangerously-good-with-agents.html">dangerously-good-with-agents</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2129944278956650498" rel="noopener" target="_blank">https://x.com/i/web/status/2129944278956650498</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># FDE が最初に身につける技能は eval（Nico「Forward Deployed Engineering 101」第 1 回）
+
+&gt; **TL;DR**: Wonderful の FDE である Nico（@Nicolo_Tognoni）の X 記事「Forward Deployed Engineering 101: Why Every FDE Must Master Evals」。FDE の仕事を「理解する・証明する・出荷する」の 3 つに分け、顧客の「どうして動くと分かるのか」に証拠で答える手段が eval だとして、用語・採点役の 3 種・エラー分析の手順・LLM 審判の作り方・30 日の学習計画をまとめる。中身の大半は Anthropic の手引きと Hamel Husain・Shreya Shankar の講座にもとづく学習ガイドの要約だと Nico 自身が断っている。
+
+```mermaid
+flowchart LR
+  A[&quot;現実的で多様な入力で&lt;br/&gt;エージェントを走らせる&quot;] --&gt; B[&quot;トレースを約 100 件読み&lt;br/&gt;気づきをメモする&quot;]
+  B --&gt; C[&quot;メモを少数の&lt;br/&gt;失敗の型にまとめる&quot;]
+  C --&gt; D[&quot;型ごとに頻度を集計する&quot;]
+  D --&gt; E[&quot;頻度と重大さで順位をつける&quot;]
+  E --&gt; F[&quot;上位の型から eval を作る&quot;]
+```
+
+顧客は遅かれ早かれ「どうして動くと分かるのか」と尋ねる。Nico は、デモはこれに感触で答え、eval は証拠で答えると書き、FDE にとってその差は「火曜日には良さそうに見えた」と「社員の前に出せる」の差だとする。大企業ではこの差がさらに大きいというのが Nico の見立てで、理由は、ロジックを決めれば出力が決まるシステムに慣れた組織では、エージェントの目に見える誤りが実際より大きく受け取られるからである。稼働前に走らせた eval が、最初から信頼を得る手段になる。
+
+Nico は冒頭で、記事の中心は 2 つの資料だと書く。Anthropic の「Demystifying evals for AI agents」と、Hamel Husain と Shreya Shankar の講座にもとづく「AI Evals study guide」（GitHub の ombharatiya/ai-system-design-guide にある文書）で、そこへ企業にエージェントを入れる仕事で重要になる点を足したという。このページの「Anthropic は〜」「学習ガイドは〜」は Nico の要約の転記で、2 つの資料そのものは読んでいない。記事には他の人の投稿が 4 件埋め込まれているが、ブックマークの取得結果には入っておらず、Nico が直前に書いた 1 文の紹介だけを転記した。上の図は「エラー分析の手順」の節を本文から起こしたものである。
+
+## なぜ企業は FDE を必要とするか
+
+Nico の説明では、強いモデルはほぼ誰でも使えるようになったので、2 社の差はモデルを持っているかでなく、うまく働かせているかに移った。チームの実際の働き方を学び、事業を動かしている既存のシステムにエージェントをつなぎ、仕事を確実にこなすようにする最後の工程を担う人が FDE だという。
+
+需要の根拠として Nico が挙げるのは 2 つある。Lenny Rachitsky（@lennysan）が FDE を技術職で最も伸びている役割と呼んでいること、そして Gregor Ojstersek が OpenAI の FDE 部門の責任者 Colin Jarvis に行ったインタビューで、チームが 2 人から約 140 人に増えたと報じていることである。
+
+呼び名は Palantir で始まった。Nico は @chadwahl の「forward deployed engineering は名詞でなく動詞」という言い方を引き、肩書きでなく問題の近くで行う行為だと説明する。
+
+## 仕事の 3 つの部分
+
+1. **理解する（Understand）**: チームの隣に座り、仕事の実際の進み方を地図にし、エージェントが役に立つ場所を見つける。エージェントを使うべきでない場所も決める
+2. **証明する（Prove）**: エージェントが動くことを、感触でなく証拠で顧客に示す。eval はここに属する
+3. **出荷する（Ship）**: 顧客の環境の中の小さなワークフロー 1 つから始め、動かしてから増やす。信頼が増すのに合わせて自律の範囲を一歩ずつ広げる
+
+Nico は、多くの人は 1 つ目と 3 つ目の学習に時間を使うが、案件の成否が分かれることが多いのは 2 つ目だと書く。
+
+## eval が仕事の中心にある理由
+
+Nico は同じインタビューから、成果を上げる FDE は仕事の見返りを証明し、可能なら新しいモデルで解決策が良くなり続けるかを見る eval を作る、という点を引く。Colin Jarvis の準備中の人への助言は、実用的なベンチマークを 1 つ選び、どこで失敗するかを見つけて改善することだという。
+
+Nico の要約によると、Anthropic は eval が無い状態を次のように書いている。チームは苦情を待ち、手で再現し、直し、ほかに不具合が出ていないことを願う受け身の循環に入る。eval があれば、問題と挙動の変化が利用者の目に入る前に見える。
+
+Nico はさらに 2 つの効果を挙げる。より強いモデルが出たとき、eval を持つチームは数日で強みを確かめてプロンプトを調整し移行できるが、持たないチームは数週間を試験に使う。もう 1 つは会話が生まれることで、テストを書くには成功の意味を言葉にする必要があり、同じ仕様を読んだ 2 人が例外的な場面で違う挙動を思い描いていたことが初日に分かる。FDE の場合、その相手は顧客であることが多い。
+
+## 用語（Anthropic の用語として Nico が転記）
+
+| 用語 | 意味 |
+|---|---|
+| Task | 入力と成功基準が定義された 1 つのテスト |
+| Trial | タスクへの 1 回の試行。出力は揺れるので複数回走らせる |
+| Grader | エージェントのしたことの一部を採点するロジック。1 つのタスクに複数置ける |
+| Transcript | 試行の全記録。出力・ツール呼び出し・推論を含む |
+| Outcome | 試行のあとの環境の最終状態 |
+| Harness | eval を走らせ、すべてを記録し、結果を集める基盤 |
+| Suite | 1 つの能力を測るタスクの集まり（返金・解約・エスカレーションなど） |
+
+Nico が覚えるべきだとするのは Transcript と Outcome の違いである。エージェントは会話の最後に「フライトを予約しました」と言える。Outcome は、予約がデータベースに実際にあるかどうかである。採点するのは常に Outcome のほうだと Nico は書く。
+
+## 採点役の 3 種
+
+Nico によると、Anthropic は採点役を 3 種に分け、良い eval はたいてい混ぜて使う。
+
+| 種類 | 中身 | 長所 | 短所・使いどころ |
+|---|---|---|---|
+| コード | 文字列の照合、テスト、静的解析、最終状態の確認、呼ばれたツールの確認 | 速い・安い・客観的・デバッグしやすい | 想定していなかった正しい答えに出会うと誤って不合格にする |
+| モデル | LLM がルーブリックに照らして採点する | 柔軟で、自由な形の出力を扱える | 決定的でなく、人に合わせた較正が要る |
+| 人 | 専門家が確認する | 基準になる採点 | 遅く高い。モデルの採点役の較正と抜き取り確認に使う |
+
+使い分けについて Nico は学習ガイドの規則を引く。if と else で書けるならコードを使い、判断が要るなら LLM を使う。
+
+## 事業の成果から始める
+
+Nico は、最良の eval は事業が実際に気にしていることから始まると書く。いまその仕事をしている人に「すばらしい結果とは何か」を尋ねて書き留め、数件について繰り返すと、良いの意味が分かり、エージェントをその基準で測れる。
+
+Nico が Anthropic の実務上の助言として並べるのは次の 6 つである。
+
+- 早く小さく始める。実際の失敗から取った単純なタスク 20〜50 件で十分な出発点になる
+- すでに手で確認していること、バグ管理の記録、サポートの待ち行列から始め、実際の失敗をタスクにする
+- タスクを明確に書く。分野の専門家 2 人が別々に同じ判定に達すること。解けることを示す参照解を付ける
+- 偏らせない。挙動が起きるべき場合と起きるべきでない場合の両方を試す
+- エージェントがたどった道でなく、作り出したものを採点する。エージェントは想定外の正しい道を見つけることが多い
+- 部分点を与える。問題を見つけ顧客を確認したが返金に失敗したエージェントは、すぐ失敗したものより良い
+
+Nico が FDE 向けに気に入っているとするのは、顧客と製品に最も近い人が成功を定義するのに最も適しているので、その人たちにタスクを書いてもらう、という Anthropic の考え方である。
+
+## エラー分析の手順
+
+Nico によると、学習ガイドはエラー分析を最も重要な工程と呼ぶ。審判やダッシュボードを作る前に、エージェントが実際に何をしているかを見る。
+
+1. 現実的で多様な入力でエージェントを走らせる
+2. トレースを約 100 件読み、何がうまくいかなかったかを手早くメモする
+3. メモを少数の失敗の型にまとめる
+4. それぞれが起きる頻度を集計する
+5. 頻度と重大さで順位をつける
+6. 新しいトレースから新しい種類の誤りが出なくなったら止める
+
+順位のついた一覧が、どの eval を作るかを決める。Nico は、この一覧が顧客に見せられる具体物にもなると付け加える。
+
+## LLM を審判に使うときの作り方
+
+判断が要る失敗の型には LLM の審判が役立つ。Nico が学習ガイドにもとづいて挙げる作り方は 4 点である。
+
+- 1〜5 の段階評価でなく合否にする。確かめやすく、説明しやすい
+- 実例に自分でラベルを付け、train・dev・test に分ける。学習ガイドの案は 15%・40%・45%
+- 審判のプロンプトは自分の実例から書き、繰り返し直す
+- 審判を 1 つでなく 2 つの数字で測る
+
+Nico は、省かれやすいのは最後の点だと書く。失敗がまれなら、常に合格と答える審判でも正答率 90% に見えるのに、何も捕まえない。良い仕事を正しく通す割合と、悪い仕事を正しく捕まえる割合を別々に見る。学習ガイドの例では、最初の審判は実際の失敗の 22.2% しか捕まえず、プロンプトを直すまで続いたという。
+
+Nico は Anthropic の助言を 2 つ足す。モデルの採点役は人の専門家に合わせて較正すること、そして審判に「Unknown」のような逃げ道を与えると、作り上げた判定を避けやすいことである。
+
+## 2 種類のスイートと pass^k
+
+Nico によると、Anthropic はスイートを 2 種類に分ける。**capability eval** はエージェントが何をうまくできるかを問い、チームが登る目標になるよう低い合格率から始める。**regression eval** は以前できていたことをまだすべて扱えるかを問い、100% 近くにあるはずで、下がれば何かが損なわれている。プロンプト・ツール・モデルのどれかが変わるたび、リリース前に毎回走らせる。capability eval がほとんどの回で通るようになったら、regression のスイートへ移せる。
+
+エージェントは決定的でないので 1 回の実行からは少ししか分からない。Nico が Anthropic の案として書く数字は 2 つある。
+
+- **pass@k**: k 回の試行のうち少なくとも 1 回が正しい確率
+- **pass^k**: k 回の試行がすべて成功する確率
+
+1 回あたりの成功率が 75% のとき、3 回続けて通る確率は約 42% だと Nico は書く（0.75 の 3 乗は 0.42 で、記事の数字と合う）。同じ条件で pass@3 を wiki 側で計算すると約 98% になり、2 つの数字の開きが分かる。実際の顧客を相手にするエージェントでは、たいてい pass^k のほうが重要な数字だというのが Nico の主張である。
+
+## eval も間違う
+
+eval の質はタスクと採点役の質で決まる。Nico は Anthropic が共有した例を引く。あるモデルが CORE-Bench で 42% だったが、研究者が硬直した採点、不明確なタスク、再現できないタスクを見つけ、修正後は同じモデルが 95% になった。エージェントに問題は無く、eval のほうに欠陥があった。
+
+Nico はほかに 2 人の主張を挙げる。Eugene Yan（@eugeneyan）は公開 eval 12 個を調べ、8 個で採点役が正しい仕事を不合格にした証拠を見つけたという（「Lessons from 12 Evals」）。Hamel Husain の助言は、公開ベンチマークで判断せず自分の eval を使い、ベンチマークを見るならデータを読むことである。
+
+Nico の結論はトランスクリプトを読むことである。タスクが失敗したとき、エージェントが誤ったのか、採点役が良い答えを退けたのかはトランスクリプトで分かる。学習ガイドは、採点役と参照解をエージェントの手の届かない場所に置き、近道を見つけられないようにすることも求めているという。
+
+## 30 日の学習計画
+
+学習ガイドの末尾にある道筋を、Nico は自分ならこう使うとして週ごとに書く。
+
+| 週 | すること |
+|---|---|
+| 1 | トレースの記録を整え、小さなエージェントでエラー分析をする。トレースを約 100 件読み、失敗の型を書き出す |
+| 2 | 見つかった最大の問題に対し、コードによる中心的な eval を 2〜3 個作る |
+| 3 | LLM の審判を作り、train・dev・test の分割で検証する。2 つの数字を両方確かめる |
+| 4 | 複数ターンの会話、安全性の確認、自動で走るスイートへ進む。そのあと毎週少しずつ保守する |
+
+Nico は並行して、作ったものを技術者でない人に説明する練習を勧める。エージェントが何をうまくやり、どこで失敗し、何を最初に直すかを話す。伝えることは仕事の半分で、明確な eval の報告はその練習に最も向いていると書く。
+
+記事の末尾は Wonderful の採用の案内で、第 2 回が続くと予告されている。
+
+## 既存ページとの関係
+
+以下は wiki 側の読みである。
+
+[[concepts/forward-deployed-engineer]] は FDE を収益モデル・組織の分業・批判の観点で整理し、必要な能力として業務モデリングを挙げる。Nico の 3 つの部分でいえば「理解する」にあたる能力で、eval の記述はあのページに無い。Nico の記事は「証明する」を独立した技能として足す位置にあると考えられる。[[tools/claude-fde-path]] は Anthropic がパートナー向けに並べた FDE の学習パスで、あちらが 11 コースの教材地図なのに対し、こちらは 1 つの技能に絞った 30 日の計画である。
+
+capability eval と regression eval の区別、合格率が上がった eval を regression へ移す流れは、[[concepts/eval-factory-evals-upkeep]] で Arize の fuad が書いた eval のライフサイクルと同じである。fuad の記事は作ったあとの入れ替えと引退を扱い、Nico の記事は最初の 1 か月でどう作るかを扱う。あのページは Anthropic の手引きを「手元に無い」としていたが、Nico の要約によって用語 7 つと採点役 3 種の中身が二次情報として読めるようになった。
+
+[[concepts/agent-eval-techniques-fifteen]] は pass@k と pass^k を名前と図の例だけで載せ、定義は著者のものでないと断っていた。Nico の記事は 2 つの定義を文で書いており、あのページの図の読み取りと矛盾しない。「トレースを読んでから eval を作る」は [[concepts/dangerously-good-with-agents]] の Greg Isenberg の手順とも重なるが、読む件数は Isenberg が直近 30 回、Nico が約 100 件と違う。
+
+## 観察ログ（未検証）
+
+- 2026-12-07: Nico の記述では、OpenAI の FDE チームは 2 人から約 140 人に増えた（Gregor Ojstersek によるインタビューが出典とされ、元記事は読んでいない）。CORE-Bench の 42%→95% と、Eugene Yan の「12 個中 8 個」も Nico 経由の数字で、一次資料では確かめていない
+
+## 問い
+
+- Anthropic の「Demystifying evals for AI agents」と学習ガイドの原文を取り込み、Nico の要約に入っていない部分（保守の手順、採点役の較正の具体的なやり方）を確かめる
+- この vault の ingest で「約 100 件読んで失敗の型を集計する」にあたる作業をするなら、LESSONS.md の事例を型に分けて頻度を出すのが近い。上位の型のうち、コードの採点役（if と else で書ける検査）に移せるものはどれか
+- 審判を「良いものを通す割合」と「悪いものを捕まえる割合」の 2 つで測る方法は、この vault で別モデルの再採点を誤検知の多さで外した経緯に当てはめると、外す前に何を測っておくべきだったことになるか
+- 第 2 回は「理解する」と「出荷する」のどちらを扱うか。出たら取り込んで 3 つの部分をそろえる
+
+## 関連
+
+- [[concepts/forward-deployed-engineer]] — FDE という職種の整理。収益モデル・組織の分業・批判を扱い、必要な能力として業務モデリングを挙げる
+- [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。capability eval と regression eval のライフサイクルと、作ったあとの保守
+- [[concepts/agent-eval-techniques-fifteen]] — Akshay Pachaar の eval 技法 15 個の一覧。pass@k と pass^k を図の例で載せる
+- [[tools/claude-fde-path]] — Anthropic のパートナー向け FDE 学習パス（11 コース）
+- [[concepts/dangerously-good-with-agents]] — Greg Isenberg の手引き。eval を書く前に直近 30 回の実行を読む
+- [[concepts/eval-harness]] — 固定の質問を各 3 回流して前回と比べる回帰装置
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

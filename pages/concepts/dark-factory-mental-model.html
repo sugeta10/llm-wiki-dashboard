@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dark-factory-mental-model - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>dark-factory-mental-model</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="dark-factory-mental-model.md">Markdownで表示</a></div>
+  <div class="meta">concepts/dark-factory-mental-model · concepts · <span title="2026-12-28">今日</span></div>
+  <article><h1>ダークファクトリーを作るためのメンタルモデルと実装例（ito）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Zenn の ito の記事。無人で仕事が進む「ダークファクトリー」が既製品として存在しないのは、業務内容・こだわり・経験が人ごとに違うからだとし、その違いを 4 つの設定項目（work profile・自走方針・仕事の流れ・仕事の分解能）に書き出せば、定期起動のハートビートと、収集・整理・遂行を中央に集めたオートメーションエンジンで自動化できると述べる。ito は自作のデスクトップアプリで試し、仕事が「最終確認から始まる」形に変わったと報告している。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  H[&quot;ハートビート&lt;br/&gt;定期起動・イベント&quot;] --&gt; C[&quot;収集&lt;br/&gt;チケット・Slack メンション&quot;]
+  C --&gt; T[&quot;整理&lt;br/&gt;遂行可能か・種類・段階&quot;]
+  T --&gt; E[&quot;遂行&lt;br/&gt;AI が順に実行&quot;]
+  T --&gt; Hu[&quot;人間の列&lt;br/&gt;情報提供・意思決定&quot;]
+  Hu --&gt;|&quot;回答して打ち返す&quot;| E
+  E --&gt; B[&quot;ブロック列&lt;br/&gt;レビュー・CI 待ち&quot;]
+  E --&gt; P[&quot;PR の確認ビュー&lt;br/&gt;人が再検証&quot;]</pre>
+<p>ito は記事を、2026 年後半に流行した「ソフトウェアファクトリー」という語の整理から始める。ito の要約では、Lauren Tan（@poteto）が言いたかったのは、導入すれば全自動で良い製品ができる既製の解決策があるわけではなく、AI が質の低い出力を出さなくなるための決定論的な仕組みと検証ループの話だった、ということである。それでも全自動で製品ができる話をしたい、という文脈で生まれたのがダークファクトリーという語だと ito は書く。ダークは、無人なので照明を消しても支障のない工場、という意味だという。</p>
+<p>この記事は、ソフトウェアエンジニアの ゴリラ（@gorilla0513）が「やはり人類はここを目指すべきだよな」と添えて紹介した投稿から取り込んだ。ito 自身は、各自が自分の仕事の自動化の比率を上げるという視点で書いたと断り、組織に当てはめる場合は考え方が違うかもしれないとしている。上の図は記事の本文から起こしたもので、記事にある図は自作アプリの画面の画像であり、取得結果では中身を読んでいない。</p>
+<h2>なぜ既製品として存在しないのか</h2>
+<p>ito は Lauren Tan の意見を前提として認めたうえで、自分の考えを足す。業務を完全に自動化する仕組みを形にしようとすると、個々人の業務内容、こだわりと理想、培ってきた経験が違うので、議論が成り立たないのではないか、というものである。</p>
+<p>ito はここから逆向きに進める。違いが原因なら、その違いを設定できる項目として定義した共通の基盤を作れば、誰でも使える業務の自動推進の仕組みになる、という考え方である。</p>
+<h2>仕事の違いを書き出す 4 つの項目</h2>
+<h3>work profile</h3>
+<p>ロールの違いを ito は work profile と呼び、次の 5 つのパラメータを挙げる。</p>
+<ol>
+<li><strong>ロール</strong>: ソフトウェアエンジニアか、マネージャーか。具体的な製品や業務内容を書いてもよい</li>
+<li><strong>タスクの出どころ</strong>: GitHub なのか、Slack で頼まれるのか。ito は、仕事がどこから来るかを定義することがすべての始まりだと書く</li>
+<li><strong>ルーチン</strong>: 毎週・毎日の定期的な作業</li>
+<li><strong>任せてよい事、任せない事</strong>: 要件定義をしながら実装する人もいれば、実装に専念する人もいる</li>
+<li><strong>作業ディレクトリ</strong>: git clone したソースコードの置き場所</li>
+</ol>
+<h3>自走方針</h3>
+<p>会社の社風、組織の現状、自分のロールで変わる項目である。ito が例に挙げる問いは、本番環境へのデプロイの可否まで AI が判断するのか、個々の PR のマージは人が責任を持つのか、コードレビューは人の仕事か CI で動くエージェントの仕事か、人の代わりに Slack のメンションへ回答してよいのか、の 4 つである。</p>
+<h3>仕事の流れ</h3>
+<p>朝に出勤して何をするかの順序である。Slack を見るのか、割り当てられたチケットを確認するのか、メールを読むのか。通知を確認したあと、すぐコーディングをするのか、要件定義をするのか。</p>
+<h3>仕事の分解能</h3>
+<p>ito が「哲学、流派に近い」と書く項目である。要件定義・実装・リリースと大きく分けるのか、要求整理・詳細要件・実装・テスト・QA・リリースと細かく分けるのか。それぞれの仕事にどんなプロンプトを与えると正しく遂行されるか、タスクの受け入れ条件として何を満たすと完了と呼ぶかも、ここに含まれる。</p>
+<h2>自動実行に要る 2 つの仕組み</h2>
+<h3>ハートビート</h3>
+<p>ito の説明では、ハートビートは AI エージェントを定期的に起動し、何をすべきか考えさせる仕組みである。利用者がプロンプトを入力したときでなく、たとえば 5 分ごとのタイマーで AI が動く。ito は、自走力を売りにするエージェントの例として Muse を挙げ、ハートビートを持っていると書く。</p>
+<p>外部のシステムが対応していれば webhook などのイベント起動でも動かせる。ito は費用にも触れる。毎分 LLM に考えさせるのはもったいないので、GitHub のチケットの割り当て状況やオープンな PR の状況から、いま着手すべき仕事があるかを機械的に判断できるかもしれない、という案である。</p>
+<h3>オートメーションエンジン</h3>
+<p>仕事の流れで定義した内容を、実行できるプログラムにしたものである。ハートビートで起動されたら新しい Slack メンションを拾いに行く、といった動きがここに入る。エージェントを起動するロジックが各所に散らばると収拾がつかなくなるので、ファクトリーが自走するための仕組みは中央に集めるのがよい、と ito は考えている。</p>
+<p>ito は、たいていの業務は最大限に抽象化すると 3 つのステップになると書く。</p>
+<ul>
+<li><strong>収集</strong>: チケットになった仕事や Slack メンションを拾う</li>
+<li><strong>整理</strong>: 拾った仕事が遂行できるか、どんなタスクか、どの段階かを分類する</li>
+<li><strong>遂行</strong>: 整理された仕事を順に実行する</li>
+</ul>
+<h3>人に残る仕事</h3>
+<p>どれだけ自動化しても、人だけが持つ情報の提供と、人の意思決定が必要な場面は残ると ito は書く。自走方針にもとづくトリアージの結果、人の仕事に分類されたものが 1 か所に集まり、人はそれを上から順に見て AI に打ち返す。ダークファクトリーが動いているときの人の仕事はこれになるはずだ、というのが ito の見立てである。</p>
+<h2>実装例：カンバンボード型のデスクトップアプリ</h2>
+<p>ito は Tauri ベースのデスクトップアプリを作った。開発段階なのでビルド済みのものは配布しておらず、git clone して動かす形だという。記事のページに含まれる GitHub のリンクは maito1201/belph で、埋め込みカードの先と考えられる（リポジトリは開いていない）。もとは自分の仕事を可視化するカンバンボードのつもりで作ったと ito は書く。</p>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>置かれるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左の列</td>
+<td>人（ito）の回答が必要なもの</td>
+</tr>
+<tr>
+<td>実行中</td>
+<td>AI が進めているもの</td>
+</tr>
+<tr>
+<td>ブロック</td>
+<td>第三者のレビューや CI の通過待ちなど、外的な要因で止まっているもの</td>
+</tr>
+</tbody>
+</table>
+<p>表は記事の段落を並べたものである。ito の仕事は左の列のチケットを見て AI に打ち返すことだという。</p>
+<p>オートメーションエンジンはノードをつなぐワークフローとして実装され、内容は手で変えるか、エージェントと相談して変える。新着の仕事が見つかると、仕事の分解能として設定した項目に従って AI がワークフローを組み、一段階ずつ進める。</p>
+<p>ito が人の価値が最も出る場所として挙げるのは、仕事の分解のしかたと、受け入れ条件に何を書くかである。既定値には書けないが、仕事先の独自ルールや、手本になる成果物の事例をまとめ、これと同じ水準になるまでやる、という調整が重要だと書く。業務品質の言語化とワークフローの最適化が現代のエンジニアリングの醍醐味だ、というのが ito の考えである。</p>
+<p>ito はソフトウェアエンジニアなので、PR の確認ビューだけは専用に作った。エージェントがマージできると判断したものから順に見て、本当にマージしてよいかを再検証するのに使う。ito は、このビューが無いと成果物を把握できなくなると書く。</p>
+<h2>作ってみて仕事がどう変わったか</h2>
+<p>ito の報告では、いつの間にかできあがった PR が積み上がり、できあがった PR を見てから、そもそも何の仕事が来ていたのかを確認する、という順序になった。確認せずにマージするのでなく、うのみにせず検証するのがいまの仕事だという。</p>
+<p>検証が要る理由として ito は例を挙げる。いまの AI は、コードとして正しく CI も通るが、根本的に違う進め方が望ましいことがある。ある API の脆弱性を丁寧に修正してくるが、その API を使うフロントエンドはアップデートで無くなっていたので、API を丸ごと消すのが正しかった、という場合である。</p>
+<p>もう 1 つの仕組みは、1 時間ステータスが変わらないと、Claude 自身が「本当にやるべき仕事は無いのか」「人に回した仕事は本当に人にしかできないのか」を探しに行くことである。ito はこの影響が意外に大きいと書き、コードの変更を終えたあと、変更前の要件がどこかのドキュメントに残っていたのを自主的に見つけて直した例を挙げる。</p>
+<p>ito のまとめは、最終確認から始まる仕事が増え、定常でない業務と自分の業務の改善に集中できるようになった、である。</p>
+<h2>既存ページとの関係</h2>
+<p>以下は wiki 側の読みである。</p>
+<p>ito が冒頭で要約する Lauren Tan の主張は、<a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a> に本人の投稿として収録されている。Lauren は「software factory」を意味が拡散した語だとして、技法の名前で語ることを求めた。<a href="../concepts/organic-architecture.html">organic-architecture</a> は同じ Lauren の講演で、ソフトウェアファクトリーを信頼性の問題として扱う。この 2 ページが扱うのは、エージェントの出力を信頼できるようにする仕組みである。ito の記事が扱うのはその外側にある、仕事をどこから拾い、誰に回し、いつ起動するかという運用の枠で、2 つは競合せず重ねて使えると考えられる。ito の PR 確認ビューの例（API を消すのが正しかった）は、検証ループが通っても方針の誤りは残るという例として読める。</p>
+<p>ハートビートは、<a href="../concepts/claude-code-loop-types.html">claude-code-loop-types</a> が Claude Code チームの定義として収録するループの 4 類型のうち、時間で起動する型と、エージェントが自分で仕事を探す型にあたると考えられる。1 時間動きが無いと仕事を探しに行く仕組みは後者に近い。</p>
+<p>人の回答が必要なものを 1 列に集めるという設計は、<a href="../concepts/ai-secretary-gateway.html">ai-secretary-gateway</a> の「今日人が決めることを分けて渡す」窓口の考え方と同じ向きである。</p>
+<h2>問い</h2>
+<ul>
+<li>この vault の launchd ジョブ（取り込み・同期・自動トリアージ）は「収集・整理・遂行」のどこまでを持っているか。人の判断が要るものを 1 か所に集める列にあたるものは何か</li>
+<li>ito の 4 項目を自分の仕事で書くと、最も書きにくいのはどれか。受け入れ条件に「手本の成果物と同じ水準まで」と書く方法は、wiki ページの品質にも使えるか</li>
+<li>「1 時間動きが無ければ仕事を探す」は、頼んでいない変更が増える危険と裏表である。ito の記事には、探した仕事の範囲をどう制限しているかの記述が無く、自走方針のどの項目で止めているのかを実装で確かめたい</li>
+<li>maito1201/belph の実装を読み、ハートビートの間隔と、LLM を呼ばずに着手の要否を判定する部分がどう作られているかを確かめる</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a> — Lauren（@poteto）の投稿。「software factory」の代わりに技法の名前で語るよう求める 7 分類の一覧</li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a> — 同じ Lauren の講演。ソフトウェアファクトリーを信頼性の問題として扱う 5 層の逆ピラミッド</li>
+<li><a href="../concepts/claude-code-loop-types.html">claude-code-loop-types</a> — Claude Code チームのループの 4 類型。時間で起動する型と自分で仕事を探す型を含む</li>
+<li><a href="../concepts/ai-secretary-gateway.html">ai-secretary-gateway</a> — AI 秘書を仕事の窓口に限り、人が決めることを分けて渡す設計</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a></li>
+<li><a href="../concepts/ai-secretary-gateway.html">ai-secretary-gateway</a></li>
+<li><a href="../concepts/claude-code-loop-types.html">claude-code-loop-types</a></li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2136643717876597244" rel="noopener" target="_blank">https://x.com/i/web/status/2136643717876597244</a></li>
+<li><a href="https://zenn.dev/ito/articles/a1631a5b666a67" rel="noopener" target="_blank">https://zenn.dev/ito/articles/a1631a5b666a67</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># ダークファクトリーを作るためのメンタルモデルと実装例（ito）
+
+&gt; **TL;DR**: Zenn の ito の記事。無人で仕事が進む「ダークファクトリー」が既製品として存在しないのは、業務内容・こだわり・経験が人ごとに違うからだとし、その違いを 4 つの設定項目（work profile・自走方針・仕事の流れ・仕事の分解能）に書き出せば、定期起動のハートビートと、収集・整理・遂行を中央に集めたオートメーションエンジンで自動化できると述べる。ito は自作のデスクトップアプリで試し、仕事が「最終確認から始まる」形に変わったと報告している。
+
+```mermaid
+flowchart LR
+  H[&quot;ハートビート&lt;br/&gt;定期起動・イベント&quot;] --&gt; C[&quot;収集&lt;br/&gt;チケット・Slack メンション&quot;]
+  C --&gt; T[&quot;整理&lt;br/&gt;遂行可能か・種類・段階&quot;]
+  T --&gt; E[&quot;遂行&lt;br/&gt;AI が順に実行&quot;]
+  T --&gt; Hu[&quot;人間の列&lt;br/&gt;情報提供・意思決定&quot;]
+  Hu --&gt;|&quot;回答して打ち返す&quot;| E
+  E --&gt; B[&quot;ブロック列&lt;br/&gt;レビュー・CI 待ち&quot;]
+  E --&gt; P[&quot;PR の確認ビュー&lt;br/&gt;人が再検証&quot;]
+```
+
+ito は記事を、2026 年後半に流行した「ソフトウェアファクトリー」という語の整理から始める。ito の要約では、Lauren Tan（@poteto）が言いたかったのは、導入すれば全自動で良い製品ができる既製の解決策があるわけではなく、AI が質の低い出力を出さなくなるための決定論的な仕組みと検証ループの話だった、ということである。それでも全自動で製品ができる話をしたい、という文脈で生まれたのがダークファクトリーという語だと ito は書く。ダークは、無人なので照明を消しても支障のない工場、という意味だという。
+
+この記事は、ソフトウェアエンジニアの ゴリラ（@gorilla0513）が「やはり人類はここを目指すべきだよな」と添えて紹介した投稿から取り込んだ。ito 自身は、各自が自分の仕事の自動化の比率を上げるという視点で書いたと断り、組織に当てはめる場合は考え方が違うかもしれないとしている。上の図は記事の本文から起こしたもので、記事にある図は自作アプリの画面の画像であり、取得結果では中身を読んでいない。
+
+## なぜ既製品として存在しないのか
+
+ito は Lauren Tan の意見を前提として認めたうえで、自分の考えを足す。業務を完全に自動化する仕組みを形にしようとすると、個々人の業務内容、こだわりと理想、培ってきた経験が違うので、議論が成り立たないのではないか、というものである。
+
+ito はここから逆向きに進める。違いが原因なら、その違いを設定できる項目として定義した共通の基盤を作れば、誰でも使える業務の自動推進の仕組みになる、という考え方である。
+
+## 仕事の違いを書き出す 4 つの項目
+
+### work profile
+
+ロールの違いを ito は work profile と呼び、次の 5 つのパラメータを挙げる。
+
+1. **ロール**: ソフトウェアエンジニアか、マネージャーか。具体的な製品や業務内容を書いてもよい
+2. **タスクの出どころ**: GitHub なのか、Slack で頼まれるのか。ito は、仕事がどこから来るかを定義することがすべての始まりだと書く
+3. **ルーチン**: 毎週・毎日の定期的な作業
+4. **任せてよい事、任せない事**: 要件定義をしながら実装する人もいれば、実装に専念する人もいる
+5. **作業ディレクトリ**: git clone したソースコードの置き場所
+
+### 自走方針
+
+会社の社風、組織の現状、自分のロールで変わる項目である。ito が例に挙げる問いは、本番環境へのデプロイの可否まで AI が判断するのか、個々の PR のマージは人が責任を持つのか、コードレビューは人の仕事か CI で動くエージェントの仕事か、人の代わりに Slack のメンションへ回答してよいのか、の 4 つである。
+
+### 仕事の流れ
+
+朝に出勤して何をするかの順序である。Slack を見るのか、割り当てられたチケットを確認するのか、メールを読むのか。通知を確認したあと、すぐコーディングをするのか、要件定義をするのか。
+
+### 仕事の分解能
+
+ito が「哲学、流派に近い」と書く項目である。要件定義・実装・リリースと大きく分けるのか、要求整理・詳細要件・実装・テスト・QA・リリースと細かく分けるのか。それぞれの仕事にどんなプロンプトを与えると正しく遂行されるか、タスクの受け入れ条件として何を満たすと完了と呼ぶかも、ここに含まれる。
+
+## 自動実行に要る 2 つの仕組み
+
+### ハートビート
+
+ito の説明では、ハートビートは AI エージェントを定期的に起動し、何をすべきか考えさせる仕組みである。利用者がプロンプトを入力したときでなく、たとえば 5 分ごとのタイマーで AI が動く。ito は、自走力を売りにするエージェントの例として Muse を挙げ、ハートビートを持っていると書く。
+
+外部のシステムが対応していれば webhook などのイベント起動でも動かせる。ito は費用にも触れる。毎分 LLM に考えさせるのはもったいないので、GitHub のチケットの割り当て状況やオープンな PR の状況から、いま着手すべき仕事があるかを機械的に判断できるかもしれない、という案である。
+
+### オートメーションエンジン
+
+仕事の流れで定義した内容を、実行できるプログラムにしたものである。ハートビートで起動されたら新しい Slack メンションを拾いに行く、といった動きがここに入る。エージェントを起動するロジックが各所に散らばると収拾がつかなくなるので、ファクトリーが自走するための仕組みは中央に集めるのがよい、と ito は考えている。
+
+ito は、たいていの業務は最大限に抽象化すると 3 つのステップになると書く。
+
+- **収集**: チケットになった仕事や Slack メンションを拾う
+- **整理**: 拾った仕事が遂行できるか、どんなタスクか、どの段階かを分類する
+- **遂行**: 整理された仕事を順に実行する
+
+### 人に残る仕事
+
+どれだけ自動化しても、人だけが持つ情報の提供と、人の意思決定が必要な場面は残ると ito は書く。自走方針にもとづくトリアージの結果、人の仕事に分類されたものが 1 か所に集まり、人はそれを上から順に見て AI に打ち返す。ダークファクトリーが動いているときの人の仕事はこれになるはずだ、というのが ito の見立てである。
+
+## 実装例：カンバンボード型のデスクトップアプリ
+
+ito は Tauri ベースのデスクトップアプリを作った。開発段階なのでビルド済みのものは配布しておらず、git clone して動かす形だという。記事のページに含まれる GitHub のリンクは maito1201/belph で、埋め込みカードの先と考えられる（リポジトリは開いていない）。もとは自分の仕事を可視化するカンバンボードのつもりで作ったと ito は書く。
+
+| 列 | 置かれるもの |
+|---|---|
+| 左の列 | 人（ito）の回答が必要なもの |
+| 実行中 | AI が進めているもの |
+| ブロック | 第三者のレビューや CI の通過待ちなど、外的な要因で止まっているもの |
+
+表は記事の段落を並べたものである。ito の仕事は左の列のチケットを見て AI に打ち返すことだという。
+
+オートメーションエンジンはノードをつなぐワークフローとして実装され、内容は手で変えるか、エージェントと相談して変える。新着の仕事が見つかると、仕事の分解能として設定した項目に従って AI がワークフローを組み、一段階ずつ進める。
+
+ito が人の価値が最も出る場所として挙げるのは、仕事の分解のしかたと、受け入れ条件に何を書くかである。既定値には書けないが、仕事先の独自ルールや、手本になる成果物の事例をまとめ、これと同じ水準になるまでやる、という調整が重要だと書く。業務品質の言語化とワークフローの最適化が現代のエンジニアリングの醍醐味だ、というのが ito の考えである。
+
+ito はソフトウェアエンジニアなので、PR の確認ビューだけは専用に作った。エージェントがマージできると判断したものから順に見て、本当にマージしてよいかを再検証するのに使う。ito は、このビューが無いと成果物を把握できなくなると書く。
+
+## 作ってみて仕事がどう変わったか
+
+ito の報告では、いつの間にかできあがった PR が積み上がり、できあがった PR を見てから、そもそも何の仕事が来ていたのかを確認する、という順序になった。確認せずにマージするのでなく、うのみにせず検証するのがいまの仕事だという。
+
+検証が要る理由として ito は例を挙げる。いまの AI は、コードとして正しく CI も通るが、根本的に違う進め方が望ましいことがある。ある API の脆弱性を丁寧に修正してくるが、その API を使うフロントエンドはアップデートで無くなっていたので、API を丸ごと消すのが正しかった、という場合である。
+
+もう 1 つの仕組みは、1 時間ステータスが変わらないと、Claude 自身が「本当にやるべき仕事は無いのか」「人に回した仕事は本当に人にしかできないのか」を探しに行くことである。ito はこの影響が意外に大きいと書き、コードの変更を終えたあと、変更前の要件がどこかのドキュメントに残っていたのを自主的に見つけて直した例を挙げる。
+
+ito のまとめは、最終確認から始まる仕事が増え、定常でない業務と自分の業務の改善に集中できるようになった、である。
+
+## 既存ページとの関係
+
+以下は wiki 側の読みである。
+
+ito が冒頭で要約する Lauren Tan の主張は、[[concepts/agent-determinism-techniques]] に本人の投稿として収録されている。Lauren は「software factory」を意味が拡散した語だとして、技法の名前で語ることを求めた。[[concepts/organic-architecture]] は同じ Lauren の講演で、ソフトウェアファクトリーを信頼性の問題として扱う。この 2 ページが扱うのは、エージェントの出力を信頼できるようにする仕組みである。ito の記事が扱うのはその外側にある、仕事をどこから拾い、誰に回し、いつ起動するかという運用の枠で、2 つは競合せず重ねて使えると考えられる。ito の PR 確認ビューの例（API を消すのが正しかった）は、検証ループが通っても方針の誤りは残るという例として読める。
+
+ハートビートは、[[concepts/claude-code-loop-types]] が Claude Code チームの定義として収録するループの 4 類型のうち、時間で起動する型と、エージェントが自分で仕事を探す型にあたると考えられる。1 時間動きが無いと仕事を探しに行く仕組みは後者に近い。
+
+人の回答が必要なものを 1 列に集めるという設計は、[[concepts/ai-secretary-gateway]] の「今日人が決めることを分けて渡す」窓口の考え方と同じ向きである。
+
+## 問い
+
+- この vault の launchd ジョブ（取り込み・同期・自動トリアージ）は「収集・整理・遂行」のどこまでを持っているか。人の判断が要るものを 1 か所に集める列にあたるものは何か
+- ito の 4 項目を自分の仕事で書くと、最も書きにくいのはどれか。受け入れ条件に「手本の成果物と同じ水準まで」と書く方法は、wiki ページの品質にも使えるか
+- 「1 時間動きが無ければ仕事を探す」は、頼んでいない変更が増える危険と裏表である。ito の記事には、探した仕事の範囲をどう制限しているかの記述が無く、自走方針のどの項目で止めているのかを実装で確かめたい
+- maito1201/belph の実装を読み、ハートビートの間隔と、LLM を呼ばずに着手の要否を判定する部分がどう作られているかを確かめる
+
+## 関連
+
+- [[concepts/agent-determinism-techniques]] — Lauren（@poteto）の投稿。「software factory」の代わりに技法の名前で語るよう求める 7 分類の一覧
+- [[concepts/organic-architecture]] — 同じ Lauren の講演。ソフトウェアファクトリーを信頼性の問題として扱う 5 層の逆ピラミッド
+- [[concepts/claude-code-loop-types]] — Claude Code チームのループの 4 類型。時間で起動する型と自分で仕事を探す型を含む
+- [[concepts/ai-secretary-gateway]] — AI 秘書を仕事の窓口に限り、人が決めることを分けて渡す設計
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

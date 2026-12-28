@@ -85,3 +85,4 @@ black が中身として挙げるのは、着手前の現状数値の残し方�
 - [[concepts/agent-adoption-walls]] — FDE のやり方で企業にエージェントを入れるときに詰まる 7 つの壁（@kzkhykw）。Delivery Methodology が扱う失敗の型と対になる現場側の記録
 - [[business/openai-openworks]] — OpenAI が同じ日に発表した、地域の AI 専門家を小規模事業者へ送るプログラム。企業向けの FDE に対する小規模事業者向けの形
 - [[business/marketing-engineer]] — FDE と同じ進め方をグロース領域で行う職種という Kosuke の整理
+- [[concepts/fde-evals-first-skill]] — Wonderful の FDE である Nico の X 記事。FDE の仕事を「理解する・証明する・出荷する」に分け、証明の手段として eval の用語・採点役 3 種・エラー分析・30 日の学習計画をまとめる

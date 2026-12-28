@@ -89,3 +89,4 @@ Eval Factory は、Arize の製品 Arize AX の中で動く管理型エージェ
 - [[concepts/eval-loop]] — 生成→基準採点→閾値未満を出荷前に止める品質ゲートの考え方
 - [[concepts/agent-eval-techniques-fifteen]] — Akshay Pachaar の eval 技法 15 個の一覧。Capability vs Regression Evals と Judge Calibration を名前で挙げ、図に例を 1 つずつ描く
 - [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — usedhonda と Theo のプロンプト 10 選。02 が、会話とレビューの履歴から繰り返す失敗を集めて回帰テストと再評価用の課題を作る
+- [[concepts/fde-evals-first-skill]] — Wonderful の FDE である Nico の X 記事。FDE の仕事を「理解する・証明する・出荷する」に分け、証明の手段として eval の用語・採点役 3 種・エラー分析・30 日の学習計画をまとめる

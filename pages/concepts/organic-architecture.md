@@ -79,3 +79,4 @@ Grok Bot チームは先月 11,000 の PR をリリースし、開発速度が�
 - [[concepts/hundred-prs-per-week]] — 同じ kaito が要約した Will Larson の記事。pstack の考え方と同じ 4 点に集約できるという kaito の読みを収録
 - [[concepts/agent-text-ablation-audit]] — 同じ著者のプロンプト。エージェント向けの文章を棚卸しして 3 分類し、残す分を ablation eval で決める
 - [[concepts/agent-determinism-techniques]] — 同じ著者が本講演から抜き出した技法の 7 分類の一覧。「software factory」という語の代わりに技法の名前で語るよう求める投稿
+- [[concepts/dark-factory-mental-model]] — Zenn の ito の記事。仕事の違いを 4 つの設定項目に書き出し、ハートビートと収集・整理・遂行のエンジンで自走させる構想と自作アプリの実装例

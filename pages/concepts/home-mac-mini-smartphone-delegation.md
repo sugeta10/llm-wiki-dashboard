@@ -62,3 +62,4 @@ MacBook Pro の値段は、投稿の冒頭では 398,800 円、本文の途中�
 - [[tools/claude-code-remote-control]] — パソコン上の Claude Code にスマホから接続して操作する公式機能
 - [[tools/openclaw]] — まとが Mac mini の中で待たせているオープンソースのエージェント基盤
 - [[tools/herdr]] — 複数マシンのエージェントを Tailscale 経由でスマホから操作する構成
+- [[concepts/macos-settings-for-parallel-agents]] — Luciano の X 記事と StudioYebisu の解説。エージェントを並列で動かす Mac の設定 9 項目（Spotlight 除外・スリープ防止・SSD の空きなど）と読み取り専用の点検プロンプト

@@ -65,3 +65,4 @@ Proactive は単独機能でなく合成で、`/schedule` で新着レポート�
 - [[tools/claude-duet]] — Proactive 類型を一般利用者向け製品にしたと考えられる Anthropic のアプリ（朝ブリーフ・席を離れても継続・送信や支払いの前に確認）
 - [[concepts/always-on-agents]] — Proactive 類型を自前で組むときのデータ構造。Anthropic 公式が示す5部品（イベント受信箱・タイマー・メモリ・権限・送信箱）と run／session のサイクル。本ページが Claude Code の機能の合成で示す構成の、部品側の設計
 - [[concepts/claude-code-session-status-emoji]] — 15分おきにセッション名の絵文字を付け直す運用（@masahirochaen）。時間で起動するループの利用例と考えられる（実装方法は投稿に無い）
+- [[concepts/dark-factory-mental-model]] — Zenn の ito の記事。仕事の違いを 4 つの設定項目に書き出し、ハートビートと収集・整理・遂行のエンジンで自走させる構想と自作アプリの実装例
