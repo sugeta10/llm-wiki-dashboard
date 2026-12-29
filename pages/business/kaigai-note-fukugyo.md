@@ -53,3 +53,4 @@
 - [[business/kaigai-mifukyuu-business]] — 海外→日本の方向で「最初に説明する側」に回る同型の戦略。本ページはその日本→海外版
 - [[business/stock-gata-fukugyo]] — 当たった1本を横に広げるストック型副業論。「場面を変えて増やす」の同型
 - [[business/sleep-video-ai-fukugyo]] — 自己申告の売上と LINE 誘導つきの AI 副業手順。形式が同じ対照例
+- [[business/note-sales-psychology-twenty]] — みな（@1ysi_）の「note副業に使える心理学20選」。値段の水準でなく見せ方（比較対象を先に見せる・3 択の真ん中に本命・端数価格）を扱い、本ページの 3 段階の値付けと組み合わせられる

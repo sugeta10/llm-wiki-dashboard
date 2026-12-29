@@ -49,3 +49,4 @@ Koe は persuasion を道具として位置づけ、「倫理的かどうかは�
 - [[concepts/one-hour-deep-work]] — 同著者 Dan Koe の「毎朝 1 時間のディープワーク」。忙しさと余暇、雇用と自営の対比で読者の自己像を押す書き方が、本ページの技法の実例と読める
 - [[business/addictive-storytelling-five-steps]] — Tuan Le の動画の 5 段階。「人は自分を良く見せるものを共有する」はアイデンティティのレバーの共有場面での使い方
 - [[concepts/correction-speed-learning]] — msclz の「訂正される速さで学ぶ」。買い手の反応を審判にする転売の例は、知識を現実で試すという学習観の具体例
+- [[business/note-sales-psychology-twenty]] — みな（@1ysi_）の「note副業に使える心理学20選」。損失回避・自己関連効果など 20 個の効果を有料記事のタイトル・無料部分・価格・締めの位置ごとに並べた一覧で、本ページの緊張とレバーを 1 つの商品に当てはめた例と読める

@@ -58,3 +58,4 @@
 - [[concepts/action-before-analysis-40s]] — 同じ DIL の宮﨑達也による40代の挑戦の順番論。同じコミュニティ案内で締められる記事
 - [[business/x-article-logical-operation]] — 同じ DIL の高橋雅人による X 記事の8つの型と4つの設計。文単位の本ページに対し、タイトルと冒頭の主語をどこに置くかという記事単位の設計
 - [[business/addictive-storytelling-five-steps]] — Tuan Le の動画の 5 段階。文単位の本ページに対し、冒頭 2 秒から共有までの視聴の流れを扱う
+- [[business/note-sales-psychology-twenty]] — みな（@1ysi_）の「note副業に使える心理学20選」。損失回避のカードの「損失を金額・時間で見える化する」は電卓型と同じ操作で、タイトルと冒頭に置くという位置の指定が加わる
