@@ -66,3 +66,4 @@ CI の請求は月 230 ドルから 4,300 ドルになったが、エージェ�
 - [[concepts/hundred-prs-per-week]] — デプロイの整備から承認・検証・采配まで、詰まりが移る順を 10 個並べた Imprint の記録
 - [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — 余った利用枠で流すプロンプト 10 選。10 番目が CI の成功した回も含む 3 か月分の集計で、待ち時間とマシンの実行時間を分けて試算させる
 - [[concepts/past-regressions-to-ci-guardrails]] — Boris Cherny のプロンプト。過去のバグと回帰を防げたはずの CI チェックを型と lint を優先して作らせる。チェックを増やす向きの依頼
+- [[concepts/spare-quota-codebase-prompts-theo]] — CI を 2〜4 倍速くさせる Theo の依頼文。PR の説明に改善幅・30 日の節約見込み・リスクを書かせる

@@ -65,3 +65,4 @@ Anthropic が 2026-12-15 に出した `/eval-builder` コマンドは、Git 履�
 - [[tools/claude-code-eval-builder]] — Git 履歴のバグ入り PR からコードレビューの試験セットを作る公式コマンド
 - [[concepts/agent-text-ablation-audit]] — 文章の注意書きを型・lint・テストへ置き換える Lauren のプロンプト
 - [[concepts/agent-era-ci-speedup]] — CI の待ち時間を短くする手順。チェックを増やすときの前提になる
+- [[concepts/spare-quota-codebase-prompts-theo]] — 同じ週の Theo のスレッドの原文。履歴の失敗を eval にする依頼文と、過去 30 日の CI 失敗から残すテストを選ぶ依頼文がある

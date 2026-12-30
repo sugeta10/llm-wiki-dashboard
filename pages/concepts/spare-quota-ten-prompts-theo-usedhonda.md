@@ -249,3 +249,4 @@ Theo の 10 本のうち「Save money and improve app perf」（余分なデー�
 - [[concepts/eval-factory-evals-upkeep]] — eval を作ったあとの保守。02 で作った採点問題の続き
 - [[concepts/ai-coding-loop-formal]] — Mutation Test の Kill 率をループの指標に挙げる mizchi の整理。09 と同じ手法
 - [[tools/makeloop]] — 同じ usedhonda が公開した `/loop` 用プロンプトの生成コマンド
+- [[concepts/spare-quota-codebase-prompts-theo]] — 元になった Theo のスレッド。依頼文 10 本の原文と、リセットの期限を Anthropic の担当者の投稿と照合した結果がある

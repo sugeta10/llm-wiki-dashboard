@@ -122,3 +122,4 @@ Wrong       pr-2092 (high, expected risk = low)
 - [[concepts/eval-factory-evals-upkeep]] — Arize の fuad の記事。試験を作ったあとに見直すべき 6 つの場面と、判定役を人のラベルに合わせ直す手順
 - [[concepts/spare-quota-ten-prompts-theo-usedhonda]] — usedhonda と Theo のプロンプト 10 選。02 が、Git 履歴でなく会話とレビューの履歴から失敗を集めて採点問題にする
 - [[concepts/past-regressions-to-ci-guardrails]] — Boris Cherny のプロンプト。過去のバグをレビューの試験でなく CI のチェックに変える
+- [[concepts/spare-quota-codebase-prompts-theo]] — エージェントとの作業履歴から繰り返す失敗を eval にする Theo の依頼文。材料を Git 履歴でなく会話の履歴から取る
