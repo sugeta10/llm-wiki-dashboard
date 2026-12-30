@@ -105,3 +105,4 @@
 - [[concepts/ai-engineer-roadmap]] — 「ハーネスこそが仕事の本体」とする学習ロードマップ。6 フェーズ 17 週
 - [[concepts/context-engineering]] — 4 番の項目の中身にあたる、コンテキストに何を入れるかの設計
 - [[concepts/prompt-caching]] — 30 番の項目に含まれるプロンプトキャッシュの仕組み
+- [[concepts/ai-engineering-twenty-concepts-2027]] — Avid のカード 20 枚と Ryōsuke の日本語版。RAG や微調整でなく、エージェントの運用と検査に範囲を絞った別の一覧

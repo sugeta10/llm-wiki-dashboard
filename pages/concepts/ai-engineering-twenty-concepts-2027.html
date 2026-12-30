@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ai-engineering-twenty-concepts-2027 - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>ai-engineering-twenty-concepts-2027</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="ai-engineering-twenty-concepts-2027.md">Markdownで表示</a></div>
+  <div class="meta">concepts/ai-engineering-twenty-concepts-2027 · concepts · <span title="2026-12-30">今日</span></div>
+  <article><h1>2027 年までに学ぶ AI エンジニアリングの 20 概念（Avid のカードと Ryōsuke の日本語版）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Avid（@Av1dlive）が「2027 年までに学んでほしい」として出した AI エンジニアリングの概念カード 20 枚を、Ryōsuke（@ryosukeuni）が日本語版の画像 20 枚で「2027年の教養」として紹介した投稿。20 枚はエージェントを長く・多数・安全に動かす仕組みと、その出力を検査する仕組みに集まっていて、各カードに基本概念・押さえるポイント 3 つ・無料資料 3 本・論文 1 本が付く。</p>
+</blockquote>
+<p>投稿の本文は題の 1 行で、中身は画像にある。日本語カードは英語カードと同じ順番・同じ構成で、右下に @Av1dlive の表記が残っている。誰がどう訳したかは投稿に書かれていない。このページの表と箇条は日本語カードの文言の転記で、英語の題と資料名は英語カードから取った。英語カードは 1 枚目だけ全文を読み、残り 19 枚は題と資料名・論文の帯だけを読んだので、2 枚目以降の本文について訳と原文が合うかは確かめていない。資料 60 本と論文 20 本は題と著者名だけがカードにあり、リンクは無い。中身は 1 本も読んでいない。</p>
+<p>Avid は自己紹介で AI 製品の共同創業者と名乗り、Ryōsuke は自己紹介で「売上10億規模の会社でAI基盤の構築や運用を担当」と書いている（どちらも本人の申告）。</p>
+<h2>20 枚の一覧</h2>
+<p>題と副題はカードの転記。</p>
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>題（日本語カード）</th>
+<th>英語の題</th>
+<th>副題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>エージェント・スウォーム（群れ）</td>
+<td>Agent Swarms</td>
+<td>分配と集約</td>
+</tr>
+<tr>
+<td>02</td>
+<td>継続稼働するエージェント</td>
+<td>Persistent Agents</td>
+<td>状態の永続化</td>
+</tr>
+<tr>
+<td>03</td>
+<td>形式検証 Lean 4・TLA+・Z3</td>
+<td>Formal Verification: Lean 4, TLA+, Z3</td>
+<td>LEAN 4, TLA+, Z3</td>
+</tr>
+<tr>
+<td>04</td>
+<td>採点器とメタ検証</td>
+<td>Graders &amp; Meta-Verification</td>
+<td>決定的な採点器</td>
+</tr>
+<tr>
+<td>05</td>
+<td>コンピューター操作エージェント（CUA）</td>
+<td>Computer Use Agents (CUA)</td>
+<td>GUIの認識と操作</td>
+</tr>
+<tr>
+<td>06</td>
+<td>セッション間の連携とA2A</td>
+<td>Cross-Session &amp; A2A Coordination</td>
+<td>A2Aメッセージ</td>
+</tr>
+<tr>
+<td>07</td>
+<td>エージェント用サンドボックス</td>
+<td>Agent Sandboxes</td>
+<td>マイクロ仮想マシンによる隔離</td>
+</tr>
+<tr>
+<td>08</td>
+<td>推論時の計算量の拡大</td>
+<td>Test-Time Compute Scaling</td>
+<td>反復推論</td>
+</tr>
+<tr>
+<td>09</td>
+<td>エージェントと実行過程の評価</td>
+<td>Agent Evals &amp; Trajectory Grading</td>
+<td>実行過程の評価</td>
+</tr>
+<tr>
+<td>10</td>
+<td>RLVR・GRPOと過程報酬モデル</td>
+<td>RLVR, GRPO &amp; Process Reward Models</td>
+<td>検証可能な報酬</td>
+</tr>
+<tr>
+<td>11</td>
+<td>継続学習</td>
+<td>Continual Learning</td>
+<td>導入後の学習</td>
+</tr>
+<tr>
+<td>12</td>
+<td>ソフトウェア工場（無人工場）</td>
+<td>Software Factories (Dark Factories)</td>
+<td>仕様からPRへ</td>
+</tr>
+<tr>
+<td>13</td>
+<td>ハーネスエンジニアリング</td>
+<td>Harness Engineering</td>
+<td>周辺の仕組み</td>
+</tr>
+<tr>
+<td>14</td>
+<td>仕様駆動開発と依頼内容の設計</td>
+<td>Spec-Driven / Brief Engineering</td>
+<td>受け入れ条件</td>
+</tr>
+<tr>
+<td>15</td>
+<td>グラフとループの設計</td>
+<td>Graph &amp; Loop Engineering</td>
+<td>制御グラフ</td>
+</tr>
+<tr>
+<td>16</td>
+<td>エージェントのスキル（SKILL.md）</td>
+<td>Agent Skills (SKILL.md)</td>
+<td>SKILL.MD</td>
+</tr>
+<tr>
+<td>17</td>
+<td>自己改善するメモリと知識の蒸留</td>
+<td>Self-Improving Memory &amp; Distillation</td>
+<td>実行履歴の分析</td>
+</tr>
+<tr>
+<td>18</td>
+<td>長時間稼働時の信頼性</td>
+<td>Long-Horizon Reliability</td>
+<td>目標からのずれ</td>
+</tr>
+<tr>
+<td>19</td>
+<td>コンテキストの設計と圧縮</td>
+<td>Context Engineering &amp; Compaction</td>
+<td>コンテキストをRAMと捉える</td>
+</tr>
+<tr>
+<td>20</td>
+<td>モデルとトークンの振り分け</td>
+<td>Model &amp; Token Routing</td>
+<td>コストと品質</td>
+</tr>
+</tbody>
+</table>
+<h2>各カードの要点</h2>
+<p>各項は、カードの「基本概念」の要旨と「押さえるポイント」3 つの見出しの転記。ポイントの説明文は書き起こしのキャッシュにある。</p>
+<h3>多数のエージェントを動かし、引き継ぐ（01・02・06）</h3>
+<ul>
+<li><strong>01 エージェント・スウォーム</strong>: 調整役のもとで多数の専門エージェントが並行して働き、共有ボードからタスクを引き受け、統合か裁定でひとつの回答にまとめる。ポイントは「独立した作業だけを並列化する」「共有ボードで分担のルールを明示する」「集団での作業に伴う失敗に備える」。失敗への備えとしてカードは、遅れにタイムアウト、重複作業に重複排除、回答の矛盾に裁定、費用の膨張に予算設定を対応させている。</li>
+<li><strong>02 継続稼働するエージェント</strong>: 数時間から数日にわたって作業を続け、予定時刻・定例処理・イベントで起動し、異常終了しても直近のチェックポイントから再開する。ポイントは「状態はプロセスの外に保存する」「長時間のループを短い起動の繰り返しに変える」「どの手順も安全に再試行できるようにする」。再試行についてカードは、操作に冪等性を持たせて二重送信や二重払いを防ぐと書く。</li>
+<li><strong>06 セッション間の連携とA2A</strong>: 共有タスクボードと引き継ぎメモで状態を渡し、エージェント間のメッセージで相手を遠隔起動する。ポイントは「再起動しても引き継ぎ情報が残るようにする」「ボードはエージェント間の共有メモリになる」「A2Aメッセージで離れた相手を起動する」。</li>
+</ul>
+<h3>実行する環境と操作（05・07）</h3>
+<ul>
+<li><strong>05 コンピューター操作エージェント</strong>: 画面を見て次の操作を決め、クリック・文字入力・スクロールを、完了か復旧が必要になるまで繰り返す。ポイントは「グラウンディングで意図を座標に対応付ける」「通常はヘッドレスブラウザで実行する」「個々のクリック以上に復旧の仕組みが重要」。</li>
+<li><strong>07 エージェント用サンドボックス</strong>: 生成したコードやツール呼び出しを、使い捨ての隔離環境で実行し、ホストのファイル・ネットワーク・機密情報から切り離す。ポイントは「マイクロ仮想マシンはハードウェアの境界で隔離する」「ファイルと通信先を制限する」「スナップショットを取り、必要に応じて戻す」。カードは例として Firecracker、E2B、Modal を挙げる。</li>
+</ul>
+<h3>出力を検査する（03・04・09）</h3>
+<ul>
+<li><strong>03 形式検証</strong>: 機械で検査した証明で、コードや設計が明文化した仕様を満たすかを確かめる。カードは Lean 4 を対話的な証明の検査、TLA+ を設計やプロトコルの検証、Z3 などの SMT ソルバーを論理条件の自動判定と説明する。ポイントは「テストは一部の入力を調べ、証明は全体をカバーする」「難しいのは仕様を正しく書くこと」「仕様から証明、修正までを繰り返す」。</li>
+<li><strong>04 採点器とメタ検証</strong>: 決定的な採点器はコンパイラ・テスト・証明検査を使い、LLM は自由記述の回答を採点する。メタ検証は採点器自体を評価する。ポイントは「機械的に判定できる検査を優先する」「判定には特有の誤りがある」「採点器自体を検査する」。採点器の検査としてカードは、正解と不正解が判明している事例を与え、決定的な検査の結果と比べる方法を書く。</li>
+<li><strong>09 エージェントと実行過程の評価</strong>: 最終回答だけでなく、計画・ツール呼び出し・編集までの全過程を採点する。ポイントは「最終回答が正しくても、途中に問題が潜む」「pass@kだけでは信頼性は測れない」「基準データを固定し、繰り返しテストする」。カードは pass@k を「k回のうち一度でも成功したか」、pass^k を「k回すべて成功したか」と定義し、後者が利用者の実感に近いと書く。</li>
+</ul>
+<h3>仕様と処理の流れを決める（12・13・14・15）</h3>
+<ul>
+<li><strong>12 ソフトウェア工場（無人工場）</strong>: エージェントが仕様に基づいて実装しプルリクエストを作る工程が週 7 日・24 時間動き、リリースの可否を自動検証で判定する。ポイントは「入力となるのは仕様」「検証がボトルネックになる」「人は一行ずつの確認よりも成果の評価に集中する」。人の役割としてカードは、仕様を定める・失敗の原因を調べる・マージを承認するの 3 つを挙げる。</li>
+<li><strong>13 ハーネスエンジニアリング</strong>: 基盤モデルを変えずに周辺の仕組みを改善して信頼性を高める。ポイントは「正しく使いやすいツールを設計する」「再試行には必ず上限を設ける」「状態機械で処理の流れを管理する」。ツールについてカードは、分かりやすい名前・短い出力・型付きエラーの 3 つを挙げる。</li>
+<li><strong>14 仕様駆動開発と依頼内容の設計</strong>: 一行のプロンプトを、目標・入力・制約・受け入れ条件を記した実行可能な仕様に置き換え、非公開の検査で判定する。ポイントは「何をもって完了とするかを書く」「禁止事項を明記する」「一部の検査は非公開にする」。非公開にする理由としてカードは、タスク自体を解けたのか、提示された例だけを解けたのかが分かると書く。</li>
+<li><strong>15 グラフとループの設計</strong>: 確率的に動くモデルの呼び出しを決定的な制御フローに組み込み、検証の反復に上限を設ける。ポイントは「グラフの辺に決定的な処理を置く」「すべてのループに上限を設ける」「推測で進めず、上位に引き継ぐ」。引き継ぎ先としてカードは、より高性能なモデルか人を挙げる。</li>
+</ul>
+<h3>文脈・記憶・スキル（16・17・18・19）</h3>
+<ul>
+<li><strong>16 エージェントのスキル</strong>: 特定の仕事の進め方を教える持ち運び可能な手順書で、通常は SKILL.md を含むフォルダーにまとめ、名前だけを先に読み、必要になったときに全文を開く。ポイントは「スキルでコンテキストの肥大化を抑える」「スキルには具体的な手順を書く」「持ち運べるから再利用できる」。</li>
+<li><strong>17 自己改善するメモリと知識の蒸留</strong>: エージェントが自分の実行履歴を分析し、教訓を記憶の方針やハーネスの規則に移す。ポイントは「実行履歴が学習の手がかりになる」「記録を丸ごと残さず、ルールを抽出する」「変更の効果を測る」。カードは、抽出したルールが改善と言えるのは固定した評価セットで成績が上がった場合だけだと書く。</li>
+<li><strong>18 長時間稼働時の信頼性</strong>: 数時間の自律実行では小さな誤りが重なり、目標からずれ、最後まで失敗に気づけないことがある。ポイントは「誤りは積み重なる」「チェックポイントで目標を再確認する」「表面化しない失敗を探す」。カードは、エージェントの進捗報告をうのみにせず、ファイルやテスト結果などの実際の状態を確認すると書く。</li>
+<li><strong>19 コンテキストの設計と圧縮</strong>: コンテキスト枠を RAM と同じく容量に限りのある高コストの資源と捉える。ポイントは「変わらない先頭部分をキャッシュする」「取り除く情報を選ぶ」「圧縮しても制約を失わない」。カードは、要約時も要件・決定事項・未完了のタスクのうち重要な箇所は一字一句そのまま残すと書く。</li>
+</ul>
+<h3>モデルの訓練と推論の配分（08・10・11・20）</h3>
+<ul>
+<li><strong>08 推論時の計算量の拡大</strong>: 回答時により多くの計算を行う。カードが挙げる代表例は、多数の候補を並列に生成して検証器で順位を付け直す方法と、同じ重みで推論のステップを繰り返す方法。ポイントは「試行を増やす効果は選別の仕組みがあってこそ」「反復推論では同じモデルを再利用する」「計算量には予算がある」。</li>
+<li><strong>10 RLVR・GRPOと過程報酬モデル</strong>: カードは RLVR を、正解やテスト合格など検査器が確認できる報酬での訓練、GRPO を、同じプロンプトへの複数の出力を比べて別の価値モデルなしに方策を更新する方法、過程報酬モデルを、推論の各ステップの採点と説明する。ポイントは「検証可能な報酬は抜け道を利用されにくい」「GRPOは独立した価値モデルを必要としない」「過程報酬モデルは各ステップを採点する」。最初のポイントにカードは「検査器が正しく機能する場合に限る」という条件を付けている。RLVR と PRM の正式名称はカードに無い。</li>
+<li><strong>11 継続学習</strong>: 導入後も新しいデータやフィードバックで能力を更新する。難しいのは、使えていたスキルを知らぬ間に失わずに新しいスキルを加えること。ポイントは「新しい学習が既存のスキルを上書きすることがある」「更新のたびに既存のスキルを再テストする」「可能ならメモリとモデルの重みを分ける」。カードは、多くの場合モデルの重みを更新するよりメモリ・スキル・ハーネスを変えるほうが安全だと書く。</li>
+<li><strong>20 モデルとトークンの振り分け</strong>: 大量の簡単な作業は高速で低コストのモデルに、難しい判断は最先端モデルに送る。ポイントは「難易度とリスクに応じて振り分ける」「成功したタスクあたりの費用を計算する」「代替手段を用意しておく」。カードは、安価なモデルでも何度も再試行すれば、一度で完了できる高性能なモデルより費用がかかる場合があると書く。</li>
+</ul>
+<p>上の 5 つの見出しによる分け方は wiki 側の整理で、カードには区分が無い。</p>
+<h2>カードが挙げる資料と論文</h2>
+<p>資料名は英語カードの転記、括弧は発行元か著者。リンクはカードに無く、中身は読んでいない。</p>
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>無料資料 3 本</th>
+<th>論文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>How we built our multi-agent research system（Anthropic Engineering）／AutoGen: multi-agent conversation framework（Microsoft Research）／Building effective agents（Anthropic Engineering）</td>
+<td>AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation, Wu et al. (2023)</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Durable execution concepts（Temporal Docs）／Persistence and checkpointing（LangGraph Docs）／Effective harnesses for long-running agents（Anthropic Engineering）</td>
+<td>Generative Agents: Interactive Simulacra of Human Behavior, Park et al. (2023)</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Theorem Proving in Lean 4（Avigad, de Moura et al.）／Learn TLA+（Leslie Lamport）／Z3 guide（Microsoft Research）</td>
+<td>Lean 4: A Theorem Prover and Programming Language, de Moura and Ullrich (2021)</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena（Zheng et al.）／Who Validates the Validators?（Shankar et al.）／Your AI Product Needs Evals（Hamel Husain）</td>
+<td>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, Zheng et al. (2023)</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Computer use documentation（Anthropic Docs）／OSWorld: benchmarking multimodal agents（Xie et al.）／WebArena: realistic web environment（Zhou et al.）</td>
+<td>OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments, Xie et al. (2024)</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Agent2Agent (A2A) protocol specification（A2A Project）／Multi-agent orchestration patterns（Microsoft AutoGen Docs）／How we built our multi-agent research system（Anthropic Engineering）</td>
+<td>AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation, Wu et al. (2023)</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Firecracker microVM design（Firecracker Docs）／Secure sandboxing for AI agents（E2B Docs）／gVisor: application kernel isolation（gVisor Docs）</td>
+<td>Firecracker: Lightweight Virtualization for Serverless Applications, Agache et al. (2020)</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Scaling LLM Test-Time Compute Optimally（Snell et al.）／Let's Verify Step by Step（Lightman et al.）／Chain-of-Thought Prompting（Wei et al.）</td>
+<td>Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters, Snell et al. (2024)</td>
+</tr>
+<tr>
+<td>09</td>
+<td>tau-bench: tool-agent-user interaction（Yao et al.）／SWE-bench（Jimenez et al.）／Demystifying evals for AI agents（Anthropic Engineering）</td>
+<td>tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, Yao et al. (2024)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>DeepSeekMath and GRPO（Shao et al.）／DeepSeek-R1（DeepSeek-AI）／Let's Verify Step by Step（Lightman et al.）</td>
+<td>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models, Shao et al. (2024)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Continual Learning of Large Language Models: A Comprehensive Survey（Wu et al.）／Overcoming catastrophic forgetting（Kirkpatrick et al.）／Voyager: open-ended skill library（Wang et al.）</td>
+<td>Overcoming Catastrophic Forgetting in Neural Networks, Kirkpatrick et al. (2017)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>SWE-agent: Agent-Computer Interfaces（Yang et al.）／SWE-bench（Jimenez et al.）／Building effective agents（Anthropic Engineering）</td>
+<td>SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, Yang et al. (2024)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>SWE-agent: Agent-Computer Interfaces（Yang et al.）／Effective harnesses for long-running agents（Anthropic Engineering）／Building effective agents（Anthropic Engineering）</td>
+<td>SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, Yang et al. (2024)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Spec-driven development guides（GitHub Spec Kit）／Property-based testing（Hypothesis Docs）／SWE-bench（Jimenez et al.）</td>
+<td>SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, Jimenez et al. (2024)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>LangGraph concepts: graphs and cycles（LangChain Docs）／Building effective agents（Anthropic Engineering）／Reflexion: language agents with verbal reinforcement（Shinn et al.）</td>
+<td>Reflexion: Language Agents with Verbal Reinforcement Learning, Shinn et al. (2023)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Agent Skills specification（Agent Skills Docs）／Equipping agents for the real world with Agent Skills（Anthropic Engineering）／Skill authoring best practices（Anthropic Docs）</td>
+<td>Voyager: An Open-Ended Embodied Agent with Large Language Models, Wang et al. (2023)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Reflexion: language agents with verbal reinforcement（Shinn et al.）／Voyager skill library（Wang et al.）／Effective context engineering for AI agents（Anthropic Engineering）</td>
+<td>Reflexion: Language Agents with Verbal Reinforcement Learning, Shinn et al. (2023)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Measuring AI Ability to Complete Long Tasks（METR）／Effective harnesses for long-running agents（Anthropic Engineering）／Lost in the Middle（Liu et al.）</td>
+<td>Measuring AI Ability to Complete Long Tasks, Kwa et al., METR (2025)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Effective context engineering for AI agents（Anthropic Engineering）／Prompt caching（Anthropic Docs）／MemGPT: Towards LLMs as Operating Systems（Packer et al.）</td>
+<td>MemGPT: Towards LLMs as Operating Systems, Packer et al. (2023)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>RouteLLM: learning to route（Ong et al., LMSYS）／FrugalGPT（Chen et al.）／OpenTelemetry semantic conventions for generative AI（OpenTelemetry）</td>
+<td>RouteLLM: Learning to Route LLMs with Preference Data, Ong et al. (2024)</td>
+</tr>
+</tbody>
+</table>
+<p>同じ資料が複数のカードに出る。wiki 側で表を集計すると、最多は「Building effective agents」の 4 枚（01・12・13・15）で、「Effective harnesses for long-running agents」（02・13・18）と「SWE-bench」（09・12・14）が 3 枚ずつで続く。論文の欄では AutoGen（01・06）、SWE-agent（12・13）、Reflexion（15・17）が 2 枚ずつに出る。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>以下は wiki 側の読みで、Avid と Ryōsuke の主張ではない。</p>
+<p>20 枚の題を見ると、RAG や埋め込みを題にしたカードは無く、モデルの訓練にあたるのは 10 番と 11 番だけで、残りはエージェントの運用と検査の話になっている。同じ「学ぶべき項目の一覧」でも、Suraj Sharma の面接項目をまとめた <a href="../concepts/ai-engineer-interview-30-concepts.html">ai-engineer-interview-30-concepts</a> はモデルの基礎・RAG・微調整・推論基盤にも区分を割いていて、範囲の取り方が違うと考えられる。「ハーネスこそが仕事の本体」とする <a href="../concepts/ai-engineer-roadmap.html">ai-engineer-roadmap</a> のほうが今回の一覧に近いと考えられる。</p>
+<p>複数のカードに同じ規則が繰り返し出る。ループや再試行に上限を置く規則は 13 番・15 番、エージェントの申告でなく決定的な検査で判定する規則は 04 番・12 番・14 番・18 番、状態をプロセスの外に書き出す規則は 02 番・06 番・19 番に出る。20 個を別々に覚えるより、この 3 つの規則が場面ごとに形を変えて出ていると読むほうが使いやすいと考えられる。</p>
+<p>個々のカードは、既存ページの 1 枚ぶんの要約にあたる。</p>
+<ul>
+<li>12 番の「ソフトウェア工場」は <a href="../concepts/dark-factory-mental-model.html">dark-factory-mental-model</a> と <a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a> が扱う。後者で Lauren（@poteto）は「software factory」を意味が拡散した語だとしていて、カードの定義（仕様から PR までが常時動き、自動検証でリリースを判定する）はその語の使い方の 1 つと考えられる。</li>
+<li>03 番の「難しいのは仕様を正しく書くこと」は、<a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> の保証範囲のずれと、<a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a> の業界整理と同じ論点を指すと考えられる。</li>
+<li>09 番は、<a href="../concepts/agent-eval-techniques-fifteen.html">agent-eval-techniques-fifteen</a> の図に定義なしで出ていた pass@k と pass^k に定義を与えている。04 番と 17 番の「固定した評価セットで比べる」は <a href="../concepts/eval-harness.html">eval-harness</a> の装置にあたる。</li>
+<li>13 番は <a href="../concepts/harness-engineering.html">harness-engineering</a>、14 番は <a href="../concepts/spec-driven-development.html">spec-driven-development</a>、16 番は <a href="../concepts/claude-skills.html">claude-skills</a>、19 番は <a href="../concepts/context-engineering.html">context-engineering</a> と <a href="../concepts/prompt-caching.html">prompt-caching</a>、05 番は <a href="../tools/claude-computer-use.html">claude-computer-use</a>、20 番の費用の見方は <a href="../concepts/token-management.html">token-management</a> が詳しい。</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>20 枚のうち、このリポジトリの取り込み処理（launchd で定時起動し状態をファイルに残す作り）に当てはめて点検できるのはどれか？02 番の冪等性と 18 番の「報告でなく実際の状態を確認する」は、すぐ照合できると考えられる。</li>
+<li>wiki にページが無いのは 06 番の A2A、07 番のサンドボックス、08 番の推論時の計算量、10 番の RLVR・GRPO、11 番の継続学習と考えられる。どれから資料を読むか？</li>
+<li>資料 60 本のうち重複して挙がる 3 本（Building effective agents・Effective harnesses for long-running agents・SWE-bench）は取り込み済みか？未取り込みなら先に読む候補になる。</li>
+<li>日本語カードの訳語（採点器・過程報酬モデル・依頼内容の設計）は定着した訳か、このカードだけの訳か？</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/ai-engineer-interview-30-concepts.html">ai-engineer-interview-30-concepts</a> — Suraj Sharma の面接 30 項目。モデルの基礎・RAG・微調整まで含む別の一覧</li>
+<li><a href="../concepts/ai-engineer-roadmap.html">ai-engineer-roadmap</a> — 「ハーネスこそが仕事の本体」とする学習ロードマップ。6 フェーズ 17 週</li>
+<li><a href="../concepts/harness-engineering.html">harness-engineering</a> — 13 番のカードの中身。エージェント = モデル + ハーネスの全体論</li>
+<li><a href="../concepts/agent-eval-techniques-fifteen.html">agent-eval-techniques-fifteen</a> — Akshay Pachaar の eval 技法 15 個。09 番のカードと pass@k・pass^k が重なる</li>
+<li><a href="../concepts/eval-harness.html">eval-harness</a> — 固定のテスト質問で変更の前後を比べる装置</li>
+<li><a href="../concepts/dark-factory-mental-model.html">dark-factory-mental-model</a> — 12 番のカードが呼ぶ「無人工場」を、仕事の拾い方と人への回し方から扱う記事</li>
+<li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a> — 「software factory」の語を避け、決定的な仕組みに置き換える Lauren の投稿</li>
+<li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a> — 03 番のカードの背景にあたる形式検証の業界整理</li>
+<li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> — 形式手法で利用者が思う保証範囲と実際の保証範囲がずれる問題</li>
+<li><a href="../concepts/spec-driven-development.html">spec-driven-development</a> — 14 番のカードの中身</li>
+<li><a href="../concepts/context-engineering.html">context-engineering</a> — 19 番のカードの中身</li>
+<li><a href="../concepts/prompt-caching.html">prompt-caching</a> — 19 番のカードが挙げるプロンプトキャッシュの仕組み</li>
+<li><a href="../concepts/claude-skills.html">claude-skills</a> — 16 番のカードが扱うスキルの仕組み</li>
+<li><a href="../tools/claude-computer-use.html">claude-computer-use</a> — 05 番のカードが扱う画面操作のエージェント機能</li>
+<li><a href="../concepts/token-management.html">token-management</a> — 20 番のカードの費用の見方に近い、トークン消費の管理</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-eval-techniques-fifteen.html">agent-eval-techniques-fifteen</a></li>
+<li><a href="../concepts/ai-engineer-interview-30-concepts.html">ai-engineer-interview-30-concepts</a></li>
+<li><a href="../concepts/harness-engineering.html">harness-engineering</a></li>
+<li><a href="../concepts/agent-determinism-techniques.html">agent-determinism-techniques</a></li>
+<li><a href="../concepts/ai-engineer-roadmap.html">ai-engineer-roadmap</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2137723998951878674" rel="noopener" target="_blank">https://x.com/i/web/status/2137723998951878674</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># 2027 年までに学ぶ AI エンジニアリングの 20 概念（Avid のカードと Ryōsuke の日本語版）
+
+&gt; **TL;DR**: Avid（@Av1dlive）が「2027 年までに学んでほしい」として出した AI エンジニアリングの概念カード 20 枚を、Ryōsuke（@ryosukeuni）が日本語版の画像 20 枚で「2027年の教養」として紹介した投稿。20 枚はエージェントを長く・多数・安全に動かす仕組みと、その出力を検査する仕組みに集まっていて、各カードに基本概念・押さえるポイント 3 つ・無料資料 3 本・論文 1 本が付く。
+
+投稿の本文は題の 1 行で、中身は画像にある。日本語カードは英語カードと同じ順番・同じ構成で、右下に @Av1dlive の表記が残っている。誰がどう訳したかは投稿に書かれていない。このページの表と箇条は日本語カードの文言の転記で、英語の題と資料名は英語カードから取った。英語カードは 1 枚目だけ全文を読み、残り 19 枚は題と資料名・論文の帯だけを読んだので、2 枚目以降の本文について訳と原文が合うかは確かめていない。資料 60 本と論文 20 本は題と著者名だけがカードにあり、リンクは無い。中身は 1 本も読んでいない。
+
+Avid は自己紹介で AI 製品の共同創業者と名乗り、Ryōsuke は自己紹介で「売上10億規模の会社でAI基盤の構築や運用を担当」と書いている（どちらも本人の申告）。
+
+## 20 枚の一覧
+
+題と副題はカードの転記。
+
+| 番号 | 題（日本語カード） | 英語の題 | 副題 |
+|---|---|---|---|
+| 01 | エージェント・スウォーム（群れ） | Agent Swarms | 分配と集約 |
+| 02 | 継続稼働するエージェント | Persistent Agents | 状態の永続化 |
+| 03 | 形式検証 Lean 4・TLA+・Z3 | Formal Verification: Lean 4, TLA+, Z3 | LEAN 4, TLA+, Z3 |
+| 04 | 採点器とメタ検証 | Graders &amp; Meta-Verification | 決定的な採点器 |
+| 05 | コンピューター操作エージェント（CUA） | Computer Use Agents (CUA) | GUIの認識と操作 |
+| 06 | セッション間の連携とA2A | Cross-Session &amp; A2A Coordination | A2Aメッセージ |
+| 07 | エージェント用サンドボックス | Agent Sandboxes | マイクロ仮想マシンによる隔離 |
+| 08 | 推論時の計算量の拡大 | Test-Time Compute Scaling | 反復推論 |
+| 09 | エージェントと実行過程の評価 | Agent Evals &amp; Trajectory Grading | 実行過程の評価 |
+| 10 | RLVR・GRPOと過程報酬モデル | RLVR, GRPO &amp; Process Reward Models | 検証可能な報酬 |
+| 11 | 継続学習 | Continual Learning | 導入後の学習 |
+| 12 | ソフトウェア工場（無人工場） | Software Factories (Dark Factories) | 仕様からPRへ |
+| 13 | ハーネスエンジニアリング | Harness Engineering | 周辺の仕組み |
+| 14 | 仕様駆動開発と依頼内容の設計 | Spec-Driven / Brief Engineering | 受け入れ条件 |
+| 15 | グラフとループの設計 | Graph &amp; Loop Engineering | 制御グラフ |
+| 16 | エージェントのスキル（SKILL.md） | Agent Skills (SKILL.md) | SKILL.MD |
+| 17 | 自己改善するメモリと知識の蒸留 | Self-Improving Memory &amp; Distillation | 実行履歴の分析 |
+| 18 | 長時間稼働時の信頼性 | Long-Horizon Reliability | 目標からのずれ |
+| 19 | コンテキストの設計と圧縮 | Context Engineering &amp; Compaction | コンテキストをRAMと捉える |
+| 20 | モデルとトークンの振り分け | Model &amp; Token Routing | コストと品質 |
+
+## 各カードの要点
+
+各項は、カードの「基本概念」の要旨と「押さえるポイント」3 つの見出しの転記。ポイントの説明文は書き起こしのキャッシュにある。
+
+### 多数のエージェントを動かし、引き継ぐ（01・02・06）
+
+- **01 エージェント・スウォーム**: 調整役のもとで多数の専門エージェントが並行して働き、共有ボードからタスクを引き受け、統合か裁定でひとつの回答にまとめる。ポイントは「独立した作業だけを並列化する」「共有ボードで分担のルールを明示する」「集団での作業に伴う失敗に備える」。失敗への備えとしてカードは、遅れにタイムアウト、重複作業に重複排除、回答の矛盾に裁定、費用の膨張に予算設定を対応させている。
+- **02 継続稼働するエージェント**: 数時間から数日にわたって作業を続け、予定時刻・定例処理・イベントで起動し、異常終了しても直近のチェックポイントから再開する。ポイントは「状態はプロセスの外に保存する」「長時間のループを短い起動の繰り返しに変える」「どの手順も安全に再試行できるようにする」。再試行についてカードは、操作に冪等性を持たせて二重送信や二重払いを防ぐと書く。
+- **06 セッション間の連携とA2A**: 共有タスクボードと引き継ぎメモで状態を渡し、エージェント間のメッセージで相手を遠隔起動する。ポイントは「再起動しても引き継ぎ情報が残るようにする」「ボードはエージェント間の共有メモリになる」「A2Aメッセージで離れた相手を起動する」。
+
+### 実行する環境と操作（05・07）
+
+- **05 コンピューター操作エージェント**: 画面を見て次の操作を決め、クリック・文字入力・スクロールを、完了か復旧が必要になるまで繰り返す。ポイントは「グラウンディングで意図を座標に対応付ける」「通常はヘッドレスブラウザで実行する」「個々のクリック以上に復旧の仕組みが重要」。
+- **07 エージェント用サンドボックス**: 生成したコードやツール呼び出しを、使い捨ての隔離環境で実行し、ホストのファイル・ネットワーク・機密情報から切り離す。ポイントは「マイクロ仮想マシンはハードウェアの境界で隔離する」「ファイルと通信先を制限する」「スナップショットを取り、必要に応じて戻す」。カードは例として Firecracker、E2B、Modal を挙げる。
+
+### 出力を検査する（03・04・09）
+
+- **03 形式検証**: 機械で検査した証明で、コードや設計が明文化した仕様を満たすかを確かめる。カードは Lean 4 を対話的な証明の検査、TLA+ を設計やプロトコルの検証、Z3 などの SMT ソルバーを論理条件の自動判定と説明する。ポイントは「テストは一部の入力を調べ、証明は全体をカバーする」「難しいのは仕様を正しく書くこと」「仕様から証明、修正までを繰り返す」。
+- **04 採点器とメタ検証**: 決定的な採点器はコンパイラ・テスト・証明検査を使い、LLM は自由記述の回答を採点する。メタ検証は採点器自体を評価する。ポイントは「機械的に判定できる検査を優先する」「判定には特有の誤りがある」「採点器自体を検査する」。採点器の検査としてカードは、正解と不正解が判明している事例を与え、決定的な検査の結果と比べる方法を書く。
+- **09 エージェントと実行過程の評価**: 最終回答だけでなく、計画・ツール呼び出し・編集までの全過程を採点する。ポイントは「最終回答が正しくても、途中に問題が潜む」「pass@kだけでは信頼性は測れない」「基準データを固定し、繰り返しテストする」。カードは pass@k を「k回のうち一度でも成功したか」、pass^k を「k回すべて成功したか」と定義し、後者が利用者の実感に近いと書く。
+
+### 仕様と処理の流れを決める（12・13・14・15）
+
+- **12 ソフトウェア工場（無人工場）**: エージェントが仕様に基づいて実装しプルリクエストを作る工程が週 7 日・24 時間動き、リリースの可否を自動検証で判定する。ポイントは「入力となるのは仕様」「検証がボトルネックになる」「人は一行ずつの確認よりも成果の評価に集中する」。人の役割としてカードは、仕様を定める・失敗の原因を調べる・マージを承認するの 3 つを挙げる。
+- **13 ハーネスエンジニアリング**: 基盤モデルを変えずに周辺の仕組みを改善して信頼性を高める。ポイントは「正しく使いやすいツールを設計する」「再試行には必ず上限を設ける」「状態機械で処理の流れを管理する」。ツールについてカードは、分かりやすい名前・短い出力・型付きエラーの 3 つを挙げる。
+- **14 仕様駆動開発と依頼内容の設計**: 一行のプロンプトを、目標・入力・制約・受け入れ条件を記した実行可能な仕様に置き換え、非公開の検査で判定する。ポイントは「何をもって完了とするかを書く」「禁止事項を明記する」「一部の検査は非公開にする」。非公開にする理由としてカードは、タスク自体を解けたのか、提示された例だけを解けたのかが分かると書く。
+- **15 グラフとループの設計**: 確率的に動くモデルの呼び出しを決定的な制御フローに組み込み、検証の反復に上限を設ける。ポイントは「グラフの辺に決定的な処理を置く」「すべてのループに上限を設ける」「推測で進めず、上位に引き継ぐ」。引き継ぎ先としてカードは、より高性能なモデルか人を挙げる。
+
+### 文脈・記憶・スキル（16・17・18・19）
+
+- **16 エージェントのスキル**: 特定の仕事の進め方を教える持ち運び可能な手順書で、通常は SKILL.md を含むフォルダーにまとめ、名前だけを先に読み、必要になったときに全文を開く。ポイントは「スキルでコンテキストの肥大化を抑える」「スキルには具体的な手順を書く」「持ち運べるから再利用できる」。
+- **17 自己改善するメモリと知識の蒸留**: エージェントが自分の実行履歴を分析し、教訓を記憶の方針やハーネスの規則に移す。ポイントは「実行履歴が学習の手がかりになる」「記録を丸ごと残さず、ルールを抽出する」「変更の効果を測る」。カードは、抽出したルールが改善と言えるのは固定した評価セットで成績が上がった場合だけだと書く。
+- **18 長時間稼働時の信頼性**: 数時間の自律実行では小さな誤りが重なり、目標からずれ、最後まで失敗に気づけないことがある。ポイントは「誤りは積み重なる」「チェックポイントで目標を再確認する」「表面化しない失敗を探す」。カードは、エージェントの進捗報告をうのみにせず、ファイルやテスト結果などの実際の状態を確認すると書く。
+- **19 コンテキストの設計と圧縮**: コンテキスト枠を RAM と同じく容量に限りのある高コストの資源と捉える。ポイントは「変わらない先頭部分をキャッシュする」「取り除く情報を選ぶ」「圧縮しても制約を失わない」。カードは、要約時も要件・決定事項・未完了のタスクのうち重要な箇所は一字一句そのまま残すと書く。
+
+### モデルの訓練と推論の配分（08・10・11・20）
+
+- **08 推論時の計算量の拡大**: 回答時により多くの計算を行う。カードが挙げる代表例は、多数の候補を並列に生成して検証器で順位を付け直す方法と、同じ重みで推論のステップを繰り返す方法。ポイントは「試行を増やす効果は選別の仕組みがあってこそ」「反復推論では同じモデルを再利用する」「計算量には予算がある」。
+- **10 RLVR・GRPOと過程報酬モデル**: カードは RLVR を、正解やテスト合格など検査器が確認できる報酬での訓練、GRPO を、同じプロンプトへの複数の出力を比べて別の価値モデルなしに方策を更新する方法、過程報酬モデルを、推論の各ステップの採点と説明する。ポイントは「検証可能な報酬は抜け道を利用されにくい」「GRPOは独立した価値モデルを必要としない」「過程報酬モデルは各ステップを採点する」。最初のポイントにカードは「検査器が正しく機能する場合に限る」という条件を付けている。RLVR と PRM の正式名称はカードに無い。
+- **11 継続学習**: 導入後も新しいデータやフィードバックで能力を更新する。難しいのは、使えていたスキルを知らぬ間に失わずに新しいスキルを加えること。ポイントは「新しい学習が既存のスキルを上書きすることがある」「更新のたびに既存のスキルを再テストする」「可能ならメモリとモデルの重みを分ける」。カードは、多くの場合モデルの重みを更新するよりメモリ・スキル・ハーネスを変えるほうが安全だと書く。
+- **20 モデルとトークンの振り分け**: 大量の簡単な作業は高速で低コストのモデルに、難しい判断は最先端モデルに送る。ポイントは「難易度とリスクに応じて振り分ける」「成功したタスクあたりの費用を計算する」「代替手段を用意しておく」。カードは、安価なモデルでも何度も再試行すれば、一度で完了できる高性能なモデルより費用がかかる場合があると書く。
+
+上の 5 つの見出しによる分け方は wiki 側の整理で、カードには区分が無い。
+
+## カードが挙げる資料と論文
+
+資料名は英語カードの転記、括弧は発行元か著者。リンクはカードに無く、中身は読んでいない。
+
+| 番号 | 無料資料 3 本 | 論文 |
+|---|---|---|
+| 01 | How we built our multi-agent research system（Anthropic Engineering）／AutoGen: multi-agent conversation framework（Microsoft Research）／Building effective agents（Anthropic Engineering） | AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation, Wu et al. (2023) |
+| 02 | Durable execution concepts（Temporal Docs）／Persistence and checkpointing（LangGraph Docs）／Effective harnesses for long-running agents（Anthropic Engineering） | Generative Agents: Interactive Simulacra of Human Behavior, Park et al. (2023) |
+| 03 | Theorem Proving in Lean 4（Avigad, de Moura et al.）／Learn TLA+（Leslie Lamport）／Z3 guide（Microsoft Research） | Lean 4: A Theorem Prover and Programming Language, de Moura and Ullrich (2021) |
+| 04 | Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena（Zheng et al.）／Who Validates the Validators?（Shankar et al.）／Your AI Product Needs Evals（Hamel Husain） | Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, Zheng et al. (2023) |
+| 05 | Computer use documentation（Anthropic Docs）／OSWorld: benchmarking multimodal agents（Xie et al.）／WebArena: realistic web environment（Zhou et al.） | OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments, Xie et al. (2024) |
+| 06 | Agent2Agent (A2A) protocol specification（A2A Project）／Multi-agent orchestration patterns（Microsoft AutoGen Docs）／How we built our multi-agent research system（Anthropic Engineering） | AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation, Wu et al. (2023) |
+| 07 | Firecracker microVM design（Firecracker Docs）／Secure sandboxing for AI agents（E2B Docs）／gVisor: application kernel isolation（gVisor Docs） | Firecracker: Lightweight Virtualization for Serverless Applications, Agache et al. (2020) |
+| 08 | Scaling LLM Test-Time Compute Optimally（Snell et al.）／Let&#x27;s Verify Step by Step（Lightman et al.）／Chain-of-Thought Prompting（Wei et al.） | Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters, Snell et al. (2024) |
+| 09 | tau-bench: tool-agent-user interaction（Yao et al.）／SWE-bench（Jimenez et al.）／Demystifying evals for AI agents（Anthropic Engineering） | tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, Yao et al. (2024) |
+| 10 | DeepSeekMath and GRPO（Shao et al.）／DeepSeek-R1（DeepSeek-AI）／Let&#x27;s Verify Step by Step（Lightman et al.） | DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models, Shao et al. (2024) |
+| 11 | Continual Learning of Large Language Models: A Comprehensive Survey（Wu et al.）／Overcoming catastrophic forgetting（Kirkpatrick et al.）／Voyager: open-ended skill library（Wang et al.） | Overcoming Catastrophic Forgetting in Neural Networks, Kirkpatrick et al. (2017) |
+| 12 | SWE-agent: Agent-Computer Interfaces（Yang et al.）／SWE-bench（Jimenez et al.）／Building effective agents（Anthropic Engineering） | SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, Yang et al. (2024) |
+| 13 | SWE-agent: Agent-Computer Interfaces（Yang et al.）／Effective harnesses for long-running agents（Anthropic Engineering）／Building effective agents（Anthropic Engineering） | SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, Yang et al. (2024) |
+| 14 | Spec-driven development guides（GitHub Spec Kit）／Property-based testing（Hypothesis Docs）／SWE-bench（Jimenez et al.） | SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, Jimenez et al. (2024) |
+| 15 | LangGraph concepts: graphs and cycles（LangChain Docs）／Building effective agents（Anthropic Engineering）／Reflexion: language agents with verbal reinforcement（Shinn et al.） | Reflexion: Language Agents with Verbal Reinforcement Learning, Shinn et al. (2023) |
+| 16 | Agent Skills specification（Agent Skills Docs）／Equipping agents for the real world with Agent Skills（Anthropic Engineering）／Skill authoring best practices（Anthropic Docs） | Voyager: An Open-Ended Embodied Agent with Large Language Models, Wang et al. (2023) |
+| 17 | Reflexion: language agents with verbal reinforcement（Shinn et al.）／Voyager skill library（Wang et al.）／Effective context engineering for AI agents（Anthropic Engineering） | Reflexion: Language Agents with Verbal Reinforcement Learning, Shinn et al. (2023) |
+| 18 | Measuring AI Ability to Complete Long Tasks（METR）／Effective harnesses for long-running agents（Anthropic Engineering）／Lost in the Middle（Liu et al.） | Measuring AI Ability to Complete Long Tasks, Kwa et al., METR (2025) |
+| 19 | Effective context engineering for AI agents（Anthropic Engineering）／Prompt caching（Anthropic Docs）／MemGPT: Towards LLMs as Operating Systems（Packer et al.） | MemGPT: Towards LLMs as Operating Systems, Packer et al. (2023) |
+| 20 | RouteLLM: learning to route（Ong et al., LMSYS）／FrugalGPT（Chen et al.）／OpenTelemetry semantic conventions for generative AI（OpenTelemetry） | RouteLLM: Learning to Route LLMs with Preference Data, Ong et al. (2024) |
+
+同じ資料が複数のカードに出る。wiki 側で表を集計すると、最多は「Building effective agents」の 4 枚（01・12・13・15）で、「Effective harnesses for long-running agents」（02・13・18）と「SWE-bench」（09・12・14）が 3 枚ずつで続く。論文の欄では AutoGen（01・06）、SWE-agent（12・13）、Reflexion（15・17）が 2 枚ずつに出る。
+
+## 位置づけ（wiki 側の読み）
+
+以下は wiki 側の読みで、Avid と Ryōsuke の主張ではない。
+
+20 枚の題を見ると、RAG や埋め込みを題にしたカードは無く、モデルの訓練にあたるのは 10 番と 11 番だけで、残りはエージェントの運用と検査の話になっている。同じ「学ぶべき項目の一覧」でも、Suraj Sharma の面接項目をまとめた [[concepts/ai-engineer-interview-30-concepts]] はモデルの基礎・RAG・微調整・推論基盤にも区分を割いていて、範囲の取り方が違うと考えられる。「ハーネスこそが仕事の本体」とする [[concepts/ai-engineer-roadmap]] のほうが今回の一覧に近いと考えられる。
+
+複数のカードに同じ規則が繰り返し出る。ループや再試行に上限を置く規則は 13 番・15 番、エージェントの申告でなく決定的な検査で判定する規則は 04 番・12 番・14 番・18 番、状態をプロセスの外に書き出す規則は 02 番・06 番・19 番に出る。20 個を別々に覚えるより、この 3 つの規則が場面ごとに形を変えて出ていると読むほうが使いやすいと考えられる。
+
+個々のカードは、既存ページの 1 枚ぶんの要約にあたる。
+
+- 12 番の「ソフトウェア工場」は [[concepts/dark-factory-mental-model]] と [[concepts/agent-determinism-techniques]] が扱う。後者で Lauren（@poteto）は「software factory」を意味が拡散した語だとしていて、カードの定義（仕様から PR までが常時動き、自動検証でリリースを判定する）はその語の使い方の 1 つと考えられる。
+- 03 番の「難しいのは仕様を正しく書くこと」は、[[concepts/vibe-formal-methods]] の保証範囲のずれと、[[concepts/formal-verification-against-slop]] の業界整理と同じ論点を指すと考えられる。
+- 09 番は、[[concepts/agent-eval-techniques-fifteen]] の図に定義なしで出ていた pass@k と pass^k に定義を与えている。04 番と 17 番の「固定した評価セットで比べる」は [[concepts/eval-harness]] の装置にあたる。
+- 13 番は [[concepts/harness-engineering]]、14 番は [[concepts/spec-driven-development]]、16 番は [[concepts/claude-skills]]、19 番は [[concepts/context-engineering]] と [[concepts/prompt-caching]]、05 番は [[tools/claude-computer-use]]、20 番の費用の見方は [[concepts/token-management]] が詳しい。
+
+## 問い
+
+- 20 枚のうち、このリポジトリの取り込み処理（launchd で定時起動し状態をファイルに残す作り）に当てはめて点検できるのはどれか？02 番の冪等性と 18 番の「報告でなく実際の状態を確認する」は、すぐ照合できると考えられる。
+- wiki にページが無いのは 06 番の A2A、07 番のサンドボックス、08 番の推論時の計算量、10 番の RLVR・GRPO、11 番の継続学習と考えられる。どれから資料を読むか？
+- 資料 60 本のうち重複して挙がる 3 本（Building effective agents・Effective harnesses for long-running agents・SWE-bench）は取り込み済みか？未取り込みなら先に読む候補になる。
+- 日本語カードの訳語（採点器・過程報酬モデル・依頼内容の設計）は定着した訳か、このカードだけの訳か？
+
+## 関連
+
+- [[concepts/ai-engineer-interview-30-concepts]] — Suraj Sharma の面接 30 項目。モデルの基礎・RAG・微調整まで含む別の一覧
+- [[concepts/ai-engineer-roadmap]] — 「ハーネスこそが仕事の本体」とする学習ロードマップ。6 フェーズ 17 週
+- [[concepts/harness-engineering]] — 13 番のカードの中身。エージェント = モデル + ハーネスの全体論
+- [[concepts/agent-eval-techniques-fifteen]] — Akshay Pachaar の eval 技法 15 個。09 番のカードと pass@k・pass^k が重なる
+- [[concepts/eval-harness]] — 固定のテスト質問で変更の前後を比べる装置
+- [[concepts/dark-factory-mental-model]] — 12 番のカードが呼ぶ「無人工場」を、仕事の拾い方と人への回し方から扱う記事
+- [[concepts/agent-determinism-techniques]] — 「software factory」の語を避け、決定的な仕組みに置き換える Lauren の投稿
+- [[concepts/formal-verification-against-slop]] — 03 番のカードの背景にあたる形式検証の業界整理
+- [[concepts/vibe-formal-methods]] — 形式手法で利用者が思う保証範囲と実際の保証範囲がずれる問題
+- [[concepts/spec-driven-development]] — 14 番のカードの中身
+- [[concepts/context-engineering]] — 19 番のカードの中身
+- [[concepts/prompt-caching]] — 19 番のカードが挙げるプロンプトキャッシュの仕組み
+- [[concepts/claude-skills]] — 16 番のカードが扱うスキルの仕組み
+- [[tools/claude-computer-use]] — 05 番のカードが扱う画面操作のエージェント機能
+- [[concepts/token-management]] — 20 番のカードの費用の見方に近い、トークン消費の管理
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+
+</body>
+</html>

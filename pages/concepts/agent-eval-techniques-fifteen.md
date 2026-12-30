@@ -112,3 +112,4 @@ Opik の「デバッグした失敗がそのつどテストになる」は、[[c
 - [[concepts/grok-bot-company-loop-seven-steps]] — Ling の投稿。引用元の記事で検証の席を新しいコンテキストに分ける
 - [[concepts/harness-seven-jobs]] — 失敗するエージェントはプロンプトでなくハーネスを点検するという論
 - [[concepts/fde-evals-first-skill]] — Wonderful の FDE である Nico の X 記事。FDE の仕事を「理解する・証明する・出荷する」に分け、証明の手段として eval の用語・採点役 3 種・エラー分析・30 日の学習計画をまとめる
+- [[concepts/ai-engineering-twenty-concepts-2027]] — Avid のカード 20 枚。09 番のカードが pass@k を「k 回のうち一度でも成功」、pass^k を「k 回すべて成功」と定義している
