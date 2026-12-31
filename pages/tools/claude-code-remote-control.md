@@ -73,3 +73,4 @@ flowchart TD
 - [[tools/html-share]] — 操作でなく「成果物の確認と承認」をスマホへ逃がすセルフホスト型ツール。承認待ちでPCに縛られる時間を共有URLとコメント返しに置き換える
 - [[tools/herdr]] — 複数マシン上のエージェントを集中管理し、Tailscale+Termius経由でスマホから束ねて操作するハーネス非依存の同目的構成
 - [[concepts/home-mac-mini-smartphone-delegation]] — 子育て中のまとが、ノート 1 台をやめて家の Mac mini にスマホから指示する構成へ変えた理由と値段
+- [[concepts/ipad-harness-mac-mini-remote]] — たつが T3 Code の iPad アプリから家の Mac mini の Claude Code や Codex を動かす構成。複数の AI を同じ画面で扱い、会話の途中でモデルを替える

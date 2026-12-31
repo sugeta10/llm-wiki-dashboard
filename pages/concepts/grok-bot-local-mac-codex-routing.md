@@ -85,3 +85,4 @@ Orca は公式サイト onorca.dev が「Claude Code・Codex・その他のコ�
 - [[concepts/grok-bot-opus-5-5-harness]] — Grok Bot を「ハーネスが製品で脳は交換可能」と読む @0xMorlex の整理。本ページの著者が Codex を Claude Code やローカル LLM に差し替えられると述べるのは、常駐 Mac 側でも同じ分離が成り立つ例
 - [[concepts/home-mac-mini-smartphone-delegation]] — デザイナーのまとが、家の Mac mini に OpenClaw と Claude Code を待たせ、送迎の待ち時間にスマホの Discord から指示する構成。権限の設定には触れない
 - [[concepts/macos-settings-for-parallel-agents]] — Luciano の X 記事と StudioYebisu の解説。エージェントを並列で動かす Mac の設定 9 項目（Spotlight 除外・スリープ防止・SSD の空きなど）と読み取り専用の点検プロンプト
+- [[concepts/ipad-harness-mac-mini-remote]] — たつが家の Mac mini の Orca に常駐 Bot 12 体を置き、iPad mini から指示する構成。たつの記事の Orca が本ページと同じ製品かは未確認

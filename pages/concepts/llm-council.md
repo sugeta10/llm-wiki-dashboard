@@ -49,3 +49,4 @@
 - [[concepts/anti-sycophancy-instruction]] — 同じ癖を単一エージェントへの常設指示3条（確認語で終わる入力を中立の仮説として扱う・「はい」で始めない・最初の一文で反駁）で抑える最も軽い手段（Thomas Zhou）。Council の構造的対策との対
 - [[tools/elephant-goldfish-model]] — Google の設計審査プラグイン。Council が匿名化で権威バイアスを消すのに対し、レビュアーに会話履歴を一切渡さない「金魚」で同意バイアスの発生源を断つ
 - [[concepts/first-principles-thinking]] — 濱口秀司による第一原理思考の 17 セクション要約。First Principles Thinker 役が担う「本当に解くべき問いは何か」を、人が紙 1 枚と 5 つの質問で行う手順
+- [[concepts/intel-arc-vs-mac-studio-local-ai]] — shi3z の投稿「単体で 46% の問題を複数エージェントのディベートで 75% に」。測り方は有料部分にあり未読で、裏づけの無い数字として扱っている

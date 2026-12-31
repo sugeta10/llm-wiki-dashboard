@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ipad-harness-mac-mini-remote - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>ipad-harness-mac-mini-remote</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="ipad-harness-mac-mini-remote.md">Markdownで表示</a></div>
+  <div class="meta">concepts/ipad-harness-mac-mini-remote · concepts · <span title="2026-12-31">今日</span></div>
+  <article><h1>iPad ハーネス：家の Mac mini を iPad mini から動かす構成（たつ @tatsu_insta_ai）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: インスタ運用と AI の顧問を名乗るたつ（@tatsu_insta_ai）が、Claude Code や Codex を家の Mac mini で動かし続け、手元の iPad mini から Tailscale・T3 Code・Sill の 3 つでつないで指示だけを出す構成と、Mac mini に常駐させた 12 体の Bot の分担を X 記事で公開した。記事自身が「24 時間フル稼働」は使用上限・停電・通信の不具合で止まると断っている。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  I[&quot;iPad mini&lt;br/&gt;T3 Code アプリ / Sill&quot;] --&gt;|Tailscale| M[&quot;家の Mac mini&quot;]
+  M --&gt; T[&quot;T3 Code&lt;br/&gt;開発・個別のやり取り&quot;]
+  M --&gt; S[&quot;Sill&lt;br/&gt;Mac の画面を映す&quot;]
+  M --&gt; O[&quot;Orca&lt;br/&gt;常駐 Bot 12 体&quot;]
+  T --&gt; A[&quot;Claude Code / Codex / Gemini&quot;]
+  O --&gt; B[&quot;秘書・総括&quot;]
+  B --&gt; C[&quot;担当 Bot 10 体&quot;]</pre>
+<p>たつがこの構成にした理由は腰痛である。たつは、デスクに長く座れず、スタンディングデスクも試したが立つのもつらかったと書く。重い処理とナレッジを家の Mac mini に置き、手元を軽い iPad mini 1 枚にしたことで、寝室やソファで寝転んだまま作業できるようになったという。持ち歩くノート PC を強化しない理由として、たつは「MacBook Pro や Air に大容量のメモリを積んでも、AI を動かし続けると熱を持ち、持ち運び用の 1 台だけで最適な環境を作り切るのは難しい」と自分の感覚を述べている。</p>
+<p>上の図は記事の本文から wiki 側で起こしたもので、記事にある構成図と Bot の構成図（画像 5 枚）は読んでいない。「ハーネス」はたつが使ってみたかったと書く呼び名で、記事に定義は無い。</p>
+<h2>4 つの役割</h2>
+<p>たつは、手元は iPad mini 1 枚で、使うものは 4 つだと書き、次のように役割を分ける。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>記事が書く役割</th>
+<th>記事が書く条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tailscale</td>
+<td>自分の端末どうしをつなぐ専用のネットワーク。手元の端末と家の Mac mini を同じアカウントに入れる。つなぐところまでを担う</td>
+<td>個人なら無料で始められる。仕事で使う人は有料プランの条件を確認する</td>
+</tr>
+<tr>
+<td>T3 Code</td>
+<td>Claude Code や Codex のようなコーディング AI を、1 つの画面でチャットのようにまとめて動かす無料かつオープンソースのアプリ。自分の Claude や ChatGPT のアカウントをそのまま使う</td>
+<td>iPad 用のアプリ「T3 Code - Remote Claude &amp; more」は App Store から無料、iPadOS 18 以降</td>
+</tr>
+<tr>
+<td>Sill</td>
+<td>Mac mini のウィンドウやデスクトップ全体を iPad mini に映し、タップとキーボードで操作する。iPad からブラウザ操作をするときに使う</td>
+<td>Mac 版も iPhone・iPad 版も無料。Mac は macOS 14 以降。Remote Access は初期設定でオフ</td>
+</tr>
+<tr>
+<td>Orca</td>
+<td>決まった時間に動く仕事と、担当ごとの常駐 Bot を Mac mini の中で動かす</td>
+<td>記事に入手先と説明は無い</td>
+</tr>
+</tbody>
+</table>
+<p>T3 Code のつなぎ方は 2 つあるとたつは書く。1 つはペアリング用のリンク、もう 1 つは公式が勧める T3 Connect で、設定の Sharing &amp; access でサインインしてオンにすると、ルーターの設定なしでつながり、LAN や Tailscale で届くときは直接つながる。</p>
+<p>Orca について、既存の <a href="../concepts/grok-bot-local-mac-codex-routing.html">grok-bot-local-mac-codex-routing</a> は git worktree を管理するアプリとして扱っている。たつの記事は Orca のリンクも説明も載せていないので、同じ製品を指すかは確かめていない。</p>
+<h2>最小構成の手順（記事のコピー用メモ）</h2>
+<p>たつは「まずは Tailscale と T3 Code だけ。Sill は必要になってから足せば十分」と書く。次のメモは記事のコードブロックの転記である（ブックマークのキャッシュでは空になっており、X API で取得した）。</p>
+<pre><code>1. 家のMacとiPadにTailscaleを入れる
+   同じアカウントでログインする
+   個人なら無料のPersonalプランで始められる
+   仕事で使うなら有料プランの条件を確認する
+2. 家のMacでT3 Codeを開いて設定する
+   Settings → Sharing &amp; access → Network access をオンにする
+   オンにするとT3 Codeが再起動する
+   同じ画面で1回だけ使えるペアリング用のリンクを作る
+   T3 Connectを使う場合は、同じ画面でサインインしてオンにする。この場合ペアリング用のリンクはいらない
+3. iPadにT3 Codeのアプリを入れてつなぐ
+   App Storeで T3 Code - Remote Claude &amp; more を無料入手する
+   対応環境はiPadOS 18以降
+   作ったペアリング用のリンクで家のMacとつなぐ
+   T3 Connectの場合は、リンクの代わりに同じアカウントでサインインする
+   外からはTailscale経由の道をT3 Codeが自動で覚えてつながる
+4. Macの画面そのものも触りたい場合はSillを追加する
+   Mac版は https://getsill.app から無料入手する
+   Mac版を初めて起動したとき、画面収録とアクセシビリティの許可を求められたら許可する
+   iPad版はApp Storeで Sill – Mac Streaming を無料入手する
+   MacとiPadをペアリングして、Mac側でRemote Accessをオンにする
+   Remote Accessをオンにしたら、家にいるうちに一度iPadからつなぐ
+</code></pre>
+<p>手順の設定項目名は記事の転記で、T3 Code と Sill の実機の画面や公式ドキュメントとは照合していない。</p>
+<h2>たつが挙げる注意点</h2>
+<ul>
+<li>題に「24 時間フル稼働」と書いたが、AI の使用上限に当たったり、停電や通信の不具合が起きたりすると止まる</li>
+<li>家の Mac はスリープさせず、T3 Code を動かしたままにしておく必要がある</li>
+<li>T3 Code は最後のウィンドウを閉じると止まる。放っておいても動かしたい人は公式のバックグラウンドサービスを使う</li>
+<li>ペアリング用のリンクはパスワードと同じ扱いで、人に見せない</li>
+<li>Sill を使う場合、Mac は macOS 14 以降が必要で、Remote Access は初期設定だとオフになっている</li>
+</ul>
+<h2>Bot 12 体の分担</h2>
+<p>たつは Orca の Bot を 12 体動かしていると書く。たつがやり取りするのは秘書と総括の 2 体だけで、理由は「全ての Bot と自分がやり取りすると、複数セッションで作業している時のような忙しさが訪れる」からだという。</p>
+<table>
+<thead>
+<tr>
+<th>区分</th>
+<th>Bot</th>
+<th>記事が書く仕事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>たつがやり取りする</td>
+<td>秘書</td>
+<td>予定や面談、予約まわりの窓口</td>
+</tr>
+<tr>
+<td>たつがやり取りする</td>
+<td>総括</td>
+<td>仕事を各担当に振り分け、できた物を確かめてからたつに上げる</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>X 担当</td>
+<td>毎朝のリサーチと、X 記事の下書き</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>ネタ担当</td>
+<td>ネタの候補を集めて渡す</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>台本担当</td>
+<td>リールの台本</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>リール担当</td>
+<td>リールの制作と、数字の確認</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>YouTube 担当</td>
+<td>企画と制作の進行（立ち上げたばかり）</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>マーケ参謀</td>
+<td>毎週の数字を見て、次の一手を提案</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>顧問サポート</td>
+<td>顧問の仕事の下準備</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>情報収集担当</td>
+<td>新しい情報をまとめて知らせる</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>地域メディア担当</td>
+<td>地域ブログの運営</td>
+</tr>
+<tr>
+<td>総括の下</td>
+<td>地域メディアの Threads 担当</td>
+<td>記事を Threads に流す</td>
+</tr>
+</tbody>
+</table>
+<p>各 Bot の指示文、使っているモデル、動く時刻は記事に無い。</p>
+<h2>Orca と T3 Code の使い分け</h2>
+<p>常駐の Bot は Orca、開発や個別のやり取りは T3 Code、とたつは分けている。分ける一番の理由としてたつが挙げるのは T3 Code の画面の見やすさで、左にチャット一覧、右に作業中のチャットが並ぶ。</p>
+<p>もう 1 つの理由は、モデルを選ぶ欄から AI を切り替えられることである。たつによれば、会話の途中でモデルを切り替えるとそれまでの会話が次の AI に引き継がれるので、トークン不足や使用上限で止まった作業の続きを別の AI に任せられる。引き継げる量には上限があり、長い会話は全部は渡らないため、切り替えた後に今の状況を一言そえるとよいとたつは書く。Gemini は Antigravity をつなぐと使え、Codex や Claude Code と同じく先に Mac でログインしておく必要があるという。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>家に Mac mini を置いて手元の端末から指示する考え方は、<a href="../concepts/home-mac-mini-smartphone-delegation.html">home-mac-mini-smartphone-delegation</a> のまと（@MatoToushi）と同じである。まとはスマホから OpenClaw に頼む構成で、理由は子育て中にまとまった時間が取れないことだった。たつは iPad mini と T3 Code で、理由は腰痛で座れないことである。どちらも「机に座る時間を前提にしない」という条件から同じ形に行き着いたと考えられる。</p>
+<p>パソコン上の Claude Code に手元の端末からつなぐ手段としては、公式機能の <a href="../tools/claude-code-remote-control.html">claude-code-remote-control</a> がある。T3 Code を選ぶと Claude Code 以外の AI も同じ画面で扱え、途中でモデルを替えられる、というのがたつの挙げる違いである。</p>
+<p>秘書を仕事の窓口に限る考え方は <a href="../concepts/ai-secretary-gateway.html">ai-secretary-gateway</a> と重なる。たつの構成はそこに「総括」を足し、担当 Bot の成果物を確かめる役を人でなく Bot に置いている。総括がどの基準で確かめるかは記事に無い。</p>
+<p>Mac を常時動かす計算機として使うことには、shi3z が <a href="../concepts/intel-arc-vs-mac-studio-local-ai.html">intel-arc-vs-mac-studio-local-ai</a> で「macOS はサーバー用 OS ではなく、GUI での確認やパスワード入力が要る」と反対の意見を書いている。shi3z の対象は手元でモデルを動かす用途で、たつの構成はクラウドの AI を呼ぶコーディングエージェントを動かすだけなので負荷は違うが、たつの注意点にある「スリープさせない」「ウィンドウを閉じると止まる」は shi3z の指摘と同じ種類の手間だと考えられる。</p>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-31: たつは 12 月 24 日朝の投稿が「表示 1 万回超え、いいねよりブックマークの方が多い」と書く。X API で取得した時点の数字は表示 18,441・いいね 55・ブックマーク 77 で、記述と合う</li>
+<li>2026-12-31: プロフィールの「インスタ×AI で累計 5,000 万」「年商億超え」は本人の申告で、根拠は確かめていない</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>Mac mini を持たず MacBook 1 台で同じことをするなら、T3 Code のバックグラウンドサービスとスリープ防止の設定だけで足りるか。<a href="../concepts/macos-settings-for-parallel-agents.html">macos-settings-for-parallel-agents</a> の設定と合わせて試す</li>
+<li>秘書と総括の 2 体だけと話す形は、Bot が何体を超えたら必要になるのか。総括が成果物を確かめる基準をどう書くかは記事に無い</li>
+<li>T3 Code の会話の引き継ぎは、上限を超えた分をどう扱うのか（切り捨てか要約か）。公式リポジトリで確かめる</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/home-mac-mini-smartphone-delegation.html">home-mac-mini-smartphone-delegation</a> — まとの「家の Mac mini にスマホから頼む」構成。動機は子育てで、手元の端末と受け手のアプリが違う</li>
+<li><a href="../tools/claude-code-remote-control.html">claude-code-remote-control</a> — パソコン上の Claude Code に手元の端末からつなぐ公式機能。T3 Code は複数の AI を同じ画面で扱う</li>
+<li><a href="../concepts/grok-bot-local-mac-codex-routing.html">grok-bot-local-mac-codex-routing</a> — kazuki hayakawa が常駐 Mac で Orca を使う構成。たつの記事の Orca と同じ製品かは未確認</li>
+<li><a href="../concepts/ai-secretary-gateway.html">ai-secretary-gateway</a> — 秘書を仕事の窓口に限る設計。たつは秘書と総括の 2 体に窓口を絞る</li>
+<li><a href="../concepts/intel-arc-vs-mac-studio-local-ai.html">intel-arc-vs-mac-studio-local-ai</a> — shi3z による「Mac はサーバー用途に向かない」という反対の意見</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/ai-secretary-gateway.html">ai-secretary-gateway</a></li>
+<li><a href="../concepts/grok-bot-local-mac-codex-routing.html">grok-bot-local-mac-codex-routing</a></li>
+<li><a href="../concepts/home-mac-mini-smartphone-delegation.html">home-mac-mini-smartphone-delegation</a></li>
+<li><a href="../concepts/intel-arc-vs-mac-studio-local-ai.html">intel-arc-vs-mac-studio-local-ai</a></li>
+<li><a href="../concepts/macos-settings-for-parallel-agents.html">macos-settings-for-parallel-agents</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2136633793360654839" rel="noopener" target="_blank">https://x.com/i/web/status/2136633793360654839</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># iPad ハーネス：家の Mac mini を iPad mini から動かす構成（たつ @tatsu_insta_ai）
+
+&gt; **TL;DR**: インスタ運用と AI の顧問を名乗るたつ（@tatsu_insta_ai）が、Claude Code や Codex を家の Mac mini で動かし続け、手元の iPad mini から Tailscale・T3 Code・Sill の 3 つでつないで指示だけを出す構成と、Mac mini に常駐させた 12 体の Bot の分担を X 記事で公開した。記事自身が「24 時間フル稼働」は使用上限・停電・通信の不具合で止まると断っている。
+
+```mermaid
+flowchart LR
+  I[&quot;iPad mini&lt;br/&gt;T3 Code アプリ / Sill&quot;] --&gt;|Tailscale| M[&quot;家の Mac mini&quot;]
+  M --&gt; T[&quot;T3 Code&lt;br/&gt;開発・個別のやり取り&quot;]
+  M --&gt; S[&quot;Sill&lt;br/&gt;Mac の画面を映す&quot;]
+  M --&gt; O[&quot;Orca&lt;br/&gt;常駐 Bot 12 体&quot;]
+  T --&gt; A[&quot;Claude Code / Codex / Gemini&quot;]
+  O --&gt; B[&quot;秘書・総括&quot;]
+  B --&gt; C[&quot;担当 Bot 10 体&quot;]
+```
+
+たつがこの構成にした理由は腰痛である。たつは、デスクに長く座れず、スタンディングデスクも試したが立つのもつらかったと書く。重い処理とナレッジを家の Mac mini に置き、手元を軽い iPad mini 1 枚にしたことで、寝室やソファで寝転んだまま作業できるようになったという。持ち歩くノート PC を強化しない理由として、たつは「MacBook Pro や Air に大容量のメモリを積んでも、AI を動かし続けると熱を持ち、持ち運び用の 1 台だけで最適な環境を作り切るのは難しい」と自分の感覚を述べている。
+
+上の図は記事の本文から wiki 側で起こしたもので、記事にある構成図と Bot の構成図（画像 5 枚）は読んでいない。「ハーネス」はたつが使ってみたかったと書く呼び名で、記事に定義は無い。
+
+## 4 つの役割
+
+たつは、手元は iPad mini 1 枚で、使うものは 4 つだと書き、次のように役割を分ける。
+
+| 名前 | 記事が書く役割 | 記事が書く条件 |
+|---|---|---|
+| Tailscale | 自分の端末どうしをつなぐ専用のネットワーク。手元の端末と家の Mac mini を同じアカウントに入れる。つなぐところまでを担う | 個人なら無料で始められる。仕事で使う人は有料プランの条件を確認する |
+| T3 Code | Claude Code や Codex のようなコーディング AI を、1 つの画面でチャットのようにまとめて動かす無料かつオープンソースのアプリ。自分の Claude や ChatGPT のアカウントをそのまま使う | iPad 用のアプリ「T3 Code - Remote Claude &amp; more」は App Store から無料、iPadOS 18 以降 |
+| Sill | Mac mini のウィンドウやデスクトップ全体を iPad mini に映し、タップとキーボードで操作する。iPad からブラウザ操作をするときに使う | Mac 版も iPhone・iPad 版も無料。Mac は macOS 14 以降。Remote Access は初期設定でオフ |
+| Orca | 決まった時間に動く仕事と、担当ごとの常駐 Bot を Mac mini の中で動かす | 記事に入手先と説明は無い |
+
+T3 Code のつなぎ方は 2 つあるとたつは書く。1 つはペアリング用のリンク、もう 1 つは公式が勧める T3 Connect で、設定の Sharing &amp; access でサインインしてオンにすると、ルーターの設定なしでつながり、LAN や Tailscale で届くときは直接つながる。
+
+Orca について、既存の [[concepts/grok-bot-local-mac-codex-routing]] は git worktree を管理するアプリとして扱っている。たつの記事は Orca のリンクも説明も載せていないので、同じ製品を指すかは確かめていない。
+
+## 最小構成の手順（記事のコピー用メモ）
+
+たつは「まずは Tailscale と T3 Code だけ。Sill は必要になってから足せば十分」と書く。次のメモは記事のコードブロックの転記である（ブックマークのキャッシュでは空になっており、X API で取得した）。
+
+```
+1. 家のMacとiPadにTailscaleを入れる
+   同じアカウントでログインする
+   個人なら無料のPersonalプランで始められる
+   仕事で使うなら有料プランの条件を確認する
+2. 家のMacでT3 Codeを開いて設定する
+   Settings → Sharing &amp; access → Network access をオンにする
+   オンにするとT3 Codeが再起動する
+   同じ画面で1回だけ使えるペアリング用のリンクを作る
+   T3 Connectを使う場合は、同じ画面でサインインしてオンにする。この場合ペアリング用のリンクはいらない
+3. iPadにT3 Codeのアプリを入れてつなぐ
+   App Storeで T3 Code - Remote Claude &amp; more を無料入手する
+   対応環境はiPadOS 18以降
+   作ったペアリング用のリンクで家のMacとつなぐ
+   T3 Connectの場合は、リンクの代わりに同じアカウントでサインインする
+   外からはTailscale経由の道をT3 Codeが自動で覚えてつながる
+4. Macの画面そのものも触りたい場合はSillを追加する
+   Mac版は https://getsill.app から無料入手する
+   Mac版を初めて起動したとき、画面収録とアクセシビリティの許可を求められたら許可する
+   iPad版はApp Storeで Sill – Mac Streaming を無料入手する
+   MacとiPadをペアリングして、Mac側でRemote Accessをオンにする
+   Remote Accessをオンにしたら、家にいるうちに一度iPadからつなぐ
+```
+
+手順の設定項目名は記事の転記で、T3 Code と Sill の実機の画面や公式ドキュメントとは照合していない。
+
+## たつが挙げる注意点
+
+- 題に「24 時間フル稼働」と書いたが、AI の使用上限に当たったり、停電や通信の不具合が起きたりすると止まる
+- 家の Mac はスリープさせず、T3 Code を動かしたままにしておく必要がある
+- T3 Code は最後のウィンドウを閉じると止まる。放っておいても動かしたい人は公式のバックグラウンドサービスを使う
+- ペアリング用のリンクはパスワードと同じ扱いで、人に見せない
+- Sill を使う場合、Mac は macOS 14 以降が必要で、Remote Access は初期設定だとオフになっている
+
+## Bot 12 体の分担
+
+たつは Orca の Bot を 12 体動かしていると書く。たつがやり取りするのは秘書と総括の 2 体だけで、理由は「全ての Bot と自分がやり取りすると、複数セッションで作業している時のような忙しさが訪れる」からだという。
+
+| 区分 | Bot | 記事が書く仕事 |
+|---|---|---|
+| たつがやり取りする | 秘書 | 予定や面談、予約まわりの窓口 |
+| たつがやり取りする | 総括 | 仕事を各担当に振り分け、できた物を確かめてからたつに上げる |
+| 総括の下 | X 担当 | 毎朝のリサーチと、X 記事の下書き |
+| 総括の下 | ネタ担当 | ネタの候補を集めて渡す |
+| 総括の下 | 台本担当 | リールの台本 |
+| 総括の下 | リール担当 | リールの制作と、数字の確認 |
+| 総括の下 | YouTube 担当 | 企画と制作の進行（立ち上げたばかり） |
+| 総括の下 | マーケ参謀 | 毎週の数字を見て、次の一手を提案 |
+| 総括の下 | 顧問サポート | 顧問の仕事の下準備 |
+| 総括の下 | 情報収集担当 | 新しい情報をまとめて知らせる |
+| 総括の下 | 地域メディア担当 | 地域ブログの運営 |
+| 総括の下 | 地域メディアの Threads 担当 | 記事を Threads に流す |
+
+各 Bot の指示文、使っているモデル、動く時刻は記事に無い。
+
+## Orca と T3 Code の使い分け
+
+常駐の Bot は Orca、開発や個別のやり取りは T3 Code、とたつは分けている。分ける一番の理由としてたつが挙げるのは T3 Code の画面の見やすさで、左にチャット一覧、右に作業中のチャットが並ぶ。
+
+もう 1 つの理由は、モデルを選ぶ欄から AI を切り替えられることである。たつによれば、会話の途中でモデルを切り替えるとそれまでの会話が次の AI に引き継がれるので、トークン不足や使用上限で止まった作業の続きを別の AI に任せられる。引き継げる量には上限があり、長い会話は全部は渡らないため、切り替えた後に今の状況を一言そえるとよいとたつは書く。Gemini は Antigravity をつなぐと使え、Codex や Claude Code と同じく先に Mac でログインしておく必要があるという。
+
+## 位置づけ（wiki 側の読み）
+
+家に Mac mini を置いて手元の端末から指示する考え方は、[[concepts/home-mac-mini-smartphone-delegation]] のまと（@MatoToushi）と同じである。まとはスマホから OpenClaw に頼む構成で、理由は子育て中にまとまった時間が取れないことだった。たつは iPad mini と T3 Code で、理由は腰痛で座れないことである。どちらも「机に座る時間を前提にしない」という条件から同じ形に行き着いたと考えられる。
+
+パソコン上の Claude Code に手元の端末からつなぐ手段としては、公式機能の [[tools/claude-code-remote-control]] がある。T3 Code を選ぶと Claude Code 以外の AI も同じ画面で扱え、途中でモデルを替えられる、というのがたつの挙げる違いである。
+
+秘書を仕事の窓口に限る考え方は [[concepts/ai-secretary-gateway]] と重なる。たつの構成はそこに「総括」を足し、担当 Bot の成果物を確かめる役を人でなく Bot に置いている。総括がどの基準で確かめるかは記事に無い。
+
+Mac を常時動かす計算機として使うことには、shi3z が [[concepts/intel-arc-vs-mac-studio-local-ai]] で「macOS はサーバー用 OS ではなく、GUI での確認やパスワード入力が要る」と反対の意見を書いている。shi3z の対象は手元でモデルを動かす用途で、たつの構成はクラウドの AI を呼ぶコーディングエージェントを動かすだけなので負荷は違うが、たつの注意点にある「スリープさせない」「ウィンドウを閉じると止まる」は shi3z の指摘と同じ種類の手間だと考えられる。
+
+## 観察ログ（未検証）
+
+- 2026-12-31: たつは 12 月 24 日朝の投稿が「表示 1 万回超え、いいねよりブックマークの方が多い」と書く。X API で取得した時点の数字は表示 18,441・いいね 55・ブックマーク 77 で、記述と合う
+- 2026-12-31: プロフィールの「インスタ×AI で累計 5,000 万」「年商億超え」は本人の申告で、根拠は確かめていない
+
+## 問い
+
+- Mac mini を持たず MacBook 1 台で同じことをするなら、T3 Code のバックグラウンドサービスとスリープ防止の設定だけで足りるか。[[concepts/macos-settings-for-parallel-agents]] の設定と合わせて試す
+- 秘書と総括の 2 体だけと話す形は、Bot が何体を超えたら必要になるのか。総括が成果物を確かめる基準をどう書くかは記事に無い
+- T3 Code の会話の引き継ぎは、上限を超えた分をどう扱うのか（切り捨てか要約か）。公式リポジトリで確かめる
+
+## 関連
+
+- [[concepts/home-mac-mini-smartphone-delegation]] — まとの「家の Mac mini にスマホから頼む」構成。動機は子育てで、手元の端末と受け手のアプリが違う
+- [[tools/claude-code-remote-control]] — パソコン上の Claude Code に手元の端末からつなぐ公式機能。T3 Code は複数の AI を同じ画面で扱う
+- [[concepts/grok-bot-local-mac-codex-routing]] — kazuki hayakawa が常駐 Mac で Orca を使う構成。たつの記事の Orca と同じ製品かは未確認
+- [[concepts/ai-secretary-gateway]] — 秘書を仕事の窓口に限る設計。たつは秘書と総括の 2 体に窓口を絞る
+- [[concepts/intel-arc-vs-mac-studio-local-ai]] — shi3z による「Mac はサーバー用途に向かない」という反対の意見
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

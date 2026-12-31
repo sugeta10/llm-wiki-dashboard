@@ -44,3 +44,4 @@
 - [[tools/first-reader]] — 同じ「AIっぽい文章」問題に、テキストの属性でなく読者の読書体験（離脱位置・翌日の記憶）を測る側から当たるスキル。READMEはスロップ検出系を名指しで対比している
 - [[tools/unslop]] — UI 側の同型スキル。紫グラデーション・絵文字ラベル・叫ぶ文言などの兆候を監査して 9 パスで直す（Damir Sokolovsky）
 - [[concepts/good-writing-useful-clear-yours]] — Addy Osmani の文章指針。「X ではなく Y」や「研究によれば」を AI の型として挙げ、消したあとに足すもの（測定・逸話・立場）を扱う
+- [[business/muse-paid-note-blueprint]] — Kくん（@wasabee_fun）の画像 20 枚。7 枚目に「AI の文を自分の言葉に直す」5 項目の表があり、本スキルの作業を人が行う簡易版にあたる

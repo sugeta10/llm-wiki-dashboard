@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>macos-settings-for-parallel-agents</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="macos-settings-for-parallel-agents.md">Markdownで表示</a></div>
-  <div class="meta">concepts/macos-settings-for-parallel-agents · concepts · <span title="2026-12-28">3日前</span></div>
+  <div class="meta">concepts/macos-settings-for-parallel-agents · concepts · <span title="2026-12-31">今日</span></div>
   <article><h1>AI コーディングエージェントを並列で動かす Mac の設定 9 項目（Luciano の記事と StudioYebisu の解説）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: Luciano（@antislopthesis）の X 記事は、初期設定の macOS は人が 1 つずつアプリを開く前提で調整されており、複数のエージェントが大量のファイルを書き換える使い方では CPU・GPU・メモリ・SSD の空きを奪い合うとして、9 つの設定と習慣を挙げる。紹介した StudioYebisu（@studio_yebisu）は 9 項目を 3 つにまとめ直したうえで、記事のコマンドには実行すると困るものがあると注意し、何も変更しない読み取り専用の点検プロンプトを先に使うことを勧める。</p>
@@ -186,9 +186,11 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/grok-bot-local-mac-codex-routing.html">grok-bot-local-mac-codex-routing</a> — 常駐の MacBook にクラウドの Bot から仕事を渡す kazuki hayakawa の構成</li>
 <li><a href="../concepts/claude-code-orchestration.html">claude-code-orchestration</a> — subagent・agent teams・worktree を使い分ける Claude Code の並列運用</li>
 <li><a href="../concepts/spare-quota-codebase-prompts-theo.html">spare-quota-codebase-prompts-theo</a> — 全マシンのエージェントの履歴を 6 か月以上残させる Theo の依頼文。保持期間を延ばす向きの使い方</li>
+<li><a href="../concepts/ipad-harness-mac-mini-remote.html">ipad-harness-mac-mini-remote</a> — たつが家の Mac mini を iPad mini から動かす構成。Mac をスリープさせない、T3 Code を閉じない、という注意点を挙げる</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/claude-code-orchestration.html">claude-code-orchestration</a></li>
 <li><a href="../concepts/grok-bot-local-mac-codex-routing.html">grok-bot-local-mac-codex-routing</a></li>
 <li><a href="../concepts/home-mac-mini-smartphone-delegation.html">home-mac-mini-smartphone-delegation</a></li>
+<li><a href="../concepts/ipad-harness-mac-mini-remote.html">ipad-harness-mac-mini-remote</a></li>
 <li><a href="../concepts/spare-quota-codebase-prompts-theo.html">spare-quota-codebase-prompts-theo</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2137205964571095294" rel="noopener" target="_blank">https://x.com/i/web/status/2137205964571095294</a></li>
 <li><a href="https://code.claude.com/docs/en/checkpointing.md" rel="noopener" target="_blank">https://code.claude.com/docs/en/checkpointing.md</a></li></ul></section></article>
 </main>
@@ -315,6 +317,7 @@ StudioYebisu は、削除コマンドを打つ前に、変更も削除もしな�
 - [[concepts/grok-bot-local-mac-codex-routing]] — 常駐の MacBook にクラウドの Bot から仕事を渡す kazuki hayakawa の構成
 - [[concepts/claude-code-orchestration]] — subagent・agent teams・worktree を使い分ける Claude Code の並列運用
 - [[concepts/spare-quota-codebase-prompts-theo]] — 全マシンのエージェントの履歴を 6 か月以上残させる Theo の依頼文。保持期間を延ばす向きの使い方
+- [[concepts/ipad-harness-mac-mini-remote]] — たつが家の Mac mini を iPad mini から動かす構成。Mac をスリープさせない、T3 Code を閉じない、という注意点を挙げる
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

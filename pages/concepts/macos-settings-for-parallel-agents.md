@@ -102,3 +102,4 @@ StudioYebisu は、削除コマンドを打つ前に、変更も削除もしな�
 - [[concepts/grok-bot-local-mac-codex-routing]] — 常駐の MacBook にクラウドの Bot から仕事を渡す kazuki hayakawa の構成
 - [[concepts/claude-code-orchestration]] — subagent・agent teams・worktree を使い分ける Claude Code の並列運用
 - [[concepts/spare-quota-codebase-prompts-theo]] — 全マシンのエージェントの履歴を 6 か月以上残させる Theo の依頼文。保持期間を延ばす向きの使い方
+- [[concepts/ipad-harness-mac-mini-remote]] — たつが家の Mac mini を iPad mini から動かす構成。Mac をスリープさせない、T3 Code を閉じない、という注意点を挙げる

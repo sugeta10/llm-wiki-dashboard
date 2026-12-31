@@ -63,3 +63,5 @@ MacBook Pro の値段は、投稿の冒頭では 398,800 円、本文の途中�
 - [[tools/openclaw]] — まとが Mac mini の中で待たせているオープンソースのエージェント基盤
 - [[tools/herdr]] — 複数マシンのエージェントを Tailscale 経由でスマホから操作する構成
 - [[concepts/macos-settings-for-parallel-agents]] — Luciano の X 記事と StudioYebisu の解説。エージェントを並列で動かす Mac の設定 9 項目（Spotlight 除外・スリープ防止・SSD の空きなど）と読み取り専用の点検プロンプト
+- [[concepts/ipad-harness-mac-mini-remote]] — たつ（@tatsu_insta_ai）が家の Mac mini を iPad mini から Tailscale・T3 Code・Sill でつないで動かす構成。動機は腰痛で、常駐 Bot 12 体の分担も書く
+- [[concepts/intel-arc-vs-mac-studio-local-ai]] — shi3z の「macOS はサーバー用 OS ではない」という意見。対象は手元の GPU でモデルを動かす用途で、Mac を常時動かす構成への反対の立場として読める

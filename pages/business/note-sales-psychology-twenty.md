@@ -130,3 +130,4 @@ Dan Koe の説得論を扱う [[business/human-nature-persuasion]] は、人が�
 - [[business/kaigai-note-fukugyo]] — かめふくの海外向け有料記事の手順。値段を悩みの大きさで 3 段階に決める方式で、本ページの価格の見せ方（13〜15）と組み合わせられる
 - [[concepts/zeigarnik-fatigue-loop]] — 同じツァイガルニク効果を、未完了が注意を奪い続ける消耗の原因として扱うページ。06 と同じ効果が読者の負担になる場合を書いている
 - [[concepts/kirikuchi-seven-techniques]] — 川岸宏司の文章 7 技法。電卓型は 02 の「損失を金額・時間で見える化する」と同じ操作
+- [[business/muse-paid-note-blueprint]] — Kくん（@wasabee_fun）の画像 20 枚「Museでつくる有料note設計書」。読者決め・無料と有料の切り分け・直す順番を扱い、本ページの位置ごとの点検の前後の工程にあたる
