@@ -160,3 +160,4 @@ flowchart LR
 - [[concepts/dark-factory-mental-model]] — ito の構想と実装例。仕事が最終確認から始まる形に変わったという個人の報告
 - [[concepts/etriel-research-swarm]] — 研究エージェントの群れが数学の未解決問題に取り組んだ報告。成果の確かめ方が論点になる
 - [[business/year-end-outlook-reading-list-2027]] — 池田伸太郎がまとめた 2027 年見通しの資料 31 本。金融機関とシンクタンクから見た同じ年の前提
+- [[concepts/suleyman-fifteen-predictions-2027]] — Mustafa Suleyman の 2027 年の 15 の予測。再帰的自己改善を、規制と協調した減速が要る危険として扱う

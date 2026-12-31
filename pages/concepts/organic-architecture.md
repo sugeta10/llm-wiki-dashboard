@@ -80,3 +80,4 @@ Grok Bot チームは先月 11,000 の PR をリリースし、開発速度が�
 - [[concepts/agent-text-ablation-audit]] — 同じ著者のプロンプト。エージェント向けの文章を棚卸しして 3 分類し、残す分を ablation eval で決める
 - [[concepts/agent-determinism-techniques]] — 同じ著者が本講演から抜き出した技法の 7 分類の一覧。「software factory」という語の代わりに技法の名前で語るよう求める投稿
 - [[concepts/dark-factory-mental-model]] — Zenn の ito の記事。仕事の違いを 4 つの設定項目に書き出し、ハートビートと収集・整理・遂行のエンジンで自走させる構想と自作アプリの実装例
+- [[concepts/overnight-software-factory-seven-repos]] — 小码哥（@objboya）による「夜通しのソフトウェア工場」の紹介。月 10,926 PR・ロールバック率 200 分の 1 は本ページの数字と合い、一式としての発表は本人の投稿に見つからない

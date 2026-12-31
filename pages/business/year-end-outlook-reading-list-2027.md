@@ -91,3 +91,4 @@ a16z のリンク先は URL が `big-ideas-2027-part-1` で終わっており、
 - [[concepts/ai-10x-acceleration-2027]] — 起業家・投資家 Elad Gil の 2027 年予測集。AI 業界の内側から見た同じ年の見通し
 - [[concepts/self-evolving-company]] — LayerX CEO 福島良典の 2027 年予測。計算資源が競争力になり、ソフトウェア産業が設備投資の産業になるという主張を含む
 - [[concepts/token-management]] — トークンの消費を経営の資源配分として扱う考え方。データセンター投資の見通しを読むときの企業側の視点
+- [[concepts/suleyman-fifteen-predictions-2027]] — Mustafa Suleyman の 2027 年の AI の予測。トークンへの課税と雇用の論点を含む

@@ -60,3 +60,4 @@ Lauren が一覧に添えた主張は 4 点ある。
 - [[concepts/dark-factory-mental-model]] — Zenn の ito の記事。仕事の違いを 4 つの設定項目に書き出し、ハートビートと収集・整理・遂行のエンジンで自走させる構想と自作アプリの実装例
 - [[concepts/principles-goals-research-three-skills]] — 同じ Lauren の後日の投稿。検査へ移せない判断を設計原則・ゴールの測り方・実証的な調査の 3 スキルにまとめ、eval したうえで任せると述べる
 - [[concepts/self-evolving-company]] — 福島良典の 2027 年予測。「ソフトウェアファクトリー」を定義し直して中心に置き、プロダクトに組み込まれる機能になると予測する
+- [[concepts/overnight-software-factory-seven-repos]] — 第三者が Lauren の手法を「夜通しのソフトウェア工場」と 7 リポジトリにまとめた投稿。失敗を Lint 規則へ移す要点が本ページの分類と重なる

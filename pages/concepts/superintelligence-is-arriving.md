@@ -75,3 +75,4 @@ Wang の「AI 研究そのものに及ぶ」の議論は、[[concepts/recursive-
 - [[concepts/etriel-research-swarm]] — 小さな未解決問題 6 件を 4 日で処理したという Yuki Obuchi の報告。大きな 1 問に長い証明を付けたリーマン予想の主張と規模の取り方が違う
 - [[concepts/organizational-ai-gap]] — 本ページが証明の状況の出典の 1 つにした Ethan Mollick の記事の本題。組織が AI の能力を取り込めない理由を 4 象限で整理する
 - [[concepts/ai-10x-acceleration-2027]] — Elad Gil の 2027 年予測集。数学を「急に反転した分野」の先例に使う点は同じで、結論は進路の選び直しでなく楽観
+- [[concepts/suleyman-fifteen-predictions-2027]] — Mustafa Suleyman の 2027 年の 15 の予測。超知能の到来を前提に、知能の上限と一時停止の合意を求める

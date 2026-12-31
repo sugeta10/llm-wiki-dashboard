@@ -55,3 +55,4 @@ Grok Bot チームの Lauren（@poteto）は 2026-12-28 の X 投稿で、新し
 - [[concepts/agent-text-ablation-audit]] — 同じ著者のプロンプト。エージェント向けの文章を ablation eval で選別する手順
 - [[concepts/goal-process-automation]] — 同じ著者の X 記事。ゴールを先に言語化して Bot に渡す作法
 - [[concepts/self-evolving-company]] — 福島良典の 2027 年予測。人が 1 回目だけ加わり、あとは自己改善するという形を会社とプロダクトの規模で書く
+- [[concepts/overnight-software-factory-seven-repos]] — 第三者が「中核の 60 スキル」を挙げて Lauren の手法を紹介した投稿。本人はスキルを減らす方向を語っている

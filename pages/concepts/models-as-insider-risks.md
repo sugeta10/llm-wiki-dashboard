@@ -72,3 +72,4 @@ Nadella が「観測可能性（observability）の原則」として挙げる7�
 - [[concepts/superintelligence-is-arriving]] — Alexandr Wang の論考。制約のない再帰的自己改善や人間の1000倍有能な超知能に対して制御を保てる世界は想像しにくいと述べ、業界の進み方の変更を求める
 - [[business/two-frontiers-of-intelligence]] — 同じ Nadella の 12 月の記事。定型業務に整合していない高能力なモデルを使うと内部脅威の問題を大きくしうる、という 1 文で本ページの論点に触れる
 - [[concepts/golden-age-for-the-living]] — 同じ Nadella の 12 月の記事。傭兵隊長の事例を使って知能の供給と権限の分離を再び述べ、エージェントごとの 4 条件（固有の ID・最小限のアクセス・人が読める記録・非常ブレーキ）に絞って書く
+- [[concepts/suleyman-fifteen-predictions-2027]] — 同じ Microsoft の Mustafa Suleyman による 2027 年の予測。自分で稼ぐエージェントの禁止と制御喪失の事故を扱う

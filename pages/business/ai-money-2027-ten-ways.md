@@ -208,3 +208,4 @@ Codard は結びで、AI が安くしたものと事業者がいまも払って�
 - [[business/sleep-video-ai-fukugyo]] — AI の台本と音声で作る長尺の歴史動画の副業。本ページの 2 番目の具体例にあたる
 - [[business/youtube-outlier-study-2026]] — 伸びた YouTube 動画 10 万本の調査。AI 量産の物語ジャンルの割合が下がっている
 - [[tools/grok-bot]] — 記事のプロンプトが宛先にしている製品
+- [[business/thirty-solo-businesses-2027]] — fiyalkin の 30 の受託サービス。月収の目安を書かず、確かめられた予算 3 つと時給 21.75 ドルの例だけを示す

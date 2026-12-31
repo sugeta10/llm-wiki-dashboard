@@ -215,3 +215,4 @@ README は「Cursor にはすでに優れたプランモードがあり pstack �
 - [[concepts/agent-determinism-techniques]] — 同じ著者が AI Engineer 講演から抜き出した、エージェントの判断を決定論的な検査へ移す技法の 7 分類の一覧
 - [[concepts/engineer-positioning-reading-list]] — kaito（@cu30rry_）が「エンジニアは何を学ぶべきか」に pstack と答え、学ぶ 6 項目と必読書を挙げた 2 本の投稿
 - [[concepts/principles-goals-research-three-skills]] — 作者が新しいプロジェクトで使う 3 スキル（`/design-principles`・`/project-goals`・`/empirical-research`）。pstack は引退するのかという質問に作者は「もっと縮む」と返信した（3 スキルは 2026-12-29 時点の pstack の 60 件に無い）
+- [[concepts/overnight-software-factory-seven-repos]] — 小码哥（@objboya）が pstack を含む 7 リポジトリを「夜通しのソフトウェア工場」として紹介した投稿と、その出どころの確認

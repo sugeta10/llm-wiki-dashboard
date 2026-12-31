@@ -56,3 +56,4 @@
 - [[business/high-agency-personal-brand]] — Hussain Ibarra が METR を「7 か月ごとに 2 倍良くなる」と引く記事。指標の中身と周期が本ページの記録と食い違う例
 - [[concepts/ai-10x-acceleration-2027]] — Elad Gil の 2027 年予測集。現状を「弱い形の RSI」と呼び、暴走型の「強い RSI」の条件として Ali Ghodsi の 4 要素（計算量・時間・能力・再帰の継続）を紹介する
 - [[concepts/self-evolving-company]] — LayerX CEO 福島良典の 2027 年予測。同じ再帰的自己改善が企業でも始まるとし、Anthropic Institute の 2026 年 12 月の論文の数字を引く（その論文はこの wiki に未収集）
+- [[concepts/suleyman-fifteen-predictions-2027]] — Mustafa Suleyman の 2027 年の予測。研究者をループから外す自律的な自己改善に規制を求める

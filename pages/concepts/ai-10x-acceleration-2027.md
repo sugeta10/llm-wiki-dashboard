@@ -123,3 +123,4 @@ RSI について Gil は、数学で定理の「弱い形」「強い形」と�
 - [[concepts/golden-age-for-the-living]] — Satya Nadella の X 記事。発明から効果までの遅れという同じ観察を、先行者の優位でなく縮めるべきものとして書く
 - [[concepts/self-evolving-company]] — 福島良典の 2027 年予測。エージェントの群れ・サイバー・Hugging Face のインシデントという同じ題材を、自己改善を内蔵したプロダクトと会社の作り方から書く
 - [[business/year-end-outlook-reading-list-2027]] — 池田伸太郎がまとめた 2027 年見通しの資料 31 本。金融機関とシンクタンクから見た同じ年の前提
+- [[concepts/suleyman-fifteen-predictions-2027]] — Mustafa Suleyman の 2027 年の 15 の予測。エージェントの群れとサイバーの見立てが重なり、Suleyman は減速と規制を求める

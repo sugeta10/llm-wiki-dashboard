@@ -252,3 +252,4 @@ Isenberg の記述では、heyyyy は 3 人と 9 つのエージェント部門�
 - [[concepts/testing-for-coding-agents]] — Addy Osmani のテストの使い分け。E2E テストで「利用者に何ができるべきか」だけを合意する
 - [[tools/unslop]] — 記事が見た目の対策として挙げるスキル。AI で作った UI の兆候を一覧して 1 つずつ直す
 - [[concepts/agent-memory-layer]] — 全エージェントの下に単一のメモリ層を置く設計思想。gbrain に触れる
+- [[business/thirty-solo-businesses-2027]] — fiyalkin の 30 の受託サービス。13 番は競合レビューの集計を他社への納品物として売る
