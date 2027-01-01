@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>agent-verification-loop-lean-fast-robust - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>agent-verification-loop-lean-fast-robust</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="agent-verification-loop-lean-fast-robust.md">Markdownで表示</a></div>
+  <div class="meta">concepts/agent-verification-loop-lean-fast-robust · concepts · <span title="2027-01-01">今日</span></div>
+  <article><h1>エージェントの検証ループを直す：テストを絞る・速くする・堅くする（Ben Holmes）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: Warp の Ben Holmes（@BHolmesDev）の X 記事「It's time to fix your agent's verification loop」。コードレビューが滞る最大の原因は検証への不信だとして、テストを本質まで削る（Lean）・リンターとテストランナーを速くする（Fast）・QA エージェントとプロパティテストと形式検証でテストが届いていない範囲を覆う（Robust）の 3 つの順で直す手順を、自社のマーケティングサイトの実測（340 本を 122 本に削り CI を 102 秒から 17.5 秒へ）とともに示す。記事は自社製品 Warp Factories の紹介を含む。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  A[&quot;レビューで&lt;br&gt;マージを押せない&quot;] --&gt; B[&quot;Lean&lt;br&gt;テストを本質まで削る&quot;]
+  B --&gt; C[&quot;Fast&lt;br&gt;リンターとランナーを速くする&quot;]
+  C --&gt; D[&quot;Robust&lt;br&gt;届いていない範囲を覆う&quot;]
+  D --&gt; E[&quot;QA エージェント&lt;br&gt;マージ前はモック環境&quot;]
+  E --&gt; F[&quot;QA エージェント&lt;br&gt;マージ後はステージング&quot;]
+  D --&gt; G[&quot;プロパティテスト&lt;br&gt;fast-check・Go fuzzing&quot;]
+  G --&gt; H[&quot;モデル検査&lt;br&gt;TLA+&quot;]
+  H --&gt; I[&quot;証明つきの言語&lt;br&gt;Bend・Rattle&quot;]</pre>
+<p>Holmes のチームは、コードを書く作業の自動化には成功したが、出てきた変更をレビューするときになると、エージェントが添える情報だけではマージを押せなかったという。理由はテストスイートへの不信で、Holmes は 3 つの疑問を挙げる。テストは正しい範囲を覆っているか、エージェントは見せる前に自分で試したか、単体・統合・E2E の先にもっと良い確かめ方はないか、である。記事はこの 3 つに、削る・速くする・堅くするの順で答える。プロフィールによれば Holmes は Warp に所属しており（自己紹介は「The Whiteboard Guy and Factory Foreman @warpdotdev」）、記事中の「私たちのチーム」は Warp のチームを指すと考えられる。</p>
+<p>取得できたのは本文のテキストで、図とコード片は入っていない。Factory Blueprint の構成図、テストの網羅範囲を示す図、fast-check のテストコード、状態のグラフ、<code>LAWS.bend</code> のサンプルは、本文に「以下に示す」とあるが、このページでは読めていない。</p>
+<h2>Lean：テストを本質まで削る</h2>
+<p>Holmes は、エージェントはテストを書くのを好むが、より正確には「コードベースにすでにあるテストの書き方を写す」のを好むと書く。良い書き方があればそれを写し、悪い書き方があればそれが増える。Holmes のチームのマーケティングサイトは、開発者でない人がエージェントで変更を出してきた場所で、監査すると価値のほとんど無いテストファイルが数百見つかり、会話の 1 ターンごとに 2〜3 分の検査が足されていた。Holmes によれば、この遅さが理由でデザイナーはエージェントで新しい案を試すのをやめた。</p>
+<p>チームが直した失敗の型は次の 3 つである。</p>
+<table>
+<thead>
+<tr>
+<th>失敗の型</th>
+<th>Holmes の説明</th>
+<th>取った対処</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>実装に密着したテスト</td>
+<td>外から見た振る舞いでなく関数の内部を検査する。最も多かった型で、マーケティングサイトでは React コンポーネントが出す HTML と CSS がそのまま描画されることを、CSS の正規表現と HTML レンダラーで確かめていた。ページの中身を変えるたびに書き直しが要る</td>
+<td>全部削除した</td>
+</tr>
+<tr>
+<td>本番の振る舞いを写していないモック</td>
+<td>「getting started」のメール導入フローに E2E テストが欲しいと頼まれたエージェントが、E2E の仕組みが無いプロジェクトで Playwright を使わず、手元のライブラリで統合テストを自作した。ページを実際には描画せず、ChiliPiper のような外部ライブラリをグローバルなスタブで置き換えていた</td>
+<td>Playwright で書き直し、より正確で短い検査になった</td>
+</tr>
+<tr>
+<td>テストすると合意していない範囲のテスト</td>
+<td>足す価値はありうるが、実行時間に見合う価値が無い領域。例は社内ツールのブランドプレイグラウンド</td>
+<td>本番ページと同じ厳密さは求めないとした</td>
+</tr>
+</tbody>
+</table>
+<p>Holmes が報告する結果は、マーケティングサイトのテストが 340 本から 122 本になり、CI の時間が 102 秒から 17.5 秒になったというものである。Holmes は「6 倍近い高速化」と書いており、102 ÷ 17.5 は約 5.8 なので記述と合う。102 秒は長くないように見えるが、エージェントは 1 回の会話の中でテストを何度も走らせるので、デザインチームにとってはエージェントを使うかどうかの分かれ目だった、と Holmes は述べる。</p>
+<p>これらの型を見つけるのに使ったのは Matt Pocock の <code>/tdd</code> スキルで、チームはこれをエージェントが参照するスキルとして追加した。ただし Holmes は、スキルよりも、コードベース自体がエージェントに写させたい書き方を示していることから利益が出ると見ている。不要なテストを広がる前に取り除くことを、Lauren Tan は「gardening」「pulling weeds」と呼んでいる、と Holmes は紹介する。</p>
+<h2>Fast：静的検査を速くする</h2>
+<p>削ったあとは、テストを走らせるツールの調整に移る。Holmes は今年の State of JS 調査を引いて、開発者の 82% がまだ ESLint に頼り、78% が Vitest でなく Jest を使っていると書く。Holmes のチームでは、古い TypeScript・ESLint・Prettier の構成で <code>pnpm lint</code> が 1 回 40〜50 秒、Warp Factories を動かすフルスタックのアプリでは最大 100 秒かかっていた。</p>
+<p>Holmes が自分たちの Web アプリで使った手順は 3 つである。</p>
+<ol>
+<li><strong>ESLint のキャッシュを有効にする</strong>（<code>eslint --cache</code>）。Holmes によれば最も簡単な改善で、全リポジトリで有効にすると 2 回目以降の実行が 1 分超から 2 秒未満になった</li>
+<li><strong>CI でテストランナーをシャードに分けて並列化する</strong>。GitHub Actions のようなクラウドのランナーでは CPU とメモリの費用との釣り合いが要る。Holmes は、CI 時間の最小化を目標としてエージェントに並列度を探させ、比較の報告を出させて基準を選ぶことを勧める</li>
+<li><strong>標準の検査を Rust 製のリンターに移す</strong>。ESLint は JavaScript で動くことが実行時間の大半を占める、と Holmes は説明する。Oxlint は ESLint の置き換えとして最も近く、Biome はリントと整形を 1 つのツールで扱う</li>
+</ol>
+<p>Holmes は 3 つ目に限界も書いている。Oxlint も Biome も ESLint のプラグインを 100% は覆っておらず、React Compiler のルール・Tailwind CSS・社内の独自プラグインが特に残る。Oxlint で型を使うルールを動かすには新しい TypeScript が要る。Holmes のチームは、大半のルールを Oxlint、残りを ESLint という併用に落ち着いた。</p>
+<p>結果として、最大のコードベースでキャッシュが無い状態のリント時間が 1 分 14 秒から 50 秒になった。Holmes は 33% の削減と書いており、74 秒から 24 秒減ると約 32% なので記述とほぼ合う。残る 50 秒のうち 30 秒は ESLint の React Compiler の検査で、React Compiler が最近 Rust に移植されたことでさらに縮む見込みだと Holmes は述べる。削ったテストスイートとキャッシュつきのリンターを合わせると、15〜20 分かかっていたエージェントの 1 往復が数分に縮みうる、というのが Holmes のまとめである。</p>
+<h2>Robust：QA エージェント・プロパティテスト・形式検証</h2>
+<p>静的検査で止めると、エージェントの PR には「141 本のテストを実行し 100% 通過」のような 1 行が付く。Holmes は、これだけでマージを押せるかと問い、たいていの変更では押せないと答える。全ての場合を尽くしているか、フロントエンドの見た目は期待どおりか、問題が起きたとき誰かが捕まえられるか、が残るからである。Holmes は「単体→統合→E2E」という従来のテストピラミッドの先に 3 つを置く。</p>
+<h3>コンピュータ操作の QA エージェントにアプリを歩かせる</h3>
+<p>フルスタックの Web アプリで Holmes が挙げる準備は、エージェントが触ってよいステージング用のデータベース、エージェント専用のテストアカウントと認証の権限、ブラウザとコンピュータ操作のツール（スクリーンショットと、人が見るための操作の録画）の 3 つである。難しいのは本番相当の環境を渡すことで、認証の関門、Slack や Linear など外部サービスへの呼び出しのモック、エージェント機能へリクエストを送るための Stripe のテストクレジットまで考える必要があった、と Holmes は書く。</p>
+<p>PR のブランチごとにステージングのプレビューを立てるのは費用が高すぎたので、Holmes のチームはマージの前と後に分けている。</p>
+<ul>
+<li><strong>マージ前</strong>: エージェントがローカル開発と同じようなモック環境を立て、自分の変更を確かめて、スクリーンショットと録画を全ての PR に載せる。認証とエージェント機能はモックになるが、フロントエンドがデザインの期待に合うことと、ビジネスロジックが動くことは確かめられる</li>
+<li><strong>マージ後</strong>: 別のエージェントが稼働中のステージング環境で変更を端から端まで確かめる。ログインと、Stripe のテストアカウントを使ったエージェント機能がここで入る。致命的な問題を見つけたら、本番に届く前に revert の PR を開く</li>
+</ul>
+<p>マーケティングサイトのような単純な対象なら全部をマージ前に寄せてよい、と Holmes は添える。目標は、エージェントが利用者の操作にできるだけ近い形で QA できることと、本番に届く前に問題を巻き戻す手段を持つことの 2 つである。Holmes のチームはこの流れを Factory Blueprint（エージェントが踏む手順と、クラウドのサンドボックス間での仕事の割り振りを定義するオープンソースの仕様）で組んでおり、PR がマージされると「post merge live QA」のエージェントが起動する。</p>
+<h3>プロパティテストで 90% から 99% の間を埋める</h3>
+<p>単体テスト・E2E テスト・QA はどれも、個別の場合を 1 つずつ確かめて、アプリが陥りうる「悪い状態」を少しずつ見つけていく。Holmes は、これを重ねても悪い状態の 80〜90% までで、それがこれまでのソフトウェア開発の到達点だったと書く。残りを埋める手段は以前からあったが、大半のチームには高すぎるか複雑すぎた。</p>
+<p>最も簡単なのがプロパティテストで、Holmes は JavaScript の fast-check と Go の fuzzing を挙げる。どんな入力でも成り立つべき規則（プロパティ）を定義し、その規則を破る入力をライブラリに探させる。Holmes の例は Markdown エディタの規則「シリアライザは Markdown → HTML → Markdown の変換をデータを失わずに行う」で、試す記法の記号・特殊文字・文書の数を辞書として渡し、5,000 件の文書を生成して往復させる。Holmes が自作の Markdown エディタ Hubble.md にこのテストを当てると、すぐに 8 件の境界事例が見つかり、その 1 つは段落の先頭に <code>#</code> が 1 文字だけあるファイルの保存だった。</p>
+<p>Holmes は限界として、検査の質は定義した規則・辞書の広さ・標本の数で決まると書く。それでもバックエンドのサービスやシリアライザのような独立した関数の負荷試験には安くて有用で、Go の fuzzing は Holmes の会社のセキュリティチームが常用しているという。</p>
+<h3>TLA+ で競合状態をモデル検査する</h3>
+<p>1 万件の生成ケースが通っても、本番障害が 1 万 1 件目にあるかもしれない。Holmes は、AWS S3 のような基盤システムが形式検証に頼るのはこのためだと書く。形式検証は、無作為の標本でなく、到達しうる全ての状態で規則が成り立つことを数学的に証明する。</p>
+<p>その中で実績があるのが TLA+ などのモデル検査で、出来事の順序を扱うので、バックエンドの競合状態の検査に向く。規則（TLA+ では不変条件と呼ぶ）を定義し、検査器 TLC が破る場合を探す点はプロパティテストと同じだが、全ての場合を試すために「モデル」を使う。モデルは状態機械で、ある状態から次の状態へ移す動作の集合を持ち、検査器は決めた範囲の中で動作の全ての並びを試す。</p>
+<p>Holmes の例は、先の Markdown エディタに足すクラウド同期である。不変条件は「同期は、他の端末の未読の編集を、利用者に知らせないまま上書きしてはならず、衝突ファイルで両方の版を残す」。Holmes が挙げる動作と状態は次のとおりである。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>名前</th>
+<th>Holmes の説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>動作</td>
+<td><code>Edit(client)</code></td>
+<td>ファイルを端末上で変更する</td>
+</tr>
+<tr>
+<td>動作</td>
+<td><code>SyncRead(client)</code></td>
+<td>サーバーから最新の変更を取り込む</td>
+</tr>
+<tr>
+<td>動作</td>
+<td><code>SyncWrite(client)</code></td>
+<td>更新した状態をサーバーへ送る</td>
+</tr>
+<tr>
+<td>状態</td>
+<td><code>server { content, version }</code></td>
+<td>サーバー上のノートの状態</td>
+</tr>
+<tr>
+<td>状態</td>
+<td><code>local(client) { content, version, isDirty }</code></td>
+<td>端末上のノートの状態</td>
+</tr>
+<tr>
+<td>状態</td>
+<td><code>conflicts</code></td>
+<td>記録している衝突版の集合</td>
+</tr>
+</tbody>
+</table>
+<p>プロパティテストで無作為に動作の並びを撃つと、全ての場合を試すのに必要な標本の数が読めない。Holmes は、状態を無作為の並びでなく探索できるグラフとして見ると、通った状態を記録して同じ結果を重複として除けるので、問題の大きさが大きく減ると説明する。検査が尽くすのは設定した範囲の中だけで、Holmes が例に挙げる範囲は、3 台以上の端末が同時に同期することと、ある端末が「編集と同期」を 1 周する間に別の端末が 2 周する時間差である。小さな範囲で足りる根拠として Holmes は、AWS などのチームが従う「small scope hypothesis」（ほぼ全ての並行性のバグは 2〜3 のクライアントの相互作用で現れるという仮説）を挙げる。</p>
+<p>Holmes が自分で作っている同期サービスの TLA+ モデルを走らせると、衝突ファイルを作らずに編集を失う例がいくつか見つかり、端末上の保存が利用者に気づかれないままリモートの編集を消す競合状態も見つかった。TLC が探索した状態は 46,826 個だった。</p>
+<p>Holmes が挙げる TLA+ の欠点は 2 つである。1 つ目は、モデルが本番のコードからずれることで、TLA+ は <code>.tla</code> ファイルという独自の仕様言語を Java の検査器で動かすので、アプリそのものでなく設計図を検査することになり、バックエンドが変わるたびに両方を合わせる必要がある。Holmes は、アプリのコードを TLA+ に変換する TLA-ts のような新しいプロジェクトがこの差を縮めはじめていると書く。2 つ目は、検査器が守るのは定義した規則だけという点である。</p>
+<h3>数学的に検証されたコード</h3>
+<p>Holmes は、プロパティテストを足し、重要なバックエンドにモデル検査を足せば、テストの網羅は十分以上だと書いたうえで、その先にある言語を紹介する。以下は Holmes の説明の転記で、各言語の公式資料とは照合していない。</p>
+<ul>
+<li><strong>Bend</strong>: 関数がどんな入力でも期待どおりに動くことを数学的に検証できる新しい言語。規則を「law」と呼び、<code>law</code> ブロックで全ての入力に対して成り立つ性質を宣言する。TLA+ と違って出来事の順序に限られず、書いたコードの全ての行を対象にできる。数学の定理証明系 Lean と同じ証明検査の方式を使う。実装は <code>.bend</code> ファイルに書き、コンパイラが JavaScript などへ橋渡しする</li>
+<li><strong>Rattle</strong>: Holmes によれば Anthropic のプログラミング言語で、性能は Rust より上、独自の証明支援系 AnTT による数学的証明で正しさを検証する</li>
+<li><strong>Blood</strong>: Holmes によれば OpenCode のチームの言語で、同様の利点をうたう</li>
+</ul>
+<p>Holmes は、証明を書くのはかなり難しく、新しい構文は人の理解の助けにならないと認める。例として、ファイルが移動したとき Markdown 文書のバックリンクを更新するユーティリティについて、エージェントに <code>LAWS.bend</code> を書かせたという。Holmes の見通しは、QA・補助的なテスト・モデルの賢さがそろえば証明はエージェントに書かせて信頼できるようになり、人の判断が要るのは「law」だけになる、というものである。ただし Holmes 自身は、これらの言語へ移るのはまだ早いという意見である。</p>
+<h2>始める順番（Holmes の勧め）</h2>
+<p>Holmes は手間の少ないものから始めるよう勧める。<code>/tdd</code> を走らせて悪い単体テストを消す、リンターを新しいツールへ更新する、プロパティテストを 1 本書いてどんな境界事例が出るかを見る、が最初の 3 つである。そのあとで、アプリをクリックして回る QA エージェントと、特に重要なシステムへの TLA+ のモデル検査を試す。</p>
+<h2>著者の立場と記事中の宣伝</h2>
+<p>記事は Warp Factories を 3 か所で挙げる（コンピュータ操作とクラウドのサンドボックス、QA エージェントの流れを組む Factory Blueprint、末尾の案内）。Holmes は Warp の所属なので、QA エージェントの節は自社製品の紹介を兼ねている。末尾では fast-check・TLA+・Bend を扱う YouTube の解説動画と、Warp Learn の講座へ誘導している。動画と講座は開いていない。</p>
+<p>削減の数字（340 本から 122 本、102 秒から 17.5 秒、1 分 14 秒から 50 秒）は Holmes のチーム自身の報告で、計測の条件は記事に書かれていない。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<ul>
+<li><a href="../concepts/testing-for-coding-agents.html">testing-for-coding-agents</a> と <a href="../concepts/agent-era-verification.html">agent-era-verification</a> は Addy Osmani の記事で、検査をエージェントに渡すことと、単体・統合・E2E・プロパティ・TLA+ が何を捕まえるかを扱う。Holmes の記事は同じ種類のテストを並べたうえで、その手前に「すでにあるテストを削る」を置いている点が違うと考えられる。エージェントが既存のテストの書き方を写すなら、検査を足す前に悪い手本を除くのが先、という順序である</li>
+<li><a href="../concepts/agent-era-ci-speedup.html">agent-era-ci-speedup</a> は Boardy の owen による CI 高速化の手順書で、Oxlint への移行とシャード分割が Holmes の Fast の節と重なる。Holmes は併用に残した部分（React Compiler のルールに 30 秒）まで書いており、移行しきれない範囲の実例として読める</li>
+<li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> は、形式手法の知識なしに AI との対話だけで TLA+ や Lean を使うと、利用者が思う保証範囲と実際の保証範囲がずれるという Kuniwak の報告である。Holmes が挙げる 2 つの欠点（モデルが本番コードからずれる・検査器は定義した規則しか守らない）は同じ方向の注意だが、Holmes の「証明はエージェントに書かせて信頼する」という見通しは、Kuniwak が注意を促している使い方にあたると考えられる。Holmes が TLA+ で見つけた競合状態は、設定した範囲（3 台・2 周）の中での結果として読む必要がある</li>
+<li><a href="../tools/matt-pocock-skills.html">matt-pocock-skills</a> の <code>/tdd</code> は、失敗するテストを先に書く Red-Green-Refactor のループとして記録している。Holmes はこれを新しいテストを書くためでなく、既存の悪いテストの型を見つけるために使ったと書いており、使い方が違う。<code>/tdd</code> のどの部分が監査として働いたのかは記事からは読み取れない</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2027-01-01: Holmes は今年の State of JS 調査として、開発者の 82% が ESLint、78% が Jest を使うと書く。調査の原文とは照合していない</li>
+<li>2027-01-01: Holmes の予測は、来年のうちに言語の全面移行が大半のチームの「調べること」の最上位に入るというもの。Rattle が Anthropic の言語であること、Blood が OpenCode のチームの言語であることも Holmes の記述で、一次資料は確かめていない</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>このリポジトリの <code>scripts/tests/</code> に、Holmes の 3 つの型（実装に密着・本番を写していないモック・合意していない範囲）にあたるテストは何本あるか。エージェントが新しいテストを書くとき、どの既存テストを手本にしているか</li>
+<li>ingest の検査に、プロパティとして書ける規則はあるか。たとえば「新規ページのリンク先は全て実在する」「index の登録は 1 ページ 1 行」は、個別の事例でなく規則として検査できるか</li>
+<li>マージ後に QA エージェントが revert の PR を開く運用で、QA エージェント自身の誤検知はどう扱うのか。記事は revert の判断基準を書いていない</li>
+<li>取得結果に無い fast-check のコードと <code>LAWS.bend</code> のサンプルは、原文で何行あり、人が読んで規則の正しさを判断できる長さか</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/testing-for-coding-agents.html">testing-for-coding-agents</a> — Addy Osmani の記事。検査が満たすべき 5 条件と、各種のテストと TLA+ が何を捕まえるかを示す</li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a> — Claude Code チームの検証ループ。投資に値するテストを E2E・プロパティ・差分の 3 種とする</li>
+<li><a href="../concepts/agent-era-ci-speedup.html">agent-era-ci-speedup</a> — Boardy の CI を 40 分から 2 分にした 9 手順。Oxlint とシャード分割が重なる</li>
+<li><a href="../concepts/vibe-formal-methods.html">vibe-formal-methods</a> — AI との対話だけで TLA+ や Lean を使うときの保証範囲のずれ</li>
+<li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a> — AI が証明を書き Lean が検査する方式を軸にした、形式検証の業界整理</li>
+<li><a href="../tools/matt-pocock-skills.html">matt-pocock-skills</a> — Holmes が悪いテストの型を見つけるのに使った <code>/tdd</code> を含むスキル集</li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a> — Holmes が「gardening」の呼び名で名前を挙げる Lauren Tan の講演のページ。この語が講演に出てくるかは確かめていない</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-ci-speedup.html">agent-era-ci-speedup</a></li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
+<li><a href="../concepts/formal-verification-against-slop.html">formal-verification-against-slop</a></li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a></li>
+<li><a href="../concepts/testing-for-coding-agents.html">testing-for-coding-agents</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2138010573598032078" rel="noopener" target="_blank">https://x.com/i/web/status/2138010573598032078</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># エージェントの検証ループを直す：テストを絞る・速くする・堅くする（Ben Holmes）
+
+&gt; **TL;DR**: Warp の Ben Holmes（@BHolmesDev）の X 記事「It&#x27;s time to fix your agent&#x27;s verification loop」。コードレビューが滞る最大の原因は検証への不信だとして、テストを本質まで削る（Lean）・リンターとテストランナーを速くする（Fast）・QA エージェントとプロパティテストと形式検証でテストが届いていない範囲を覆う（Robust）の 3 つの順で直す手順を、自社のマーケティングサイトの実測（340 本を 122 本に削り CI を 102 秒から 17.5 秒へ）とともに示す。記事は自社製品 Warp Factories の紹介を含む。
+
+```mermaid
+flowchart LR
+  A[&quot;レビューで&lt;br&gt;マージを押せない&quot;] --&gt; B[&quot;Lean&lt;br&gt;テストを本質まで削る&quot;]
+  B --&gt; C[&quot;Fast&lt;br&gt;リンターとランナーを速くする&quot;]
+  C --&gt; D[&quot;Robust&lt;br&gt;届いていない範囲を覆う&quot;]
+  D --&gt; E[&quot;QA エージェント&lt;br&gt;マージ前はモック環境&quot;]
+  E --&gt; F[&quot;QA エージェント&lt;br&gt;マージ後はステージング&quot;]
+  D --&gt; G[&quot;プロパティテスト&lt;br&gt;fast-check・Go fuzzing&quot;]
+  G --&gt; H[&quot;モデル検査&lt;br&gt;TLA+&quot;]
+  H --&gt; I[&quot;証明つきの言語&lt;br&gt;Bend・Rattle&quot;]
+```
+
+Holmes のチームは、コードを書く作業の自動化には成功したが、出てきた変更をレビューするときになると、エージェントが添える情報だけではマージを押せなかったという。理由はテストスイートへの不信で、Holmes は 3 つの疑問を挙げる。テストは正しい範囲を覆っているか、エージェントは見せる前に自分で試したか、単体・統合・E2E の先にもっと良い確かめ方はないか、である。記事はこの 3 つに、削る・速くする・堅くするの順で答える。プロフィールによれば Holmes は Warp に所属しており（自己紹介は「The Whiteboard Guy and Factory Foreman @warpdotdev」）、記事中の「私たちのチーム」は Warp のチームを指すと考えられる。
+
+取得できたのは本文のテキストで、図とコード片は入っていない。Factory Blueprint の構成図、テストの網羅範囲を示す図、fast-check のテストコード、状態のグラフ、`LAWS.bend` のサンプルは、本文に「以下に示す」とあるが、このページでは読めていない。
+
+## Lean：テストを本質まで削る
+
+Holmes は、エージェントはテストを書くのを好むが、より正確には「コードベースにすでにあるテストの書き方を写す」のを好むと書く。良い書き方があればそれを写し、悪い書き方があればそれが増える。Holmes のチームのマーケティングサイトは、開発者でない人がエージェントで変更を出してきた場所で、監査すると価値のほとんど無いテストファイルが数百見つかり、会話の 1 ターンごとに 2〜3 分の検査が足されていた。Holmes によれば、この遅さが理由でデザイナーはエージェントで新しい案を試すのをやめた。
+
+チームが直した失敗の型は次の 3 つである。
+
+| 失敗の型 | Holmes の説明 | 取った対処 |
+|---|---|---|
+| 実装に密着したテスト | 外から見た振る舞いでなく関数の内部を検査する。最も多かった型で、マーケティングサイトでは React コンポーネントが出す HTML と CSS がそのまま描画されることを、CSS の正規表現と HTML レンダラーで確かめていた。ページの中身を変えるたびに書き直しが要る | 全部削除した |
+| 本番の振る舞いを写していないモック | 「getting started」のメール導入フローに E2E テストが欲しいと頼まれたエージェントが、E2E の仕組みが無いプロジェクトで Playwright を使わず、手元のライブラリで統合テストを自作した。ページを実際には描画せず、ChiliPiper のような外部ライブラリをグローバルなスタブで置き換えていた | Playwright で書き直し、より正確で短い検査になった |
+| テストすると合意していない範囲のテスト | 足す価値はありうるが、実行時間に見合う価値が無い領域。例は社内ツールのブランドプレイグラウンド | 本番ページと同じ厳密さは求めないとした |
+
+Holmes が報告する結果は、マーケティングサイトのテストが 340 本から 122 本になり、CI の時間が 102 秒から 17.5 秒になったというものである。Holmes は「6 倍近い高速化」と書いており、102 ÷ 17.5 は約 5.8 なので記述と合う。102 秒は長くないように見えるが、エージェントは 1 回の会話の中でテストを何度も走らせるので、デザインチームにとってはエージェントを使うかどうかの分かれ目だった、と Holmes は述べる。
+
+これらの型を見つけるのに使ったのは Matt Pocock の `/tdd` スキルで、チームはこれをエージェントが参照するスキルとして追加した。ただし Holmes は、スキルよりも、コードベース自体がエージェントに写させたい書き方を示していることから利益が出ると見ている。不要なテストを広がる前に取り除くことを、Lauren Tan は「gardening」「pulling weeds」と呼んでいる、と Holmes は紹介する。
+
+## Fast：静的検査を速くする
+
+削ったあとは、テストを走らせるツールの調整に移る。Holmes は今年の State of JS 調査を引いて、開発者の 82% がまだ ESLint に頼り、78% が Vitest でなく Jest を使っていると書く。Holmes のチームでは、古い TypeScript・ESLint・Prettier の構成で `pnpm lint` が 1 回 40〜50 秒、Warp Factories を動かすフルスタックのアプリでは最大 100 秒かかっていた。
+
+Holmes が自分たちの Web アプリで使った手順は 3 つである。
+
+1. **ESLint のキャッシュを有効にする**（`eslint --cache`）。Holmes によれば最も簡単な改善で、全リポジトリで有効にすると 2 回目以降の実行が 1 分超から 2 秒未満になった
+2. **CI でテストランナーをシャードに分けて並列化する**。GitHub Actions のようなクラウドのランナーでは CPU とメモリの費用との釣り合いが要る。Holmes は、CI 時間の最小化を目標としてエージェントに並列度を探させ、比較の報告を出させて基準を選ぶことを勧める
+3. **標準の検査を Rust 製のリンターに移す**。ESLint は JavaScript で動くことが実行時間の大半を占める、と Holmes は説明する。Oxlint は ESLint の置き換えとして最も近く、Biome はリントと整形を 1 つのツールで扱う
+
+Holmes は 3 つ目に限界も書いている。Oxlint も Biome も ESLint のプラグインを 100% は覆っておらず、React Compiler のルール・Tailwind CSS・社内の独自プラグインが特に残る。Oxlint で型を使うルールを動かすには新しい TypeScript が要る。Holmes のチームは、大半のルールを Oxlint、残りを ESLint という併用に落ち着いた。
+
+結果として、最大のコードベースでキャッシュが無い状態のリント時間が 1 分 14 秒から 50 秒になった。Holmes は 33% の削減と書いており、74 秒から 24 秒減ると約 32% なので記述とほぼ合う。残る 50 秒のうち 30 秒は ESLint の React Compiler の検査で、React Compiler が最近 Rust に移植されたことでさらに縮む見込みだと Holmes は述べる。削ったテストスイートとキャッシュつきのリンターを合わせると、15〜20 分かかっていたエージェントの 1 往復が数分に縮みうる、というのが Holmes のまとめである。
+
+## Robust：QA エージェント・プロパティテスト・形式検証
+
+静的検査で止めると、エージェントの PR には「141 本のテストを実行し 100% 通過」のような 1 行が付く。Holmes は、これだけでマージを押せるかと問い、たいていの変更では押せないと答える。全ての場合を尽くしているか、フロントエンドの見た目は期待どおりか、問題が起きたとき誰かが捕まえられるか、が残るからである。Holmes は「単体→統合→E2E」という従来のテストピラミッドの先に 3 つを置く。
+
+### コンピュータ操作の QA エージェントにアプリを歩かせる
+
+フルスタックの Web アプリで Holmes が挙げる準備は、エージェントが触ってよいステージング用のデータベース、エージェント専用のテストアカウントと認証の権限、ブラウザとコンピュータ操作のツール（スクリーンショットと、人が見るための操作の録画）の 3 つである。難しいのは本番相当の環境を渡すことで、認証の関門、Slack や Linear など外部サービスへの呼び出しのモック、エージェント機能へリクエストを送るための Stripe のテストクレジットまで考える必要があった、と Holmes は書く。
+
+PR のブランチごとにステージングのプレビューを立てるのは費用が高すぎたので、Holmes のチームはマージの前と後に分けている。
+
+- **マージ前**: エージェントがローカル開発と同じようなモック環境を立て、自分の変更を確かめて、スクリーンショットと録画を全ての PR に載せる。認証とエージェント機能はモックになるが、フロントエンドがデザインの期待に合うことと、ビジネスロジックが動くことは確かめられる
+- **マージ後**: 別のエージェントが稼働中のステージング環境で変更を端から端まで確かめる。ログインと、Stripe のテストアカウントを使ったエージェント機能がここで入る。致命的な問題を見つけたら、本番に届く前に revert の PR を開く
+
+マーケティングサイトのような単純な対象なら全部をマージ前に寄せてよい、と Holmes は添える。目標は、エージェントが利用者の操作にできるだけ近い形で QA できることと、本番に届く前に問題を巻き戻す手段を持つことの 2 つである。Holmes のチームはこの流れを Factory Blueprint（エージェントが踏む手順と、クラウドのサンドボックス間での仕事の割り振りを定義するオープンソースの仕様）で組んでおり、PR がマージされると「post merge live QA」のエージェントが起動する。
+
+### プロパティテストで 90% から 99% の間を埋める
+
+単体テスト・E2E テスト・QA はどれも、個別の場合を 1 つずつ確かめて、アプリが陥りうる「悪い状態」を少しずつ見つけていく。Holmes は、これを重ねても悪い状態の 80〜90% までで、それがこれまでのソフトウェア開発の到達点だったと書く。残りを埋める手段は以前からあったが、大半のチームには高すぎるか複雑すぎた。
+
+最も簡単なのがプロパティテストで、Holmes は JavaScript の fast-check と Go の fuzzing を挙げる。どんな入力でも成り立つべき規則（プロパティ）を定義し、その規則を破る入力をライブラリに探させる。Holmes の例は Markdown エディタの規則「シリアライザは Markdown → HTML → Markdown の変換をデータを失わずに行う」で、試す記法の記号・特殊文字・文書の数を辞書として渡し、5,000 件の文書を生成して往復させる。Holmes が自作の Markdown エディタ Hubble.md にこのテストを当てると、すぐに 8 件の境界事例が見つかり、その 1 つは段落の先頭に `#` が 1 文字だけあるファイルの保存だった。
+
+Holmes は限界として、検査の質は定義した規則・辞書の広さ・標本の数で決まると書く。それでもバックエンドのサービスやシリアライザのような独立した関数の負荷試験には安くて有用で、Go の fuzzing は Holmes の会社のセキュリティチームが常用しているという。
+
+### TLA+ で競合状態をモデル検査する
+
+1 万件の生成ケースが通っても、本番障害が 1 万 1 件目にあるかもしれない。Holmes は、AWS S3 のような基盤システムが形式検証に頼るのはこのためだと書く。形式検証は、無作為の標本でなく、到達しうる全ての状態で規則が成り立つことを数学的に証明する。
+
+その中で実績があるのが TLA+ などのモデル検査で、出来事の順序を扱うので、バックエンドの競合状態の検査に向く。規則（TLA+ では不変条件と呼ぶ）を定義し、検査器 TLC が破る場合を探す点はプロパティテストと同じだが、全ての場合を試すために「モデル」を使う。モデルは状態機械で、ある状態から次の状態へ移す動作の集合を持ち、検査器は決めた範囲の中で動作の全ての並びを試す。
+
+Holmes の例は、先の Markdown エディタに足すクラウド同期である。不変条件は「同期は、他の端末の未読の編集を、利用者に知らせないまま上書きしてはならず、衝突ファイルで両方の版を残す」。Holmes が挙げる動作と状態は次のとおりである。
+
+| 種類 | 名前 | Holmes の説明 |
+|---|---|---|
+| 動作 | `Edit(client)` | ファイルを端末上で変更する |
+| 動作 | `SyncRead(client)` | サーバーから最新の変更を取り込む |
+| 動作 | `SyncWrite(client)` | 更新した状態をサーバーへ送る |
+| 状態 | `server { content, version }` | サーバー上のノートの状態 |
+| 状態 | `local(client) { content, version, isDirty }` | 端末上のノートの状態 |
+| 状態 | `conflicts` | 記録している衝突版の集合 |
+
+プロパティテストで無作為に動作の並びを撃つと、全ての場合を試すのに必要な標本の数が読めない。Holmes は、状態を無作為の並びでなく探索できるグラフとして見ると、通った状態を記録して同じ結果を重複として除けるので、問題の大きさが大きく減ると説明する。検査が尽くすのは設定した範囲の中だけで、Holmes が例に挙げる範囲は、3 台以上の端末が同時に同期することと、ある端末が「編集と同期」を 1 周する間に別の端末が 2 周する時間差である。小さな範囲で足りる根拠として Holmes は、AWS などのチームが従う「small scope hypothesis」（ほぼ全ての並行性のバグは 2〜3 のクライアントの相互作用で現れるという仮説）を挙げる。
+
+Holmes が自分で作っている同期サービスの TLA+ モデルを走らせると、衝突ファイルを作らずに編集を失う例がいくつか見つかり、端末上の保存が利用者に気づかれないままリモートの編集を消す競合状態も見つかった。TLC が探索した状態は 46,826 個だった。
+
+Holmes が挙げる TLA+ の欠点は 2 つである。1 つ目は、モデルが本番のコードからずれることで、TLA+ は `.tla` ファイルという独自の仕様言語を Java の検査器で動かすので、アプリそのものでなく設計図を検査することになり、バックエンドが変わるたびに両方を合わせる必要がある。Holmes は、アプリのコードを TLA+ に変換する TLA-ts のような新しいプロジェクトがこの差を縮めはじめていると書く。2 つ目は、検査器が守るのは定義した規則だけという点である。
+
+### 数学的に検証されたコード
+
+Holmes は、プロパティテストを足し、重要なバックエンドにモデル検査を足せば、テストの網羅は十分以上だと書いたうえで、その先にある言語を紹介する。以下は Holmes の説明の転記で、各言語の公式資料とは照合していない。
+
+- **Bend**: 関数がどんな入力でも期待どおりに動くことを数学的に検証できる新しい言語。規則を「law」と呼び、`law` ブロックで全ての入力に対して成り立つ性質を宣言する。TLA+ と違って出来事の順序に限られず、書いたコードの全ての行を対象にできる。数学の定理証明系 Lean と同じ証明検査の方式を使う。実装は `.bend` ファイルに書き、コンパイラが JavaScript などへ橋渡しする
+- **Rattle**: Holmes によれば Anthropic のプログラミング言語で、性能は Rust より上、独自の証明支援系 AnTT による数学的証明で正しさを検証する
+- **Blood**: Holmes によれば OpenCode のチームの言語で、同様の利点をうたう
+
+Holmes は、証明を書くのはかなり難しく、新しい構文は人の理解の助けにならないと認める。例として、ファイルが移動したとき Markdown 文書のバックリンクを更新するユーティリティについて、エージェントに `LAWS.bend` を書かせたという。Holmes の見通しは、QA・補助的なテスト・モデルの賢さがそろえば証明はエージェントに書かせて信頼できるようになり、人の判断が要るのは「law」だけになる、というものである。ただし Holmes 自身は、これらの言語へ移るのはまだ早いという意見である。
+
+## 始める順番（Holmes の勧め）
+
+Holmes は手間の少ないものから始めるよう勧める。`/tdd` を走らせて悪い単体テストを消す、リンターを新しいツールへ更新する、プロパティテストを 1 本書いてどんな境界事例が出るかを見る、が最初の 3 つである。そのあとで、アプリをクリックして回る QA エージェントと、特に重要なシステムへの TLA+ のモデル検査を試す。
+
+## 著者の立場と記事中の宣伝
+
+記事は Warp Factories を 3 か所で挙げる（コンピュータ操作とクラウドのサンドボックス、QA エージェントの流れを組む Factory Blueprint、末尾の案内）。Holmes は Warp の所属なので、QA エージェントの節は自社製品の紹介を兼ねている。末尾では fast-check・TLA+・Bend を扱う YouTube の解説動画と、Warp Learn の講座へ誘導している。動画と講座は開いていない。
+
+削減の数字（340 本から 122 本、102 秒から 17.5 秒、1 分 14 秒から 50 秒）は Holmes のチーム自身の報告で、計測の条件は記事に書かれていない。
+
+## 位置づけ（wiki 側の読み）
+
+- [[concepts/testing-for-coding-agents]] と [[concepts/agent-era-verification]] は Addy Osmani の記事で、検査をエージェントに渡すことと、単体・統合・E2E・プロパティ・TLA+ が何を捕まえるかを扱う。Holmes の記事は同じ種類のテストを並べたうえで、その手前に「すでにあるテストを削る」を置いている点が違うと考えられる。エージェントが既存のテストの書き方を写すなら、検査を足す前に悪い手本を除くのが先、という順序である
+- [[concepts/agent-era-ci-speedup]] は Boardy の owen による CI 高速化の手順書で、Oxlint への移行とシャード分割が Holmes の Fast の節と重なる。Holmes は併用に残した部分（React Compiler のルールに 30 秒）まで書いており、移行しきれない範囲の実例として読める
+- [[concepts/vibe-formal-methods]] は、形式手法の知識なしに AI との対話だけで TLA+ や Lean を使うと、利用者が思う保証範囲と実際の保証範囲がずれるという Kuniwak の報告である。Holmes が挙げる 2 つの欠点（モデルが本番コードからずれる・検査器は定義した規則しか守らない）は同じ方向の注意だが、Holmes の「証明はエージェントに書かせて信頼する」という見通しは、Kuniwak が注意を促している使い方にあたると考えられる。Holmes が TLA+ で見つけた競合状態は、設定した範囲（3 台・2 周）の中での結果として読む必要がある
+- [[tools/matt-pocock-skills]] の `/tdd` は、失敗するテストを先に書く Red-Green-Refactor のループとして記録している。Holmes はこれを新しいテストを書くためでなく、既存の悪いテストの型を見つけるために使ったと書いており、使い方が違う。`/tdd` のどの部分が監査として働いたのかは記事からは読み取れない
+
+## 観察ログ（未検証）
+
+- 2027-01-01: Holmes は今年の State of JS 調査として、開発者の 82% が ESLint、78% が Jest を使うと書く。調査の原文とは照合していない
+- 2027-01-01: Holmes の予測は、来年のうちに言語の全面移行が大半のチームの「調べること」の最上位に入るというもの。Rattle が Anthropic の言語であること、Blood が OpenCode のチームの言語であることも Holmes の記述で、一次資料は確かめていない
+
+## 問い
+
+- このリポジトリの `scripts/tests/` に、Holmes の 3 つの型（実装に密着・本番を写していないモック・合意していない範囲）にあたるテストは何本あるか。エージェントが新しいテストを書くとき、どの既存テストを手本にしているか
+- ingest の検査に、プロパティとして書ける規則はあるか。たとえば「新規ページのリンク先は全て実在する」「index の登録は 1 ページ 1 行」は、個別の事例でなく規則として検査できるか
+- マージ後に QA エージェントが revert の PR を開く運用で、QA エージェント自身の誤検知はどう扱うのか。記事は revert の判断基準を書いていない
+- 取得結果に無い fast-check のコードと `LAWS.bend` のサンプルは、原文で何行あり、人が読んで規則の正しさを判断できる長さか
+
+## 関連
+
+- [[concepts/testing-for-coding-agents]] — Addy Osmani の記事。検査が満たすべき 5 条件と、各種のテストと TLA+ が何を捕まえるかを示す
+- [[concepts/agent-era-verification]] — Claude Code チームの検証ループ。投資に値するテストを E2E・プロパティ・差分の 3 種とする
+- [[concepts/agent-era-ci-speedup]] — Boardy の CI を 40 分から 2 分にした 9 手順。Oxlint とシャード分割が重なる
+- [[concepts/vibe-formal-methods]] — AI との対話だけで TLA+ や Lean を使うときの保証範囲のずれ
+- [[concepts/formal-verification-against-slop]] — AI が証明を書き Lean が検査する方式を軸にした、形式検証の業界整理
+- [[tools/matt-pocock-skills]] — Holmes が悪いテストの型を見つけるのに使った `/tdd` を含むスキル集
+- [[concepts/organic-architecture]] — Holmes が「gardening」の呼び名で名前を挙げる Lauren Tan の講演のページ。この語が講演に出てくるかは確かめていない
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

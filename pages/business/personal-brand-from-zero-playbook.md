@@ -127,3 +127,4 @@ Chan が自分の経験として挙げる数は、創業者 20 人あまり・20
 - [[concepts/x-algorithm-phoenix]] — X のアルゴリズムの改変の記録。Chan の言う並べ方と重みを照らす先
 - [[business/one-person-creative-team]] — Dan Koe の記事。個人ブランドを 3 つの職務と受注手順まで具体化する
 - [[business/x-article-logical-operation]] — 高橋雅人の X 記事運用論。人が手を止めて読む理由から題を決める
+- [[business/introvert-personal-brand-intellectual-signature]] — Dan Koe の記事。1 つの考えを 7 つの切り口に分け、最初から収益化するよう勧める

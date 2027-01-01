@@ -179,3 +179,4 @@ CLAUDE.md を「飛ばされうる指示」、フックを「自動で実行さ�
 - [[concepts/digital-agency-ai-driven-dev-guidebook]] — デジタル庁の AI駆動開発実践ガイドブック。テストの期待結果は要求と仕様から人間が定め、「テストが通った」だけを完了としないと定める
 - [[business/one-person-ios-app-agent-fleet]] — Greg Isenberg の iOS アプリ事業の手引き。客の不満 1 つに Maestro のテストを 1 本書き、作ったモデルとは別のモデルに試させる
 - [[concepts/claude-code-bigger-work-twelve-tips]] — 同じ著者の 12 項目。競合状態のバグは TLA+ でモデル化してから直すとして本ページを参照する
+- [[concepts/agent-verification-loop-lean-fast-robust]] — Warp の Ben Holmes の記事。検査を足す前に既存のテストを削り、リンターを速くし、マージ後の QA エージェントと TLA+ で残りを覆う

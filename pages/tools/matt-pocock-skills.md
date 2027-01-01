@@ -49,3 +49,4 @@ Pragmatic ProgrammerやDomain-Driven Designの古典的知見をAIエージェ�
 - [[tools/superpowers]] — @LinearUncleが並べて挙げたobra製の開発方法論スキルライブラリ
 - [[tools/show-me]] — HumanLayerのDex Horthyが、このコレクションの `/teach` が生成するHTML explainerを良い先行例として挙げたスキル
 - [[tools/addyosmani-agent-skills]] — 公式比較文書で本コレクション・Superpowersと三者比較される、Addy Osmani製24スキルパック
+- [[concepts/agent-verification-loop-lean-fast-robust]] — Warp の Ben Holmes が `/tdd` を使って価値の無いテストの型を見つけ、340 本を 122 本に削ったと報告する記事

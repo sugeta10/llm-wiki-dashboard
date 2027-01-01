@@ -118,3 +118,4 @@ Ibarra の記事は、Dan Koe の一連の記事と同じ語彙（てこ・主�
 - [[concepts/recursive-self-improvement]] — METR の指標の中身と倍増周期の記録。Ibarra の引用と照らす先
 - [[concepts/correction-speed-learning]] — msclz の「訂正される速さで学ぶ」。短尺で試して反応を見る流れと同じ学習観
 - [[business/personal-brand-from-zero-playbook]] — Benjamin Chan の X 記事。売る物には触れず、投稿の作り方（1 つの主題・証拠・切り口と形式・外れ値の再利用）を手順にする
+- [[business/introvert-personal-brand-intellectual-signature]] — Dan Koe の記事。個人ブランドを勧める 6 つの理由と、知的な署名から 1 本の投稿までの手順

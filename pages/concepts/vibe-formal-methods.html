@@ -464,11 +464,12 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../concepts/etriel-research-swarm.html">etriel-research-swarm</a> — Yuki Obuchi の研究エージェントの群れ ETRIEL。回路計算量の成果 6 件に Lean 4 の形式化を付けて公開し、README に機械検査の範囲と人間の確認の有無を書いている</li>
 <li><a href="../concepts/claude-code-app-building-ten-tips.html">claude-code-app-building-ten-tips</a> — Addy Osmani が Claude に TLA+ の 18 行のモデルを書かせ、スコアが消える順序のバグを見つけた例。モデルが誤りうるので規則を読み再現手順を求めよと添える</li>
 <li><a href="../concepts/testing-for-coding-agents.html">testing-for-coding-agents</a> — Addy Osmani の記事。TLA+ の仕様を自然言語で説明させ、設計をわざと壊して検査器が指摘するかを確かめる手順を書く</li>
-</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/ai-coding-loop-formal.html">ai-coding-loop-formal</a></li>
+<li><a href="../concepts/agent-verification-loop-lean-fast-robust.html">agent-verification-loop-lean-fast-robust</a> — Warp の Ben Holmes の記事。自作の同期サービスを TLA+ でモデル検査して競合状態を見つけ、証明はエージェントに書かせるという見通しを述べる</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-verification-loop-lean-fast-robust.html">agent-verification-loop-lean-fast-robust</a></li>
+<li><a href="../concepts/ai-coding-loop-formal.html">ai-coding-loop-formal</a></li>
 <li><a href="../concepts/claude-code-app-building-ten-tips.html">claude-code-app-building-ten-tips</a></li>
 <li><a href="../concepts/critical-thinking-with-agents.html">critical-thinking-with-agents</a></li>
-<li><a href="../concepts/e2e-testing-theory.html">e2e-testing-theory</a></li>
-<li><a href="../concepts/etriel-research-swarm.html">etriel-research-swarm</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://blog.kuniwak.com/entry/vibe-fm?fbclid=IwdGRjcAVyESlleHRuA2FlbQIxMQBwZG9mBWZkaWQWUS0VwwMhjiojn_FD1oVPSS6J8IP9gXNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR8j9Oyyfwz_ZnqJeTO__PXcIKqpefEzUy45IJADAB5d1OvaXL3r_dCLlEyvww_aem_ZTYpVA9RMlT4sYZCFWx57Q" rel="noopener" target="_blank">https://blog.kuniwak.com/entry/vibe-fm?fbclid=IwdGRjcAVyESlleHRuA2FlbQIxMQBwZG9mBWZkaWQWUS0VwwMhjiojn_FD1oVPSS6J8IP9gXNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR8j9Oyyfwz_ZnqJeTO__PXcIKqpefEzUy45IJADAB5d1OvaXL3r_dCLlEyvww_aem_ZTYpVA9RMlT4sYZCFWx57Q</a></li></ul></section></article>
+<li><a href="../concepts/e2e-testing-theory.html">e2e-testing-theory</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://blog.kuniwak.com/entry/vibe-fm?fbclid=IwdGRjcAVyESlleHRuA2FlbQIxMQBwZG9mBWZkaWQWUS0VwwMhjiojn_FD1oVPSS6J8IP9gXNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR8j9Oyyfwz_ZnqJeTO__PXcIKqpefEzUy45IJADAB5d1OvaXL3r_dCLlEyvww_aem_ZTYpVA9RMlT4sYZCFWx57Q" rel="noopener" target="_blank">https://blog.kuniwak.com/entry/vibe-fm?fbclid=IwdGRjcAVyESlleHRuA2FlbQIxMQBwZG9mBWZkaWQWUS0VwwMhjiojn_FD1oVPSS6J8IP9gXNydGMGYXBwX2lkCjY2Mjg1NjgzNzkAAR8j9Oyyfwz_ZnqJeTO__PXcIKqpefEzUy45IJADAB5d1OvaXL3r_dCLlEyvww_aem_ZTYpVA9RMlT4sYZCFWx57Q</a></li></ul></section></article>
 </main>
 <script>
 // コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
@@ -681,6 +682,7 @@ S1 は段階 1 の終わり（A または A2 と同じ状態）、S3 は最後�
 - [[concepts/etriel-research-swarm]] — Yuki Obuchi の研究エージェントの群れ ETRIEL。回路計算量の成果 6 件に Lean 4 の形式化を付けて公開し、README に機械検査の範囲と人間の確認の有無を書いている
 - [[concepts/claude-code-app-building-ten-tips]] — Addy Osmani が Claude に TLA+ の 18 行のモデルを書かせ、スコアが消える順序のバグを見つけた例。モデルが誤りうるので規則を読み再現手順を求めよと添える
 - [[concepts/testing-for-coding-agents]] — Addy Osmani の記事。TLA+ の仕様を自然言語で説明させ、設計をわざと壊して検査器が指摘するかを確かめる手順を書く
+- [[concepts/agent-verification-loop-lean-fast-robust]] — Warp の Ben Holmes の記事。自作の同期サービスを TLA+ でモデル検査して競合状態を見つけ、証明はエージェントに書かせるという見通しを述べる
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){
