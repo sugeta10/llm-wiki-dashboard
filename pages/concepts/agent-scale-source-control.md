@@ -68,3 +68,4 @@ flowchart LR
 - [[concepts/google-code-review]] — Google のコードレビュー指針。Scion チームが先行例に挙げた Piper の持ち主である Google の、人間のレビューを前提とした運用側の知識
 - [[companies/anthropic]]
 - [[concepts/agent-era-code-review]] — 同じマージ数の急増に、Claude Code チームがレビュー側（6層の検査・リスク別承認・収束対策）で応えた記事
+- [[concepts/software-engineering-in-2027]] — Matt McDonagh の X 記事「Software Engineering in 2027」。並列のエージェントに git が合わなくなるとし、AST ベースのマージと来歴グラフへ進むと予測する。Scion がその 2 つを備えるかは本ページの記録からは読み取れない

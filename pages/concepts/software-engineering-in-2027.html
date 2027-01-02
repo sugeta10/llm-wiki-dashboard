@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>software-engineering-in-2027 - LLM Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#16181d;color:#e6e9ec;font-family:'IBM Plex Sans JP',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:28px;color:#8b929c;font-size:13px}
+.meta{color:#8b929c;font-size:12px;margin-bottom:22px;font-family:'IBM Plex Mono',monospace}
+h1,h2,h3{line-height:1.25;margin:1.4em 0 .55em}h1{font-size:30px;margin-top:0}h2{font-size:22px;border-top:1px solid #262b33;padding-top:18px}h3{font-size:17px}
+p,ul,pre,table{margin:0 0 16px}li{margin:4px 0}code{background:#1c2026;border:1px solid #262b33;border-radius:4px;padding:1px 4px}pre{position:relative;background:#1c2026;border:1px solid #262b33;border-radius:8px;padding:14px;overflow:auto}pre code{background:transparent;border:0;padding:0}img{max-width:100%;height:auto;border-radius:8px;display:block;margin:16px 0}
+.copy-btn{position:absolute;top:8px;right:8px;background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;min-height:28px}.copy-btn:hover{background:#2d333b}.copy-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #262b33;padding:7px 10px;text-align:left;vertical-align:top}th{background:#1c2026;font-weight:600}tr:nth-child(even) td{background:rgba(22,27,34,.45)}
+.sources{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.sources ul{padding-left:18px}.sources a{overflow-wrap:anywhere}
+.related{border-top:1px solid #262b33;margin-top:32px;padding-top:8px}.related ul{padding-left:18px}
+.stale-badge{margin-left:8px;background:rgba(210,153,34,.15);color:#d29922;border:1px solid rgba(210,153,34,.3);border-radius:4px;padding:1px 6px;font-size:11px}
+.cat-band{height:4px;width:100%}
+.md-tools{display:flex;gap:10px;align-items:center;margin:-8px 0 18px}.md-tools .copy-md-btn{background:#22262d;color:#e6e9ec;border:1px solid #262b33;border-radius:6px;padding:4px 12px;font-size:12px;cursor:pointer;min-height:28px}.md-tools .copy-md-btn:hover{background:#2d333b}.md-tools .copy-md-btn.copied{color:#3fb950;border-color:rgba(63,185,80,.4)}.md-tools .md-view{font-size:12px}
+</style>
+</head>
+<body>
+<div class="cat-band" style="background:#bc8cff"></div>
+<main class="wrap">
+  <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
+  <h1>software-engineering-in-2027</h1>
+  <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="software-engineering-in-2027.md">Markdownで表示</a></div>
+  <div class="meta">concepts/software-engineering-in-2027 · concepts · <span title="2027-01-02">今日</span></div>
+  <article><h1>Software Engineering in 2027（Matt McDonagh の 8 つの見立て）</h1>
+<blockquote>
+<p><strong>TL;DR</strong>: コードを書く費用がゼロに近づき人間の注意が最も足りない資源になった、という前提から、Matt McDonagh（@McDonaghMatthew）が 2027 年のソフトウェア開発を 8 項目で描いた X 記事。プルリクエストの人間レビューをやめて main に直接マージし、人間は意図・制限・費用対効果を決め、品質は複数モデルと決定論的な検査で担保する、という主張で、裏づけの数字や事例は記事に無い。</p>
+</blockquote>
+<pre class="mermaid">flowchart LR
+  H[&quot;人間：成果・制限・優先順位を書く&quot;] --&gt; A[&quot;フロンティアモデル：設計と仕様&quot;]
+  A --&gt; B[&quot;高速なコーディングモデル：実装&quot;]
+  B --&gt; C[&quot;別系統のモデル：差分をレッドチーム&quot;]
+  C --&gt; D[&quot;決定論的な検査（プロパティ・ミューテーション・障害シミュレーション・本番リプレイ）&quot;]
+  D --&gt; M[&quot;main へ直接マージ&quot;]
+  M --&gt; F[&quot;フィーチャーフラグ・カナリア・段階的なトラフィック移行&quot;]
+  F --&gt; R[&quot;メトリクスで自動ロールバック&quot;]</pre>
+<p>図は記事の第 1・2・3 節の記述を wiki 側で 1 本につないだもので、記事に図は無い。検査の 4 要素を McDonagh は箇条で並べており、順番を明示しているのは設計・実装・レッドチームの 3 つまでである。</p>
+<p>McDonagh の出発点は、いま「ソフトウェアエンジニアリング」と呼ばれている慣行の大半が、コードが希少で人間の注意が安かった時代の名残だという認識である。その前提が逆転したのに、多くの開発組織は 2017 年の流れ作業を続けているか、エージェントを大量に走らせてトークンを使いながら詰まりを検証工程へ移しているだけだ、と McDonagh は書く。将来像は「人間がオートコンプリートで速く打つ」ことではなく、クラウドで自律的に動く工場であり、人間は意図（intent）・ガードレール・経済性を持つ、というのが記事全体の主張になる。</p>
+<p>著者の McDonagh は X の自己紹介で agentic engineer・シード投資家と名乗る（所属企業の記載は自己紹介に無い）。記事は予測と主張で構成され、自社の実績値・計測・引用は含まれない。以下の各節は「McDonagh がそう述べる」という帰属で読む。</p>
+<blockquote>
+<p>📌 X bookmark: 3,508（2027-01-02 時点）</p>
+</blockquote>
+<h2>8 つの見立て</h2>
+<h3>1. プルリクエストは死んだ</h3>
+<p>McDonagh によれば、プルリクエストが成り立っていたのは、技術者が 1 日に数百行を書き、同僚がそれを丁寧に読む余裕があった間だけである。エージェントがコード量を 10 倍、100 倍にすると、行単位の人間レビューは「LGTM の芝居」になる。木曜の 16 時 45 分に 2,400 行の差分を監査する人はおらず、命名の指摘を 1 つ付けて承認するだけだ、と McDonagh は自分の経験をほのめかしながら書く。</p>
+<p>最も速いチームはレビューを良くしているのでなく、人間レビューを標準の関門から外して main へ直接マージしている、と McDonagh は述べる。影響範囲を受け止めるのは、標準で付けるフィーチャーフラグ・自動カナリアリリース・段階的なトラフィック移行・メトリクスを引き金にしたロールバックである。</p>
+<p>McDonagh は Git にも触れる。行単位のテキスト差分は人間が 1 ブランチずつ編集する前提で作られており、数十のエージェントが並列でコミットすると合わなくなる。バージョン管理は、構文木（AST）を理解する意味的なマージと、来歴グラフ（provenance graph）へ進む圧力を受けているという。McDonagh が要点とするのは後者で、本番で動いているものを、コミットハッシュの列でなく、それを生んだ仕様・モデルの実行・検証の証明へ結びつけることである。</p>
+<h3>2. アウトカムエンジニアリング</h3>
+<p>構文を打たず、PR に判を押すこともしないなら技術者は何をするのか。McDonagh の答えは「アウトカムエンジニアリング」である。プロンプトエンジニアリングとコンテキストエンジニアリングは、ハンドルを手放せない人の過渡的な習慣だったと McDonagh は位置づける。関数の書き方をエージェントに指示するのは細かすぎる管理で、目標とする状態と境界を定義するほうが力になる、という主張である。</p>
+<p>McDonagh は、優れた技術者が書くものを 4 つ挙げる。</p>
+<ul>
+<li>ユーザーと事業の指標に直接結びつけた、テスト可能な成果</li>
+<li>プロンプトの外で強制する制限（支出の上限・タイムアウト・サンドボックスの権限をインフラに組み込み、ループしたエージェントが理屈をつけて規則をすり抜けることを防ぐ）</li>
+<li>事前に宣言した優先順位（レイテンシはメモリに勝つ、正しさは後方互換性に勝つ、など。エージェントが午前 3 時に人へ確かめずに推測することを防ぐ）</li>
+<li>要件が変わったときに古くなったコードをすぐ示すドリフト検出</li>
+</ul>
+<h3>3. 誤りゼロの検証だけが残る堀</h3>
+<p>main へ直接マージしたら本番が燃えるのでは、という反論に、McDonagh は「コードを生成することとソフトウェアを出荷することを混同した場合に限る」と答える。コードの生産が無料になると検証が勝負のすべてになり、抜け道の無い検証ハーネスの設計が Staff 以上の技術者にとって最も評価の高い仕事になる、と McDonagh は予測する。</p>
+<p>McDonagh が検証の黄金律とするのは、コードを書いたエージェントを、自分の宿題を採点する唯一の権威にしないことである。モデルを自分のテストスイートとループさせておくと、いずれアサーションを報酬ハックするか、境界条件を無視してよいと自分を納得させる、と McDonagh は自分の経験として書く。</p>
+<p>代わりに 2027 年以降の CI/CD の標準になると McDonagh が述べるのは、複数モデルによる敵対的なパイプラインである。</p>
+<ul>
+<li>フロンティアモデル 1 つが設計し仕様を書く</li>
+<li>高速なコーディングモデルが実装する</li>
+<li>別系統のモデルが差分をレッドチームし、セキュリティの脆弱性と論理の欠陥を探す</li>
+<li>作業の大半は重い決定論的ハーネスが担う（プロパティベーステスト・ミューテーションテスト・分散システム全体の障害シミュレーション・本番トラフィックのシャドーリプレイ）</li>
+</ul>
+<p>人間の注意は少なく、ノイズがあり、有限だが、決定論的な検証は無限に拡張できる、と McDonagh は締める。</p>
+<h3>4. ローカル IDE は遺物</h3>
+<p>ノート PC の蓋を閉じるとエージェントが止まり、10 本の並列探索で RAM が尽きる。ローカル開発は 1 人が 1 ブランチで打つ前提で作られており、エージェントの規模とは物理的に両立しない、と McDonagh は書く。ヘビーユーザーはクラウド優先の実行へ移っており、タスクごとにデータベース・キュー・ヘッドレスブラウザを含む本番相当の環境を複製する、使い捨てのマイクロ VM を使う。ノート PC とスマートフォンは薄い操縦席になる。</p>
+<p>インターフェースも変わると McDonagh は述べる。ファイルツリーの IDE と状態を持たないチャット画面は、永続する記憶・非同期のタスクキュー・固有の身元を持つ、エージェント中心のコントロールプレーンに置き換わりつつあり、初期の形は <a href="../tools/grok-bot.html">Grok Bot</a>・<a href="../tools/openai-dots.html">Codex Dots</a>・Devin・<a href="../tools/claude-duet.html">Claude Duet</a> に見えるという。人間はファイルを開く代わりに受信箱を仕分け、計画を承認し、例外を解消する。エージェントは人間の SSH 鍵を借りるのをやめ、1 体ごとに範囲を絞った IAM の身元・秘密情報の境界・監査ログ・月単位で積み上がる組織の記憶を持つ、と McDonagh は書く。</p>
+<h3>5. コードベースは Principal Engineer より上手に自分を取り締まる</h3>
+<p>McDonagh によれば、50 年間の「きれいなコード」は、人間の打鍵を減らし人間の作業記憶に収めるための巧妙な抽象化とフレームワークの魔法を意味した。エージェントが力を出すのはその逆で、明示性・厳格な静的型・振る舞いの局所性・隠れた副作用が無いことである。コードベースは人間の美意識より機械にとっての読みやすさへ向けて組み替わる、と McDonagh は予測する。</p>
+<p>エージェントは大半の上位技術者よりもアーキテクチャを良く保つ、とも McDonagh は書く。優秀な技術者も疲れ、リリース前に急ぎ、wiki の更新を飛ばすが、エージェントにはそれが無いという理由である。設計の標準は Notion の文書で古びる代わりに機械的な不変条件へコンパイルされる。人間がエージェントを訂正するたび、または本番で想定外が起きるたびに、メタエージェントが教訓を新しい lint 規則にまとめ AGENTS.md を更新する。バックグラウンドのエージェントは計算資源の空く時間帯に不要コードの削除・CVE の修正・移行を続ける。McDonagh はこれを「リポジトリが免疫系を持つ」と表現する。</p>
+<h3>6. オンコール Bot が本番を直す</h3>
+<p>人間のオンコールを McDonagh は野蛮な応急策だったと呼ぶ。午前 3 時 14 分に起こされた技術者は、目を覚まし、3 つのダッシュボードを開き、6 時間前のデプロイとトレースを照らし合わせるだけで 20 分かかる。オンコール Bot は、異常から数秒で原因のコミットを特定し、隔離したサンドボックスで障害を再現し、失敗する回帰テストを書き、修正パッチを作るか即時ロールバックを起動し、1 分以内にカナリアの実トラフィックで修正を確かめる、と McDonagh は描く。人間は運用から消えるのでなく、方針・影響範囲のしきい値・本当に曖昧なエスカレーションへ移る。朝に届くのは鳴り続けるアラートでなく、解決済みのインシデントと原因分析の報告になる、というのが McDonagh の見立てである。</p>
+<h3>7. ソフトウェアはヘッドレスで使い捨てになる</h3>
+<p>McDonagh は、ここまでの議論から起きることを 2 つ挙げる。1 つ目は社内ツールの乱立の終わりである。型のついた API に対するカスタム UI をエージェントが 2 分で生成・検証・実行できるなら、管理画面や一度きりの移行スクリプトは必要なときに作り、監査の記録を残して、仕事が済んだらコードを消せばよい。</p>
+<p>2 つ目は B2B SaaS の GUI という堀の崩壊である。企業向け SaaS の半分は、リレーショナルデータベースを包んだ平凡なフォームを、人間がボタンを押す席数で課金しているものだと McDonagh は書く。常駐するエージェントが求めるのはボタンや席数ライセンスでなく、決定論的な CLI・冪等な API・ドライランのモード・即時の取り消し・機械可読なエラーである。価値を不安定な画面操作（brittle click-ops）の奥に置く SaaS は、いずれ丸ごと置き換えられ、当面は迂回される、と McDonagh は予測する。</p>
+<h3>8. 推論予算が人員数に代わる</h3>
+<p>McDonagh は以上を 1 つの経営上の結論にまとめる。ソフトウェアの生産量を増やす手段は長く採用だけで、中間管理の層とブルックスの法則の調整コストが付いてきた。これからの主な手段は人員数でなく、トークンあたりの成果の経済性（token-to-outcome economics）だという。アウトカムと検証に強い 5 人のチームが、クラウドのサンドボックス・並列探索・敵対的な検査の計算に月 4 万ドルを使えば、バックログの手入れとストーリーポイントの議論と 3 日待ちのレビューを続ける 50 人の組織より多く出荷する、と McDonagh は書く。結びは、技能の層が 1 つ上に移ったという認識である。</p>
+<h2>位置づけ（wiki 側の読み）</h2>
+<p>記事の各節には、この wiki に一次の記録がある。違いは、McDonagh が到達点を断定形で描くのに対し、一次の記録は人間の関与を残している点だと考えられる。</p>
+<ul>
+<li><strong>人間レビューの扱い。</strong> Anthropic の Claude Code チームの記録（<a href="../concepts/agent-era-code-review.html">agent-era-code-review</a>）は、読む作業の大半を機械に移しつつ、人間の承認をリスク別に 0・1・2 人で残している。McDonagh の「人間レビューを標準の関門から外す」は、このうち承認 0 人の区分を全体へ広げた姿にあたると考えられる。フラグ・段階リリース・ロールバックで影響を受け止めるという下支えは両者に共通する。Imprint の <a href="../concepts/small-change-auto-approval.html">small-change-auto-approval</a> は、人間の承認を省く条件を行数・作者の実績・影響サービス数で絞った例である。</li>
+<li><strong>Git への圧力。</strong> Anthropic が git から社内 VCS の Scion へ移った記録（<a href="../concepts/agent-scale-source-control.html">agent-scale-source-control</a>）は、エージェントの規模で git が合わなくなるという McDonagh の指摘に沿う実例である。ただし Scion の記録で語られる動機は取得量とオンライン前提であり、McDonagh が挙げる AST ベースのマージと来歴グラフを Scion が備えるかは、wiki の記録からは読み取れない。</li>
+<li><strong>検証が中心になる。</strong> Shopify CEO の発言のメモ（<a href="../concepts/verification-engineering.html">verification-engineering</a>）と、Addy Osmani による Claude Code チームの検証工程（<a href="../concepts/agent-era-verification.html">agent-era-verification</a>）は、検証が委任の規模を決めるという同じ向きの主張である。Shopify CEO が形式検証を主役に置くのに対し、McDonagh はプロパティテスト・ミューテーションテスト・障害シミュレーション・本番リプレイを挙げ、形式検証には触れていない。</li>
+<li><strong>訂正を lint 規則にする。</strong> 第 5 節の「訂正のたびに lint 規則と AGENTS.md を更新する」は、Lauren Tan の <a href="../concepts/organic-architecture.html">organic-architecture</a>、Boris Cherny の <a href="../concepts/past-regressions-to-ci-guardrails.html">past-regressions-to-ci-guardrails</a>、訂正を 6 分類で共有知へ戻す <a href="../concepts/correction-routing.html">correction-routing</a> と同じ方向である。</li>
+<li><strong>トークンの経済性。</strong> 第 8 節は、トークン消費を経営の論点とする <a href="../concepts/token-management.html">token-management</a> と、Uber の費用の分解 <a href="../concepts/software-factory-cost-equation.html">software-factory-cost-equation</a> に接続する。「5 人・月 4 万ドル」の根拠になる計測は記事に無く、Uber のような実測値と並べて読む必要がある。</li>
+<li><strong>エージェントが操作できる製品。</strong> 第 7 節の CLI・冪等な API・ドライランという要件は、クラウドの選定軸が人間の GUI からエージェントの CLI/API へ移るとする <a href="../concepts/ai-native-cloud-selection.html">ai-native-cloud-selection</a> と同じ観点である。</li>
+</ul>
+<h2>観察ログ（未検証）</h2>
+<ul>
+<li>2026-12-26: McDonagh の試算「アウトカムと検証に強い 5 人が月 4 万ドルの計算資源で、50 人の従来型組織より多く出荷する」。出典と計測は記事に無い。</li>
+<li>2026-12-26: McDonagh の予測「複数モデルによる敵対的パイプラインが 2027 年以降の CI/CD の標準になる」「2027 年にリポジトリが免疫系を持つ」。2027 年末に答え合わせできる。</li>
+<li>2026-12-26: McDonagh の描写「オンコール Bot が原因特定から修正の確認までを 1 分以内に終える」。実例は記事に無い。</li>
+</ul>
+<h2>問い</h2>
+<ul>
+<li>人間レビューを外して main に直接マージする運用で、取り消し率やインシデント数を公表しているチームはあるか？<a href="../concepts/agent-era-code-review.html">agent-era-code-review</a> の revert 率や <a href="../concepts/hundred-prs-per-week.html">hundred-prs-per-week</a> の記録と並べて比べたい。</li>
+<li>「書いたエージェントに自分の採点をさせない」を、この vault の自動ジョブ（ingest と Weekly）に当てはめると、どの検査が決定論的でどの検査がモデル任せになっているか？</li>
+<li>McDonagh の 4 つの成果物（テスト可能な成果・プロンプト外の制限・優先順位の宣言・ドリフト検出）のうち、自分の仕事で書いていないものはどれか？優先順位の宣言は AGENTS.md に 1 行で足せる。</li>
+</ul>
+<h2>関連</h2>
+<ul>
+<li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a> — Anthropic の Claude Code チームの多層レビュー。人間の承認をリスク別に残す点が、人間レビューを関門から外す McDonagh の主張との違い</li>
+<li><a href="../concepts/agent-scale-source-control.html">agent-scale-source-control</a> — Anthropic が git から社内 VCS の Scion へ移った記録。エージェントの規模で git が合わなくなるという指摘の実例</li>
+<li><a href="../concepts/verification-engineering.html">verification-engineering</a> — Shopify CEO の発言のメモ。検証が最重要の仕事になるという同じ主張を、形式検証を主役にして語る</li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a> — Addy Osmani による Claude Code チームの検証工程。検証ループが委任の規模を決めるという現在の運用</li>
+<li><a href="../concepts/organic-architecture.html">organic-architecture</a> — Lauren Tan の講演。訂正を lint と構造へ移し、人間レビューへの依存を減らすソフトウェアファクトリーの前提</li>
+<li><a href="../concepts/past-regressions-to-ci-guardrails.html">past-regressions-to-ci-guardrails</a> — Boris Cherny のプロンプト。過去の回帰を型と lint 規則の CI チェックに変える</li>
+<li><a href="../concepts/correction-routing.html">correction-routing</a> — AI への訂正を 6 分類で共有知へ書き戻すループ</li>
+<li><a href="../concepts/small-change-auto-approval.html">small-change-auto-approval</a> — Imprint の small-change。人間の承認を省く条件を絞った実装例</li>
+<li><a href="../concepts/hundred-prs-per-week.html">hundred-prs-per-week</a> — Imprint の CTO Will Larson が週 100 本超の PR を出すまでに解いたボトルネックの記録</li>
+<li><a href="../concepts/token-management.html">token-management</a> — トークン消費を経営の論点として扱う LayerX 福島良典の整理</li>
+<li><a href="../concepts/software-factory-cost-equation.html">software-factory-cost-equation</a> — Uber の費用の分解。トークンあたりの成果を実測で扱う例</li>
+<li><a href="../concepts/ai-native-cloud-selection.html">ai-native-cloud-selection</a> — 選定軸が人間の GUI からエージェントの CLI/API へ移るという観点</li>
+<li><a href="../concepts/dark-factory-mental-model.html">dark-factory-mental-model</a> — 無人で仕事が進む工場を個人の仕事で組む構想（Zenn の ito）</li>
+<li><a href="../concepts/suleyman-fifteen-predictions-2027.html">suleyman-fifteen-predictions-2027</a> — 同じ時期に出た 2027 年の予測記事（Mustafa Suleyman）。対象は AI 全体で、本ページは開発の現場に絞る</li>
+<li><a href="../tools/grok-bot.html">grok-bot</a>・<a href="../tools/openai-dots.html">openai-dots</a>・<a href="../tools/claude-duet.html">claude-duet</a> — McDonagh がエージェント中心のコントロールプレーンの初期形として名前を挙げる製品</li>
+</ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-code-review.html">agent-era-code-review</a></li>
+<li><a href="../concepts/agent-scale-source-control.html">agent-scale-source-control</a></li>
+<li><a href="../concepts/verification-engineering.html">verification-engineering</a></li>
+<li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
+<li><a href="../concepts/ai-native-cloud-selection.html">ai-native-cloud-selection</a></li></ul></section><section class="sources" id="sources"><h2>Sources</h2><ul><li><a href="https://x.com/i/web/status/2136821054131646796" rel="noopener" target="_blank">https://x.com/i/web/status/2136821054131646796</a></li></ul></section></article>
+</main>
+<script>
+// コードブロック（スニペット）にコピーボタンを付与（mermaid 図は除外。
+// 付けると appendChild('コピー') が mermaid の textContent を汚染し描画が壊れる）
+document.querySelectorAll('pre:not(.mermaid)').forEach(function(pre){
+  var code = pre.querySelector('code') || pre;
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'コピー';
+  btn.addEventListener('click', function(){
+    var text = code.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = 'コピーしました';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+  pre.appendChild(btn);
+});
+</script>
+<script id="page-markdown" type="text/plain"># Software Engineering in 2027（Matt McDonagh の 8 つの見立て）
+
+&gt; **TL;DR**: コードを書く費用がゼロに近づき人間の注意が最も足りない資源になった、という前提から、Matt McDonagh（@McDonaghMatthew）が 2027 年のソフトウェア開発を 8 項目で描いた X 記事。プルリクエストの人間レビューをやめて main に直接マージし、人間は意図・制限・費用対効果を決め、品質は複数モデルと決定論的な検査で担保する、という主張で、裏づけの数字や事例は記事に無い。
+
+```mermaid
+flowchart LR
+  H[&quot;人間：成果・制限・優先順位を書く&quot;] --&gt; A[&quot;フロンティアモデル：設計と仕様&quot;]
+  A --&gt; B[&quot;高速なコーディングモデル：実装&quot;]
+  B --&gt; C[&quot;別系統のモデル：差分をレッドチーム&quot;]
+  C --&gt; D[&quot;決定論的な検査（プロパティ・ミューテーション・障害シミュレーション・本番リプレイ）&quot;]
+  D --&gt; M[&quot;main へ直接マージ&quot;]
+  M --&gt; F[&quot;フィーチャーフラグ・カナリア・段階的なトラフィック移行&quot;]
+  F --&gt; R[&quot;メトリクスで自動ロールバック&quot;]
+```
+
+図は記事の第 1・2・3 節の記述を wiki 側で 1 本につないだもので、記事に図は無い。検査の 4 要素を McDonagh は箇条で並べており、順番を明示しているのは設計・実装・レッドチームの 3 つまでである。
+
+McDonagh の出発点は、いま「ソフトウェアエンジニアリング」と呼ばれている慣行の大半が、コードが希少で人間の注意が安かった時代の名残だという認識である。その前提が逆転したのに、多くの開発組織は 2017 年の流れ作業を続けているか、エージェントを大量に走らせてトークンを使いながら詰まりを検証工程へ移しているだけだ、と McDonagh は書く。将来像は「人間がオートコンプリートで速く打つ」ことではなく、クラウドで自律的に動く工場であり、人間は意図（intent）・ガードレール・経済性を持つ、というのが記事全体の主張になる。
+
+著者の McDonagh は X の自己紹介で agentic engineer・シード投資家と名乗る（所属企業の記載は自己紹介に無い）。記事は予測と主張で構成され、自社の実績値・計測・引用は含まれない。以下の各節は「McDonagh がそう述べる」という帰属で読む。
+
+&gt; 📌 X bookmark: 3,508（2027-01-02 時点）
+
+## 8 つの見立て
+
+### 1. プルリクエストは死んだ
+
+McDonagh によれば、プルリクエストが成り立っていたのは、技術者が 1 日に数百行を書き、同僚がそれを丁寧に読む余裕があった間だけである。エージェントがコード量を 10 倍、100 倍にすると、行単位の人間レビューは「LGTM の芝居」になる。木曜の 16 時 45 分に 2,400 行の差分を監査する人はおらず、命名の指摘を 1 つ付けて承認するだけだ、と McDonagh は自分の経験をほのめかしながら書く。
+
+最も速いチームはレビューを良くしているのでなく、人間レビューを標準の関門から外して main へ直接マージしている、と McDonagh は述べる。影響範囲を受け止めるのは、標準で付けるフィーチャーフラグ・自動カナリアリリース・段階的なトラフィック移行・メトリクスを引き金にしたロールバックである。
+
+McDonagh は Git にも触れる。行単位のテキスト差分は人間が 1 ブランチずつ編集する前提で作られており、数十のエージェントが並列でコミットすると合わなくなる。バージョン管理は、構文木（AST）を理解する意味的なマージと、来歴グラフ（provenance graph）へ進む圧力を受けているという。McDonagh が要点とするのは後者で、本番で動いているものを、コミットハッシュの列でなく、それを生んだ仕様・モデルの実行・検証の証明へ結びつけることである。
+
+### 2. アウトカムエンジニアリング
+
+構文を打たず、PR に判を押すこともしないなら技術者は何をするのか。McDonagh の答えは「アウトカムエンジニアリング」である。プロンプトエンジニアリングとコンテキストエンジニアリングは、ハンドルを手放せない人の過渡的な習慣だったと McDonagh は位置づける。関数の書き方をエージェントに指示するのは細かすぎる管理で、目標とする状態と境界を定義するほうが力になる、という主張である。
+
+McDonagh は、優れた技術者が書くものを 4 つ挙げる。
+
+- ユーザーと事業の指標に直接結びつけた、テスト可能な成果
+- プロンプトの外で強制する制限（支出の上限・タイムアウト・サンドボックスの権限をインフラに組み込み、ループしたエージェントが理屈をつけて規則をすり抜けることを防ぐ）
+- 事前に宣言した優先順位（レイテンシはメモリに勝つ、正しさは後方互換性に勝つ、など。エージェントが午前 3 時に人へ確かめずに推測することを防ぐ）
+- 要件が変わったときに古くなったコードをすぐ示すドリフト検出
+
+### 3. 誤りゼロの検証だけが残る堀
+
+main へ直接マージしたら本番が燃えるのでは、という反論に、McDonagh は「コードを生成することとソフトウェアを出荷することを混同した場合に限る」と答える。コードの生産が無料になると検証が勝負のすべてになり、抜け道の無い検証ハーネスの設計が Staff 以上の技術者にとって最も評価の高い仕事になる、と McDonagh は予測する。
+
+McDonagh が検証の黄金律とするのは、コードを書いたエージェントを、自分の宿題を採点する唯一の権威にしないことである。モデルを自分のテストスイートとループさせておくと、いずれアサーションを報酬ハックするか、境界条件を無視してよいと自分を納得させる、と McDonagh は自分の経験として書く。
+
+代わりに 2027 年以降の CI/CD の標準になると McDonagh が述べるのは、複数モデルによる敵対的なパイプラインである。
+
+- フロンティアモデル 1 つが設計し仕様を書く
+- 高速なコーディングモデルが実装する
+- 別系統のモデルが差分をレッドチームし、セキュリティの脆弱性と論理の欠陥を探す
+- 作業の大半は重い決定論的ハーネスが担う（プロパティベーステスト・ミューテーションテスト・分散システム全体の障害シミュレーション・本番トラフィックのシャドーリプレイ）
+
+人間の注意は少なく、ノイズがあり、有限だが、決定論的な検証は無限に拡張できる、と McDonagh は締める。
+
+### 4. ローカル IDE は遺物
+
+ノート PC の蓋を閉じるとエージェントが止まり、10 本の並列探索で RAM が尽きる。ローカル開発は 1 人が 1 ブランチで打つ前提で作られており、エージェントの規模とは物理的に両立しない、と McDonagh は書く。ヘビーユーザーはクラウド優先の実行へ移っており、タスクごとにデータベース・キュー・ヘッドレスブラウザを含む本番相当の環境を複製する、使い捨てのマイクロ VM を使う。ノート PC とスマートフォンは薄い操縦席になる。
+
+インターフェースも変わると McDonagh は述べる。ファイルツリーの IDE と状態を持たないチャット画面は、永続する記憶・非同期のタスクキュー・固有の身元を持つ、エージェント中心のコントロールプレーンに置き換わりつつあり、初期の形は [[tools/grok-bot|Grok Bot]]・[[tools/openai-dots|Codex Dots]]・Devin・[[tools/claude-duet|Claude Duet]] に見えるという。人間はファイルを開く代わりに受信箱を仕分け、計画を承認し、例外を解消する。エージェントは人間の SSH 鍵を借りるのをやめ、1 体ごとに範囲を絞った IAM の身元・秘密情報の境界・監査ログ・月単位で積み上がる組織の記憶を持つ、と McDonagh は書く。
+
+### 5. コードベースは Principal Engineer より上手に自分を取り締まる
+
+McDonagh によれば、50 年間の「きれいなコード」は、人間の打鍵を減らし人間の作業記憶に収めるための巧妙な抽象化とフレームワークの魔法を意味した。エージェントが力を出すのはその逆で、明示性・厳格な静的型・振る舞いの局所性・隠れた副作用が無いことである。コードベースは人間の美意識より機械にとっての読みやすさへ向けて組み替わる、と McDonagh は予測する。
+
+エージェントは大半の上位技術者よりもアーキテクチャを良く保つ、とも McDonagh は書く。優秀な技術者も疲れ、リリース前に急ぎ、wiki の更新を飛ばすが、エージェントにはそれが無いという理由である。設計の標準は Notion の文書で古びる代わりに機械的な不変条件へコンパイルされる。人間がエージェントを訂正するたび、または本番で想定外が起きるたびに、メタエージェントが教訓を新しい lint 規則にまとめ AGENTS.md を更新する。バックグラウンドのエージェントは計算資源の空く時間帯に不要コードの削除・CVE の修正・移行を続ける。McDonagh はこれを「リポジトリが免疫系を持つ」と表現する。
+
+### 6. オンコール Bot が本番を直す
+
+人間のオンコールを McDonagh は野蛮な応急策だったと呼ぶ。午前 3 時 14 分に起こされた技術者は、目を覚まし、3 つのダッシュボードを開き、6 時間前のデプロイとトレースを照らし合わせるだけで 20 分かかる。オンコール Bot は、異常から数秒で原因のコミットを特定し、隔離したサンドボックスで障害を再現し、失敗する回帰テストを書き、修正パッチを作るか即時ロールバックを起動し、1 分以内にカナリアの実トラフィックで修正を確かめる、と McDonagh は描く。人間は運用から消えるのでなく、方針・影響範囲のしきい値・本当に曖昧なエスカレーションへ移る。朝に届くのは鳴り続けるアラートでなく、解決済みのインシデントと原因分析の報告になる、というのが McDonagh の見立てである。
+
+### 7. ソフトウェアはヘッドレスで使い捨てになる
+
+McDonagh は、ここまでの議論から起きることを 2 つ挙げる。1 つ目は社内ツールの乱立の終わりである。型のついた API に対するカスタム UI をエージェントが 2 分で生成・検証・実行できるなら、管理画面や一度きりの移行スクリプトは必要なときに作り、監査の記録を残して、仕事が済んだらコードを消せばよい。
+
+2 つ目は B2B SaaS の GUI という堀の崩壊である。企業向け SaaS の半分は、リレーショナルデータベースを包んだ平凡なフォームを、人間がボタンを押す席数で課金しているものだと McDonagh は書く。常駐するエージェントが求めるのはボタンや席数ライセンスでなく、決定論的な CLI・冪等な API・ドライランのモード・即時の取り消し・機械可読なエラーである。価値を不安定な画面操作（brittle click-ops）の奥に置く SaaS は、いずれ丸ごと置き換えられ、当面は迂回される、と McDonagh は予測する。
+
+### 8. 推論予算が人員数に代わる
+
+McDonagh は以上を 1 つの経営上の結論にまとめる。ソフトウェアの生産量を増やす手段は長く採用だけで、中間管理の層とブルックスの法則の調整コストが付いてきた。これからの主な手段は人員数でなく、トークンあたりの成果の経済性（token-to-outcome economics）だという。アウトカムと検証に強い 5 人のチームが、クラウドのサンドボックス・並列探索・敵対的な検査の計算に月 4 万ドルを使えば、バックログの手入れとストーリーポイントの議論と 3 日待ちのレビューを続ける 50 人の組織より多く出荷する、と McDonagh は書く。結びは、技能の層が 1 つ上に移ったという認識である。
+
+## 位置づけ（wiki 側の読み）
+
+記事の各節には、この wiki に一次の記録がある。違いは、McDonagh が到達点を断定形で描くのに対し、一次の記録は人間の関与を残している点だと考えられる。
+
+- **人間レビューの扱い。** Anthropic の Claude Code チームの記録（[[concepts/agent-era-code-review]]）は、読む作業の大半を機械に移しつつ、人間の承認をリスク別に 0・1・2 人で残している。McDonagh の「人間レビューを標準の関門から外す」は、このうち承認 0 人の区分を全体へ広げた姿にあたると考えられる。フラグ・段階リリース・ロールバックで影響を受け止めるという下支えは両者に共通する。Imprint の [[concepts/small-change-auto-approval]] は、人間の承認を省く条件を行数・作者の実績・影響サービス数で絞った例である。
+- **Git への圧力。** Anthropic が git から社内 VCS の Scion へ移った記録（[[concepts/agent-scale-source-control]]）は、エージェントの規模で git が合わなくなるという McDonagh の指摘に沿う実例である。ただし Scion の記録で語られる動機は取得量とオンライン前提であり、McDonagh が挙げる AST ベースのマージと来歴グラフを Scion が備えるかは、wiki の記録からは読み取れない。
+- **検証が中心になる。** Shopify CEO の発言のメモ（[[concepts/verification-engineering]]）と、Addy Osmani による Claude Code チームの検証工程（[[concepts/agent-era-verification]]）は、検証が委任の規模を決めるという同じ向きの主張である。Shopify CEO が形式検証を主役に置くのに対し、McDonagh はプロパティテスト・ミューテーションテスト・障害シミュレーション・本番リプレイを挙げ、形式検証には触れていない。
+- **訂正を lint 規則にする。** 第 5 節の「訂正のたびに lint 規則と AGENTS.md を更新する」は、Lauren Tan の [[concepts/organic-architecture]]、Boris Cherny の [[concepts/past-regressions-to-ci-guardrails]]、訂正を 6 分類で共有知へ戻す [[concepts/correction-routing]] と同じ方向である。
+- **トークンの経済性。** 第 8 節は、トークン消費を経営の論点とする [[concepts/token-management]] と、Uber の費用の分解 [[concepts/software-factory-cost-equation]] に接続する。「5 人・月 4 万ドル」の根拠になる計測は記事に無く、Uber のような実測値と並べて読む必要がある。
+- **エージェントが操作できる製品。** 第 7 節の CLI・冪等な API・ドライランという要件は、クラウドの選定軸が人間の GUI からエージェントの CLI/API へ移るとする [[concepts/ai-native-cloud-selection]] と同じ観点である。
+
+## 観察ログ（未検証）
+
+- 2026-12-26: McDonagh の試算「アウトカムと検証に強い 5 人が月 4 万ドルの計算資源で、50 人の従来型組織より多く出荷する」。出典と計測は記事に無い。
+- 2026-12-26: McDonagh の予測「複数モデルによる敵対的パイプラインが 2027 年以降の CI/CD の標準になる」「2027 年にリポジトリが免疫系を持つ」。2027 年末に答え合わせできる。
+- 2026-12-26: McDonagh の描写「オンコール Bot が原因特定から修正の確認までを 1 分以内に終える」。実例は記事に無い。
+
+## 問い
+
+- 人間レビューを外して main に直接マージする運用で、取り消し率やインシデント数を公表しているチームはあるか？[[concepts/agent-era-code-review]] の revert 率や [[concepts/hundred-prs-per-week]] の記録と並べて比べたい。
+- 「書いたエージェントに自分の採点をさせない」を、この vault の自動ジョブ（ingest と Weekly）に当てはめると、どの検査が決定論的でどの検査がモデル任せになっているか？
+- McDonagh の 4 つの成果物（テスト可能な成果・プロンプト外の制限・優先順位の宣言・ドリフト検出）のうち、自分の仕事で書いていないものはどれか？優先順位の宣言は AGENTS.md に 1 行で足せる。
+
+## 関連
+
+- [[concepts/agent-era-code-review]] — Anthropic の Claude Code チームの多層レビュー。人間の承認をリスク別に残す点が、人間レビューを関門から外す McDonagh の主張との違い
+- [[concepts/agent-scale-source-control]] — Anthropic が git から社内 VCS の Scion へ移った記録。エージェントの規模で git が合わなくなるという指摘の実例
+- [[concepts/verification-engineering]] — Shopify CEO の発言のメモ。検証が最重要の仕事になるという同じ主張を、形式検証を主役にして語る
+- [[concepts/agent-era-verification]] — Addy Osmani による Claude Code チームの検証工程。検証ループが委任の規模を決めるという現在の運用
+- [[concepts/organic-architecture]] — Lauren Tan の講演。訂正を lint と構造へ移し、人間レビューへの依存を減らすソフトウェアファクトリーの前提
+- [[concepts/past-regressions-to-ci-guardrails]] — Boris Cherny のプロンプト。過去の回帰を型と lint 規則の CI チェックに変える
+- [[concepts/correction-routing]] — AI への訂正を 6 分類で共有知へ書き戻すループ
+- [[concepts/small-change-auto-approval]] — Imprint の small-change。人間の承認を省く条件を絞った実装例
+- [[concepts/hundred-prs-per-week]] — Imprint の CTO Will Larson が週 100 本超の PR を出すまでに解いたボトルネックの記録
+- [[concepts/token-management]] — トークン消費を経営の論点として扱う LayerX 福島良典の整理
+- [[concepts/software-factory-cost-equation]] — Uber の費用の分解。トークンあたりの成果を実測で扱う例
+- [[concepts/ai-native-cloud-selection]] — 選定軸が人間の GUI からエージェントの CLI/API へ移るという観点
+- [[concepts/dark-factory-mental-model]] — 無人で仕事が進む工場を個人の仕事で組む構想（Zenn の ito）
+- [[concepts/suleyman-fifteen-predictions-2027]] — 同じ時期に出た 2027 年の予測記事（Mustafa Suleyman）。対象は AI 全体で、本ページは開発の現場に絞る
+- [[tools/grok-bot]]・[[tools/openai-dots]]・[[tools/claude-duet]] — McDonagh がエージェント中心のコントロールプレーンの初期形として名前を挙げる製品
+</script>
+<script>
+document.querySelector('.copy-md-btn').addEventListener('click', function(){
+  var md = document.getElementById('page-markdown').textContent;
+  var btn = this;
+  navigator.clipboard.writeText(md).then(function(){
+    btn.textContent = 'コピーしました';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = 'Markdownでコピー'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,theme:'dark'});</script>
+</body>
+</html>

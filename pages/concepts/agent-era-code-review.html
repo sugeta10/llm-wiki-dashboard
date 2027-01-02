@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
   <nav class="top"><a href="../../index.html">Dashboard</a><a href="../index.html">All pages</a></nav>
   <h1>agent-era-code-review</h1>
   <div class="md-tools"><button class="copy-md-btn">Markdownでコピー</button><a class="md-view" href="agent-era-code-review.md">Markdownで表示</a></div>
-  <div class="meta">concepts/agent-era-code-review · concepts · <span title="2026-10-28">2ヶ月前</span></div>
+  <div class="meta">concepts/agent-era-code-review · concepts · <span title="2027-01-02">今日</span></div>
   <article><h1>エージェント時代のコードレビュー（Claude Code チームの多層レビュー）</h1>
 <blockquote>
 <p><strong>TL;DR</strong>: コードの約90%を Claude が書く Claude Code チームは、レビューを「人間が読んだか」から「この変更で何が壊れうるか・どの検査で捕まえるか」へ組み替え、読む作業の大半を機械に移して人間の承認はリスク別にした。その結果、2026年6〜9月にマージ PR 数は2倍超になり、revert（取り消し）された割合は40%超減ったと Anthropic が報告する。</p>
@@ -154,6 +154,7 @@ table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{bo
 <li><a href="../tools/claude-ship.html">claude-ship</a> — 本ページの社内工程（AI レビュー→リスク別の人間承認）に対応する製品と考えられる Claude Ship。承認人数は <code>.claude/approvals.yml</code> の <code>seats</code>、無人承認は <code>claude: approves</code> で書く</li>
 <li><a href="../tools/claude-code-eval-builder.html">claude-code-eval-builder</a> — <code>/eval-builder</code>。本ページの「インシデントを eval にする」を、利用者が自分のリポジトリの過去の PR で行うための公開ベータのコマンド。バグを入れた PR 20 件以上が目安と公式ドキュメントが書く</li>
 <li><a href="../concepts/boris-cherny-claude-code-workflow-2026.html">boris-cherny-claude-code-workflow-2026</a> — Boris Cherny の使い方。レビュー・スチュワード・承認のほとんどを Claude が行い、本人はレビューをすべて CI で走らせると書く</li>
+<li><a href="../concepts/software-engineering-in-2027.html">software-engineering-in-2027</a> — Matt McDonagh の X 記事「Software Engineering in 2027」。人間レビューを標準の関門から外して main へ直接マージすると主張する。本ページがリスク別に残す人間承認のうち 0 人の区分を全体へ広げた姿にあたると考えられる</li>
 </ul><section class="related"><h2>Related Pages</h2><ul><li><a href="../concepts/agent-era-ci-speedup.html">agent-era-ci-speedup</a></li>
 <li><a href="../concepts/agent-era-verification.html">agent-era-verification</a></li>
 <li><a href="../concepts/agent-scale-source-control.html">agent-scale-source-control</a></li>
@@ -299,6 +300,7 @@ Claude Code チームの Addy Osmani（X プロフィールは「Claude Code @an
 - [[tools/claude-ship]] — 本ページの社内工程（AI レビュー→リスク別の人間承認）に対応する製品と考えられる Claude Ship。承認人数は `.claude/approvals.yml` の `seats`、無人承認は `claude: approves` で書く
 - [[tools/claude-code-eval-builder]] — `/eval-builder`。本ページの「インシデントを eval にする」を、利用者が自分のリポジトリの過去の PR で行うための公開ベータのコマンド。バグを入れた PR 20 件以上が目安と公式ドキュメントが書く
 - [[concepts/boris-cherny-claude-code-workflow-2026]] — Boris Cherny の使い方。レビュー・スチュワード・承認のほとんどを Claude が行い、本人はレビューをすべて CI で走らせると書く
+- [[concepts/software-engineering-in-2027]] — Matt McDonagh の X 記事「Software Engineering in 2027」。人間レビューを標準の関門から外して main へ直接マージすると主張する。本ページがリスク別に残す人間承認のうち 0 人の区分を全体へ広げた姿にあたると考えられる
 </script>
 <script>
 document.querySelector('.copy-md-btn').addEventListener('click', function(){

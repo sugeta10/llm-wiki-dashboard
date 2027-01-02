@@ -47,3 +47,4 @@
 - [[concepts/ai-ambition-four-types]] — 「もっと野心的に使え」の 4 型（Felix Rieseberg）。本ページの「野心不足のプロンプト」と Altitude が重なる
 - [[concepts/formal-verification-against-slop]] — 同じ iwashi による Latent Space 記事のメモ。AI が証明を書き Lean が検査する方式と、提供企業 4 社の取り組み
 - [[concepts/ambition-agent-bottleneck]] — Addy Osmani の記事。野心不足が制限だという同じ主張を、検証・決定・中止の 3 つの制約と組にして書く
+- [[concepts/software-engineering-in-2027]] — Matt McDonagh の X 記事「Software Engineering in 2027」。検証ハーネスの設計が最も評価の高い仕事になるという同じ向きの予測で、形式検証でなく複数モデルのレッドチームと決定論的なテストを挙げる

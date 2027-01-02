@@ -116,3 +116,4 @@ Claude Code チームの Addy Osmani（X プロフィールは「Claude Code @an
 - [[tools/claude-ship]] — 本ページの社内工程（AI レビュー→リスク別の人間承認）に対応する製品と考えられる Claude Ship。承認人数は `.claude/approvals.yml` の `seats`、無人承認は `claude: approves` で書く
 - [[tools/claude-code-eval-builder]] — `/eval-builder`。本ページの「インシデントを eval にする」を、利用者が自分のリポジトリの過去の PR で行うための公開ベータのコマンド。バグを入れた PR 20 件以上が目安と公式ドキュメントが書く
 - [[concepts/boris-cherny-claude-code-workflow-2026]] — Boris Cherny の使い方。レビュー・スチュワード・承認のほとんどを Claude が行い、本人はレビューをすべて CI で走らせると書く
+- [[concepts/software-engineering-in-2027]] — Matt McDonagh の X 記事「Software Engineering in 2027」。人間レビューを標準の関門から外して main へ直接マージすると主張する。本ページがリスク別に残す人間承認のうち 0 人の区分を全体へ広げた姿にあたると考えられる
